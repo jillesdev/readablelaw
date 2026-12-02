@@ -74,6 +74,8 @@ jobs:
             echo "veranderd=ja" >> "$GITHUB_OUTPUT"
             git -c user.name="Leesversie bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Bronnen bijgewerkt $(date +%F)"
+            # een eerdere run kan intussen ook iets hebben vastgelegd
+            git pull --rebase --autostash origin main
             git push
           fi
 
