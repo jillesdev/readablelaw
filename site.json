@@ -1,0 +1,14 @@
+{
+  "domein": "readablelaw.eu",
+  "naam": "Readable Law",
+  "maker": "Jilles Verweij",
+  "goatcounter": "",
+  "leesversies": [
+    {
+      "map": "eidas",
+      "titel": "eIDAS",
+      "en": "Regulation (EU) No 910/2014 on electronic identification and trust services, as amended by Regulation (EU) 2024/1183, with all implementing acts.",
+      "nl": "Verordening (EU) nr. 910/2014 betreffende elektronische identificatie en vertrouwensdiensten, zoals gewijzigd bij Verordening (EU) 2024/1183, met alle uitvoeringshandelingen."
+    }
+  ]
+}

@@ -1,0 +1,656 @@
+#!/usr/bin/env python3
+"""Zet een tekst uit Cellar (XHTML, Publicatieblad of geconsolideerd) om naar de
+eenhedenstructuur van de leesversie: artikelen en bijlagen, met leden, alinea's en punten.
+
+Gebruik:
+  python3 omzetten.py BRON.xhtml UIT.json
+
+Uitvoer per eenheid:
+  {id, num, title, ch, cht, sec, sect, annex, paras: [{n, id, b: [[{t, d, l, cont?}]]}]}
+  t = tekst, d = niveau (0 = lid, 1 = punt, 2 = subpunt ...), l = label zonder haakjes.
+"""
+import json, re, sys, warnings
+from bs4 import XMLParsedAsHTMLWarning
+warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+from bs4 import BeautifulSoup, NavigableString, Tag
+
+WS = re.compile(r"\s+")
+
+def tekst(el):
+    return WS.sub(" ", el.get_text(" ")).replace(" ,", ",").replace(" .", ".").replace(" ;", ";").replace(" :", ":").strip()
+
+def klassen(el):
+    return el.get("class", []) if isinstance(el, Tag) else []
+
+AANHALING = "‘'“„\""
+
+def label(raw):
+    raw = kaal(raw).lstrip(AANHALING).strip()
+    m = re.fullmatch(r"\((\w+)\)", raw) or re.fullmatch(r"(\w+(?: [a-z]+)?)\)", raw)
+    if m:
+        return m.group(1)
+    return raw.rstrip(".").strip() or None
+
+# Herkomst per tekstdeel in een geconsolideerde tekst (de ▼-markeringen van het Publicatiebureau):
+# B = basistekst, I = ingevoegd, R = vervangen, C = gerectificeerd, D = op deze plek geschrapt.
+MARK = re.compile(r"⟦([BIRCD])\|([^⟧]*)⟧")
+HERKOMST = {"code": None, "door": None, "del": []}
+
+def kaal(t):
+    """Haalt herkomstmarkeringen uit een tekst die geen segment wordt (nummer, label, titel),
+    maar onthoudt ze: de code geldt voor wat volgt, een schrapping komt bij het volgende segment."""
+    for code, door in MARK.findall(t or ""):
+        if code == "D":
+            vorig = HERKOMST.get("laatste")
+            if vorig is not None and vorig.b:
+                # een schrapping staat achter het laatste segment van het vorige lid
+                vorig.b[-1].append({"del": 1, "s": "D", "door": door})
+            else:
+                HERKOMST["del"].append(door)
+        else:
+            HERKOMST.update(code=code, door=door)
+    return MARK.sub("", t or "").strip()
+
+def herkomst_markeren(s):
+    HERKOMST.update({"code": None, "door": None, "del": [], "laatste": None})
+    for p in s.find_all("p", class_="modref"):
+        a = p.find("a")
+        t = (a.get("title", "") if a else "")
+        celex = t.split(":")[0].strip()
+        soort = t.split(":")[1].strip() if ":" in t else ""
+        if soort == "DELETED":
+            code = "D"
+        elif soort == "INSERTED":
+            code = "I"
+        elif soort == "REPLACED":
+            code = "C" if re.search(r"R\(\d+\)$", celex) else "R"
+        else:
+            code = "B"
+        zus = p.find_next_sibling()
+        if zus is not None and ("eli-title" in klassen(zus) or "stitle-article-norm" in klassen(zus)):
+            zus["data-s"] = code; zus["data-door"] = celex  # herkomst van de artikeltitel
+            continue
+        volgende = p.find_next(string=lambda x: x.strip() and not x.find_parent("p", class_="modref")
+                               and not x.find_parent(class_=["title-article-norm", "stitle-article-norm", "title-division-1", "title-division-2"]))
+        if volgende is not None:
+            # meerdere markeringen voor hetzelfde tekstdeel: in de volgorde van het document
+            m = re.match(r"\s*(?:⟦[^⟧]*⟧)*", volgende)
+            volgende.replace_with(NavigableString(volgende[:m.end()] + f"⟦{code}|{celex}⟧" + volgende[m.end():]))
+
+class Lid:
+    def __init__(self, n, uid):
+        self.n, self.id, self.b = n, uid, []
+
+    def seg(self, t, d, l, cont=False):
+        t = kaal(t)
+        if HERKOMST["del"]:
+            if not self.b:
+                self.b.append([])
+            for door in HERKOMST["del"]:
+                self.b[-1].append({"del": 1, "s": "D", "door": door})
+            HERKOMST["del"] = []
+        if not t:
+            return
+        # een nieuwe alinea op lidniveau begint een nieuw blok
+        if not self.b or (d == 0 and l is None and not cont and self.b[-1]):
+            self.b.append([])
+        HERKOMST["laatste"] = self
+        s = {"t": t, "d": d, "l": l}
+        if HERKOMST["code"]:
+            s["s"] = HERKOMST["code"]
+            if HERKOMST["code"] != "B":
+                s["door"] = HERKOMST["door"]
+        if cont:
+            s["cont"] = 1
+        self.b[-1].append(s)
+
+    k = "p"
+    def json(self):
+        if self.k == "d" and len(self.b) > 1 and len(self.b[0]) == 1:
+            a = self.b[0][0]
+            # definitie: de term staat in de bron soms in een eigen alinea ("„term” :")
+            if a["t"].endswith(":") and len(a["t"]) < 120:
+                b = self.b[1]
+                self.b[0:2] = [[dict(a, t=a["t"] + " " + b[0]["t"])] + b[1:]]
+        return {"k": self.k, "n": self.n, "id": self.id, "b": self.b}
+
+DEF = re.compile(r"^(Definitions|Definities)$")
+OVERSLAAN = {"modref", "title-article-norm", "stitle-article-norm", "eli-title", "arrow", "footnote"}
+
+def inhoud(el, lid, d):
+    """Loop de kinderen van een container af en voeg segmenten toe."""
+    eerste = True
+    for k in el.children:
+        if isinstance(k, NavigableString):
+            if k.strip():
+                lid.seg(WS.sub(" ", k).strip(), d, None, cont=(d > 0))
+            continue
+        c = klassen(k)
+        if OVERSLAAN & set(c) or k.name in ("hr", "br"):
+            continue
+        if "grid-container" in c:
+            kol1 = k.find(class_="grid-list-column-1")
+            kol2 = k.find(class_="grid-list-column-2")
+            lab = label(tekst(kol1)) if kol1 else None
+            punt(kol2, lid, d + 1, lab)
+            continue
+        if k.name == "table":
+            if is_lijst(k):
+                oj_punten(k, lid, d + 1)
+            else:
+                lid.seg(tekst(k), d, None, cont=(d > 0))
+            continue
+        heeft_blok = k.find(["p", "div", "table"]) is not None
+        if heeft_blok:
+            inhoud(k, lid, d)
+        else:
+            t = tekst(k)
+            if t:
+                lid.seg(t, d, None, cont=(d > 0))
+
+def punt(kol2, lid, d, lab):
+    """Kolom 2 van een punt: de eerste tekst krijgt het label, de rest loopt door."""
+    gehad = False
+    for k in kol2.children:
+        if isinstance(k, NavigableString):
+            if k.strip():
+                if not gehad:
+                    lid.seg(WS.sub(" ", k).strip(), d, lab); gehad = True
+                else:
+                    lid.seg(WS.sub(" ", k).strip(), d, None, cont=True)
+            continue
+        c = klassen(k)
+        if OVERSLAAN & set(c):
+            continue
+        if "grid-container" in c:
+            if not gehad:
+                lid.seg("", d, lab); gehad = True
+            k1 = k.find(class_="grid-list-column-1"); k2 = k.find(class_="grid-list-column-2")
+            punt(k2, lid, d + 1, label(tekst(k1)) if k1 else None)
+            continue
+        if k.find(["p", "div", "table"]) is not None and k.name != "table":
+            # container binnen een punt: recursief, eerste tekst krijgt label
+            sub = Lid(None, None)
+            inhoud(k, sub, d)
+            for blok in sub.b:
+                for s in blok:
+                    if not gehad and s["d"] == d:
+                        lid.seg(s["t"], d, lab); gehad = True
+                    else:
+                        lid.seg(s["t"], s["d"], s["l"], cont=bool(s.get("cont")) or (s["l"] is None))
+            continue
+        t = tekst(k)
+        if not t:
+            continue
+        if not gehad:
+            lid.seg(t, d, lab); gehad = True
+        else:
+            lid.seg(t, d, None, cont=True)
+
+def is_lijst(tabel):
+    """Een tabel met twee kolommen waarvan de eerste een label is, is een opsomming."""
+    rijen = tabel.find_all("tr")
+    if not rijen:
+        return False
+    for tr in rijen[:3]:
+        tds = tr.find_all("td", recursive=False)
+        if len(tds) == 3 and not tekst(tds[0]):
+            tds = tds[1:]
+        if len(tds) != 2 or len(MARK.sub("", tekst(tds[0]))) > 12:
+            return False
+    return True
+
+def tabelrijen(tabel):
+    for tr in tabel.find_all("tr"):
+        if tr.find_parent("table") is not tabel:
+            continue
+        tds = tr.find_all("td", recursive=False)
+        if len(tds) == 3 and not tekst(tds[0]):
+            tds = tds[1:]  # lijst met een lege inspringkolom
+        if len(tds) == 2:
+            yield tr, label(tekst(tds[0])), tds[1]
+
+def artikel(div, ctx):
+    num = kaal(tekst(div.find(class_="title-article-norm"))).replace("Article", "").replace("Artikel", "").strip()
+    tit = div.find(class_="stitle-article-norm")
+    uid = "art-" + num.replace(" ", "")
+    u = {"id": uid, "num": num, "title": kaal(tekst(tit)) if tit else "", **ctx, "annex": False, "paras": []}
+    et = div.find(class_="eli-title")
+    if et is not None and et.get("data-s"):
+        u["title_s"] = et["data-s"]
+    los = None
+    for k in div.children:
+        if not isinstance(k, Tag):
+            continue
+        c = klassen(k)
+        if OVERSLAAN & set(c):
+            continue
+        nr = k.find("span", class_="no-parag", recursive=False) if k.name == "div" else None
+        if nr is not None:
+            n = kaal(tekst(nr)).rstrip(".").strip().strip("()")
+            lid = Lid(n, f"{uid}-{n}")
+            rest = [x for x in k.children if x is not nr]
+            for x in rest:
+                if isinstance(x, Tag):
+                    if x.find(["p", "div", "table"]) is not None or "grid-container" in klassen(x):
+                        inhoud(x, lid, 0) if "grid-container" not in klassen(x) else inhoud_een(x, lid)
+                    else:
+                        lid.seg(tekst(x), 0, None)
+            u["paras"].append(lid.json())
+            los = None
+            continue
+        if k.name == "table" and is_lijst(k) and DEF.search(u["title"]):
+            for tr, n, td in tabelrijen(k):
+                d = Lid(n, f"{uid}-def-{n}"); d.k = "d"
+                oj_inhoud(td, d, 0)
+                u["paras"].append(d)
+            los = None
+            continue
+        if "grid-container" in c and DEF.search(u["title"]):
+            k1 = k.find(class_="grid-list-column-1")
+            n = label(tekst(k1)) if k1 else None
+            if n and re.fullmatch(r"\d+[a-z]*(?: [a-z]+)?", n):
+                d = Lid(n, f"{uid}-def-{n}"); d.k = "d"
+                punt(k.find(class_="grid-list-column-2"), d, 0, None)
+                u["paras"].append(d); los = None
+                continue
+        if los is None:
+            vorig = u["paras"][-1] if u["paras"] else None
+            if isinstance(vorig, dict) and vorig.get("n"):
+                # doorlopende alinea van het vorige lid (staat in de bron buiten het lid)
+                los = Lid(vorig["n"], vorig["id"]); los.b = vorig["b"]; u["paras"][-1] = los
+            else:
+                los = Lid(None, None)
+                u["paras"].append(los)
+        if "grid-container" in c:
+            inhoud_een(k, los)
+        elif k.find(["p", "div"]) is not None:
+            inhoud(k, los, 0)
+        else:
+            los.seg(tekst(k), 0, None)
+    u["paras"] = [p.json() if isinstance(p, Lid) else p for p in u["paras"]]
+    return u
+
+def inhoud_een(grid, lid):
+    k1 = grid.find(class_="grid-list-column-1"); k2 = grid.find(class_="grid-list-column-2")
+    punt(k2, lid, 1, label(tekst(k1)) if k1 else None)
+
+def bijlage(div):
+    t1 = div.find(class_="title-annex-1")
+    num = kaal(tekst(t1)).replace("ANNEX", "").replace("BIJLAGE", "").strip()
+    t2 = div.find(class_=re.compile("title-gr-seq-level-1|title-annex-2"))
+    u = {"id": ("annex-" + num).rstrip("-"), "num": num, "title": kaal(tekst(t2)) if t2 else "", "annex": True, "paras": []}
+    lid = Lid(None, None); leden = [lid]
+    for k in div.children:
+        if not isinstance(k, Tag) or k in (t1, t2):
+            continue
+        c = klassen(k)
+        if OVERSLAAN & set(c) or "title-annex-1" in c or k.name == "hr":
+            continue
+        if "grid-container" in c:
+            k1 = k.find(class_="grid-list-column-1")
+            n = label(tekst(k1)) if k1 else None
+            if n and re.fullmatch(r"\d+", n):
+                lid = Lid(n, f"{u['id']}-{n}"); leden.append(lid)
+                punt(k.find(class_="grid-list-column-2"), lid, 0, None)
+                continue
+            inhoud_een(k, lid)
+        elif k.find(["p", "div", "table"]) is not None and k.name != "table":
+            inhoud(k, lid, 0)
+        else:
+            lid.seg(tekst(k), 0, None)
+    u["paras"] = [l.json() for l in leden if l.b]
+    return u
+
+def voetnoten(s):
+    """Voetnootverwijzing '(<a href="#E0001">1</a>)' wordt '{fn:1}'."""
+    for a in s.find_all("a", href=re.compile(r"^#E\d+")):
+        n = a.get_text().strip()
+        v, na = a.previous_sibling, a.next_sibling
+        if isinstance(v, NavigableString) and v.rstrip().endswith("("):
+            v.replace_with(NavigableString(v.rstrip()[:-1].rstrip() + " "))
+        if isinstance(na, NavigableString) and na.lstrip().startswith(")"):
+            na.replace_with(NavigableString(na.lstrip()[1:]))
+        a.replace_with(NavigableString("{fn:" + n + "}"))
+
+def inpakken(s):
+    """Oudere geconsolideerde teksten hebben geen div per artikel of bijlage. Pak ze in."""
+    ouder = s.find(class_="title-article-norm").parent
+    huidig = None
+    for k in list(ouder.children):
+        c = klassen(k)
+        if isinstance(k, Tag) and "title-article-norm" in c:
+            num = re.sub(r"^(Article|Artikel)\s*", "", tekst(k)).replace(" ", "_")
+            huidig = s.new_tag("div", id="art_" + num); k.insert_before(huidig)
+        elif isinstance(k, Tag) and "title-annex-1" in c:
+            num = re.sub(r"^(ANNEX|BIJLAGE)\s*", "", tekst(k)) or "1"
+            huidig = s.new_tag("div", id="anx_" + num); k.insert_before(huidig)
+        elif isinstance(k, Tag) and k.name == "hr" and "separator" in c and huidig is not None and huidig["id"].startswith("anx_"):
+            huidig = None
+            continue
+        if huidig is not None:
+            huidig.append(k.extract())
+
+def slotformule(s, eenheden):
+    """De slotformule ('This Regulation shall be binding ...') staat in de bron buiten het laatste artikel."""
+    fnp = s.find("div", id="fnp_1")
+    arts = [u for u in eenheden if not u["annex"]]
+    if not fnp or not arts:
+        return
+    p = fnp.find("p", class_=re.compile(r"^(oj-normal|norm)$"))
+    if p is not None and re.match(r"(Done at|Gedaan te)", tekst(p)):
+        p = None
+    laatste = " ".join(x.get("t", "") for b in arts[-1]["paras"][-1]["b"] for x in b) if arts[-1]["paras"] else ""
+    if p is not None and tekst(p) in laatste:
+        p = None
+    if p is not None and arts[-1]["paras"]:
+        arts[-1]["paras"][-1]["b"].append([dict({"t": tekst(p), "d": 0, "l": None, "slot": 1}, **({"s": "B"} if HERKOMST["code"] else {}))])
+
+def omzetten(pad):
+    s = BeautifulSoup(open(pad, encoding="utf-8"), "lxml")
+    voetnoten(s)
+    for m in s.find_all(string=re.compile("[►◄▼]")):
+        m.replace_with(re.sub(r"[►▼]\s*[A-Z]\d*\s*|◄", "", m))
+    if s.find(class_="oj-ti-art"):
+        e = omzetten_oj(s); slotformule(s, e); return e
+    if not s.find("div", id=re.compile(r"^art_")) and s.find(class_="title-article-norm"):
+        inpakken(s)
+    herkomst_markeren(s)
+    eenheden = []
+    for div in s.find_all("div", id=re.compile(r"^art_[^.]+$")):
+        ctx = {"ch": None, "cht": None, "sec": None, "sect": None}
+        sct = div.find_parent("div", id=re.compile(r"^cpt_[^.]+\.sct_\d+$"))
+        cpt = div.find_parent("div", id=re.compile(r"^cpt_[^.]+$"))
+        if cpt:
+            ctx["ch"] = MARK.sub("", tekst(cpt.find(class_="title-division-1", recursive=False)))
+            t2 = cpt.find(class_="title-division-2", recursive=False)
+            ctx["cht"] = MARK.sub("", tekst(t2)) if t2 else None
+        if sct:
+            ctx["sec"] = MARK.sub("", tekst(sct.find(class_="title-division-1", recursive=False)))
+            t2 = sct.find(class_="title-division-2", recursive=False)
+            ctx["sect"] = MARK.sub("", tekst(t2)) if t2 else None
+        eenheden.append(artikel(div, ctx))
+    for div in s.find_all("div", id=re.compile(r"^anx_[^.]+$")):
+        eenheden.append(bijlage(div))
+    slotformule(s, eenheden)
+    return eenheden
+
+
+# ------------------------------------------------------------------ Publicatieblad-opmaak (oj-*)
+NUMLID = re.compile(r"^(\d+[a-z]*)\.\s+(.*)$", re.S)
+
+def oj_punten(tabel, lid, d):
+    for tr, lab, td2 in tabelrijen(tabel):
+        tds = [None, td2]
+        ruw = tekst(tr.find_all("td", recursive=False)[0])
+        open_q = ruw if ruw[:1] in AANHALING else None
+        gehad = False
+        for k in tds[1].children:
+            if isinstance(k, NavigableString):
+                if k.strip() and lid.b and lid.b[-1]:
+                    lid.b[-1][-1]["t"] += k.strip()
+                continue
+            if k.name == "table":
+                oj_punten(k, lid, d + 1); continue
+            t = tekst(k)
+            if not t:
+                continue
+            if not gehad:
+                lid.seg(t, d, lab); gehad = True
+                if open_q:
+                    lid.b[-1][-1]["q"] = open_q
+            else:
+                lid.seg(t, d, None, cont=True)
+
+def oj_inhoud(el, lid, d=0):
+    for k in el.children:
+        if not isinstance(k, Tag):
+            continue
+        c = klassen(k)
+        if k.name == "table":
+            if "oj-table" in c:
+                lid.seg(tekst(k), d, None)  # gegevenstabel: voorlopig als tekst
+            else:
+                oj_punten(k, lid, d + 1)
+        elif k.name == "div" and "grid-container" in c:
+            k1 = k.find(class_="grid-list-column-1")
+            punt(k.find(class_="grid-list-column-2"), lid, d + 1, label(tekst(k1)) if k1 else None)
+        elif k.name == "div":
+            oj_inhoud(k, lid, d)
+        elif k.name == "p" and not ({"oj-ti-art", "oj-sti-art"} & set(c)):
+            lid.seg(tekst(k), d, None)
+
+def artikel_oj(div):
+    num = tekst(div.find(class_="oj-ti-art")).replace("Article", "").replace("Artikel", "").strip()
+    tit = div.find(class_="oj-sti-art")
+    uid = "art-" + num
+    u = {"id": uid, "num": num, "title": tekst(tit) if tit else "", "annex": False, "paras": []}
+    los = None
+    huidige_def = None
+    for k in div.children:
+        if not isinstance(k, Tag) or "eli-title" in klassen(k) or "oj-ti-art" in klassen(k):
+            continue
+        # definities als genummerde alinea's ("1.   „term”: ...")
+        if DEF.search(u["title"]) and k.name == "p":
+            m = NUMLID.match(tekst(k))
+            if m:
+                huidige_def = Lid(m.group(1), f"{uid}-def-{m.group(1)}"); huidige_def.k = "d"
+                huidige_def.seg(m.group(2).strip(), 0, None)
+                u["paras"].append(huidige_def); continue
+        if huidige_def is not None and k.name == "table" and "oj-table" not in klassen(k):
+            oj_punten(k, huidige_def, 1); continue
+        if DEF.search(u["title"]) and (k.name == "table" or (k.name == "div" and k.find("table", recursive=False))):
+            tabellen = [k] if k.name == "table" else k.find_all("table", recursive=False)
+            for tb in tabellen:
+                for tr, n, td in tabelrijen(tb):
+                    if n and re.fullmatch(r"\d+[a-z]*", n):
+                        dl = Lid(n, f"{uid}-def-{n}"); dl.k = "d"
+                        oj_inhoud(td, dl, 0)
+                        u["paras"].append(dl)
+            if k.name == "div":
+                for x in k.find_all("p", recursive=False):
+                    if los is None:
+                        los = Lid(None, None); u["paras"].insert(0, los)
+                    los.seg(tekst(x), 0, None)
+            continue
+        eerste = k.find("p", class_="oj-normal") if k.name == "div" else None
+        m = NUMLID.match(tekst(eerste)) if eerste is not None and eerste.parent is k else None
+        if m:
+            lid = Lid(m.group(1), f"{uid}-{m.group(1)}")
+            lid.seg(m.group(2).strip(), 0, None)
+            for x in k.children:
+                if x is eerste or not isinstance(x, Tag):
+                    continue
+                oj_inhoud_een(x, lid)
+            u["paras"].append(lid); los = None
+            continue
+        if los is None:
+            los = Lid(None, None); u["paras"].append(los)
+        oj_inhoud_een(k, los)
+    u["paras"] = [p.json() for p in u["paras"] if p.b]
+    return u
+
+def oj_inhoud_een(x, lid):
+    if x.name == "table":
+        if "oj-table" in klassen(x):
+            lid.seg(tekst(x), 0, None)
+        else:
+            oj_punten(x, lid, 1)
+    elif x.name == "div":
+        oj_inhoud(x, lid, 0)
+    elif x.name == "p":
+        lid.seg(tekst(x), 0, None)
+
+def tabel_cellen(tabel):
+    """Gegevenstabel als lijst van rijen met celteksten (rowspan/colspan genegeerd)."""
+    rijen = []
+    for tr in tabel.find_all("tr"):
+        if tr.find_parent("table") is not tabel:
+            continue
+        rijen.append([tekst(td) for td in tr.find_all(["td", "th"], recursive=False)])
+    return rijen
+
+def bijlage_oj(div):
+    uid = "annex-" + (div["id"][4:].replace(" ", "") if div["id"] != "anx_1" else "")
+    uid = uid.rstrip("-")
+    tit = div.find_all("p", class_="oj-doc-ti", recursive=False)
+    num = re.sub(r"^(ANNEX|BIJLAGE)\s*", "", tekst(tit[0]).strip(AANHALING + " ")) if tit else ""
+    u = {"id": uid, "num": num, "title": tekst(tit[1]) if len(tit) > 1 else "", "annex": True, "paras": []}
+    huidig = Lid(None, None); leden = [huidig]
+
+    def loop(el):
+        nonlocal huidig
+        for k in el.children:
+            if not isinstance(k, Tag) or k in tit:
+                continue
+            c = klassen(k)
+            if k.name == "p" and ({"oj-ti-grseq-1", "oj-ti-tbl", "oj-doc-ti"} & set(c)):
+                huidig.b.append([{"t": tekst(k), "d": 0, "l": None, "kop": 1}])
+            elif k.name == "p" and ("oj-normal" in c or "oj-note" in c):
+                t = tekst(k)
+                m = NUMLID.match(t)
+                if m and "oj-normal" in c:
+                    huidig = Lid(m.group(1), f"{uid}-{m.group(1)}"); leden.append(huidig)
+                    huidig.seg(m.group(2).strip(), 0, None)
+                else:
+                    huidig.seg(t, 0, None)
+            elif k.name == "table" and "oj-table" in c:
+                huidig.b.append([{"t": tekst(k), "d": 0, "l": None, "tabel": tabel_cellen(k)}])
+            elif k.name == "table":
+                oj_punten(k, huidig, 1)
+            elif k.name == "div" and "oj-enumeration-spacing" in c:
+                kids = [x for x in k.children if isinstance(x, Tag)]
+                if not kids:
+                    continue
+                lab = label(tekst(kids[0]))
+                genummerd = bool(lab and re.fullmatch(r"\d+", lab))
+                if genummerd:
+                    huidig = Lid(lab, f"{uid}-{lab}"); leden.append(huidig)
+                diepte = 0 if genummerd else 1
+                eerste = True
+                for x in kids[1:]:
+                    if x.name == "table" and "oj-table" in klassen(x):
+                        huidig.b.append([{"t": tekst(x), "d": 0, "l": None, "tabel": tabel_cellen(x)}])
+                    elif x.name == "table":
+                        oj_punten(x, huidig, diepte + 1)
+                    else:
+                        t = tekst(x)
+                        if t:
+                            huidig.seg(t, diepte, (None if genummerd else lab) if eerste else None, cont=not eerste)
+                            eerste = False
+            elif k.name == "div":
+                loop(k)
+            elif k.name == "p" and k.get("style", "").startswith("display: inline"):
+                continue
+    loop(div)
+    u["paras"] = [l.json() for l in leden if l.b]
+    return u
+
+def omzetten_oj(s):
+    uit = []
+    for div in s.find_all("div", id=re.compile(r"^art_[^.]+$")):
+        uit.append(artikel_oj(div))
+    for div in s.find_all("div", id=re.compile(r"^anx_[^.]+$")):
+        uit.append(bijlage_oj(div))
+    return uit
+
+# ------------------------------------------------------------------ algemene correcties
+SUBALINEA = re.compile(r"\b(of the first subparagraph|van de eerste alinea)\b")
+
+def normaliseren(eenheden):
+    """Vangt bekende eigenaardigheden van de bron op. Elke ingreep wordt vastgelegd in
+    u['correcties'], zodat zichtbaar blijft wat er is aangepast en waarom."""
+    for u in eenheden:
+        log = []
+        ps = u["paras"]
+        # 1. eerste lid zonder nummer, gevolgd door lid 2: het eerste lid is lid 1
+        if not u["annex"] and len(ps) > 1 and ps[0].get("k") == "p" and ps[1].get("k") == "p" and ps[0]["n"] is None and ps[1]["n"] == "2":
+            ps[0]["n"] = "1"; ps[0]["id"] = f"{u['id']}-1"
+            log.append("lidnummer 1 toegevoegd: de bron nummert het eerste lid niet")
+        # 2. bijlage, of artikel in een oudere geconsolideerde tekst, met genummerde leden als
+        #    gewone tekst ("1. ...") wordt in leden verdeeld
+        if len(ps) == 1 and (u["annex"] or not DEF.search(u.get("title", ""))):
+            segs = [s for b in ps[0]["b"] for s in b]
+            nrs = [re.match(r"^(\d+)[.)]\s", s.get("t", "")).group(1) for s in segs if s.get("d") == 0 and re.match(r"^\d+[.)]\s", s.get("t", ""))]
+            if len(nrs) >= 2 and len(nrs) == len(set(nrs)):
+                nieuw, huidig = [], None
+                for s in segs:
+                    m = re.match(r"^(\d+)[.)]\s+(.*)$", s.get("t", ""), re.S) if s.get("d") == 0 else None
+                    if m:
+                        huidig = {"k": "p", "n": m.group(1), "id": f"{u['id']}-{m.group(1)}", "b": [[dict(s, t=m.group(2))]]}
+                        nieuw.append(huidig)
+                    elif huidig is None:
+                        huidig = {"k": "p", "n": None, "id": None, "b": [[s]]}; nieuw.append(huidig)
+                    else:
+                        huidig["b"][-1].append(s)
+                u["paras"] = ps = nieuw
+                log.append(("bijlage" if u["annex"] else "artikel") + " in genummerde leden verdeeld")
+        # 2b. bijlage waarvan de genummerde punten als opsomming op niveau 1 staan
+        if u["annex"] and len(ps) == 1:
+            segs = [s for b in ps[0]["b"] for s in b]
+            nrs = [s["l"] for s in segs if s.get("d") == 1 and s.get("l") and re.fullmatch(r"\d+", s["l"])]
+            if len(nrs) >= 2 and len(nrs) == len(set(nrs)):
+                nieuw, huidig = [], None
+                for s in segs:
+                    if s.get("d") == 1 and s.get("l") and re.fullmatch(r"\d+", s["l"]):
+                        huidig = {"k": "p", "n": s["l"], "id": f"{u['id']}-{s['l']}", "b": [[dict(s, d=0, l=None)]]}
+                        nieuw.append(huidig)
+                    elif huidig is None:
+                        huidig = {"k": "p", "n": None, "id": None, "b": [[s]]}; nieuw.append(huidig)
+                    else:
+                        huidig["b"][-1].append(dict(s, d=max(0, s.get("d", 0) - 1)) if not s.get("del") else s)
+                u["paras"] = ps = nieuw
+                log.append("bijlage in genummerde leden verdeeld")
+        # 2c. genummerde leden van een bijlage met dubbele nummers (elk deel nummert opnieuw):
+        #     terug naar één lid met genummerde punten, anders lopen de verwijzingen door elkaar
+        if u["annex"]:
+            nrs = [p["n"] for p in ps if p.get("n")]
+            if len(nrs) != len(set(nrs)):
+                b = []
+                for p in ps:
+                    for i, blok in enumerate(p["b"]):
+                        if i == 0 and p.get("n") and blok:
+                            blok = [dict(blok[0], d=1, l=p["n"])] + [dict(x, d=x.get("d", 0) + 1) if not x.get("del") else x for x in blok[1:]]
+                        b.append(blok)
+                u["paras"] = ps = [{"k": "p", "n": None, "id": None, "b": b}]
+                log.append("bijlage met doorlopende nummering per deel: nummers als punten weergegeven")
+        # 3. een alinea die naar het punt verwijst waarin ze zou staan, of naar "the first
+        #    subparagraph", hoort op lidniveau en niet in dat punt
+        for p in ps:
+            for b in p.get("b", []):
+                lab = None
+                for s in b:
+                    if s.get("l"):
+                        lab = s["l"]; continue
+                    if s.get("d", 0) < 1 or s.get("del"):
+                        continue
+                    t = s.get("t", "")[:160]
+                    eigen = lab and (f"point ({lab})" in t or f"punt {lab})" in t)
+                    if eigen or SUBALINEA.search(t):
+                        s["d"] = 0; s.pop("cont", None)
+                        log.append(f"alinea op lidniveau gezet (lid {p.get('n') or '-'}): verwijst naar het punt of de eerste alinea")
+        if log:
+            u["correcties"] = log
+    return eenheden
+
+def voetnootteksten(pad):
+    """Teksten van de voetnoten: {'1': 'Regulation (EU) 2016/679 ...'}."""
+    s = BeautifulSoup(open(pad, encoding="utf-8"), "lxml")
+    uit = {}
+    for p in s.find_all("p", class_=re.compile(r"^(footnote|oj-note)$")):
+        a = p.find("a", id=re.compile(r"^E\d+"))
+        if not a:
+            continue
+        n = str(int(a["id"][1:]))
+        a.extract()
+        t = re.sub(r"^\s*\(\s*\)\s*", "", WS.sub(" ", p.get_text(" "))).strip()
+        uit[n] = re.sub(r"(\d{4})([a-z])", r"\1 \2", t)  # de bron mist hier soms een spatie
+    return uit
+
+if __name__ == "__main__":
+    e = normaliseren(omzetten(sys.argv[1]))
+    with open(sys.argv[2], "w", encoding="utf-8") as f:
+        json.dump(e, f, ensure_ascii=False, indent=1)
+    print(f"{len(e)} eenheden, {sum(len(u['paras']) for u in e)} leden")
+
+

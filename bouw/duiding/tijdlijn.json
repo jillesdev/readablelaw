@@ -1,0 +1,87 @@
+{
+ "toelichting": "Sleuteldata op de tijdlijn van het tabblad Termijnen, per onderwerp (Wal = wallet, Ide = identificatie, Ver = vertrouwensdiensten en attestaties, Alg = algemeen). afg: neem de datum over uit data/afgeleid.json (op 'at'); anders d. soort: vast, afgeleid of extern (niet uit eIDAS). href: waar een klik naartoe gaat. Alle andere data uit de tekst komen automatisch als grijze streepjes in de onderste baan.",
+ "banen": [
+  "Wal",
+  "Ide",
+  "Ver"
+ ],
+ "items": [
+  {
+   "rol": "Wal",
+   "d": "2024-12-24",
+   "soort": "afgeleid",
+   "lab": "Wallet-handelingen in werking",
+   "uit": "Uitvoeringsverordeningen 2024/2977 en 2024/2979 tot en met 2024/2982 in werking (bekendgemaakt 4 december 2024, twintigste dag daarna). Hier beginnen de termijnen van artikel 5a, 5f en 45e.",
+   "href": "#doc/cir-2024-2977"
+  },
+  {
+   "rol": "Wal",
+   "afg": "art-5a-1",
+   "soort": "afgeleid",
+   "lab": "Elke lidstaat biedt een wallet aan",
+   "href": "#art-5a-1"
+  },
+  {
+   "rol": "Wal",
+   "afg": "art-5f-2",
+   "soort": "afgeleid",
+   "lab": "Private partijen accepteren de wallet",
+   "href": "#art-5f-2"
+  },
+  {
+   "rol": "Ide",
+   "d": "2026-12-24",
+   "soort": "vast",
+   "lab": "Identiteitsmatching van toepassing",
+   "uit": "Uitvoeringsverordening 2025/846, artikel 6.",
+   "href": "#doc/cir-2025-846/cir-2025-846-art-6"
+  },
+  {
+   "rol": "Wal",
+   "d": "2028-08-11",
+   "soort": "vast",
+   "lab": "Wallets valideren registratiecertificaten",
+   "uit": "Uitvoeringsverordening 2024/2982, artikel 3, punt 4, van toepassing (artikel 8, zoals gewijzigd bij 2026/1731).",
+   "href": "#doc/cir-2024-2982/cir-2024-2982-art-8"
+  },
+  {
+   "rol": "Ver",
+   "d": "2026-08-19",
+   "soort": "vast",
+   "lab": "Verificatiemechanisme van toepassing",
+   "uit": "Uitvoeringsverordening 2025/1569, artikel 9 (artikel 11).",
+   "href": "#doc/cir-2025-1569/cir-2025-1569-art-11"
+  },
+  {
+   "rol": "Ver",
+   "afg": "art-45e-1",
+   "soort": "afgeleid",
+   "lab": "Verificatie bij authentieke bronnen",
+   "href": "#art-45e-1"
+  },
+  {
+   "rol": "Ver",
+   "d": "2027-01-01",
+   "soort": "vast",
+   "lab": "Verificatie volgens bijlage IV, resultaat ondertekend",
+   "uit": "Uitvoeringsverordening 2025/1569, artikel 9, lid 2 bis (verificatiemechanisme volgens bijlage IV, ETSI TS 119 478) en lid 4 (verificatieresultaat ondertekend of verzegeld), ingevoegd en vervangen bij artikel 1, punt 3, van 2026/1735 en van toepassing vanaf 1 januari 2027 (artikel 2 van 2026/1735).",
+   "href": "#doc/cir-2026-1735/cir-2026-1735-art-2"
+  },
+  {
+   "rol": "Ver",
+   "d": "2027-08-19",
+   "soort": "vast",
+   "lab": "Verificatieregels QTSP's",
+   "uit": "Uitvoeringsverordening 2025/1566 van toepassing (artikel 2).",
+   "href": "#doc/cir-2025-1566/cir-2025-1566-art-2"
+  },
+  {
+   "rol": "Ver",
+   "d": "2026-08-19",
+   "soort": "vast",
+   "lab": "Lijst Pub-EAA-uitgevers en catalogi",
+   "uit": "Uitvoeringsverordening 2025/1569, artikelen 6 tot en met 8 (artikel 11).",
+   "href": "#doc/cir-2025-1569/cir-2025-1569-art-11"
+  }
+ ]
+}

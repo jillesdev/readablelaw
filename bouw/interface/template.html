@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>eIDAS 2 Leesversie</title>
+<meta name="description" content="eIDAS (Regulation (EU) No 910/2014 as amended by 2024/1183) with all implementing acts, English and Dutch side by side, updated weekly from the Publications Office of the EU.">
+<style>/*@FONTS@*/</style>
+<style>/*@STYLE@*/</style>
+</head>
+<body>
+<div class="bar">
+  <button class="iconbtn" id="tocBtn" aria-label="Inhoudsopgave" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M2 8h12M2 12h8"/></svg></button>
+  <div class="brand"><b>eIDAS 2</b><span class="bsub"> · 910/2014 geconsolideerd</span></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-view="text">Tekst</button>
+    <button role="tab" aria-selected="false" data-view="map"><span class="lab-l">Overzicht</span><span class="lab-s">Schema</span></button>
+    <button role="tab" aria-selected="false" data-view="acts"><span class="lab-l lm">Uitvoeringshandelingen</span><span class="lab-m">Handelingen</span><span class="lab-s">CIR</span></button>
+    <button role="tab" aria-selected="false" data-view="etsi"><span class="lab-l">ETSI-normen</span><span class="lab-s">ETSI</span></button>
+    <button role="tab" aria-selected="false" data-view="arf"><span class="lab-l">ARF</span><span class="lab-s">ARF</span></button>
+    <button role="tab" aria-selected="false" data-view="recs"><span class="lab-l">Overwegingen</span><span class="lab-s">Overw.</span></button>
+    <button role="tab" aria-selected="false" data-view="gloss"><span class="lab-l">Begrippen</span><span class="lab-s">Begr.</span></button>
+    <button role="tab" aria-selected="false" data-view="dl"><span class="lab-l">Termijnen</span><span class="lab-s">Data</span></button>
+  </div>
+  <div class="sp"></div>
+  <div class="tabs langsw" id="langsw" role="group" aria-label="Taal">
+    <button data-lang="en" aria-pressed="true" title="Engelse tekst">EN</button>
+    <button data-lang="nl" aria-pressed="false" title="Nederlandse tekst">NL</button>
+    <button data-lang="both" aria-pressed="false" title="Engels en Nederlands naast elkaar">EN+NL</button>
+  </div>
+  <div class="search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="4.6"/><path d="m10.5 10.5 3.5 3.5"/></svg><input id="q" type="search" placeholder="Zoeken in tekst…" autocomplete="off"></div>
+  <button class="iconbtn" id="helpBtn" aria-label="Zo werkt de leesversie" title="Zo werkt de leesversie"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.3"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.5"/><circle cx="8" cy="11.6" r=".5" fill="currentColor" stroke="none"/></svg></button>
+  <button class="iconbtn" id="themeBtn" aria-label="Licht of donker thema"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg></button>
+</div>
+
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="Inhoudsopgave"></nav>
+  <main>
+    <div class="col">
+      <section class="view" id="v-text">
+        <div class="intro">
+          <div class="eyebrow">Verordening (EU) nr. 910/2014, gewijzigd bij Verordening (EU) 2024/1183</div>
+          <h1>eIDAS 2 met uitvoeringshandelingen</h1>
+          <p class="standline" id="standline"></p>
+          <p class="statline" id="stats"></p>
+          <div class="sbar" id="sbar" aria-label="Opbouw van de verordening"></div>
+          <div class="startgrid">
+            <div class="scard" id="startdl"></div>
+          </div>
+          <template id="helptxt">
+            <ul class="helpl">
+              <li><b>Kop.</b> Het tabblad Tekst begint met de stand van de tekst, een balk met de opbouw van de verordening (één vakje per artikel, klik om erheen te gaan), en de eerstvolgende termijnen. Het wijzigingsoverzicht, de bronnen en de legenda staan op de pagina Over.</li>
+              <li><b>Taal.</b> Met EN, NL en EN+NL bovenin wissel je van taal.</li>
+              <li><b>Inhoudsopgave.</b> Klik op een hoofdstuk of afdeling om die in of uit te klappen. Alt-klik klapt alle andere dicht. Bij zoeken klapt alles tijdelijk open.</li>
+              <li><b>Filterbalk.</b> "Markering" toont de gekleurde balk bij wat 2024/1183 heeft ingevoegd of gewijzigd. "Wijzigingen t.o.v. 2014" toont nieuwe woorden groen en vervallen woorden doorgehaald, met geschrapte leden en artikelen. Bij een lid dat in zijn geheel is vervangen staat de tekst van 2014 links en de geldende tekst rechts. "Alleen gewijzigd" en "Alleen met uitvoering" beperken de tekst.</li>
+              <li><b>Definities.</b> Begrippen met een stippellijn zijn gedefinieerd. Wijs ze aan of tik erop voor de definitie. In een handeling gaat een eigen definitie voor die van artikel 3.</li>
+              <li><b>Knoppen bij een artikel.</b> "Overwegingen" toont de overwegingen die erbij horen, "Verwezen vanuit" waar naar het artikel wordt verwezen, "ARF" de gekoppelde eisen uit de ARF. Een knop staat er alleen als er iets achter zit.</li>
+              <li><b>Keten.</b> Onder de titel van een artikel met uitvoeringshandelingen staat de keten: de handelingen op grond van het artikel, met wat ze later heeft gewijzigd, en daaronder de ETSI-normen waarnaar ze verwijzen en hoe die doorwerken. Klik op "Uitvoering" voor de toelichting per handeling.</li>
+              <li><b>Citeren.</b> Wijs een lid of definitie aan en klik op het aanhalingsteken onder het nummer. Je kiest de korte, de officiële Nederlandse of de Engelse notatie, eventueel een onderdeel, en of de tekst erbij moet.</li>
+              <li><b>Gewijzigde handelingen.</b> Bij een gewijzigde handeling staan bovenin twee vinkjes. "Wijzigingen tonen" zet de oude tekst bij elk gewijzigd onderdeel. "Geconsolideerd" uitzetten toont de tekst zoals oorspronkelijk vastgesteld.</li>
+              <li><b>Termijnen.</b> Het tabblad Termijnen begint met een tijdlijn: sleuteldata per onderwerp, een stippellijn voor vandaag en onderaan alle overige data als streepjes. Wijs een punt aan voor de uitleg of klik erop voor de bepaling. Daaronder staan alle data als lijst, met komende data bovenaan. Bij een lid met een afgeleide termijn staat de datum ook onder het lid.</li>
+            </ul>
+          </template>
+          <div class="mobsearch"><input id="q2" type="search" placeholder="Zoeken in tekst…" autocomplete="off"></div>
+        </div>
+        <div class="controls filterbar" id="filterbar" role="toolbar" aria-label="Weergave en filters">
+          <label title="Toon de gekleurde balk bij bepalingen die 2024/1183 heeft ingevoegd of gewijzigd"><input type="checkbox" id="optMark" checked> Markering<span class="mkleg" aria-hidden="true"><i class="I"></i>ingevoegd<i class="R"></i>gewijzigd</span></label>
+          <label title="Toon wat 2024/1183 heeft veranderd ten opzichte van de tekst van 2014"><input type="checkbox" id="optDiff"> Wijzigingen t.o.v. 2014</label>
+          <label title="Onderstreep begrippen die in de definities zijn omschreven en toon de definitie bij aanwijzen met de muis"><input type="checkbox" id="optDefs" checked> Definities</label>
+          <span class="fsep" aria-hidden="true"></span>
+          <label title="Toon alleen artikelen die 2024/1183 heeft ingevoegd of gewijzigd"><input type="checkbox" id="optOnly"> Alleen gewijzigd</label>
+          <label title="Toon alleen artikelen met een uitvoeringshandeling"><input type="checkbox" id="optActs"> Alleen met uitvoering</label>
+          <span class="fsep" aria-hidden="true"></span>
+          <span class="count" id="count"></span>
+        </div>
+        <div class="txt" id="text"></div>
+        <div class="fnlist" id="fns"></div>
+      </section>
+
+      <section class="view" id="v-over" hidden>
+        <div class="vhead">
+          <div class="eyebrow">Over</div>
+          <h1>Over deze leesversie</h1>
+          <p>Wat er sinds de vorige stand is gewijzigd, waar de teksten vandaan komen en waar de grenzen van deze leesversie liggen. De leesversie is geen officiële tekst.</p>
+          <nav class="gmode" aria-label="Onderdelen"><a href="#view/over/over-wijzigingen">Wijzigingen</a><a href="#view/over/over-bronnen">Bronnen en beperkingen</a><a href="#view/over/over-legenda">Legenda</a><a href="#view/over/over-uitleg">Zo werkt het</a></nav>
+        </div>
+        <h2 class="ovh" id="over-wijzigingen">Gewijzigd sinds de vorige stand</h2>
+        <div class="stand" id="stand"></div>
+        <h2 class="ovh" id="over-bronnen">Bronnen en beperkingen</h2>
+        <div class="aboutl">
+          <ul>
+              <li><b>Bron.</b> Alle teksten komen rechtstreeks van het Publicatiebureau van de Europese Unie (Cellar) en worden wekelijks automatisch bijgewerkt. De datum van de consolidatie en van het laatste ophalen staan bovenaan het tabblad Tekst.</li>
+              <li><b>Tekst.</b> De verordening staat in de officiële geconsolideerde versie, met de wijzigingen van Richtlijn (EU) 2022/2555 en Verordening (EU) 2024/1183 en de rectificaties daarvan. Een consolidatie heeft geen rechtskracht. Bij twijfel gaat het Publicatieblad voor.</li>
+              <li><b>Nederlands.</b> De Nederlandse teksten zijn de officiële taalversies. De koppeling per lid tussen Engels en Nederlands is automatisch gemaakt.</li>
+              <li><b>Markering.</b> Overgenomen uit de wijzigingsmarkeringen van de officiële consolidatie (▼M2, ▼C1). De vergelijking met de tekst van 2014 is automatisch gemaakt op woordniveau. Kleine verschillen in leestekens kunnen als wijziging verschijnen.</li>
+              <li><b>Uitvoeringshandelingen.</b> Alle uitvoeringsverordeningen en uitvoeringsbesluiten op grond van Verordening (EU) nr. 910/2014 en Verordening (EU) 2024/1183, ook die van vóór 2024 die nog gelden. De lijst komt uit de metadata van het Publicatiebureau. Is een handeling later gewijzigd, dan staat de officiële geconsolideerde tekst, ook als die pas later van toepassing wordt. De aanhef en de overwegingen komen uit het Publicatieblad.</li>
+              <li><b>ETSI-normen.</b> Normen van ETSI zijn auteursrechtelijk beschermd. De leesversie noemt nummer en titel en verwijst naar de tekst op etsi.org.</li>
+              <li><b>Eigen duiding.</b> De koppeling tussen overwegingen en artikelen, de koppeling met de ARF en de open punten zijn eigen duidingen en niet officieel. De ARF zelf is niet bindend. De overwegingen van 910/2014 kunnen achterhaald zijn waar 2024/1183 een bepaling heeft vervangen.</li>
+              <li><b>Termijnen.</b> Data en termijnen zijn automatisch uit de tekst gehaald. Termijnen die lopen vanaf de inwerkingtreding van handelingen zijn omgerekend en als "afgeleid" gemarkeerd.</li>
+              <li><b>Hergebruik.</b> Wetteksten © Europese Unie, hergebruikt volgens Besluit 2011/833/EU. Tekst uit de ARF © Europese Commissie, CC BY 4.0. Lettertypen Source Serif 4, Instrument Sans en JetBrains Mono onder de SIL Open Font License.</li>
+            </ul>
+        </div>
+        <h2 class="ovh" id="over-legenda">Legenda</h2>
+        <div class="legend">
+          <span class="lg"><i class="I"></i>Ingevoegd bij 2024/1183</span>
+          <span class="lg"><i class="R"></i>Gewijzigd (vervangen) bij 2024/1183</span>
+          <span class="lg"><ins>nieuwe tekst</ins><del>vervallen tekst</del> (met "Wijzigingen t.o.v. 2014" aan)</span>
+          <span class="lg"><i class="C"></i>Gerectificeerd (corrigendum)</span>
+          <span class="lg"><span class="chipdemo">CIR 2024/2977</span>uitvoeringshandeling</span>
+        </div>
+        <h2 class="ovh" id="over-uitleg">Zo werkt de leesversie</h2>
+        <div id="overhelp"></div>
+      </section>
+
+      <section class="view" id="v-acts" hidden>
+        <div class="vhead">
+          <div class="eyebrow">Register</div>
+          <h1>Uitvoeringshandelingen bij eIDAS 2</h1>
+          <p>Alle uitvoeringsverordeningen (CIR) en uitvoeringsbesluiten (CID) op grond van Verordening (EU) 910/2014, gegroepeerd per onderwerp. Klik op een regel voor de details en de link naar EUR-Lex. De grondslag verwijst naar de bepaling in de tekst.</p>
+          <div class="mobsearch" style="display:block"><input id="qa" type="search" placeholder="Filter op nummer, onderwerp of artikel…" autocomplete="off"></div>
+          <div class="controls" style="margin-top:8px">
+            <label><input type="checkbox" id="optRep"> Ingetrokken handelingen tonen</label>
+            <label><input type="checkbox" id="optBron"> Alleen handelingen met volledige tekst</label>
+            <span class="count" id="acount"></span>
+          </div>
+        </div>
+        <div id="actlist"></div>
+      </section>
+
+      <section class="view" id="v-map" hidden>
+        <div class="vhead">
+          <div class="mapmode"><div class="eyebrow">Overzicht</div>
+            <div class="tabs rtabs" role="tablist" id="mapmode"><button role="tab" data-mm="sum" aria-selected="true">Hoofdlijnen</button><button role="tab" data-mm="det" aria-selected="false">Details</button><button role="tab" data-mm="rst" aria-selected="false">Normenrooster</button><button role="tab" data-mm="dek" aria-selected="false">Dekkingsmatrix</button></div></div>
+          <div class="mdet">
+          <h1>Welke documenten, en hoe ze samenhangen</h1>
+          <p>Drie lagen: de bepalingen van de verordening die een grondslag geven, de uitvoeringshandelingen die daarop zijn vastgesteld, en de ETSI-normen waarnaar die handelingen verwijzen. Wijs een document aan om de verbanden te zien. Klik erop om alleen dat document en zijn verbanden te tonen; via de balk open je het of toon je weer alles. Bij een artikel toont de focus ook de artikelen waarnaar het in zijn tekst verwijst, met hun handelingen en normen (gestippeld).</p>
+          <div class="mapfilter" id="mapfilter"></div>
+          <div class="maplegend">
+            <span><i class="lgn a"></i>Grondslag in 910/2014</span>
+            <span><i class="lgn c"></i>Uitvoeringshandeling</span>
+            <span><i class="lgn e"></i>ETSI-norm, alleen verwijzing</span>
+            <span><i class="tdot volledig"></i>volledige tekst aanwezig</span><span><i class="tdot geen"></i>geen tekst (ingetrokken)</span>
+            <span><i class="lline dash"></i>wijzigt</span>
+            <span><i class="lline cv"></i>verwijzing via een wijziging (geconsolideerde tekst)</span>
+            <span><i class="lline xr"></i>artikel verwijst naar artikel (bij focus op een artikel)</span>
+            <span class="bundlesw" id="bundlesw">Lijnen <button type="button" data-b="1" aria-pressed="true">gebundeld</button><button type="button" data-b="0" aria-pressed="false">los</button></span>
+          </div>
+          </div>
+        </div>
+        <div id="layers" class="layers"></div>
+        <div class="mappin" id="mappin" hidden></div>
+        <div class="mapscroll"><div class="map" id="map">
+          <svg class="maplines" id="maplines" aria-hidden="true"></svg>
+          <div class="mcol" id="mcolA"><div class="mch">Verordening (EU) 910/2014<small>bepalingen met een grondslag</small></div></div>
+          <div class="mcol" id="mcolC"><div class="mch">Uitvoeringshandelingen<small>CIR en CID</small></div></div>
+          <div class="mcol" id="mcolE"><div class="mch">ETSI-normen<small>waarnaar de handelingen verwijzen</small></div></div>
+        </div></div>
+        <div class="rooster" id="rooster"></div>
+        <div class="dekking" id="dekking"></div>
+      </section>
+
+      <section class="view" id="v-etsi" hidden>
+        <div class="vhead">
+          <div class="eyebrow">Normen</div>
+          <h1>ETSI-normen bij eIDAS 2</h1>
+          <p>Alle ETSI-normen waarnaar de uitvoeringshandelingen verwijzen. De teksten van de normen zelf staan niet in deze leesversie, want ze zijn auteursrechtelijk beschermd. De link gaat naar de downloadmap op etsi.org, waar ETSI de normen gratis beschikbaar stelt. Een omschrijving in het Nederlands is een eigen omschrijving, geen officiële titel.</p>
+          <div class="mobsearch" style="display:block"><input id="qe" type="search" placeholder="Filter op nummer of onderwerp…" autocomplete="off"></div>
+        </div>
+        <div id="etsilist"></div>
+      </section>
+
+      <section class="view reader" id="v-doc" hidden>
+        <div id="dochead"></div>
+        <div class="doc" id="docbody"></div>
+      </section>
+
+      <section class="view" id="v-recs" hidden>
+        <div class="vhead">
+          <div class="eyebrow">Overwegingen</div>
+          <h1>Overwegingen van beide verordeningen</h1>
+          <p>De overwegingen van Verordening (EU) 2024/1183 en van de oorspronkelijke Verordening (EU) 910/2014, met de artikelen waaraan ze in deze leesversie zijn gekoppeld. Die koppeling is een eigen koppeling op inhoud, geen officiële.</p>
+          <div class="tabs rtabs" role="tablist" id="rtabs">
+            <button role="tab" aria-selected="true" data-r="N">2024/1183 (78)</button>
+            <button role="tab" aria-selected="false" data-r="O">910/2014 (77)</button>
+          </div>
+          <div class="mobsearch" style="display:block"><input id="qr" type="search" placeholder="Zoeken in overwegingen…" autocomplete="off"></div>
+        </div>
+        <div id="reclist"></div>
+      </section>
+
+      <section class="view" id="v-gloss" hidden>
+        <div class="vhead">
+          <div class="eyebrow">Begrippen</div>
+          <nav class="gmode" aria-label="Weergave begrippen"><a href="#view/gloss" aria-current="page">Lijst</a><a href="#view/dmap">Samenhang</a><a href="#view/ladder">Trapjes</a></nav>
+          <h1>Gedefinieerde begrippen</h1>
+          <p>Alle definities uit artikel 3 van de verordening en uit de uitvoeringshandelingen, in het Engels en het Nederlands. Per begrip zie je waar het is gedefinieerd en hoe vaak het voorkomt. Een oranje label geeft aan dat de Nederlandse vertaling van hetzelfde Engelse begrip per handeling verschilt, of dat de definitie zelf verschilt.</p>
+          <div class="mapfilter" id="gfilter">
+            <button data-gf="all" aria-pressed="true">Alle</button>
+            <button data-gf="reg" aria-pressed="false">Verordening</button>
+            <button data-gf="acts" aria-pressed="false">Uitvoeringshandelingen</button>
+            <button data-gf="vary" aria-pressed="false">Vertaling wisselt</button>
+            <button data-gf="dvar" aria-pressed="false">Definitie wisselt</button>
+            <button data-gf="arf" aria-pressed="false">ARF</button>
+          </div>
+          <div class="mobsearch" style="display:block"><input id="qg" type="search" placeholder="Zoek een begrip (EN of NL)…" autocomplete="off"></div>
+        </div>
+        <div id="glist"></div>
+      </section>
+
+      <section class="view" id="v-dmap" hidden>
+        <div class="vhead">
+          <div class="eyebrow">Begrippen</div>
+          <nav class="gmode" aria-label="Weergave begrippen"><a href="#view/gloss">Lijst</a><a href="#view/dmap" aria-current="page">Samenhang</a><a href="#view/ladder">Trapjes</a></nav>
+          <h1>Hoe de definities samenhangen</h1>
+          <p>Alle 60 definities uit artikel 3 en de 62 begrippen die de uitvoeringshandelingen zelf definiëren, ingedeeld naar hun plaats in het stelsel. Bovenaan staat het wallet-ecosysteem in de volgorde van de ARF: bron en uitgifte, gebruiker en wallet, vertrouwende partij. Daaronder staan de twee pijlers van de verordening en het toezicht. Wijs een begrip aan om te zien naar welke begrippen de definitie verwijst en in welke definities het begrip zelf terugkomt. Klik voor de definitie.</p>
+          <div class="dmtools">
+            <div class="mapfilter" id="dmfilter">
+              <button data-dmf="all" aria-pressed="true">Alles</button>
+              <button data-dmf="reg" aria-pressed="false">Artikel 3</button>
+              <button data-dmf="acts" aria-pressed="false">Uitvoeringshandelingen</button>
+            </div>
+            <input id="qdm" type="search" placeholder="Zoek een begrip…" autocomplete="off" aria-label="Zoek een begrip">
+            <span class="count" id="dmcount"></span>
+          </div>
+          <div class="dmleg">
+            <span><i class="lc"></i>Artikel 3, met puntnummer</span>
+            <span><i class="lc c"></i>Uitvoeringshandeling (9× = in negen handelingen)</span>
+            <span><i class="sd I"></i>ingevoegd</span><span><i class="sd R"></i>vervangen</span><span><i class="sd B"></i>ongewijzigd sinds 2014</span>
+            <span><svg width="26" height="8" aria-hidden="true"><path d="M1 4h24" stroke="var(--act)" stroke-width="1.6"/></svg>verwijst naar</span>
+            <span><svg width="26" height="8" aria-hidden="true"><path d="M1 4h24" stroke="var(--rep)" stroke-width="1.6" stroke-dasharray="4 3"/></svg>komt terug in</span>
+            <span><svg width="26" height="8" aria-hidden="true"><path d="M1 4h24" stroke="var(--act)" stroke-width="3"/></svg>is een soort van</span>
+            <span><b style="color:var(--rep)">≠</b>definitie verschilt per handeling</span>
+            <span><i class="nb">a</i>kanttekening</span>
+          </div>
+          <details class="dmnotes" open><summary>Kanttekeningen</summary><div class="dmnl" id="dmnotes"></div></details>
+        </div>
+        <div class="dmwrap"><div class="dm" id="dm"><svg class="dmlines" id="dmlines" aria-hidden="true"></svg></div></div>
+        <p class="opennote">De indeling in zones en de kanttekeningen zijn een eigen duiding. De verwijzingen tussen definities zijn automatisch uit de Engelse tekst gehaald, met dezelfde herkenning als de onderstreping in de tekst. Een begrip uit een uitvoeringshandeling telt alleen binnen de handeling waarin het is gedefinieerd.</p>
+      </section>
+
+      <section class="view" id="v-ladder" hidden>
+        <div class="vhead">
+          <div class="eyebrow">Begrippen</div>
+          <nav class="gmode" aria-label="Weergave begrippen"><a href="#view/gloss">Lijst</a><a href="#view/dmap">Samenhang</a><a href="#view/ladder" aria-current="page">Trapjes</a></nav>
+          <h1>Van basis naar gekwalificeerd</h1>
+          <p>Bijna elke vertrouwensdienst kent in artikel 3 een basisbegrip en een gekwalificeerde variant. Alleen handtekening en zegel hebben daartussen een geavanceerde trede. De tabel zet per object naast elkaar wat de definitie zelf als voorwaarde voor gekwalificeerd noemt. Klik op een begrip voor de definitie.</p>
+        </div>
+        <div class="ladwrap"><table class="lad" id="ladder"></table></div>
+        <p class="ladnote" id="ladnote"></p>
+        <h2 class="ladh">Punt 16: de veertien vertrouwensdiensten</h2>
+        <p class="ladnote" id="svcnote"></p>
+        <div class="svcl" id="svcl"></div>
+      </section>
+
+      <section class="view" id="v-arf" hidden>
+        <div class="vhead">
+          <div class="eyebrow">Architecture and Reference Framework</div>
+          <h1>ARF: eisen aan het wallet-ecosysteem</h1>
+          <div class="arfbanner" id="arfbanner"></div>
+          <div class="arfnav"><a class="arfbtn on" href="#view/arf">High-level requirements</a><a class="arfbtn" href="#doc/arf-main">Hoofddocument lezen</a><a class="arfbtn" href="#" id="arfgl">ARF-definities in Begrippen</a></div>
+          <div class="mapfilter" id="arfcat"></div>
+          <div class="arfrow">
+            <select id="arftopic" aria-label="Topic"></select>
+            <select id="arfmod" aria-label="Sterkte"><option value="">Alle sterktes</option><option>SHALL</option><option>SHALL NOT</option><option>SHOULD</option><option>MAY</option></select>
+            <label><input type="checkbox" id="arfpub"> PuB-EAA, QEAA en authentieke bron</label>
+            <label><input type="checkbox" id="arfx"> Alleen met verwijzing in de tekst</label>
+          </div>
+          <div class="mobsearch" style="display:block"><input id="qarf" type="search" placeholder="Zoek in de eisen (tekst, ID of index, zoals AS-AP-10-005 of ISSU_12)…" autocomplete="off"></div>
+          <div class="arfscope" id="arfscope"></div>
+        </div>
+        <div id="arflist"></div>
+      </section>
+
+      <section class="view" id="v-dl" hidden>
+        <div class="vhead">
+          <div class="eyebrow">Termijnen</div>
+          <h1>Data en termijnen</h1>
+          <p>Vaste data en termijnen uit de verordening en de uitvoeringshandelingen, met de bepaling waar ze staan. De lijst is automatisch uit de tekst gehaald. Controleer daarom altijd de bepaling zelf.</p>
+          <div class="tlwrap" id="dltl"></div>
+          <div class="mapfilter" id="dlfilter">
+            <button data-dk="all" aria-pressed="true">Alles</button>
+            <button data-dk="d" aria-pressed="false">Vaste data</button>
+            <button data-dk="p" aria-pressed="false">Termijnen</button>
+            <span class="fsep2"></span>
+            <button data-ds="all" aria-pressed="true">Alle bronnen</button>
+            <button data-ds="reg" aria-pressed="false">Verordening</button>
+            <button data-ds="acts" aria-pressed="false">Uitvoeringshandelingen</button>
+          </div>
+          <div class="mobsearch" style="display:block"><input id="qd" type="search" placeholder="Filter op tekst of artikel…" autocomplete="off"></div>
+          <details class="dlnote"><summary>Hoe is deze lijst gemaakt?</summary>
+            <ul>
+              <li><b>Vaste data.</b> Alle data in de artikelen en bijlagen. Data in verwijzingen naar andere wetgeving (zoals "Richtlijn … van 14 december 2022") en ondertekeningsdata zijn weggelaten. In de uitvoeringshandelingen staan alleen data waar een woord als "from", "by", "until" of "before" voor staat. Overwegingen zijn niet meegenomen.</li>
+              <li><b>Termijnen.</b> Alleen perioden waar een woord als "within", "no later than", "at least every" of "binnen", "uiterlijk", "ten minste" voor staat. Zo blijven "24 hours" in een technische specificatie zonder termijnfunctie buiten beeld, maar kan ook een echte termijn ontbreken als die anders is geformuleerd.</li>
+              <li><b>Afgeleide data.</b> Een paar termijnen lopen vanaf de bekendmaking of inwerkingtreding van uitvoeringshandelingen ("binnen 24 maanden na de datum van inwerkingtreding van de uitvoeringshandelingen"). Die zijn omgerekend naar een datum en staan in de lijst met het label "afgeleid" en de berekening erbij. De uitvoeringshandelingen bij artikel 5 bis, lid 23, en artikel 5 quater, lid 6, zijn bekendgemaakt op 4 december 2024 en op de twintigste dag daarna, 24 december 2024, in werking getreden. Termijnen in maanden eindigen op dezelfde dag van de laatste maand (Verordening (EEG, Euratom) nr. 1182/71). Uitgangspunt zijn de handelingen van 28 november 2024, niet de latere wijzigingen daarvan (2026/1731). Termijnen die van een onbekende gebeurtenis afhangen, zoals "binnen 24 maanden na de uitrol van de wallets", zijn niet omgerekend.</li>
+            </ul>
+          </details>
+        </div>
+        <div id="dllist"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<aside class="panel" id="panel" aria-hidden="true">
+  <div class="ph"><div><div class="pk" id="pk"></div><h3 id="ptitle"></h3></div><button class="iconbtn x" id="pclose" aria-label="Sluiten"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3.5 3.5 9 9m0-9-9 9"/></svg></button></div>
+  <div class="pbody" id="pbody"></div>
+</aside>
+
+<script id="data" type="application/json">/*@DATA:data@*/</script>
+<script id="docs" type="application/json">/*@DATA:docs@*/</script>
+<script id="nl" type="application/json">/*@DATA:nl@*/</script>
+<script id="defs" type="application/json">/*@DATA:defs@*/</script>
+<script id="extra" type="application/json">/*@DATA:extra@*/</script>
+<script id="afgeleid" type="application/json">/*@DATA:afgeleid@*/</script>
+<script id="standdata" type="application/json">/*@DATA:stand@*/</script>
+<script id="tijdlijndata" type="application/json">/*@DATA:tijdlijn@*/</script>
+<script id="struct" type="application/json">/*@DATA:struct@*/</script>
+<script id="cons" type="application/json">/*@DATA:cons@*/</script>
+<script id="arf" type="application/json">/*@DATA:arf@*/</script>
+<script>/*@APP@*/</script>
+</body>
+</html>

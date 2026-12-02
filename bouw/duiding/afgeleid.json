@@ -1,0 +1,113 @@
+{
+ "toelichting": "Termijnen die niet als datum in de tekst staan maar lopen vanaf de bekendmaking of inwerkingtreding van uitvoeringshandelingen. De datums worden in de pagina berekend uit de gegevens hieronder. itw = dagen na bekendmaking waarop de handeling in werking treedt (twintigste dag na bekendmaking = 20).",
+ "handelingen": {
+  "2024/2977": {
+   "pb": "2024-12-04",
+   "itw": 20
+  },
+  "2024/2979": {
+   "pb": "2024-12-04",
+   "itw": 20
+  },
+  "2024/2980": {
+   "pb": "2024-12-04",
+   "itw": 20
+  },
+  "2024/2981": {
+   "pb": "2024-12-04",
+   "itw": 20
+  },
+  "2024/2982": {
+   "pb": "2024-12-04",
+   "itw": 20
+  },
+  "2015/1501": {
+   "pb": "2015-09-09",
+   "itw": 20
+  },
+  "2015/1502": {
+   "pb": "2015-09-09",
+   "itw": 20
+  }
+ },
+ "termijnen": [
+  {
+   "src": "reg",
+   "at": "art-5a-1",
+   "lab": "Art. 5a, lid 1",
+   "labnl": "Art. 5 bis, lid 1",
+   "acts": [
+    "2024/2977",
+    "2024/2979",
+    "2024/2980",
+    "2024/2981",
+    "2024/2982"
+   ],
+   "vanaf": "itw",
+   "mnd": 24,
+   "wat": "Elke lidstaat stelt ten minste één Europese portemonnee voor digitale identiteit beschikbaar.",
+   "grond": "de uitvoeringshandelingen bij artikel 5 bis, lid 23, en artikel 5 quater, lid 6"
+  },
+  {
+   "src": "reg",
+   "at": "art-45e-1",
+   "lab": "Art. 45e, lid 1",
+   "labnl": "Art. 45 sexies, lid 1",
+   "acts": [
+    "2024/2977",
+    "2024/2979",
+    "2024/2980",
+    "2024/2981",
+    "2024/2982"
+   ],
+   "vanaf": "itw",
+   "mnd": 24,
+   "wat": "Lidstaten zorgen dat gekwalificeerde verleners van attestaties de attributen uit bijlage VI op verzoek van de gebruiker elektronisch kunnen verifiëren bij authentieke bronnen in de publieke sector.",
+   "grond": "de uitvoeringshandelingen bij artikel 5 bis, lid 23, en artikel 5 quater, lid 6"
+  },
+  {
+   "src": "reg",
+   "at": "art-5f-2",
+   "lab": "Art. 5f, lid 2",
+   "labnl": "Art. 5 septies, lid 2",
+   "acts": [
+    "2024/2977",
+    "2024/2979",
+    "2024/2980",
+    "2024/2981",
+    "2024/2982"
+   ],
+   "vanaf": "itw",
+   "mnd": 36,
+   "wat": "Private vertrouwende partijen die sterke authenticatie moeten toepassen, accepteren de wallet op verzoek van de gebruiker.",
+   "grond": "de uitvoeringshandelingen bij artikel 5 bis, lid 23, en artikel 5 quater, lid 6"
+  },
+  {
+   "src": "cir-2024-2980",
+   "at": "cir-2024-2980-h-notification-system",
+   "lab": "art. 3",
+   "labnl": "art. 3",
+   "acts": [
+    "2024/2980"
+   ],
+   "vanaf": "pb",
+   "mnd": 12,
+   "wat": "De Commissie stelt een beveiligd elektronisch kennisgevingssysteem beschikbaar.",
+   "grond": "Uitvoeringsverordening (EU) 2024/2980"
+  },
+  {
+   "src": "reg",
+   "at": "art-52-2",
+   "lab": "Art. 52, lid 2",
+   "labnl": "Art. 52, lid 2",
+   "acts": [
+    "2015/1501",
+    "2015/1502"
+   ],
+   "vanaf": "itw",
+   "mnd": 36,
+   "wat": "Artikel 6 (verplichte wederzijdse erkenning van genotificeerde identificatiemiddelen) is van toepassing.",
+   "grond": "de uitvoeringshandelingen bij artikel 8, lid 3, en artikel 12, lid 8"
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+name: Bijwerken en publiceren
+
+# Elke maandag de teksten opnieuw ophalen bij het Publicatiebureau, de site bouwen en, als er
+# bij de bron iets is veranderd, publiceren op GitHub Pages. Ook handmatig te starten (Actions >
+# Bijwerken en publiceren > Run workflow) en bij elke wijziging in bouw/ of site.json.
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      altijd_publiceren:
+        description: "Ook publiceren als de bronnen niet zijn veranderd"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["bouw/**", "site.json", ".github/workflows/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: bijwerken
+  cancel-in-progress: false
+
+jobs:
+  bouwen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      publiceren: ${{ steps.besluit.outputs.publiceren }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Afhankelijkheden
+        run: pip install lxml beautifulsoup4
+
+      - name: Ophalen en bouwen
+        run: |
+          set -o pipefail
+          python3 bouw/bouw_alles.py --ophalen 2>&1 | tee bouwlog.txt
+          python3 bouw/site.py
+
+      - name: Verslag
+        if: always()
+        run: |
+          {
+            echo "### Bouwverslag"
+            echo '```'
+            grep -E "meldingen| - |wijzigingen nog niet|geldt vanaf|Controle|FOUT|Gebouwd|handelingen," bouwlog.txt || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Veranderd bij de bron?
+        id: stand
+        run: |
+          mkdir -p stand
+          python3 - <<'EOF'
+          import json
+          r = json.load(open("bouw/alle/register.json"))
+          r.pop("opgehaald", None)
+          json.dump(r, open("stand/register.json", "w"), ensure_ascii=False, indent=1, sort_keys=True)
+          EOF
+          git add stand/register.json
+          if git diff --cached --quiet; then
+            echo "veranderd=nee" >> "$GITHUB_OUTPUT"
+          else
+            echo "veranderd=ja" >> "$GITHUB_OUTPUT"
+            git -c user.name="Leesversie bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Bronnen bijgewerkt $(date +%F)"
+            git push
+          fi
+
+      - name: Publiceren of niet
+        id: besluit
+        run: |
+          if [ "${{ steps.stand.outputs.veranderd }}" = "ja" ] || [ "${{ github.event_name }}" = "push" ] || \
+             { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.altijd_publiceren }}" = "true" ]; }; then
+            echo "publiceren=ja" >> "$GITHUB_OUTPUT"
+          else
+            echo "publiceren=nee" >> "$GITHUB_OUTPUT"
+            echo "Geen wijziging bij de bron: de site blijft zoals hij is." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Site klaarzetten voor GitHub Pages
+        if: steps.besluit.outputs.publiceren == 'ja'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publiceren:
+    needs: bouwen
+    if: needs.bouwen.outputs.publiceren == 'ja'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publiceren op GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,32 @@
+{
+ "toelichting": "Wijzigingen in de regelgeving en in deze leesversie, nieuwste eerst getoond op de pagina Over. tekst en handelingen: worden bij het bouwen uit het register gezet (consolidatiedatum en datum van ophalen); de datums in de standregel bovenaan het tabblad Tekst (consolidatie van de verordening, inventarisatie van de handelingen). soort: Regelgeving of Leesversie. wat mag HTML bevatten (links naar #doc/... of #art-...).",
+ "tekst": "2024-10-18",
+ "handelingen": "2026-10-30",
+ "items": [
+  {
+   "d": "2026-12-02",
+   "soort": "Leesversie",
+   "wat": "Eerste openbare uitgave. De teksten van de verordening en de uitvoeringshandelingen komen rechtstreeks van het Publicatiebureau van de Europese Unie en worden wekelijks bijgewerkt. Bij een gewijzigde handeling staat de officiële geconsolideerde tekst. Bij ETSI-normen staat een verwijzing naar etsi.org."
+  },
+  {
+   "d": "2026-07-22",
+   "soort": "Regelgeving",
+   "wat": "Bekendgemaakt: <a href=\"#doc/cir-2026-1730\">2026/1730</a> (wijziging van 2025/848), <a href=\"#doc/cir-2026-1731\">2026/1731</a> (wijziging van 2024/2977, 2024/2979, 2024/2980 en 2024/2982) en <a href=\"#doc/cir-2026-1735\">2026/1735</a> (wijziging van 2025/1569)."
+  },
+  {
+   "d": "2026-07-21",
+   "soort": "Regelgeving",
+   "wat": "ARF versie 3.0.0 gepubliceerd. Niet bindend, wel opgenomen op het tabblad <a href=\"#view/arf\">ARF</a>."
+  },
+  {
+   "d": "2026-04-07",
+   "soort": "Regelgeving",
+   "wat": "Vastgesteld: <a href=\"#doc/cir-2026-798\">2026/798</a> over onboarding op afstand."
+  },
+  {
+   "d": "2026-02-02",
+   "soort": "Regelgeving",
+   "wat": "Vastgesteld: <a href=\"#doc/cir-2026-248\">2026/248</a> over formats van geavanceerde handtekeningen en zegels in de publieke sector."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+# Opgehaalde en tussentijdse bestanden: worden bij elke bouw opnieuw gemaakt
+bouw/alle/
+bouw/gegevens/
+bouw/blokken/
+bouw/__pycache__/
+__pycache__/
+*.pyc
+
+# De gebouwde site gaat via de workflow naar TransIP en hoeft niet in git
+site/
+
+bouwlog.txt
+.DS_Store
+
