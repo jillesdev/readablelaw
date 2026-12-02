@@ -40,6 +40,16 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-si
 [lang=nl] .en,[lang=en] .nl{display:none}
 """
 
+MAANDEN = {
+    "nl": ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"],
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+}
+
+def datum(iso, taal):
+    """2026-12-02 wordt '2 december 2026' (nl) of '2 December 2026' (en)."""
+    j, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {MAANDEN[taal][m - 1]} {j}"
+
 def startpagina(cfg, bijgewerkt):
     kaarten = "".join(
         f'<a class="kaart" href="{html.escape(l["map"])}/"><b>{html.escape(l["titel"])}</b>'
@@ -64,8 +74,8 @@ def startpagina(cfg, bijgewerkt):
 <p class="sub nl">Europese wetgeving als leesbare tekst, met de uitvoeringshandelingen en hun wijzigingen, in het Engels en het Nederlands. Wekelijks bijgewerkt vanuit het Publicatiebureau van de Europese Unie.</p>
 {kaarten}
 <footer>
-<p class="en">Texts: Publications Office of the European Union (Cellar), © European Union, reused under Decision 2011/833/EU. Last checked {bijgewerkt}.{' Made by ' + maker + '.' if maker else ''}</p>
-<p class="nl">Teksten: Publicatiebureau van de Europese Unie (Cellar), © Europese Unie, hergebruikt volgens Besluit 2011/833/EU. Laatst gecontroleerd op {bijgewerkt}.{' Gemaakt door ' + maker + '.' if maker else ''}</p>
+<p class="en">Texts: Publications Office of the European Union (Cellar), © European Union, reused under Decision 2011/833/EU. Last checked on {datum(bijgewerkt, "en")}.{' Made by ' + maker + '.' if maker else ''}</p>
+<p class="nl">Teksten: Publicatiebureau van de Europese Unie (Cellar), © Europese Unie, hergebruikt volgens Besluit 2011/833/EU. Laatst gecontroleerd op {datum(bijgewerkt, "nl")}.{' Gemaakt door ' + maker + '.' if maker else ''}</p>
 </footer>
 </main>
 <script>
