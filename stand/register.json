@@ -1,0 +1,700 @@
+{
+ "basis": {
+  "32014R0910": {
+   "eng": "alle/32014R0910_eng.xhtml",
+   "nld": "alle/32014R0910_nld.xhtml"
+  },
+  "32024R1183": {
+   "eng": "alle/32024R1183_eng.xhtml",
+   "nld": "alle/32024R1183_nld.xhtml"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "alle/32015D0296_eng.xhtml",
+    "nld": "alle/32015D0296_nld.xhtml"
+   },
+   "celex": "32015D0296",
+   "consolidaties": [
+    "02015D0296-20150225"
+   ],
+   "datum": "2015-02-24",
+   "geldig": false,
+   "geldt_vanaf": null,
+   "melding": "02015D0296-20150225 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32015D0296",
+   "titel": "Commission Implementing Decision (EU) 2015/296 of 24 February 2015 establishing procedural arrangements for cooperation between Member States on electronic identification pursuant to Article 12(7) of Regulation (EU) No 910/2014 of the European Parliament and of the Council on electronic identification and trust services for electronic transactions in the internal market  Text with EEA relevance"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32015R0806_eng.xhtml",
+    "nld": "alle/32015R0806_nld.xhtml"
+   },
+   "celex": "32015R0806",
+   "consolidaties": [],
+   "datum": "2015-05-22",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32015R0806",
+   "titel": "Commission Implementing Regulation (EU) 2015/806 of 22 May 2015 laying down specifications relating to the form of the EU trust mark for qualified trust services (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/02015R1501-20150909_eng.xhtml",
+    "nld": "alle/02015R1501-20150909_nld.xhtml"
+   },
+   "celex": "32015R1501",
+   "consolidaties": [
+    "02015R1501-20150909"
+   ],
+   "datum": "2015-09-08",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "alle/32015R1501_eng.xhtml",
+    "nld": "alle/32015R1501_nld.xhtml"
+   },
+   "tekst": "02015R1501-20150909",
+   "titel": "Commission Implementing Regulation (EU) 2015/1501 of 8 September 2015 on the interoperability framework pursuant to Article 12(8) of Regulation (EU) No 910/2014 of the European Parliament and of the Council on electronic identification and trust services for electronic transactions in the internal market (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/02015R1502-20220711_eng.xhtml",
+    "nld": "alle/02015R1502-20220711_nld.xhtml"
+   },
+   "celex": "32015R1502",
+   "consolidaties": [
+    "02015R1502-20150909",
+    "02015R1502-20220711"
+   ],
+   "datum": "2015-09-08",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "alle/32015R1502_eng.xhtml",
+    "nld": "alle/32015R1502_nld.xhtml"
+   },
+   "tekst": "02015R1502-20220711",
+   "titel": "Commission Implementing Regulation (EU) 2015/1502 of 8 September 2015 on setting out minimum technical specifications and procedures for assurance levels for electronic identification means pursuant to Article 8(3) of Regulation (EU) No 910/2014 of the European Parliament and of the Council on electronic identification and trust services for electronic transactions in the internal market (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32015D1506_eng.xhtml",
+    "nld": "alle/32015D1506_nld.xhtml"
+   },
+   "celex": "32015D1506",
+   "consolidaties": [],
+   "datum": "2015-09-08",
+   "geldig": false,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32015D1506",
+   "titel": "Commission Implementing Decision (EU) 2015/1506 of 8 September 2015 laying down specifications relating to formats of advanced electronic signatures and advanced seals to be recognised by public sector bodies pursuant to Articles 27(5) and 37(5) of Regulation (EU) No 910/2014 of the European Parliament and of the Council on electronic identification and trust services for electronic transactions in the internal market (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/02015D1505-20260429_eng.xhtml",
+    "nld": "alle/02015D1505-20260429_nld.xhtml"
+   },
+   "celex": "32015D1505",
+   "consolidaties": [
+    "02015D1505-20150909",
+    "02015D1505-20260429"
+   ],
+   "datum": "2015-09-08",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "alle/32015D1505_eng.xhtml",
+    "nld": "alle/32015D1505_nld.xhtml"
+   },
+   "tekst": "02015D1505-20260429",
+   "titel": "Commission Implementing Decision (EU) 2015/1505 of 8 September 2015 laying down technical specifications and formats relating to trusted lists pursuant to Article 22(5) of Regulation (EU) No 910/2014 of the European Parliament and of the Council on electronic identification and trust services for electronic transactions in the internal market (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32015D1984_eng.xhtml",
+    "nld": "alle/32015D1984_nld.xhtml"
+   },
+   "celex": "32015D1984",
+   "consolidaties": [],
+   "datum": "2015-11-03",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32015D1984",
+   "titel": "Commission Implementing Decision (EU) 2015/1984 of 3 November 2015 defining the circumstances, formats and procedures of notification pursuant to Article 9(5) of Regulation (EU) No 910/2014 of the European Parliament and of the Council on electronic identification and trust services for electronic transactions in the internal market (notified under document C(2015) 7369) (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32016D0650_eng.xhtml",
+    "nld": "alle/32016D0650_nld.xhtml"
+   },
+   "celex": "32016D0650",
+   "consolidaties": [],
+   "datum": "2016-04-25",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32016D0650",
+   "titel": "Commission Implementing Decision (EU) 2016/650 of 25 April 2016 laying down standards for the security assessment of qualified signature and seal creation devices pursuant to Articles 30(3) and 39(2) of Regulation (EU) No 910/2014 of the European Parliament and of the Council on electronic identification and trust services for electronic transactions in the internal market (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32024R2981_eng.xhtml",
+    "nld": "alle/32024R2981_nld.xhtml"
+   },
+   "celex": "32024R2981",
+   "consolidaties": [],
+   "datum": "2024-11-28",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32024R2981",
+   "titel": "Commission Implementing Regulation (EU) 2024/2981 of 28 November 2024 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and the Council as regards the certification of European Digital Identity Wallets"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/02024R2982-20260811_eng.xhtml",
+    "nld": "alle/02024R2982-20260811_nld.xhtml"
+   },
+   "celex": "32024R2982",
+   "consolidaties": [
+    "02024R2982-20260811"
+   ],
+   "datum": "2024-11-28",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "alle/32024R2982_eng.xhtml",
+    "nld": "alle/32024R2982_nld.xhtml"
+   },
+   "tekst": "02024R2982-20260811",
+   "titel": "Commission Implementing Regulation (EU) 2024/2982 of 28 November 2024 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards protocols and interfaces to be supported by the European Digital Identity Framework"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/02024R2977-20260811_eng.xhtml",
+    "nld": "alle/02024R2977-20260811_nld.xhtml"
+   },
+   "celex": "32024R2977",
+   "consolidaties": [
+    "02024R2977-20241204",
+    "02024R2977-20260811"
+   ],
+   "datum": "2024-11-28",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "alle/32024R2977_eng.xhtml",
+    "nld": "alle/32024R2977_nld.xhtml"
+   },
+   "tekst": "02024R2977-20260811",
+   "titel": "Commission Implementing Regulation (EU) 2024/2977 of 28 November 2024 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards person identification data and electronic attestations of attributes issued to European Digital Identity Wallets"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/02024R2980-20260811_eng.xhtml",
+    "nld": "alle/02024R2980-20260811_nld.xhtml"
+   },
+   "celex": "32024R2980",
+   "consolidaties": [
+    "02024R2980-20241204",
+    "02024R2980-20260811"
+   ],
+   "datum": "2024-11-28",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "alle/32024R2980_eng.xhtml",
+    "nld": "alle/32024R2980_nld.xhtml"
+   },
+   "tekst": "02024R2980-20260811",
+   "titel": "Commission Implementing Regulation (EU) 2024/2980 of 28 November 2024 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards notifications to the Commission concerning the European Digital Identity Wallet ecosystem"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/02024R2979-20260811_eng.xhtml",
+    "nld": "alle/02024R2979-20260811_nld.xhtml"
+   },
+   "celex": "32024R2979",
+   "consolidaties": [
+    "02024R2979-20241204",
+    "02024R2979-20260811"
+   ],
+   "datum": "2024-11-28",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "alle/32024R2979_eng.xhtml",
+    "nld": "alle/32024R2979_nld.xhtml"
+   },
+   "tekst": "02024R2979-20260811",
+   "titel": "Commission Implementing Regulation (EU) 2024/2979 of 28 November 2024 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards the integrity and core functionalities of European Digital Identity Wallets"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R0846_eng.xhtml",
+    "nld": "alle/32025R0846_nld.xhtml"
+   },
+   "celex": "32025R0846",
+   "consolidaties": [],
+   "datum": "2025-05-06",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R0846",
+   "titel": "Commission Implementing Regulation (EU) 2025/846 of 6 May 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards cross-border identity matching of natural persons"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R0849_eng.xhtml",
+    "nld": "alle/32025R0849_nld.xhtml"
+   },
+   "celex": "32025R0849",
+   "consolidaties": [],
+   "datum": "2025-05-06",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R0849",
+   "titel": "Commission Implementing Regulation (EU) 2025/849 of 6 May 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards the submission of information to the Commission and to the Cooperation Group for the list of certified European Digital Identity Wallets"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R0847_eng.xhtml",
+    "nld": "alle/32025R0847_nld.xhtml"
+   },
+   "celex": "32025R0847",
+   "consolidaties": [],
+   "datum": "2025-05-06",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R0847",
+   "titel": "Commission Implementing Regulation (EU) 2025/847 of 6 May 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards reactions to security breaches of European Digital Identity Wallets"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/02025R0848-20260811_eng.xhtml",
+    "nld": "alle/02025R0848-20260811_nld.xhtml"
+   },
+   "celex": "32025R0848",
+   "consolidaties": [
+    "02025R0848-20260811"
+   ],
+   "datum": "2025-05-06",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "alle/32025R0848_eng.xhtml",
+    "nld": "alle/32025R0848_nld.xhtml"
+   },
+   "tekst": "02025R0848-20260811",
+   "titel": "Commission Implementing Regulation (EU) 2025/848 of 6 May 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards the registration of wallet-relying parties"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R1566_eng.xhtml",
+    "nld": "alle/32025R1566_nld.xhtml"
+   },
+   "celex": "32025R1566",
+   "consolidaties": [],
+   "datum": "2025-07-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R1566",
+   "titel": "Commission Implementing Regulation (EU) 2025/1566 of 29 July 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards reference standards for the verification of the identity and attributes of the person to whom the qualified certificate or the qualified electronic attestation of attributes is to be issued"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R1571_eng.xhtml",
+    "nld": "alle/32025R1571_nld.xhtml"
+   },
+   "celex": "32025R1571",
+   "consolidaties": [],
+   "datum": "2025-07-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R1571",
+   "titel": "Commission Implementing Regulation (EU) 2025/1571 of 29 July 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards the formats and procedures for annual reports by supervisory bodies"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/02025R1570-20250730_eng.xhtml",
+    "nld": "alle/02025R1570-20250730_nld.xhtml"
+   },
+   "celex": "32025R1570",
+   "consolidaties": [
+    "02025R1570-20250730"
+   ],
+   "datum": "2025-07-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "alle/32025R1570_eng.xhtml",
+    "nld": "alle/32025R1570_nld.xhtml"
+   },
+   "tekst": "02025R1570-20250730",
+   "titel": "Commission Implementing Regulation (EU) 2025/1570 of 29 July 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards notification of information on certified qualified electronic signature creation devices and certified qualified electronic seal creation devices"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R1572_eng.xhtml",
+    "nld": "alle/32025R1572_nld.xhtml"
+   },
+   "celex": "32025R1572",
+   "consolidaties": [],
+   "datum": "2025-07-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R1572",
+   "titel": "Commission Implementing Regulation (EU) 2025/1572 of 29 July 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards the format and procedures for notification of intention and verification with regard to the initiation of qualified trust services"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R1568_eng.xhtml",
+    "nld": "alle/32025R1568_nld.xhtml"
+   },
+   "celex": "32025R1568",
+   "consolidaties": [],
+   "datum": "2025-07-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R1568",
+   "titel": "Commission Implementing Regulation (EU) 2025/1568 of 29 July 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards procedural arrangements for peer reviews of electronic identification schemes and for cooperation on the organisation of such reviews within the Cooperation Group and repealing Commission Implementing Decision (EU) 2015/296"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/02025R1569-20270101_eng.xhtml",
+    "nld": "alle/02025R1569-20270101_nld.xhtml"
+   },
+   "celex": "32025R1569",
+   "consolidaties": [
+    "02025R1569-20250730",
+    "02025R1569-20260811",
+    "02025R1569-20270101"
+   ],
+   "datum": "2025-07-29",
+   "geldig": true,
+   "geldt_vanaf": "2027-01-01",
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "alle/32025R1569_eng.xhtml",
+    "nld": "alle/32025R1569_nld.xhtml"
+   },
+   "tekst": "02025R1569-20270101",
+   "titel": "Commission Implementing Regulation (EU) 2025/1569 of 29 July 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards qualified electronic attestations of attributes and electronic attestations of attributes provided by or on behalf of a public sector body responsible for an authentic source"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R1567_eng.xhtml",
+    "nld": "alle/32025R1567_nld.xhtml"
+   },
+   "celex": "32025R1567",
+   "consolidaties": [],
+   "datum": "2025-07-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R1567",
+   "titel": "Commission Implementing Regulation (EU) 2025/1567 of 29 July 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards the management of remote qualified electronic signature creation devices and of remote qualified electronic seal creation devices as qualified trust services"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R1944_eng.xhtml",
+    "nld": "alle/32025R1944_nld.xhtml"
+   },
+   "celex": "32025R1944",
+   "consolidaties": [],
+   "datum": "2025-09-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R1944",
+   "titel": "Commission Implementing Regulation (EU) 2025/1944 of 29 September 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards reference standards for processes for sending and receiving data in qualified electronic registered delivery services and as regards interoperability of those services"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R1943_eng.xhtml",
+    "nld": "alle/32025R1943_nld.xhtml"
+   },
+   "celex": "32025R1943",
+   "consolidaties": [],
+   "datum": "2025-09-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R1943",
+   "titel": "Commission Implementing Regulation (EU) 2025/1943 of 29 September 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards reference standards for qualified certificates for electronic signatures and qualified certificates for electronic seals"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R1942_eng.xhtml",
+    "nld": "alle/32025R1942_nld.xhtml"
+   },
+   "celex": "32025R1942",
+   "consolidaties": [],
+   "datum": "2025-09-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R1942",
+   "titel": "Commission Implementing Regulation (EU) 2025/1942 of 29 September 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards qualified validation services for qualified electronic signatures and qualified validation services for qualified electronic seals"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R1946_eng.xhtml",
+    "nld": "alle/32025R1946_nld.xhtml"
+   },
+   "celex": "32025R1946",
+   "consolidaties": [],
+   "datum": "2025-09-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R1946",
+   "titel": "Commission Implementing Regulation (EU) 2025/1946 of 29 September 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards qualified preservation services for qualified electronic signatures and for qualified electronic seals"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R1945_eng.xhtml",
+    "nld": "alle/32025R1945_nld.xhtml"
+   },
+   "celex": "32025R1945",
+   "consolidaties": [],
+   "datum": "2025-09-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R1945",
+   "titel": "Commission Implementing Regulation (EU) 2025/1945 of 29 September 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards the validation of qualified electronic signatures and of qualified electronic seals and the validation of advanced electronic signatures based on qualified certificates and of advanced electronic seals based on qualified certificates"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R1929_eng.xhtml",
+    "nld": "alle/32025R1929_nld.xhtml"
+   },
+   "celex": "32025R1929",
+   "consolidaties": [],
+   "datum": "2025-09-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R1929",
+   "titel": "Commission Implementing Regulation (EU) 2025/1929 of 29 September 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards the binding of date and time to data and establishing the accuracy of the time sources for the provision of qualified electronic time stamps"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025D2164_eng.xhtml",
+    "nld": "alle/32025D2164_nld.xhtml"
+   },
+   "celex": "32025D2164",
+   "consolidaties": [],
+   "datum": "2025-10-27",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025D2164",
+   "titel": "Commission Implementing Decision (EU) 2025/2164 of 27 October 2025 amending Implementing Decision (EU) 2015/1505 as regards the version of the standard on which the common template for the trusted lists is based"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/02025R2162-20251028_eng.xhtml",
+    "nld": "alle/02025R2162-20251028_nld.xhtml"
+   },
+   "celex": "32025R2162",
+   "consolidaties": [
+    "02025R2162-20251028"
+   ],
+   "datum": "2025-10-27",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "alle/32025R2162_eng.xhtml",
+    "nld": "alle/32025R2162_nld.xhtml"
+   },
+   "tekst": "02025R2162-20251028",
+   "titel": "Commission Implementing Regulation (EU) 2025/2162 of 27 October 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and the Council as regards the accreditation of conformity assessment bodies performing the assessment of qualified trust service providers and the qualified trust services they provide, the conformity assessment report and the conformity assessment scheme"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R2160_eng.xhtml",
+    "nld": "alle/32025R2160_nld.xhtml"
+   },
+   "celex": "32025R2160",
+   "consolidaties": [],
+   "datum": "2025-10-27",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R2160",
+   "titel": "Commission Implementing Regulation (EU) 2025/2160 of 27 October 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards reference standards, specifications and procedures for the management of risks to the provision of non-qualified trust services"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R2532_eng.xhtml",
+    "nld": "alle/32025R2532_nld.xhtml"
+   },
+   "celex": "32025R2532",
+   "consolidaties": [],
+   "datum": "2025-12-16",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R2532",
+   "titel": "Commission Implementing Regulation (EU) 2025/2532 of 16 December 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards reference standards and specifications for qualified electronic archiving services"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R2527_eng.xhtml",
+    "nld": "alle/32025R2527_nld.xhtml"
+   },
+   "celex": "32025R2527",
+   "consolidaties": [],
+   "datum": "2025-12-16",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R2527",
+   "titel": "Commission Implementing Regulation (EU) 2025/2527 of 16 December 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards reference standards for qualified certificates for website authentication"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R2530_eng.xhtml",
+    "nld": "alle/32025R2530_nld.xhtml"
+   },
+   "celex": "32025R2530",
+   "consolidaties": [],
+   "datum": "2025-12-16",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R2530",
+   "titel": "Commission Implementing Regulation (EU) 2025/2530 of 16 December 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards requirements for qualified trust service providers providing qualified trust services"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32025R2531_eng.xhtml",
+    "nld": "alle/32025R2531_nld.xhtml"
+   },
+   "celex": "32025R2531",
+   "consolidaties": [],
+   "datum": "2025-12-16",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R2531",
+   "titel": "Commission Implementing Regulation (EU) 2025/2531 of 16 December 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards reference standards and specifications for qualified electronic ledgers"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32026R0248_eng.xhtml",
+    "nld": "alle/32026R0248_nld.xhtml"
+   },
+   "celex": "32026R0248",
+   "consolidaties": [],
+   "datum": "2026-02-02",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026R0248",
+   "titel": "Commission Implementing Regulation (EU) 2026/248 of 2 February 2026 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards the formats of advanced electronic signatures and advanced electronic seals to be recognised by public sector bodies and repealing Commission Implementing Decision (EU) 2015/1506"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32026R0798_eng.xhtml",
+    "nld": "alle/32026R0798_nld.xhtml"
+   },
+   "celex": "32026R0798",
+   "consolidaties": [
+    "02026R0798-20260408"
+   ],
+   "datum": "2026-04-07",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02026R0798-20260408 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32026R0798",
+   "titel": "Commission Implementing Regulation (EU) 2026/798 of 7 April 2026 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards reference standards and specifications for the remote onboarding of users to the European Digital Identity Wallets by electronic identification means conforming to assurance level substantial in conjunction with additional remote onboarding procedures where the combination meets the requirements of assurance level high"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32026R1735_eng.xhtml",
+    "nld": "alle/32026R1735_nld.xhtml"
+   },
+   "celex": "32026R1735",
+   "consolidaties": [],
+   "datum": "2026-07-15",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026R1735",
+   "titel": "Commission Implementing Regulation (EU) 2026/1735 of 15 July 2026 amending Implementing Regulation (EU) 2025/1569 as regards applicable standards and specifications"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32026R1730_eng.xhtml",
+    "nld": "alle/32026R1730_nld.xhtml"
+   },
+   "celex": "32026R1730",
+   "consolidaties": [],
+   "datum": "2026-07-15",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026R1730",
+   "titel": "Commission Implementing Regulation (EU) 2026/1730 of 15 July 2026 amending Implementing Regulation (EU) 2025/848 as regards applicable standards and specifications"
+  },
+  {
+   "bestanden": {
+    "eng": "alle/32026R1731_eng.xhtml",
+    "nld": "alle/32026R1731_nld.xhtml"
+   },
+   "celex": "32026R1731",
+   "consolidaties": [],
+   "datum": "2026-07-15",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026R1731",
+   "titel": "Commission Implementing Regulation (EU) 2026/1731 of 15 July 2026 amending Implementing Regulations (EU) 2024/2977, (EU) 2024/2979, (EU) 2024/2980 and (EU) 2024/2982 as regards applicable standards and specifications"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "alle/02014R0910-20241018_eng.xhtml",
+   "nld": "alle/02014R0910-20241018_nld.xhtml"
+  },
+  "celex": "32014R0910",
+  "consolidaties": [
+   "02014R0910-20140917",
+   "02014R0910-20240520",
+   "02014R0910-20241018"
+  ],
+  "geldt_vanaf": null,
+  "ontbreekt": [],
+  "origineel": {
+   "eng": "alle/32014R0910_eng.xhtml",
+   "nld": "alle/32014R0910_nld.xhtml"
+  },
+  "tekst": "02014R0910-20241018"
+ }
+}
