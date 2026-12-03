@@ -1,0 +1,60 @@
+{
+ "basis": {
+  "32024L1640": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-aml/32024L1640_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-aml/32024L1640_nld.xhtml"
+  },
+  "32024R1624": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-aml/32024R1624_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-aml/32024R1624_nld.xhtml"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-aml/32024L1640_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-aml/32024L1640_nld.xhtml"
+   },
+   "celex": "32024L1640",
+   "consolidaties": [
+    "02024L1640-20240619"
+   ],
+   "datum": "2024-05-31",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "hoofd": true,
+   "melding": "02024L1640-20240619 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32024L1640",
+   "titel": "Directive (EU) 2024/1640 of the European Parliament and of the Council of 31 May 2024 on the mechanisms to be put in place by Member States for the prevention of the use of the financial system for the purposes of money laundering or terrorist financing, amending Directive(EU) 2019/1937, and amending and repealing Directive (EU) 2015/849 (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-aml/32026R2354_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-aml/32026R2354_nld.xhtml"
+   },
+   "celex": "32026R2354",
+   "consolidaties": [],
+   "datum": "2026-10-16",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026R2354",
+   "titel": "Commission Implementing Regulation (EU) 2026/2354 of 16 October 2026 on formats for submitting beneficial ownership information"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-aml/32024R1624_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-aml/32024R1624_nld.xhtml"
+  },
+  "celex": "32024R1624",
+  "consolidaties": [
+   "02024R1624-20240619"
+  ],
+  "geldt_vanaf": null,
+  "melding": "02024R1624-20240619 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+  "ontbreekt": [],
+  "tekst": "32024R1624"
+ }
+}
