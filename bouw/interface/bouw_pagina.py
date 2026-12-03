@@ -14,7 +14,7 @@ def lees(p):
 
 def bouw(extra=None):
     html = lees(os.path.join(HIER, "template.html"))
-    html = html.replace("/*@FONTS@*/", lees(os.path.join(HIER, "fonts.css")), 1)
+    # De lettertypen staan niet in de pagina maar in site/fonts/ (gemaakt door bouw/site.py).
     html = html.replace("/*@STYLE@*/", lees(os.path.join(HIER, "style.css")), 1)
     html = html.replace("/*@APP@*/", lees(os.path.join(HIER, "tocnav.js")) + "\n" + lees(os.path.join(HIER, "app.js")), 1)
     for naam in lees(os.path.join(HIER, "data", "volgorde.txt")).split():

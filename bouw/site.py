@@ -2,7 +2,7 @@
 """Stelt de map site/ samen rond de gebouwde leesversies.
 
 Gebruik: python3 bouw/site.py   (vanuit de hoofdmap, na bouw_alles.py)
-Leest site.json en schrijft site/index.html (startpagina), site/fonts/ (lettertypen van de startpagina),
+Leest site.json en schrijft site/index.html (startpagina), site/fonts/ (lettertypen voor de hele site),
 site/robots.txt, site/sitemap.xml en site/CNAME (het eigen domein voor GitHub Pages). Zet in elke
 leesversie (site/<map>/index.html) de bezoekersteller van GoatCounter als in site.json een code staat.
 
@@ -46,13 +46,14 @@ def datum(iso, taal):
     j, m, d = (int(x) for x in iso.split("-"))
     return f"{d} {MAANDEN[taal][m - 1]} {j}"
 
-# ---------- lettertypen: alleen de latin-subsets uit de interface, als losse woff2-bestanden ----------
+# ---------- lettertypen: uit de interface, als losse woff2-bestanden met één fonts.css voor de hele site ----------
 
 LETTERS = {("Source Serif 4", "normal"): "source-serif-4", ("Source Serif 4", "italic"): "source-serif-4-italic",
            ("Instrument Sans", "normal"): "instrument-sans", ("JetBrains Mono", "normal"): "jetbrains-mono"}
 
 def lettertypen():
-    """Schrijft site/fonts/*.woff2 en geeft de @font-face-regels terug."""
+    """Schrijft site/fonts/*.woff2 en site/fonts/fonts.css. De startpagina en alle leesversies linken
+    naar die ene fonts.css, zodat de browser de lettertypen maar één keer binnenhaalt."""
     bron = open(os.path.join(HOOFD, "bouw", "interface", "fonts.css"), encoding="utf-8").read()
     os.makedirs(os.path.join(SITE, "fonts"), exist_ok=True)
     regels = []
@@ -62,16 +63,21 @@ def lettertypen():
         bereik = re.search(r"unicode-range:([^;}]+)", blok)
         data = re.search(r"url\(data:font/woff2;base64,([^)]+)\)", blok)
         gewicht = re.search(r"font-weight:([^;}]+)", blok)
-        if not (fam and stijl and bereik and data) or not bereik.group(1).startswith("U+0000-00FF"):
+        naam = fam and stijl and LETTERS.get((fam.group(1), stijl.group(1)))
+        if not (naam and bereik and data):
             continue
-        naam = LETTERS.get((fam.group(1), stijl.group(1)))
-        if not naam:
-            continue
-        open(os.path.join(SITE, "fonts", naam + ".woff2"), "wb").write(base64.b64decode(data.group(1)))
+        subset = "latin" if bereik.group(1).startswith("U+0000-00FF") else "latin-ext"
+        bestand = f"{naam}-{subset}.woff2"
+        open(os.path.join(SITE, "fonts", bestand), "wb").write(base64.b64decode(data.group(1)))
         regels.append(f'@font-face{{font-family:"{fam.group(1)}";font-style:{stijl.group(1)};font-display:swap;'
-                      f'font-weight:{gewicht.group(1) if gewicht else "400"};src:url(fonts/{naam}.woff2) format("woff2");'
+                      f'font-weight:{gewicht.group(1) if gewicht else "400"};src:url({bestand}) format("woff2");'
                       f'unicode-range:{bereik.group(1)}}}')
-    return "\n".join(regels)
+    if not regels:
+        sys.exit("Fout: geen lettertypen gevonden in bouw/interface/fonts.css")
+    open(os.path.join(SITE, "fonts", "fonts.css"), "w", encoding="utf-8").write(
+        "/* Source Serif 4, Instrument Sans, JetBrains Mono (SIL Open Font License 1.1). Gemaakt door bouw/site.py. */\n"
+        + "\n".join(regels) + "\n")
+    return len(regels)
 
 # ---------- startpagina ----------
 
@@ -197,7 +203,7 @@ SCRIPT = """<script>
 })();
 </script>"""
 
-def startpagina(cfg, bijgewerkt, fonts):
+def startpagina(cfg, bijgewerkt):
     naam, maker, d = E(cfg["naam"]), E(cfg.get("maker", "")), E(cfg["domein"])
     ls = cfg["leesversies"]
     nl_erbij = any(l.get("label") == "NL" for l in ls)
@@ -215,7 +221,8 @@ def startpagina(cfg, bijgewerkt, fonts):
 <title>{naam}: legislation you can actually read</title>
 <meta name="description" content="Readable versions of EU legislation: the current text with every amendment marked, implementing acts next to the article, English and Dutch side by side. Updated weekly from the official sources.">
 <link rel="canonical" href="https://{d}/">
-<style>{fonts}{STIJL}</style>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>{STIJL}</style>
 </head>
 <body>
 <header class="wrap top">
@@ -259,8 +266,8 @@ def main():
             zet_teller(pad, cfg)
         else:
             print(f"Let op: {pad} bestaat niet (nog niet gebouwd)")
-    fonts = lettertypen()
-    open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(startpagina(cfg, bijgewerkt, fonts))
+    lettertypen()
+    open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(startpagina(cfg, bijgewerkt))
     fouten = controle.controleer(os.path.join(SITE, "index.html"))
     if fouten:
         sys.exit("\n".join("FOUT " + f for f in fouten))
