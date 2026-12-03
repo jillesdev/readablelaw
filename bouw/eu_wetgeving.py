@@ -32,6 +32,16 @@ class NietBereikbaar(Exception):
     pass
 
 
+POGINGEN = 4   # Cellar is soms traag of geeft een tijdelijke fout: tot vier keer proberen, met oplopende pauze
+
+
+def _wacht(poging, url, reden):
+    import time
+    pauze = 10 * poging
+    print(f'  Cellar: {reden} bij {url[:90]}… opnieuw over {pauze} s (poging {poging + 1} van {POGINGEN})', file=sys.stderr)
+    time.sleep(pauze)
+
+
 def _open(url, headers=None, poging=1):
     req = urllib.request.Request(url, headers=headers or {})
     try:
@@ -39,18 +49,32 @@ def _open(url, headers=None, poging=1):
     except urllib.error.HTTPError as e:
         if e.code == 300:          # meerdere delen: lijst met items
             return e
-        if e.code >= 500 and poging < 3:   # Cellar geeft af en toe een tijdelijke 500
-            import time; time.sleep(3 * poging)
+        if e.code >= 500 and poging < POGINGEN:   # Cellar geeft af en toe een tijdelijke 500
+            _wacht(poging, url, f'fout {e.code}')
             return _open(url, headers, poging + 1)
         raise
+    except (TimeoutError, ConnectionError) as e:
+        if poging < POGINGEN:
+            _wacht(poging, url, 'geen antwoord op tijd')
+            return _open(url, headers, poging + 1)
+        raise NietBereikbaar(f'{url}: geen antwoord na {POGINGEN} pogingen ({e})')
     except urllib.error.URLError as e:
+        if isinstance(e.reason, (TimeoutError, ConnectionError)) and poging < POGINGEN:
+            _wacht(poging, url, 'geen antwoord op tijd')
+            return _open(url, headers, poging + 1)
         raise NietBereikbaar(f'{url}: {e.reason}. Staat publications.europa.eu op de allowlist?')
 
 
 def sparql(q):
     url = SPARQL + '?' + urllib.parse.urlencode({'query': CDM + q})
-    r = _open(url, {'Accept': 'application/sparql-results+json'})
-    return [{k: v['value'] for k, v in b.items()} for b in json.load(r)['results']['bindings']]
+    for poging in range(1, POGINGEN + 1):
+        try:
+            r = _open(url, {'Accept': 'application/sparql-results+json'})
+            return [{k: v['value'] for k, v in b.items()} for b in json.load(r)['results']['bindings']]
+        except (TimeoutError, ConnectionError) as e:   # time-out tijdens het lezen van het antwoord
+            if poging == POGINGEN:
+                raise NietBereikbaar(f'SPARQL: geen antwoord na {POGINGEN} pogingen ({e})')
+            _wacht(poging, url, 'antwoord niet op tijd binnen')
 
 
 def lit(celex):
