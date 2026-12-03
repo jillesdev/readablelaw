@@ -25,7 +25,7 @@ Besloten op 3 december 2026. De site kent twee soorten leesversies. Ze delen de 
 | | eIDAS | Alle andere wetgeving |
 |---|---|---|
 | Interface | De rijke eIDAS-interface in `bouw/interface/` | De algemene lezer in `bouw/lezer/` |
-| Extra's | ARF, ETSI-normen, Termijnen, Overzicht, eigen duiding per artikel | Geen: tekst, uitvoeringshandelingen, begrippen en verwijzingen |
+| Extra's | ARF, ETSI-normen, Termijnen, Overzicht, eigen duiding per artikel | Geen eigen duiding. Wel: zoeken, begrippenlijst, "Verwezen vanuit", wisselknop tussen wetten en wijzigingen tonen (zie *Functies van de algemene lezer*) |
 | Configuratie | `bouw/eidas.json` | Eén bestand per leesversie in `bouw/wetten/`, bijvoorbeeld `bouw/wetten/aml.json` |
 | Bron | Cellar | Cellar (EU-wetgeving) of het Basiswettenbestand van overheid.nl (Nederlandse wetgeving, `"bron": "bwb"`, via `ophalen_bwb.py` en `lezer/naar_lezer_bwb.py`) |
 | Bouwen | `bouw_alles.py`, eIDAS-deel | `bouw_alles.py`, via `bouw/lezer/bouw_lezer.py` |
@@ -37,6 +37,16 @@ Besloten op 3 december 2026. De site kent twee soorten leesversies. Ze delen de 
 **Prijs.** Twee interfaces om te onderhouden. Een wijziging in de kopbalk of de opmaak moet op twee plekken. Houd die twee daarom zoveel mogelijk gelijk.
 
 **Later één regime.** Als de algemene lezer volwassen is, kunnen de eIDAS-extra's er als losse modules bij komen (tijdlijn, eigen duiding, verwante documenten). Dan kan eIDAS overstappen en blijft er één interface over. Dat is ook de weg als een andere wet zo'n extra nodig heeft.
+
+## Functies van de algemene lezer
+
+Toegevoegd op 3 december 2026. Alles zit in `bouw/lezer/lezer.js` en `lezer.css`; `naar_lezer.py` levert de gegevens.
+
+- **Zoeken.** Het zoekveld in de kopbalk zoekt in de tekst van het open tabblad en toont het aantal treffers. Enter gaat naar de volgende treffer, Esc wist. Een artikelnummer (bijvoorbeeld `62` of `13a`) springt direct naar dat artikel.
+- **Begrippenlijst.** Boven de tekst een opklapbare lijst van alle gedefinieerde begrippen van de handeling, met de definitie. Een klik gaat naar het definitieartikel.
+- **Verwezen vanuit.** Bij elk artikel een knop met de artikelen die ernaar verwijzen, ook vanuit de andere handelingen in dezelfde leesversie.
+- **Wisselknop.** De naam van de wet in de kopbalk opent een menu met alle leesversies van de site.
+- **Wijzigingen.** Alleen bij geconsolideerde teksten. Twee vinkjes onder de titel: *markering* zet een streep in de kantlijn bij ingevoegde (groenblauw) en gewijzigde (oranje) tekst, met bij het artikel een label "Inserted by" of "Amended by". *Wijzigingen tonen* laat ook geschrapte leden en artikelen zien, doorgehaald en met de wijzigende handeling. De keuze wordt per bezoeker onthouden (localStorage). Bron: de markeringen van het Publicatiebureau in de geconsolideerde tekst; Nederlandse wetgeving (BWB) heeft ze niet.
 
 ## Lokaal bouwen
 

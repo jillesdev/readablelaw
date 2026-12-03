@@ -16,6 +16,19 @@ button{font:inherit}
 .brand{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted);white-space:nowrap}
 .brand a{color:var(--muted);text-decoration:none}.brand a:hover{color:var(--ink);text-decoration:underline}
 .brand b{color:var(--ink);font-weight:500}
+#wissel{border:0;background:none;padding:4px 6px;margin:-4px 0;border-radius:6px;cursor:pointer;font:inherit;display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+#wissel:hover{background:var(--paper);color:var(--ink)}
+.wissel-menu{padding:6px;min-width:260px}
+.wissel-menu a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.wissel-menu a:hover{background:var(--panel)}
+.wissel-menu a[aria-current]{background:var(--acc-bg);font-weight:600}
+.wissel-menu a span:nth-child(2){flex:1}
+.wissel-menu small{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.wissel-menu .dot{width:9px;height:9px;border-radius:2px;background:var(--acc)}
+.wissel-menu .alle{border-top:1px solid var(--rule);margin-top:4px;border-radius:0 0 8px 8px;color:var(--acc);font-weight:600}
+#zkTel{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+mark.zk{background:var(--hl);color:inherit;border-radius:2px}
+mark.zk.nu{outline:2px solid var(--rep);outline-offset:1px}
 .iconbtn{border:1px solid var(--rule);background:var(--paper);border-radius:6px;height:34px;min-width:34px;padding:0 8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);text-decoration:none}
 .iconbtn:hover{color:var(--ink)}
 #tocBtn{display:none}
@@ -24,7 +37,7 @@ button{font:inherit}
 .tabs button[aria-selected=true],.tabs button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgb(0 0 0/.08)}
 .sp{flex:1}
 .ga{display:flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--paper);border-radius:7px;padding:0 8px;height:34px}
-.ga input{border:0;background:none;width:110px;font:13px var(--sans);color:var(--ink);outline:none}
+.ga input{border:0;background:none;width:150px;font:13px var(--sans);color:var(--ink);outline:none}
 /* indeling */
 .layout{display:grid;grid-template-columns:var(--toc-w) minmax(0,1fr)}
 nav.toc{position:sticky;top:var(--bar-h);height:calc(100vh - var(--bar-h));overflow:auto;border-right:1px solid var(--rule);padding:16px 12px 40px;background:var(--paper);font-size:13.5px}
@@ -77,6 +90,26 @@ details.ow .rij b{font-family:var(--mono);font-size:12px;color:var(--muted);font
 article.u{margin:26px 0 10px;padding-left:14px;border-left:3px solid transparent}
 article.u.ub{border-left-color:var(--acc)}
 article.u.verv{opacity:.55}
+article.u.weg{opacity:.6}
+.opties{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.opties label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opties .lg{display:inline-block;width:10px;height:10px;border-radius:2px}.opties .lg.i{background:var(--ins)}.opties .lg.r{background:var(--rep)}
+.txt p.m-I,.txt p.m-R,.txt p.m-D{position:relative}
+.txt p.m-I::before,.txt p.m-R::before{content:"";position:absolute;left:-10px;top:5px;bottom:5px;width:3px;border-radius:2px;background:var(--ins)}
+.txt p.m-R::before{background:var(--rep)}
+.txt ins{color:var(--ins);background:var(--ins-bg);text-decoration:none;border-bottom:1.5px solid var(--ins)}
+.txt del{color:var(--rep);background:var(--rep-bg)}
+.par.weg .gone{color:var(--muted);text-decoration:line-through}
+.par.weg .door,.hk-badge{font-family:var(--mono);font-size:11.5px}
+.hk-badge{padding:3px 8px;border-radius:6px}
+.hk-badge.i{background:var(--ins-bg);color:var(--ins)}.hk-badge.r{background:var(--rep-bg);color:var(--rep)}.hk-badge.d{background:var(--panel);color:var(--muted)}
+.hk-badge a{color:inherit}
+button.verw{border:1px solid var(--rule);background:var(--card);color:var(--muted);border-radius:6px;padding:3px 8px;font:12px var(--sans);cursor:pointer}
+button.verw:hover{color:var(--ink);border-color:var(--acc)}
+.pop ul.vl{list-style:none;margin:6px 0 0;padding:0;max-height:300px;overflow:auto}
+.pop ul.vl li{padding:3px 0}.pop ul.vl li span{color:var(--muted);font-size:13px}
+details.begr .rij{grid-template-columns:minmax(140px,240px) minmax(0,1fr);font-family:var(--sans);font-size:14px}
+details.begr .rij b a{color:var(--ink);text-decoration:none}details.begr .rij b a:hover{color:var(--acc);text-decoration:underline}
 #talen[hidden]{display:none}
 article.u.flits{animation:flits 1.6s ease}
 @keyframes flits{0%{background:var(--hl)}100%{background:transparent}}

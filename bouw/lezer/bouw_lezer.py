@@ -85,6 +85,8 @@ def main():
     # verwijzingen naar wetten die in een andere leesversie op deze site staan
     w = json.loads(lees(blok))
     w["site"] = andere_leesversies(site, lv)
+    w["leesversies"] = [{"map": l["map"], "titel": l["titel"], "label": l.get("label", "EU"), "kleur": l.get("kleur", "blauw"),
+                         "hier": l["map"] == lv["map"]} for l in site["leesversies"]]
     json.dump(w, open(blok, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     data = lees(blok)
     if "</script" in data.lower():

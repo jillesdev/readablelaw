@@ -112,12 +112,30 @@ def overwegingen(s):
 
 TERM = {"en": re.compile(r"^‘([^’]+)’"), "nl": re.compile(r"^[“\"]([^”\"]+)[”\"]")}
 
+def kort_celex(c):
+    m = re.match(r"3(\d{4})[A-Z](\d{4})", c or "")
+    return f"{m.group(1)}/{int(m.group(2))}" if m else (c or "")
+
 def paras(eenheid):
-    """Alleen wat de lezer nodig heeft: soort, nummer en segmenten (tekst, niveau, label)."""
+    """Wat de lezer nodig heeft: soort, nummer en segmenten (tekst, niveau, label), plus bij een
+    geconsolideerde tekst de herkomst (s: I ingevoegd, R gewijzigd, D geschrapt), de wijzigende
+    handeling (door) en bij een gewijzigd segment de tekst met <ins> en <del> (hd)."""
     uit = []
     for p in eenheid.get("paras", []):
-        b = [[{k: v for k, v in (("t", s.get("t", "")), ("d", s.get("d", 0)), ("l", s.get("lnl") or s.get("l"))) if v not in (None, "", 0)}
-              for s in blok] for blok in p.get("b", [])]
+        if p.get("k") == "x":   # geschrapt lid: alleen zichtbaar als de lezer wijzigingen toont
+            uit.append({"k": "x", "was": p.get("was"), "gone": p.get("gone", ""), "door": kort_celex(p.get("door"))})
+            continue
+        b = []
+        for blok in p.get("b", []):
+            rij = []
+            for s in blok:
+                seg = {k: v for k, v in (("t", s.get("t", "")), ("d", s.get("d", 0)), ("l", s.get("lnl") or s.get("l"))) if v not in (None, "", 0)}
+                if s.get("s") in ("I", "R", "D"):
+                    seg["s"] = s["s"]; seg["door"] = kort_celex(s.get("door"))
+                    if s.get("hd"):
+                        seg["hd"] = s["hd"]
+                rij.append(seg)
+            b.append(rij)
         if not any(b):
             continue
         rec = {"b": b}
@@ -161,7 +179,7 @@ def main():
             v = nl.get(u["id"])
             if v is None:
                 mist.append(u["id"])
-            e = {"id": u["id"], "num": u.get("num", ""), "annex": bool(u.get("annex")),
+            e = {"id": u["id"], "num": u.get("num", ""), "annex": bool(u.get("annex")), "st": u.get("st") or "B",
                  "titel": {"en": u.get("title", ""), "nl": (v or {}).get("title", "")},
                  "en": paras(u), "nl": paras(v) if v else []}
             eenheden.append(e)
@@ -171,6 +189,14 @@ def main():
                         m = TERM[taal].match(p["b"][0][0].get("t", ""))
                         if m:
                             begrippen.append({"taal": taal, "term": m.group(1), "id": u["id"], "n": p.get("n")})
+        # geheel geschrapte artikelen op hun oude plaats, alleen zichtbaar als de lezer wijzigingen toont
+        nl_weg = {g["id"]: g for g in d.get("nl", {}).get("geschrapt", [])}
+        for g in d["en"].get("geschrapt", []):
+            stub = {"id": g["id"], "num": g.get("num", ""), "annex": False, "weg": True, "st": "D",
+                    "titel": {"en": g.get("title", ""), "nl": nl_weg.get(g["id"], {}).get("title", "")},
+                    "door": [kort_celex(c) for c in g.get("door", [])], "en": [], "nl": []}
+            plek = next((i for i, x in enumerate(eenheden) if x["id"] == g.get("na")), len(eenheden) - 1)
+            eenheden.insert(plek + 1, stub)
         ow = {t: overwegingen(so[t]) for t in ("en", "nl")}
         handelingen.append({
             "id": sleutel, "celex": h["celex"], "kort": kort.get(h["celex"]) or f"{jaar}/{int(nr)}",
@@ -181,6 +207,7 @@ def main():
             "ontbreekt": [{"celex": c, "naam": {t: naam_uit_celex(c, t) for t in ("en", "nl")}} for c in (rec.get("ontbreekt") or [])],
             "indeling": {t: indeling(s[t]) for t in ("en", "nl")},
             "eenheden": eenheden, "begrippen": begrippen, "mist_nl": mist,
+            "gewijzigd": any(x.get("st") in ("I", "R", "D") for x in eenheden),
             "overwegingen": [{"n": n, "en": ow["en"].get(n, ""), "nl": ow["nl"].get(n, "")} for n in ow["en"]],
         })
         if mist:
