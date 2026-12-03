@@ -178,16 +178,19 @@ function eenheidHtml(u, h) {
     return `<article class="u weg" id="${h.id}/${u.id}"><div class="ah"><div class="anum"><span>${S[lt0].art} ${esc(u.num)}</span><span class="pill B">${esc(S[UI].weg)} ${esc((u.door || []).join(', '))}</span></div><h3 class="at">${esc(L(u.titel, lt0))}</h3></div></article>`;
   }
   const lt = TEKST === 'nl' ? 'nl' : TEKST === 'en' ? 'en' : UI;   // label in de taal van de tekst
-  const label = u.annex ? `${S[lt].annex} ${esc(u.num)}` : `${S[lt].art} ${esc(u.num)}`;
+  const lab = t => `${u.annex ? S[t].annex : S[t].art} ${esc(u.num)}`;
+  const label = TEKST === 'both' ? `${lab('en')} · ${lab('nl')}` : lab(lt);   // bij EN+NL beide talen, zoals op de eIDAS-pagina
   const tTaal = TEKST === 'nl' && u.nl.length ? 'nl' : 'en';
   const tEn = zin(L(u.titel, 'en')), tNl = zin(u.titel.nl || '');
   const titel = TEKST === 'both' ? esc(tEn) + (tNl && tNl !== tEn ? `<span class="nl">${esc(tNl)}</span>` : '') : esc(zin(L(u.titel, tTaal)));
   let body;
-  if (TEKST === 'both') body = `<div class="kol twee"><div class="txt"><div class="lt">EN</div>${kolom(u, h, 'en')}</div><div class="txt"><div class="lt">NL</div>${kolom(u, h, 'nl')}</div></div>`;
+  // EN+NL: elke titel boven zijn eigen kolom, zodat taal en tekst bij elkaar blijven
+  const kt = t => { const x = t === 'en' ? tEn : tNl; return x ? `<h3 class="at">${esc(x)}</h3>` : ''; };
+  if (TEKST === 'both') body = `<div class="kol twee"><div class="txt"><div class="lt">EN</div>${kt('en')}${kolom(u, h, 'en')}</div><div class="txt"><div class="lt">NL</div>${kt('nl')}${kolom(u, h, 'nl')}</div></div>`;
   else if (TEKST === 'nl' && !u.nl.length) body = `<div class="mist">${esc(S.nl.notnl)}</div><div class="txt">${kolom(u, h, 'en')}</div>`;
   else body = `<div class="txt">${kolom(u, h, TEKST)}</div>`;
   const ub = IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id);
-  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}"><div class="ah"><div class="anum"><a class="self" href="#${h.id}/${u.id}" title="${esc(s('link'))}">${label}</a>${herkomst(u)}</div><div class="abtns"></div>${titel ? `<h3 class="at">${titel}</h3>` : ''}</div>${body}</article>`;
+  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}"><div class="ah"><div class="anum"><a class="self" href="#${h.id}/${u.id}" title="${esc(s('link'))}">${label}</a>${herkomst(u)}</div><div class="abtns"></div>${titel && TEKST !== 'both' ? `<h3 class="at">${titel}</h3>` : ''}</div>${body}</article>`;
 }
 
 // ---------- indeling ----------
@@ -229,7 +232,7 @@ function toc(h) {
     const tgm = mark && (nI || nR) ? `<span class="tgm">${nI ? `<i class="I">${nI}</i>` : ''}${nR ? `<i class="R">${nR}</i>` : ''}</span>` : '';
     return `<div class="tg ${cls} closed"><button type="button" class="tgh">${CHEV}<span class="tgt">${tgt}</span>${tgm}<span class="tgc">${us.length}</span></button><div class="tgb">`;
   };
-  let out = `<div class="toctools">${mark ? `<span class="tleg"><i class="I"></i>${esc(t === 'nl' ? 'ingevoegd' : 'inserted')}<i class="R"></i>${esc(t === 'nl' ? 'gewijzigd' : 'amended')}</span>` : ''}<button type="button" data-tt="dicht">${esc(t === 'nl' ? 'Alles dicht' : 'Collapse all')}</button><button type="button" data-tt="open">${esc(t === 'nl' ? 'Alles open' : 'Expand all')}</button></div>`;
+  let out = `<div class="toctools">${mark ? `<span class="tleg"><i class="I"></i>${esc(UI === 'nl' ? 'ingevoegd' : 'inserted')}<i class="R"></i>${esc(UI === 'nl' ? 'gewijzigd' : 'amended')}</span>` : ''}<button type="button" data-tt="dicht">${esc(UI === 'nl' ? 'Alles dicht' : 'Collapse all')}</button><button type="button" data-tt="open">${esc(UI === 'nl' ? 'Alles open' : 'Expand all')}</button></div>`;
   out += `<a class="top" href="#${h.id}">${esc(h.overwegingen.length ? s('top') : L(h.naam, t))}</a>`;
   const stapel = [], gehad = new Set();
   ind.forEach(k => {
