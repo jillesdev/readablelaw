@@ -11,6 +11,8 @@ let UI = 'en';
 try { UI = localStorage.getItem('taal') || ((navigator.language || '').toLowerCase().startsWith('nl') ? 'nl' : 'en'); } catch (e) {}
 let TEKST = UI;
 try { TEKST = localStorage.getItem('wettekst') || UI; } catch (e) {}
+const ALLEEN_NL = Array.isArray(W.talen) && W.talen.length === 1 && W.talen[0] === 'nl';
+if (ALLEEN_NL) { UI = 'nl'; TEKST = 'nl'; }
 const S = {
   en: { art: 'Article', annex: 'Annex', recitals: 'Recitals', contents: 'Contents', goto: 'Article…', top: 'Title and recitals',
         oj: 'Text: Official Journal of the European Union', cons: 'Consolidated version of', nocons: 'There is no consolidated version yet.',
@@ -124,6 +126,8 @@ function fmt(t, h, taal, opts) {
     const i = tm.per[term.toLowerCase()];
     return i === undefined ? m : `${voor}<span class="term" data-h="${h.id}" data-t="${taal}" data-i="${i}" tabindex="0">${term}</span>`;
   });
+  if (h.bwb) return html.replace(/([^]*)([^]*)/g, (m, doel, tekst) =>
+    doel.startsWith('#') ? `<a class="xr" href="${doel}">${tekst}</a>` : `<a class="xr ext" href="${doel}" target="_blank" rel="noopener">${tekst}</a>`);
   return verwijzingen(html, h, taal);
 }
 
@@ -131,7 +135,7 @@ function fmt(t, h, taal, opts) {
 function parHtml(p, u, h, taal) {
   const def = p.k === 'd';
   const id = p.n ? (def ? `${u.id}-def-${p.n}` : `${u.id}-${p.n}`) : '';
-  const nr = p.n ? (def ? `(${esc(p.n)})` : `${esc(p.n)}.`) : '';
+  const nr = p.n ? (def && !h.bwb ? `(${esc(p.n)})` : `${esc(p.n)}.`) : '';
   let binnen = '';
   p.b.forEach(blok => blok.forEach(sg => {
     const d = Math.min(sg.d || 0, 3);
@@ -155,7 +159,7 @@ function eenheidHtml(u, h) {
   else if (TEKST === 'nl' && !u.nl.length) body = `<div class="mist">${esc(S.nl.notnl)}</div><div class="txt">${kolom(u, h, 'en')}</div>`;
   else body = `<div class="txt">${kolom(u, h, TEKST)}</div>`;
   const ub = IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id);
-  return `<article class="u${ub ? ' ub' : ''}" id="${h.id}/${u.id}"><div class="uh"><span class="n">${label}</span>${titel ? `<h3>${esc(titel)}</h3>` : ''}<a class="anker" href="#${h.id}/${u.id}" title="${esc(s('link'))}">#</a></div>${body}</article>`;
+  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}"><div class="uh"><span class="n">${label}</span>${titel ? `<h3>${esc(titel)}</h3>` : ''}<a class="anker" href="#${h.id}/${u.id}" title="${esc(s('link'))}">#</a></div>${body}</article>`;
 }
 
 // ---------- indeling ----------
@@ -164,6 +168,12 @@ function indeling(h) {
   const en = h.indeling.en || [], nl = h.indeling.nl || [];
   const metNl = TEKST === 'nl' && nl.length === en.length;
   return en.map((k, i) => ({ ...k, label: metNl ? nl[i].label : k.label, titel: metNl ? nl[i].titel : k.titel }));
+}
+// eerste woorden van een artikel zonder opschrift, voor de inhoudsopgave
+function voorproef(u, t) {
+  const p = (u[t] && u[t].length ? u[t] : u.en || [])[0];
+  const z = p && p.b[0] && p.b[0][0] ? String(p.b[0][0].t).replace(/\uE000[^\uE001]*\uE001([^\uE002]*)\uE002/g, '$1') : '';
+  return z.length > 60 ? z.slice(0, 60).replace(/\s\S*$/, '') + '…' : z;
 }
 const topNiveau = ind => ind.length ? Math.min(...ind.map(k => k.niveau)) : 0;
 
@@ -174,9 +184,9 @@ function tabs() {
 }
 function toc(h) {
   const ind = indeling(h), t = TEKST === 'nl' ? 'nl' : 'en', top = topNiveau(ind);
-  const lnk = u => `<a href="#${h.id}/${u.id}"${IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id) ? ' class="ub"' : ''}><span class="n">${u.annex ? esc(s('annex').slice(0, 3) + '. ' + u.num) : esc(u.num)}</span><span class="t">${esc(L(u.titel, t))}</span></a>`;
+  const lnk = u => `<a href="#${h.id}/${u.id}"${IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id) ? ' class="ub"' : ''}${u.vervallen ? ' style="opacity:.55"' : ''}><span class="n">${u.annex ? esc(s('annex').slice(0, 3) + '. ' + u.num) : esc(u.num)}</span><span class="t${L(u.titel, t) ? '' : ' voorproef'}">${esc(L(u.titel, t) || voorproef(u, t))}</span></a>`;
   const per = {}; h.eenheden.forEach(u => { per[u.id] = u; });
-  let out = `<a class="top" href="#${h.id}">${esc(s('top'))}</a>`, open = false;
+  let out = `<a class="top" href="#${h.id}">${esc(h.overwegingen.length ? s('top') : L(h.naam, t))}</a>`, open = false;
   const gehad = new Set();
   ind.forEach(k => {
     if (k.niveau === top) {
@@ -210,10 +220,12 @@ function kopHtml(h) {
   const cons = h.tekst && h.tekst.includes('-');
   const bron = cons ? `${s('cons')} ${datum(h.tekst.split('-')[1], UI)} (CELEX ${esc(h.tekst)}).` : `${s('oj')} (CELEX ${esc(h.celex)}). ${s('nocons')}`;
   const eur = `https://eur-lex.europa.eu/legal-content/${UI === 'nl' ? 'NL' : 'EN'}/TXT/?uri=CELEX:${h.celex}`;
-  return `<header class="hkop" id="${h.id}/top"><div class="soort"><span class="tag">EU</span><span>${esc(h.kort)}</span></div>
+  const bronTekst = h.bron ? `${esc(L(h.bron, UI))} <a href="${h.link}" target="_blank" rel="noopener">${UI === 'nl' ? 'Openen op wetten.overheid.nl' : 'Open on wetten.overheid.nl'}</a>`
+                           : `${bron} <a href="${eur}" target="_blank" rel="noopener">${esc(s('eurlex'))}</a>`;
+  return `<header class="hkop" id="${h.id}/top"><div class="soort"><span class="tag">${esc(h.label || 'EU')}</span><span>${esc(h.kort)}</span></div>
 <h1>${esc(L(h.naam, t))} <span style="font-weight:400;color:var(--muted)">${esc(L(h.datum, t))}</span></h1>
 <p class="ond">${esc(L(h.titel, t))}</p>
-<div class="bron">${bron} <a href="${eur}" target="_blank" rel="noopener">${esc(s('eurlex'))}</a></div>${ontbreektHtml(h)}</header>`;
+<div class="bron">${bronTekst}</div>${ontbreektHtml(h)}</header>`;
 }
 function ontbreektHtml(h) {
   if (!h.ontbreekt || !h.ontbreekt.length) return '';
@@ -246,7 +258,7 @@ function render(h) {
   });
   let html = kopHtml(h) + ingangHtml(h) + owHtml(h);
   h.eenheden.forEach(u => { html += (kopVoor[u.id] || '') + eenheidHtml(u, h); });
-  html += `<footer class="voet"><p>${esc(s('foot'))}</p><p>${esc(s('checked'))} ${datum(W.opgehaald, UI)}.</p></footer>`;
+  html += `<footer class="voet"><p>${esc(W.voet ? L(W.voet, UI) : s('foot'))}</p><p>${esc(s('checked'))} ${datum(W.opgehaald, UI)}.</p></footer>`;
   $('#main').innerHTML = html;
   const ow = $('details.ow'); if (ow) ow.addEventListener('toggle', () => { if (ow.open && !ow.dataset.vol) { vulOw(h, $('.owin', ow)); ow.dataset.vol = 1; } });
   document.title = `${h.kort} · ${document.title.split(' · ').slice(-2).join(' · ')}`;
@@ -309,9 +321,9 @@ function toonTerm(el) {
   if (!d) return;
   const u = h.eenheden.find(x => x.id === d.id);
   const p = u && (u[t] || []).find(x => x.k === 'd' && x.n === d.n);
-  const tekst = p ? p.b.map(bl => bl.map(sg => (sg.l ? `(${sg.l}) ` : '') + sg.t).join(' ')).join(' ') : '';
+  const tekst = p ? p.b.map(bl => bl.map(sg => (sg.l ? `(${sg.l}) ` : '') + sg.t).join(' ')).join(' ').replace(/[^]*([^]*)/g, '$1') : '';
   POP = document.createElement('div'); POP.className = 'pop';
-  const waar = `${t === 'nl' ? 'Artikel' : 'Article'} ${u ? u.num : ''}${d.n ? (t === 'nl' ? `, punt ${d.n}` : `, point (${d.n})`) : ''}`;
+  const waar = `${t === 'nl' ? 'Artikel' : 'Article'} ${u ? u.num : ''}${d.n ? (h.bwb ? `, onderdeel ${d.n}` : t === 'nl' ? `, punt ${d.n}` : `, point (${d.n})`) : ''}`;
   POP.innerHTML = `<b>${esc(d.term)}</b>${esc(tekst.length > 700 ? tekst.slice(0, 700) + '…' : tekst)}<div class="src">${esc(s('defin'))} <a href="#${h.id}/${d.id}-def-${d.n}">${esc(waar)}</a></div>`;
   document.body.appendChild(POP);
   const r = el.getBoundingClientRect();
@@ -321,6 +333,7 @@ function toonTerm(el) {
 
 // ---------- start ----------
 document.documentElement.lang = UI;
+if (ALLEEN_NL) { const tl = $('#talen'); if (tl) tl.hidden = true; }
 $('#ga').placeholder = s('goto');
 $('#toc').setAttribute('aria-label', s('contents'));
 document.querySelectorAll('#talen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === TEKST));

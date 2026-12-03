@@ -211,6 +211,8 @@ def startpagina(cfg, bijgewerkt):
     boven_nl = "Europese en Nederlandse wetgeving · wekelijks bijgewerkt" if nl_erbij else "Europese wetgeving · wekelijks bijgewerkt"
     kaarten = "\n".join(kaart(l) for l in ls)
     kenmerken = KENMERKEN if any(l["map"] == "eidas" for l in ls) else ""
+    bwb_en = "; Dutch legislation: wetten.overheid.nl" if nl_erbij else ""
+    bwb_nl = "; Nederlandse wetgeving: wetten.overheid.nl" if nl_erbij else ""
     door_en = f" Made by {maker}." if maker else ""
     door_nl = f" Gemaakt door {maker}." if maker else ""
     return f"""<!DOCTYPE html>
@@ -243,8 +245,8 @@ def startpagina(cfg, bijgewerkt):
 {kenmerken}
 </main>
 <footer class="wrap">
-<p class="en">Texts: Publications Office of the European Union (Cellar), © European Union, reused under Decision 2011/833/EU. Last checked on {datum(bijgewerkt, "en")}.{door_en}</p>
-<p class="nl">Teksten: Publicatiebureau van de Europese Unie (Cellar), © Europese Unie, hergebruikt volgens Besluit 2011/833/EU. Laatst gecontroleerd op {datum(bijgewerkt, "nl")}.{door_nl}</p>
+<p class="en">Texts: Publications Office of the European Union (Cellar), © European Union, reused under Decision 2011/833/EU{bwb_en}. Last checked on {datum(bijgewerkt, "en")}.{door_en}</p>
+<p class="nl">Teksten: Publicatiebureau van de Europese Unie (Cellar), © Europese Unie, hergebruikt volgens Besluit 2011/833/EU{bwb_nl}. Laatst gecontroleerd op {datum(bijgewerkt, "nl")}.{door_nl}</p>
 </footer>
 {SCRIPT}
 {teller(cfg)}

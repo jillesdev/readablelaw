@@ -17,7 +17,8 @@ import re, sys
 VERBODEN = [
     (r"©\s*ETSI|ETSI,?\s+all rights reserved", "tekst uit een ETSI-norm"),
     (r"\bKVK\b|\bKvK\b|Kamer van Koophandel|Chamber of Commerce", "werkgever"),
-    (r"Handelsregister|Business Register Act", "werkgever"),
+    # "Handelsregister" staat sinds 3 december 2026 niet meer in deze lijst: de site heeft een
+    # leesversie van de handelsregisterwetgeving, dus die naam is geen spoor naar de werkgever.
     (r"\bSJZ\b|Innovatielab|Raad van Bestuur", "werkgever"),
     (r"/Users/|Wallets/|Naslag/|Dossierstukken", "pad naar een eigen map"),
     (r"/\*@", "plaatshouder"),

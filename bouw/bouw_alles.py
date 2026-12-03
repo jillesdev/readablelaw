@@ -2,7 +2,8 @@
 """Bouwt de leesversie van begin tot eind.
 
 Gebruik: python3 bouw/bouw_alles.py [--ophalen] [DOEL.html]   (standaard site/eidas/index.html)
-  --ophalen  eerst de teksten opnieuw ophalen bij Cellar (enkele minuten)
+  --ophalen  eerst de teksten opnieuw ophalen bij de bron (enkele minuten). Zonder deze optie wordt
+             alleen opgehaald wat nieuw is of waarvan de configuratie veranderde (ophalen_nodig.py).
 Stappen: ophalen.py (optioneel), bouwen.py, naar_interface.py (verordening),
 handelingen_naar_interface.py (uitvoeringshandelingen), zonder_etsi.py, interface/bouw_pagina.py,
 controle.py (stopt als er iets in staat dat niet online mag).
@@ -10,6 +11,7 @@ Daarna elke leesversie uit site.json met "lezer": "algemeen" via lezer/bouw_leze
 (zie de README, "Twee soorten leesversies"). Met een DOEL wordt alleen eIDAS gebouwd.
 """
 import json, os, subprocess, sys, shutil
+from ophalen_nodig import nodig
 HIER = os.path.dirname(os.path.abspath(__file__))
 def stap(*args):
     print("»", " ".join(args[1:]))
@@ -29,7 +31,7 @@ def main():
     os.makedirs(os.path.dirname(doel), exist_ok=True)
     blokken = os.path.join(HIER, "blokken")
     shutil.rmtree(blokken, ignore_errors=True)
-    if "--ophalen" in sys.argv:
+    if nodig(os.path.join(HIER, "eidas.json"), os.path.join(HIER, "alle"), "--ophalen" in sys.argv):
         try:
             stap("ophalen.py", "eidas.json", "alle")
         except subprocess.CalledProcessError:

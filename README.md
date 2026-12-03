@@ -27,6 +27,7 @@ Besloten op 3 december 2026. De site kent twee soorten leesversies. Ze delen de 
 | Interface | De rijke eIDAS-interface in `bouw/interface/` | De algemene lezer in `bouw/lezer/` |
 | Extra's | ARF, ETSI-normen, Termijnen, Overzicht, eigen duiding per artikel | Geen: tekst, uitvoeringshandelingen, begrippen en verwijzingen |
 | Configuratie | `bouw/eidas.json` | Eén bestand per leesversie in `bouw/wetten/`, bijvoorbeeld `bouw/wetten/aml.json` |
+| Bron | Cellar | Cellar (EU-wetgeving) of het Basiswettenbestand van overheid.nl (Nederlandse wetgeving, `"bron": "bwb"`, via `ophalen_bwb.py` en `lezer/naar_lezer_bwb.py`) |
 | Bouwen | `bouw_alles.py`, eIDAS-deel | `bouw_alles.py`, via `bouw/lezer/bouw_lezer.py` |
 
 **Gedeeld:** ophalen bij Cellar (`ophalen.py`, `eu_wetgeving.py`), omzetten naar artikelen en leden in het Engels en Nederlands (`bouwen.py`, `omzetten.py`, `koppelen.py`, `markeren.py`), de controle (`controle.py`), de startpagina, de lettertypen in `site/fonts/` en de huisstijl (kleuren, kopbalk met de link naar de startpagina).
@@ -60,7 +61,8 @@ Zonder `--ophalen` bouwt het script opnieuw uit de teksten die al in `bouw/alle/
 
 ## Hoe het bijwerken werkt
 
-- Elke maandag om 04:23 UTC haalt de workflow de lijst handelingen en alle teksten opnieuw op.
+- Elke maandag om 04:23 UTC vraagt de workflow alle bronnen of er iets nieuws is (lijst handelingen, consolidaties, nieuwste BWB-toestand) en haalt alleen nieuwe teksten op.
+- Een push bouwt met de teksten uit de cache en raadpleegt de bronnen niet. Uitzondering: een wet die nieuw is of waarvan de configuratie veranderde, wordt meteen opgehaald (`bouw/ophalen_nodig.py` vergelijkt de configuratie met die in het register). Met de hand starten (*Run workflow*) controleert ook alle bronnen.
 - De teksten van de vorige run komen uit de cache van GitHub Actions terug in `bouw/alle/` en `bouw/alle-<naam>/`. Ophalen slaat bestanden over die er al zijn (een nieuwe consolidatie heeft een eigen CELEX-nummer en wordt dus wel opgehaald), zodat er minder vragen naar Cellar gaan.
 - Cellar is soms traag. Elke vraag wordt tot vier keer geprobeerd; de zware vraag welke handelingen er zijn mag drie minuten per poging duren. Blijft Cellar onbereikbaar, dan bouwt de workflow met de teksten uit de cache en staat er in het bouwverslag een regel die begint met **LET OP**. Een push publiceert dan toch, een geplande run niet (er is bij de bron niets veranderd).
 - Is er bij de bron iets veranderd (een nieuwe handeling, een nieuwe consolidatie, een rectificatie), dan legt de workflow `stand/register.json` vast en publiceert hij de site opnieuw.

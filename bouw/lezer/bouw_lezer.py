@@ -37,6 +37,8 @@ def andere_leesversies(site, huidig):
         basis = f"../{l['map']}/"
         if l.get("lezer") == "algemeen":
             cfg = json.load(open(os.path.join(BOUW, "wetten", f"{l.get('bouw', l['map'])}.json"), encoding="utf-8"))
+            if cfg.get("bron") == "bwb":
+                continue   # Nederlandse wetgeving: EU-teksten verwijzen er niet met een CELEX-nummer naar
             for c in [cfg["hoofdtekst"]] + cfg.get("ook", []):
                 s = sleutel(c, cfg.get("kort", {}))
                 uit[c] = {"basis": f"{basis}#{s}", "art": f"{basis}#{s}/art-{{n}}"}
@@ -60,17 +62,25 @@ def main():
     alle = os.path.join(BOUW, f"alle-{naam}")
     gegevens = os.path.join(BOUW, f"gegevens-{naam}")
     blok = os.path.join(BOUW, f"lezer-{naam}.json")
-    if "--ophalen" in sys.argv or not os.path.exists(os.path.join(alle, "register.json")):
+    sys.path.insert(0, BOUW)
+    from ophalen_nodig import nodig
+    bwb = json.load(open(cfg, encoding="utf-8")).get("bron") == "bwb"
+    ophaler = os.path.join(BOUW, "ophalen_bwb.py" if bwb else "ophalen.py")
+    bronnaam = "overheid.nl (BWB)" if bwb else "Cellar"
+    if nodig(cfg, alle, "--ophalen" in sys.argv):
         try:
-            stap(os.path.join(BOUW, "ophalen.py"), cfg, alle)
+            stap(ophaler, cfg, alle)
         except subprocess.CalledProcessError:
             reg = os.path.join(alle, "register.json")
             if not os.path.exists(reg):
                 raise
             o = json.load(open(reg)).get("opgehaald", "?")
-            print(f"LET OP: Cellar niet bereikbaar. Gebouwd met de teksten die op {o} zijn opgehaald (alle-{naam}).")
-    stap(os.path.join(BOUW, "bouwen.py"), alle, gegevens)
-    stap(os.path.join(HIER, "naar_lezer.py"), cfg, alle, gegevens, blok)
+            print(f"LET OP: {bronnaam} niet bereikbaar. Gebouwd met de teksten die op {o} zijn opgehaald (alle-{naam}).")
+    if bwb:
+        stap(os.path.join(HIER, "naar_lezer_bwb.py"), cfg, alle, blok)
+    else:
+        stap(os.path.join(BOUW, "bouwen.py"), alle, gegevens)
+        stap(os.path.join(HIER, "naar_lezer.py"), cfg, alle, gegevens, blok)
 
     # verwijzingen naar wetten die in een andere leesversie op deze site staan
     w = json.loads(lees(blok))
@@ -79,13 +89,14 @@ def main():
     data = lees(blok)
     if "</script" in data.lower():
         sys.exit("Fout: het gegevensblok bevat '</script'.")
+    taal = "nl" if w.get("talen") == ["nl"] else "en"
     pagina = lees(os.path.join(HIER, "template.html"))
     vervang = {
         "/*@STYLE@*/": lees(os.path.join(HIER, "lezer.css")),
         "/*@APP@*/": lees(os.path.join(HIER, "lezer.js")),
         "/*@DATA@*/": data,
-        "@TITEL@": html.escape(w["titel"].get("en") or lv["titel"]),
-        "@WET@": html.escape(w["titel"].get("en") or lv["titel"]),
+        "@TITEL@": html.escape(w["titel"].get(taal) or lv["titel"]),
+        "@WET@": html.escape(w["titel"].get(taal) or lv["titel"]),
         "@KLEUR@": html.escape(lv.get("kleur", "blauw")),
         "@DESC@": html.escape(lv.get("en", "")),
     }

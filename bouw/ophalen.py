@@ -107,7 +107,7 @@ def main():
     hand = metadata(ook) + hand
     alle = [cfg["hoofdtekst"]] + [h["celex"] for h in hand]
     cons = consolidaties(alle)
-    register = {"opgehaald": VANDAAG, "hoofdtekst": None, "handelingen": []}
+    register = {"opgehaald": VANDAAG, "config": cfg, "hoofdtekst": None, "handelingen": []}
     taken = []
     for c in alle:
         gekozen, vanaf = kies(c, cons.get(c, []))

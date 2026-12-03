@@ -83,6 +83,36 @@
           "Wijzigingen van Richtlijn (EU) 2025/25 apart"
         ]
       }
+    },
+    {
+      "map": "handelsregister",
+      "bouw": "handelsregister",
+      "lezer": "algemeen",
+      "wettekst": true,
+      "titel": "Handelsregister",
+      "en": "The Dutch commercial register legislation: the Handelsregisterwet 2007, the Handelsregisterbesluit 2008 and three related regulations.",
+      "nl": "De Nederlandse wetgeving over het handelsregister: de Handelsregisterwet 2007, het Handelsregisterbesluit 2008 en drie aanverwante regelingen.",
+      "label": "NL",
+      "kleur": "oranje",
+      "soort": {
+        "en": "Handelsregisterwet 2007 and related regulations",
+        "nl": "Handelsregisterwet 2007 en aanverwante regelingen"
+      },
+      "register": [
+        "bouw/alle-handelsregister/register.json"
+      ],
+      "feiten": {
+        "en": [
+          "Five acts and regulations",
+          "Dutch only (no official translation)",
+          "References link through to wetten.overheid.nl"
+        ],
+        "nl": [
+          "Vijf wetten en regelingen",
+          "Alleen Nederlands (geen officiële vertaling)",
+          "Verwijzingen klikken door naar wetten.overheid.nl"
+        ]
+      }
     }
   ]
 }

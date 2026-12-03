@@ -1,0 +1,12 @@
+{
+  "bron": "bwb",
+  "regelingen": [
+    {"bwb": "BWBR0021777", "kort": "Hrw"},
+    {"bwb": "BWBR0024067", "kort": "Hrb"},
+    {"bwb": "BWBR0034331", "kort": "Wet KVK"},
+    {"bwb": "BWBR0034829", "kort": "Fin. besluit"},
+    {"bwb": "BWBR0042721", "kort": "Fin. regeling"}
+  ],
+  "titel": {"en": "Commercial register", "nl": "Handelsregister"},
+  "ingangen": []
+}

@@ -55,7 +55,11 @@ jobs:
       - name: Ophalen en bouwen
         run: |
           set -o pipefail
-          python3 bouw/bouw_alles.py --ophalen 2>&1 | tee bouwlog.txt
+          # Een push (alleen code) bouwt met de teksten uit de cache; de bron wordt alleen geraadpleegd
+          # voor een wet die nieuw is of waarvan de configuratie veranderde. De geplande en de
+          # handmatige run controleren alle bronnen.
+          if [ "${{ github.event_name }}" = "push" ]; then OPHALEN=""; else OPHALEN="--ophalen"; fi
+          python3 bouw/bouw_alles.py $OPHALEN 2>&1 | tee bouwlog.txt
           python3 bouw/site.py
 
       - name: Verslag

@@ -40,6 +40,7 @@ nav.toc .sk{color:var(--muted);font-size:12.5px;padding:6px 6px 2px 22px}
 nav.toc a{display:flex;gap:8px;padding:3px 6px 3px 22px;border-radius:6px;color:var(--ink);text-decoration:none}
 nav.toc a .n{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:2.6em}
 nav.toc a .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav.toc a .t.voorproef{color:var(--muted)}
 nav.toc a.ub{box-shadow:inset 3px 0 var(--acc)}
 nav.toc .top{display:block;padding:5px 6px;font-weight:600}
 main{min-width:0;padding:28px clamp(16px,4vw,56px) 80px;max-width:1180px}
@@ -75,6 +76,8 @@ details.ow .rij b{font-family:var(--mono);font-size:12px;color:var(--muted);font
 .let a{color:var(--rep)}
 article.u{margin:26px 0 10px;padding-left:14px;border-left:3px solid transparent}
 article.u.ub{border-left-color:var(--acc)}
+article.u.verv{opacity:.55}
+#talen[hidden]{display:none}
 article.u.flits{animation:flits 1.6s ease}
 @keyframes flits{0%{background:var(--hl)}100%{background:transparent}}
 .uh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 8px}
