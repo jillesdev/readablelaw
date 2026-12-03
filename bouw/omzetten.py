@@ -325,6 +325,9 @@ def inpakken(s):
         elif isinstance(k, Tag) and "title-annex-1" in c:
             num = re.sub(r"^(ANNEX|BIJLAGE)\s*", "", tekst(k)) or "1"
             huidig = s.new_tag("div", id="anx_" + num); k.insert_before(huidig)
+        elif isinstance(k, Tag) and ("title-division-1" in c or "title-division-2" in c) and huidig is not None and huidig["id"].startswith("art_"):
+            huidig = None   # kop van een hoofdstuk of afdeling: het artikel is af (anders schuift de kop in het vorige artikel)
+            continue
         elif isinstance(k, Tag) and k.name == "hr" and "separator" in c and huidig is not None and huidig["id"].startswith("anx_"):
             huidig = None
             continue
