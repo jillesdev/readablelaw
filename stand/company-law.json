@@ -1,0 +1,79 @@
+{
+ "basis": {
+  "32017L1132": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32017L1132_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32017L1132_nld.xhtml"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32025L0025_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32025L0025_nld.xhtml"
+   },
+   "celex": "32025L0025",
+   "consolidaties": [],
+   "datum": "2024-12-19",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "hoofd": true,
+   "ontbreekt": [],
+   "tekst": "32025L0025",
+   "titel": "Directive (EU) 2025/25 of the European Parliament and of the Council of 19 December 2024 amending Directives 2009/102/EC and (EU) 2017/1132 as regards further expanding and upgrading the use of digital tools and processes in company law (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32020R2244_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32020R2244_nld.xhtml"
+   },
+   "celex": "32020R2244",
+   "consolidaties": [],
+   "datum": "2020-12-17",
+   "geldig": false,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32020R2244",
+   "titel": "Commission Implementing Regulation (EU) 2020/2244 of 17 December 2020 laying down rules for the application of Directive (EU) 2017/1132 of the European Parliament and of the Council as regards technical specifications and procedures for the system of interconnection of registers and repealing Commission Implementing Regulation (EU) 2015/884 (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32021R1042_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32021R1042_nld.xhtml"
+   },
+   "celex": "32021R1042",
+   "consolidaties": [
+    "02021R1042-20210625"
+   ],
+   "datum": "2021-06-18",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02021R1042-20210625 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32021R1042",
+   "titel": "Commission Implementing Regulation (EU) 2021/1042 of 18 June 2021 laying down rules for the application of Directive (EU) 2017/1132 of the European Parliament and of the Council as regards technical specifications and procedures for the system of interconnection of registers and repealing Commission Implementing Regulation (EU) 2020/2244 (Text with EEA relevance)"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/02017L1132-20220812_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/02017L1132-20220812_nld.xhtml"
+  },
+  "celex": "32017L1132",
+  "consolidaties": [
+   "02017L1132-20170630",
+   "02017L1132-20190731",
+   "02017L1132-20200101",
+   "02017L1132-20220812"
+  ],
+  "geldt_vanaf": null,
+  "ontbreekt": [
+   "32025L0001",
+   "32025L0025"
+  ],
+  "origineel": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32017L1132_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32017L1132_nld.xhtml"
+  },
+  "tekst": "02017L1132-20220812"
+ }
+}
