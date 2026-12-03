@@ -1,0 +1,30 @@
+name: Test bereikbaarheid overheid.nl (BWB)
+
+# Eenmalige test: kan GitHub de teksten van de handelsregisterwetgeving ophalen bij het
+# BWB-archief van overheid.nl? Alleen met de hand te starten. Mag weg zodra de
+# Handelsregister-leesversie in de gewone workflow zit.
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Manifest en nieuwste tekst per regeling
+        run: |
+          {
+            echo "### BWB-test"
+            echo '```'
+            for bwb in BWBR0021777 BWBR0024067 BWBR0034331 BWBR0034829 BWBR0042721; do
+              m="https://repository.officiele-overheidspublicaties.nl/bwb/$bwb/manifest.xml"
+              code=$(curl -s -m 60 -o manifest.xml -w "%{http_code}" "$m")
+              item=$(grep -o '_latestItem="[^"]*"' manifest.xml | cut -d'"' -f2)
+              echo "$bwb manifest: HTTP $code, nieuwste: $item"
+              if [ -n "$item" ]; then
+                curl -s -m 60 -o tekst.xml -w "$bwb tekst: HTTP %{http_code}, %{size_download} bytes\n" "https://repository.officiele-overheidspublicaties.nl/bwb/$bwb/$item"
+                grep -c "<artikel" tekst.xml | sed "s/^/$bwb artikelen: /"
+              fi
+            done
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"

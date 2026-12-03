@@ -114,7 +114,7 @@ h1 em{color:var(--act)}
 .vol p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
 .feiten{list-style:none;margin:8px 0 0;padding:16px 0 0;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:8px;font-family:var(--mono);font-size:13px}
 .open{margin-top:auto;padding-top:12px;font-weight:600;color:var(--k)}
-.k-blauw{--k:var(--act);--kb:var(--act-bg)}.k-paars{--k:var(--cor);--kb:var(--cor-bg)}.k-oranje{--k:var(--rep);--kb:var(--rep-bg)}
+.k-blauw{--k:var(--act);--kb:var(--act-bg)}.k-paars{--k:var(--cor);--kb:var(--cor-bg)}.k-oranje{--k:var(--rep);--kb:var(--rep-bg)}.k-groen{--k:var(--ins);--kb:var(--ins-bg)}
 .kenmerken{background:var(--panel);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .kenmerken .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;padding-top:56px;padding-bottom:56px}
 .kenmerk{display:flex;flex-direction:column;gap:12px}

@@ -74,4 +74,6 @@ Zonder `--ophalen` bouwt het script opnieuw uit de teksten die al in `bouw/alle/
 - Een nieuwe handeling verschijnt vanzelf, ook bij de algemene lezer. Bij eIDAS moet je de indeling per onderwerp, de koppeling met artikelen en de eigen duiding in `bouw/duiding/` moet je zelf aanvullen.
 - Het wijzigingslog op de pagina (`bouw/duiding/stand.json`, soort *Regelgeving* en *Leesversie*) vul je zelf aan.
 - Een nieuwe versie van de ARF neem je met de hand over in `bouw/interface/data/arf.json`.
+- Heeft het Publicatiebureau een wijziging nog niet in een geconsolideerde tekst verwerkt, dan toont de algemene lezer boven de tekst een melding met die wijziging. Wil je de wijziging zelf als tabblad, zet haar dan in `ook` in de configuratie (zoals Richtlijn (EU) 2025/25 bij de vennootschapsrichtlijn). Zodra er een nieuwe consolidatie is, verdwijnt de melding vanzelf; haal de wijziging dan weer uit `ook`.
+- Verwijzingen naar een wet die elders op de site staat, gaan naar die leesversie in plaats van naar EUR-Lex. `bouw/lezer/bouw_lezer.py` stelt die lijst samen uit `site.json`.
 - Nieuwe wetgeving toevoegen: een configuratiebestand in `bouw/wetten/` en een regel in `site.json` met `"lezer": "algemeen"`. Zie *Twee soorten leesversies*.

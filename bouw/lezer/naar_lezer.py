@@ -46,27 +46,59 @@ def kop(s, taal):
     onderwerp = regels[2] if len(regels) > 2 else ""
     return naam, datum, onderwerp
 
+MARK = re.compile(r"[►▼]\s*[A-Z]\d*\s*|◄")
+NIVEAU = [(r"^(PART|DEEL)\b", 0), (r"^(TITLE|TITEL)\b", 1), (r"^(CHAPTER|HOOFDSTUK)\b", 2),
+          (r"^(SUB-?SECTION|ONDERAFDELING)\b", 4), (r"^(SECTION|AFDELING)\b", 3)]
+KOPDIV = re.compile(r"^(cpt|tis|prt)_|\.(sct|cpt|tis)_")
+
+def niveau(label):
+    for pat, n in NIVEAU:
+        if re.match(pat, label, re.I):
+            return n
+    return None
+
+def schoon(el):
+    return MARK.sub("", tekst(el)).replace("\xa0", " ").strip()
+
 def indeling(s):
-    """Hoofdstukken en afdelingen met hun artikelen."""
+    """Koppen (deel, titel, hoofdstuk, afdeling) in volgorde, met hun artikelen. Werkt voor het
+    Publicatieblad (oj-ti-section) en voor geconsolideerde teksten (title-division)."""
     if not s:
         return []
-    uit = []
-    for h in s.find_all("div", id=re.compile(r"^cpt_[^.]+$")):
-        ps = h.find_all("p", class_=re.compile(r"oj-ti-section"), limit=2)
-        rec = {"id": h["id"], "label": tekst(ps[0]) if ps else "", "titel": tekst(ps[1]) if len(ps) > 1 else "",
-               "secties": []}
-        secties = h.find_all("div", id=re.compile(r"^cpt_[^.]+\.sct_[^.]+$"))
-        in_sectie = set()
-        for sc in secties:
-            sp = sc.find_all("p", class_=re.compile(r"oj-ti-section"), limit=2)
-            arts = ["art-" + a["id"][4:] for a in sc.find_all("div", id=re.compile(r"^art_[^.]+$"))]
-            in_sectie.update(arts)
-            rec["secties"].append({"id": sc["id"], "label": tekst(sp[0]) if sp else "",
-                                   "titel": tekst(sp[1]) if len(sp) > 1 else "", "items": arts})
-        rec["items"] = ["art-" + a["id"][4:] for a in h.find_all("div", id=re.compile(r"^art_[^.]+$"))]
-        rec["los"] = [a for a in rec["items"] if a not in in_sectie]
-        uit.append(rec)
-    return uit
+    koppen, stapel = [], []
+    for el in s.find_all("p"):
+        c = el.get("class") or []
+        if "oj-ti-section-1" in c or "title-division-1" in c:
+            houder = el.find_parent("div", id=True)
+            if "oj-ti-section-1" in c and not (houder and KOPDIV.search(houder["id"])):
+                continue   # kop in een citaat, bijvoorbeeld in een wijzigingsrichtlijn
+            label = schoon(el); n = niveau(label)
+            if n is None:
+                continue
+            kid = houder["id"] if houder and KOPDIV.search(houder["id"]) else f"k{len(koppen) + 1}"
+            kop = {"id": kid, "niveau": n, "label": label, "titel": "", "direct": [], "items": []}
+            while stapel and stapel[-1]["niveau"] >= n:
+                stapel.pop()
+            stapel.append(kop); koppen.append(kop)
+        elif ("oj-ti-section-2" in c or "title-division-2" in c) and koppen and not koppen[-1]["titel"]:
+            koppen[-1]["titel"] = schoon(el)
+        elif "oj-ti-art" in c or "title-article-norm" in c:
+            if "oj-ti-art" in c and not str(el.parent.get("id", "")).startswith("art_"):
+                continue
+            num = re.sub(r"^(Article|Artikel)\s*", "", schoon(el)).rstrip(".").strip()
+            aid = "art-" + num
+            if koppen:
+                koppen[-1]["direct"].append(aid)
+            for k in stapel:
+                k["items"].append(aid)
+    return koppen
+
+def naam_uit_celex(celex, taal):
+    m = re.match(r"3(\d{4})([RLD])(\d{4})", celex)
+    if not m:
+        return celex
+    soort = {"R": ("Regulation", "Verordening"), "L": ("Directive", "Richtlijn"), "D": ("Decision", "Besluit")}[m.group(2)]
+    return f"{soort[0 if taal == 'en' else 1]} (EU) {m.group(1)}/{int(m.group(3))}"
 
 def overwegingen(s):
     if not s:
@@ -86,6 +118,8 @@ def paras(eenheid):
     for p in eenheid.get("paras", []):
         b = [[{k: v for k, v in (("t", s.get("t", "")), ("d", s.get("d", 0)), ("l", s.get("lnl") or s.get("l"))) if v not in (None, "", 0)}
               for s in blok] for blok in p.get("b", [])]
+        if not any(b):
+            continue
         rec = {"b": b}
         if p.get("n"):
             rec["n"] = p["n"]
@@ -105,8 +139,11 @@ def main():
     items = sorted(index["handelingen"], key=lambda h: (volgorde.index(h["celex"]) if h["celex"] in volgorde else 99, h["celex"]))
     handelingen, meldingen = [], []
     for h in items:
-        d = json.load(open(os.path.join(gegevens, h["sleutel"] + ".json"), encoding="utf-8"))
         rec = recs.get(h["celex"], {})
+        if rec.get("geldig") is False and h["celex"] not in volgorde:
+            meldingen.append(f"{h['celex']}: niet meer geldig, niet opgenomen")
+            continue
+        d = json.load(open(os.path.join(gegevens, h["sleutel"] + ".json"), encoding="utf-8"))
         bestanden = rec.get("bestanden") or {}
         s = {t: soep(bestanden.get(TAAL[t])) for t in ("en", "nl")}
         # titel en overwegingen uit het Publicatieblad, ook als de tekst een consolidatie is
@@ -138,8 +175,10 @@ def main():
         handelingen.append({
             "id": sleutel, "celex": h["celex"], "kort": kort.get(h["celex"]) or f"{jaar}/{int(nr)}",
             "hoofd": h["celex"] in volgorde,
+            "wijzigt": titel["en"].lower().startswith("amending"),
             "naam": naam, "titel": titel, "datum": datum,
             "tekst": rec.get("tekst", h["celex"]), "geldt_vanaf": rec.get("geldt_vanaf"),
+            "ontbreekt": [{"celex": c, "naam": {t: naam_uit_celex(c, t) for t in ("en", "nl")}} for c in (rec.get("ontbreekt") or [])],
             "indeling": {t: indeling(s[t]) for t in ("en", "nl")},
             "eenheden": eenheden, "begrippen": begrippen, "mist_nl": mist,
             "overwegingen": [{"n": n, "en": ow["en"].get(n, ""), "nl": ow["nl"].get(n, "")} for n in ow["en"]],
@@ -157,12 +196,9 @@ def main():
                 meldingen.append(f"ingang: {dl['celex']} niet gevonden"); continue
             if "deel" in dl:
                 ids = None
-                for hst in x["indeling"]["en"]:
-                    if hst["id"] == dl["deel"]:
-                        ids = hst["items"]
-                    for sc in hst["secties"]:
-                        if sc["id"] == dl["deel"]:
-                            ids = sc["items"]
+                for k in x["indeling"]["en"]:
+                    if k["id"] == dl["deel"]:
+                        ids = k["items"]
                 if not ids:
                     meldingen.append(f"ingang: {dl['deel']} niet gevonden in {dl['celex']}"); continue
                 delen.append({"h": x["id"], "deel": dl["deel"], "van": ids[0], "tot": ids[-1]})

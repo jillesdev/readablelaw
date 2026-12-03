@@ -56,6 +56,33 @@
           "Van toepassing vanaf 10 juli 2027"
         ]
       }
+    },
+    {
+      "map": "company-law",
+      "bouw": "company-law",
+      "lezer": "algemeen",
+      "titel": "Company law",
+      "en": "The codified company law directive: formation, capital, mergers and divisions, branches and the business registers interconnection system (BRIS).",
+      "nl": "De gecodificeerde vennootschapsrichtlijn: oprichting, kapitaal, fusies en splitsingen, bijkantoren en het systeem van gekoppelde registers (BRIS).",
+      "label": "EU",
+      "kleur": "groen",
+      "soort": {
+        "en": "Directive (EU) 2017/1132",
+        "nl": "Richtlijn (EU) 2017/1132"
+      },
+      "register": [
+        "bouw/alle-company-law/register.json"
+      ],
+      "feiten": {
+        "en": [
+          "English and Dutch side by side",
+          "Amendments of Directive (EU) 2025/25 shown separately"
+        ],
+        "nl": [
+          "Engels en Nederlands naast elkaar",
+          "Wijzigingen van Richtlijn (EU) 2025/25 apart"
+        ]
+      }
     }
   ]
 }

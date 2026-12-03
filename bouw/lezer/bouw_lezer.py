@@ -22,6 +22,31 @@ def stap(script, *args):
 def lees(p):
     return open(p, encoding="utf-8").read()
 
+def sleutel(celex, kort):
+    """Zelfde tabbladsleutel als naar_lezer.py: korte naam of jaar-nummer, in kleine letters."""
+    import re
+    jaar, nr = re.match(r"\d(\d{4})[A-Z](\d{4})", celex).groups()
+    return (kort.get(celex) or f"{jaar}/{int(nr)}").lower().replace("/", "-")
+
+def andere_leesversies(site, huidig):
+    """CELEX -> adres van die wet elders op de site, met een patroon voor artikelen ({n})."""
+    uit = {}
+    for l in site["leesversies"]:
+        if l["map"] == huidig["map"]:
+            continue
+        basis = f"../{l['map']}/"
+        if l.get("lezer") == "algemeen":
+            cfg = json.load(open(os.path.join(BOUW, "wetten", f"{l.get('bouw', l['map'])}.json"), encoding="utf-8"))
+            for c in [cfg["hoofdtekst"]] + cfg.get("ook", []):
+                s = sleutel(c, cfg.get("kort", {}))
+                uit[c] = {"basis": f"{basis}#{s}", "art": f"{basis}#{s}/art-{{n}}"}
+        elif l["map"] == "eidas":
+            cfg = json.load(open(os.path.join(BOUW, "eidas.json"), encoding="utf-8"))
+            uit[cfg["hoofdtekst"]] = {"basis": basis, "art": f"{basis}#art-{{n}}"}
+            for c in cfg.get("basis", []):
+                uit.setdefault(c, {"basis": basis, "art": basis})
+    return uit
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not args:
@@ -47,10 +72,13 @@ def main():
     stap(os.path.join(BOUW, "bouwen.py"), alle, gegevens)
     stap(os.path.join(HIER, "naar_lezer.py"), cfg, alle, gegevens, blok)
 
+    # verwijzingen naar wetten die in een andere leesversie op deze site staan
+    w = json.loads(lees(blok))
+    w["site"] = andere_leesversies(site, lv)
+    json.dump(w, open(blok, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     data = lees(blok)
     if "</script" in data.lower():
         sys.exit("Fout: het gegevensblok bevat '</script'.")
-    w = json.loads(data)
     pagina = lees(os.path.join(HIER, "template.html"))
     vervang = {
         "/*@STYLE@*/": lees(os.path.join(HIER, "lezer.css")),

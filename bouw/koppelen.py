@@ -19,6 +19,10 @@ LETTER["novies"] = "h"
 LETTER["quinquiesdecies"] = "n"
 LETTER["sexiesdecies"] = "o"
 LETTER["septiesdecies"] = "p"
+# boven de twintig (vennootschapsrichtlijn: 86 unvicies, 160 duovicies)
+for i, w in enumerate(["unvicies", "duovicies", "tervicies", "quatervicies", "quinvicies", "sexvicies", "septvicies"]):
+    LETTER[w] = chr(ord("t") + i)
+LETTER["quinquiesvicies"] = "x"
 
 def schoon(n):
     """Haalt ruis uit een nummer zoals die in de bron voorkomt: „1 quater, 45 quater., a)."""

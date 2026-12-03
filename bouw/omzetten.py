@@ -277,7 +277,7 @@ def inhoud_een(grid, lid):
 
 def bijlage(div):
     t1 = div.find(class_="title-annex-1")
-    num = kaal(tekst(t1)).replace("ANNEX", "").replace("BIJLAGE", "").strip()
+    num = kaal(tekst(t1)).replace("Ĳ", "IJ").replace("ANNEX", "").replace("BIJLAGE", "").strip()
     t2 = div.find(class_=re.compile("title-gr-seq-level-1|title-annex-2"))
     u = {"id": ("annex-" + num).rstrip("-"), "num": num, "title": kaal(tekst(t2)) if t2 else "", "annex": True, "paras": []}
     lid = Lid(None, None); leden = [lid]
@@ -346,6 +346,25 @@ def slotformule(s, eenheden):
     if p is not None and arts[-1]["paras"]:
         arts[-1]["paras"][-1]["b"].append([dict({"t": tekst(p), "d": 0, "l": None, "slot": 1}, **({"s": "B"} if HERKOMST["code"] else {}))])
 
+def bijlagen_inpakken(s):
+    """Een bijlage waarvan de kop niet in een div anx_... staat (bijlage IIA in de Engelse
+    geconsolideerde vennootschapsrichtlijn), krijgt alsnog een eigen div, tot de volgende bijlage."""
+    for i, t1 in enumerate(s.find_all(class_="title-annex-1")):
+        if t1.find_parent("div", id=re.compile(r"^anx_")):
+            continue
+        div = s.new_tag("div", id=f"anx_los{i}")
+        t1.insert_before(div)
+        knoop = t1
+        while knoop is not None:
+            volgende = knoop.next_sibling
+            if knoop is not t1 and isinstance(knoop, Tag) and (
+                    {"title-annex-1", "separator-annex"} & set(klassen(knoop))
+                    or (knoop.name == "div" and str(knoop.get("id", "")).startswith("anx_"))
+                    or knoop.find(class_="title-annex-1")):
+                break
+            div.append(knoop.extract())
+            knoop = volgende
+
 def omzetten(pad):
     s = BeautifulSoup(open(pad, encoding="utf-8"), "lxml")
     voetnoten(s)
@@ -370,6 +389,7 @@ def omzetten(pad):
             t2 = sct.find(class_="title-division-2", recursive=False)
             ctx["sect"] = MARK.sub("", tekst(t2)) if t2 else None
         eenheden.append(artikel(div, ctx))
+    bijlagen_inpakken(s)
     for div in s.find_all("div", id=re.compile(r"^anx_[^.]+$")):
         eenheden.append(bijlage(div))
     slotformule(s, eenheden)
