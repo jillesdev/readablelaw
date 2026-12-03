@@ -61,6 +61,8 @@ Zonder `--ophalen` bouwt het script opnieuw uit de teksten die al in `bouw/alle/
 ## Hoe het bijwerken werkt
 
 - Elke maandag om 04:23 UTC haalt de workflow de lijst handelingen en alle teksten opnieuw op.
+- De teksten van de vorige run komen uit de cache van GitHub Actions terug in `bouw/alle/` en `bouw/alle-<naam>/`. Ophalen slaat bestanden over die er al zijn (een nieuwe consolidatie heeft een eigen CELEX-nummer en wordt dus wel opgehaald), zodat er minder vragen naar Cellar gaan.
+- Cellar is soms traag. Elke vraag wordt tot vier keer geprobeerd; de zware vraag welke handelingen er zijn mag drie minuten per poging duren. Blijft Cellar onbereikbaar, dan bouwt de workflow met de teksten uit de cache en staat er in het bouwverslag een regel die begint met **LET OP**. Een push publiceert dan toch, een geplande run niet (er is bij de bron niets veranderd).
 - Is er bij de bron iets veranderd (een nieuwe handeling, een nieuwe consolidatie, een rectificatie), dan legt de workflow `stand/register.json` vast en publiceert hij de site opnieuw.
 - Is er niets veranderd, dan blijft de site zoals hij is.
 - Bij elke wijziging in `bouw/` of `site.json` bouwt en publiceert de workflow ook.

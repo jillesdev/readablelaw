@@ -41,6 +41,17 @@ jobs:
       - name: Afhankelijkheden
         run: pip install lxml beautifulsoup4
 
+      # De teksten van de vorige run terugzetten. Ophalen slaat bestanden over die er al zijn, en als
+      # Cellar onbereikbaar is, bouwt de site met deze teksten (zie "LET OP" in het verslag).
+      - name: Eerder opgehaalde teksten
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            bouw/alle
+            bouw/alle-*
+          key: teksten-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: teksten-
+
       - name: Ophalen en bouwen
         run: |
           set -o pipefail
@@ -53,9 +64,18 @@ jobs:
           {
             echo "### Bouwverslag"
             echo '```'
-            grep -E "meldingen| - |wijzigingen nog niet|geldt vanaf|Controle|FOUT|Gebouwd|handelingen," bouwlog.txt || true
+            grep -E "LET OP|meldingen| - |wijzigingen nog niet|geldt vanaf|Controle|FOUT|Gebouwd|handelingen," bouwlog.txt || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Opgehaalde teksten bewaren voor de volgende run
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            bouw/alle
+            bouw/alle-*
+          key: teksten-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Veranderd bij de bron?
         id: stand

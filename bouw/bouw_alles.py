@@ -14,6 +14,15 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 def stap(*args):
     print("»", " ".join(args[1:]))
     subprocess.run([sys.executable, *args], check=True, cwd=HIER)
+def terugvallen(map_):
+    """Cellar onbereikbaar: verder met de teksten van de vorige keer, als die er zijn (cache in de workflow)."""
+    reg = os.path.join(map_, "register.json")
+    if not os.path.exists(reg):
+        raise
+    import json as _j
+    o = _j.load(open(reg)).get("opgehaald", "?")
+    print(f"LET OP: Cellar niet bereikbaar. Gebouwd met de teksten die op {o} zijn opgehaald ({os.path.basename(map_)}).")
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     doel = os.path.abspath(args[0]) if args else os.path.join(os.path.dirname(HIER), "site", "eidas", "index.html")
@@ -21,7 +30,10 @@ def main():
     blokken = os.path.join(HIER, "blokken")
     shutil.rmtree(blokken, ignore_errors=True)
     if "--ophalen" in sys.argv:
-        stap("ophalen.py", "eidas.json", "alle")
+        try:
+            stap("ophalen.py", "eidas.json", "alle")
+        except subprocess.CalledProcessError:
+            terugvallen(os.path.join(HIER, "alle"))
     stap("bouwen.py", "alle", "gegevens")
     stap("naar_interface.py", "gegevens/reg-2014-910.json", "interface/data", "duiding", "blokken")
     stap("handelingen_naar_interface.py", "alle", "gegevens", "interface/data", "blokken")

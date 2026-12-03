@@ -31,7 +31,7 @@ def lijst(basis):
       OPTIONAL {{ ?exp cdm:expression_belongs_to_work ?act ; cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/ENG> ; cdm:expression_title ?titel }}
     }} ORDER BY ?date"""
     uit, gezien = [], set()
-    for x in eu.sparql(q):
+    for x in eu.sparql(q, timeout=180):   # zware vraag: Cellar heeft er soms ruim anderhalve minuut voor nodig
         titel = x.get("titel", "")
         if x["celex"] in gezien:
             continue

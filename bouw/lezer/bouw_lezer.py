@@ -36,7 +36,14 @@ def main():
     gegevens = os.path.join(BOUW, f"gegevens-{naam}")
     blok = os.path.join(BOUW, f"lezer-{naam}.json")
     if "--ophalen" in sys.argv or not os.path.exists(os.path.join(alle, "register.json")):
-        stap(os.path.join(BOUW, "ophalen.py"), cfg, alle)
+        try:
+            stap(os.path.join(BOUW, "ophalen.py"), cfg, alle)
+        except subprocess.CalledProcessError:
+            reg = os.path.join(alle, "register.json")
+            if not os.path.exists(reg):
+                raise
+            o = json.load(open(reg)).get("opgehaald", "?")
+            print(f"LET OP: Cellar niet bereikbaar. Gebouwd met de teksten die op {o} zijn opgehaald (alle-{naam}).")
     stap(os.path.join(BOUW, "bouwen.py"), alle, gegevens)
     stap(os.path.join(HIER, "naar_lezer.py"), cfg, alle, gegevens, blok)
 
