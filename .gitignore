@@ -2,11 +2,14 @@
 bouw/alle/
 bouw/gegevens/
 bouw/blokken/
+bouw/alle-*/
+bouw/gegevens-*/
+bouw/lezer-*.json
 bouw/__pycache__/
 __pycache__/
 *.pyc
 
-# De gebouwde site gaat via de workflow naar TransIP en hoeft niet in git
+# De gebouwde site gaat via de workflow naar GitHub Pages en hoeft niet in git
 site/
 
 bouwlog.txt

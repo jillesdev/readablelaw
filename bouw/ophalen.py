@@ -3,6 +3,8 @@
 
 Gebruik: python3 ophalen.py CONFIG.json UITMAP
 CONFIG: {"basis": ["32014R0910", "32024R1183"], "hoofdtekst": "32014R0910", "talen": ["eng", "nld"]}
+Optioneel "ook": ["32024L1640"]: nog meer hoofdteksten die als handeling meegaan, ook als ze niet op de
+basis zijn gebaseerd (bij de AML-wetgeving staat AMLD6 naast de AMLR). Ze krijgen "hoofd": true in het register.
 
 Werkwijze:
 1. Vraagt Cellar welke bindende handelingen (verordening, richtlijn, besluit) de basis als
@@ -39,6 +41,23 @@ def lijst(basis):
         uit.append({"celex": x["celex"], "datum": x.get("date", ""),
                     "geldig": x.get("force") == "1", "titel": titel})
     return uit
+
+def metadata(celexen):
+    """Datum, geldigheid en Engelse titel van handelingen die met naam in de configuratie staan ("ook")."""
+    if not celexen:
+        return []
+    waarden = " ".join(f'"{c}"^^<http://www.w3.org/2001/XMLSchema#string>' for c in celexen)
+    q = f"""SELECT DISTINCT ?celex ?date ?force ?titel WHERE {{ VALUES ?celex {{ {waarden} }}
+      ?act cdm:resource_legal_id_celex ?celex .
+      OPTIONAL {{ ?act cdm:work_date_document ?date }}
+      OPTIONAL {{ ?act cdm:resource_legal_in-force ?force }}
+      OPTIONAL {{ ?exp cdm:expression_belongs_to_work ?act ; cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/ENG> ; cdm:expression_title ?titel }}
+    }}"""
+    uit = {}
+    for x in eu.sparql(q):
+        uit.setdefault(x["celex"], {"celex": x["celex"], "datum": x.get("date", ""), "geldig": x.get("force") == "1",
+                                    "titel": x.get("titel", ""), "hoofd": True})
+    return [uit.get(c, {"celex": c, "datum": "", "geldig": True, "titel": "", "hoofd": True}) for c in celexen]
 
 def consolidaties(celexen):
     """Officiële geconsolideerde versies per handeling, via de koppeling in Cellar."""
@@ -84,6 +103,8 @@ def main():
     os.makedirs(uit, exist_ok=True)
     talen = cfg.get("talen", ["eng", "nld"])
     hand = lijst(cfg["basis"])
+    ook = [c for c in cfg.get("ook", []) if c != cfg["hoofdtekst"] and c not in {h["celex"] for h in hand}]
+    hand = metadata(ook) + hand
     alle = [cfg["hoofdtekst"]] + [h["celex"] for h in hand]
     cons = consolidaties(alle)
     register = {"opgehaald": VANDAAG, "hoofdtekst": None, "handelingen": []}

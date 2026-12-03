@@ -62,12 +62,18 @@ jobs:
         run: |
           mkdir -p stand
           python3 - <<'EOF'
-          import json
-          r = json.load(open("bouw/alle/register.json"))
-          r.pop("opgehaald", None)
-          json.dump(r, open("stand/register.json", "w"), ensure_ascii=False, indent=1, sort_keys=True)
+          import glob, json, os
+          # eIDAS in stand/register.json, de andere leesversies in stand/<naam>.json
+          paren = [("bouw/alle/register.json", "stand/register.json")]
+          paren += [(p, f"stand/{p.split('/')[1][5:]}.json") for p in sorted(glob.glob("bouw/alle-*/register.json"))]
+          for bron, doel in paren:
+              if not os.path.exists(bron):
+                  continue
+              r = json.load(open(bron))
+              r.pop("opgehaald", None)
+              json.dump(r, open(doel, "w"), ensure_ascii=False, indent=1, sort_keys=True)
           EOF
-          git add stand/register.json
+          git add stand/
           if git diff --cached --quiet; then
             echo "veranderd=nee" >> "$GITHUB_OUTPUT"
           else

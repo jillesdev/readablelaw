@@ -6,8 +6,10 @@ Gebruik: python3 bouw/bouw_alles.py [--ophalen] [DOEL.html]   (standaard site/ei
 Stappen: ophalen.py (optioneel), bouwen.py, naar_interface.py (verordening),
 handelingen_naar_interface.py (uitvoeringshandelingen), zonder_etsi.py, interface/bouw_pagina.py,
 controle.py (stopt als er iets in staat dat niet online mag).
+Daarna elke leesversie uit site.json met "lezer": "algemeen" via lezer/bouw_lezer.py
+(zie de README, "Twee soorten leesversies"). Met een DOEL wordt alleen eIDAS gebouwd.
 """
-import os, subprocess, sys, shutil
+import json, os, subprocess, sys, shutil
 HIER = os.path.dirname(os.path.abspath(__file__))
 def stap(*args):
     print("»", " ".join(args[1:]))
@@ -26,5 +28,11 @@ def main():
     stap("zonder_etsi.py", "interface/data", "blokken")
     stap("interface/bouw_pagina.py", doel, "blokken")
     stap("controle.py", doel)
+    if args:
+        return
+    site = json.load(open(os.path.join(os.path.dirname(HIER), "site.json"), encoding="utf-8"))
+    for l in site["leesversies"]:
+        if l.get("lezer") == "algemeen":
+            stap("lezer/bouw_lezer.py", l.get("bouw", l["map"]), *(["--ophalen"] if "--ophalen" in sys.argv else []))
 if __name__ == "__main__":
     main()

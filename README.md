@@ -10,11 +10,32 @@ Leesbare versies van Europese wetgeving, met alle uitvoeringshandelingen, Engels
 | `bouw/eidas.json` | Welke wetgeving: de basishandelingen, de hoofdtekst en de talen. |
 | `bouw/duiding/` | Eigen duiding: overwegingen per artikel, open punten, tijdlijn, wijzigingslog (`stand.json`). |
 | `bouw/interface/` | Sjabloon, opmaak en script van de pagina, plus de vaste gegevensblokken (`data/`). |
+| `bouw/lezer/` | De algemene lezer voor alle wetgeving behalve eIDAS: `bouw_lezer.py` (bouwt één leesversie van ophalen tot controle), `naar_lezer.py` (gegevensblok, plus indeling, titel en overwegingen uit het Publicatieblad), `template.html`, `lezer.css` en `lezer.js`. |
+| `bouw/wetten/` | Eén configuratie per leesversie van de algemene lezer: basishandelingen, hoofdtekst, extra hoofdteksten (`ook`), korte namen (`kort`), titel en ingangen. Voorbeeld: `aml.json`. |
 | `bouw/controle.py` | Laatste controle: stopt de bouw als er ETSI-tekst, een verwijzing naar een werkgever of een eigen pad in de pagina staat. |
 | `bouw/site.py` | Startpagina, `robots.txt`, `sitemap.xml`, `CNAME` (eigen domein) en de bezoekersteller. |
 | `site.json` | Domeinnaam, naam van de site, maker, GoatCounter-code en de lijst leesversies. |
-| `stand/register.json` | Welke teksten en consolidaties de laatste bouw gebruikte. De workflow werkt dit bij; de geschiedenis in git laat zien wanneer er bij de bron iets veranderde. |
+| `stand/` | Welke teksten en consolidaties de laatste bouw gebruikte: `register.json` voor eIDAS, `<naam>.json` voor de andere leesversies. De workflow werkt dit bij; de geschiedenis in git laat zien wanneer er bij de bron iets veranderde. |
 | `.github/workflows/bijwerken.yml` | Wekelijks ophalen, bouwen en publiceren op GitHub Pages. |
+
+## Twee soorten leesversies
+
+Besloten op 3 december 2026. De site kent twee soorten leesversies. Ze delen de bouwstraat, maar niet de interface.
+
+| | eIDAS | Alle andere wetgeving |
+|---|---|---|
+| Interface | De rijke eIDAS-interface in `bouw/interface/` | De algemene lezer in `bouw/lezer/` |
+| Extra's | ARF, ETSI-normen, Termijnen, Overzicht, eigen duiding per artikel | Geen: tekst, uitvoeringshandelingen, begrippen en verwijzingen |
+| Configuratie | `bouw/eidas.json` | Eén bestand per leesversie in `bouw/wetten/`, bijvoorbeeld `bouw/wetten/aml.json` |
+| Bouwen | `bouw_alles.py`, eIDAS-deel | `bouw_alles.py`, via `bouw/lezer/bouw_lezer.py` |
+
+**Gedeeld:** ophalen bij Cellar (`ophalen.py`, `eu_wetgeving.py`), omzetten naar artikelen en leden in het Engels en Nederlands (`bouwen.py`, `omzetten.py`, `koppelen.py`, `markeren.py`), de controle (`controle.py`), de startpagina, de lettertypen in `site/fonts/` en de huisstijl (kleuren, kopbalk met de link naar de startpagina).
+
+**Waarom.** De eIDAS-interface hangt af van eigen duiding en van gegevens uit de oorspronkelijke, met de hand gemaakte versie. Die interface algemeen maken is veel werk en raakt telkens de eIDAS-versie, die goed werkt. Een aparte, slankere lezer is sneller klaar en zonder risico voor eIDAS. Ook het Handelsregister gaat die lezer gebruiken, met teksten van overheid.nl in plaats van Cellar.
+
+**Prijs.** Twee interfaces om te onderhouden. Een wijziging in de kopbalk of de opmaak moet op twee plekken. Houd die twee daarom zoveel mogelijk gelijk.
+
+**Later één regime.** Als de algemene lezer volwassen is, kunnen de eIDAS-extra's er als losse modules bij komen (tijdlijn, eigen duiding, verwante documenten). Dan kan eIDAS overstappen en blijft er één interface over. Dat is ook de weg als een andere wet zo'n extra nodig heeft.
 
 ## Lokaal bouwen
 
@@ -25,7 +46,7 @@ python3 bouw/site.py
 open site/index.html
 ```
 
-Zonder `--ophalen` bouwt het script opnieuw uit de teksten die al in `bouw/alle/` staan.
+Zonder `--ophalen` bouwt het script opnieuw uit de teksten die al in `bouw/alle/` en `bouw/alle-<naam>/` staan. `bouw_alles.py` bouwt eerst eIDAS en daarna elke leesversie met `"lezer": "algemeen"` in `site.json`. Eén leesversie apart: `python3 bouw/lezer/bouw_lezer.py aml`.
 
 ## Eenmalig instellen
 
@@ -48,7 +69,7 @@ Zonder `--ophalen` bouwt het script opnieuw uit de teksten die al in `bouw/alle/
 
 ## Wat met de hand blijft
 
-- Een nieuwe handeling verschijnt vanzelf. De indeling per onderwerp, de koppeling met artikelen en de eigen duiding in `bouw/duiding/` moet je zelf aanvullen.
+- Een nieuwe handeling verschijnt vanzelf, ook bij de algemene lezer. Bij eIDAS moet je de indeling per onderwerp, de koppeling met artikelen en de eigen duiding in `bouw/duiding/` moet je zelf aanvullen.
 - Het wijzigingslog op de pagina (`bouw/duiding/stand.json`, soort *Regelgeving* en *Leesversie*) vul je zelf aan.
 - Een nieuwe versie van de ARF neem je met de hand over in `bouw/interface/data/arf.json`.
-- Nieuwe wetgeving toevoegen: een nieuw configuratiebestand naast `eidas.json` en een regel in `site.json`. De scripts zijn nu nog op eIDAS ingericht. Dat gaat pas algemeen werken bij de tweede leesversie.
+- Nieuwe wetgeving toevoegen: een configuratiebestand in `bouw/wetten/` en een regel in `site.json` met `"lezer": "algemeen"`. Zie *Twee soorten leesversies*.

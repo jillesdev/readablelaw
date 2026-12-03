@@ -137,18 +137,18 @@ footer p{margin:0}
 """
 
 def feiten(l):
-    """Regels voor de kaart: uit het register (aantal handelingen, consolidatie) plus de vaste regels uit site.json."""
+    """Regels voor de kaart: uit het register (aantal geldende uitvoeringshandelingen, geconsolideerde tekst)
+    plus de vaste regels uit site.json."""
     en, nl = [], []
     for pad in l.get("register", []):
         pad = os.path.join(HOOFD, pad)
         if not os.path.exists(pad):
             continue
         r = json.load(open(pad, encoding="utf-8"))
-        n = sum(1 for h in r.get("handelingen", []) if h.get("geldig"))
+        n = sum(1 for h in r.get("handelingen", []) if h.get("geldig") and not h.get("hoofd"))
         if n:
-            en.append(f"{n} implementing acts"); nl.append(f"{n} uitvoeringshandelingen")
-        cons = (r.get("hoofdtekst", {}).get("consolidaties") or [""])[-1]
-        m = re.search(r"-(\d{4})(\d{2})(\d{2})$", cons)
+            en.append(f"{n} implementing act{'s' if n != 1 else ''}"); nl.append(f"{n} uitvoeringshandeling{'en' if n != 1 else ''}")
+        m = re.search(r"-(\d{4})(\d{2})(\d{2})$", (r.get("hoofdtekst") or {}).get("tekst", ""))
         if m:
             iso = "-".join(m.groups())
             en.append(f"Consolidated text of {datum(iso, 'en')}"); nl.append(f"Geconsolideerde tekst van {datum(iso, 'nl')}")

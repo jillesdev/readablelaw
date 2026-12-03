@@ -27,6 +27,35 @@
           "Engels en Nederlands naast elkaar"
         ]
       }
+    },
+    {
+      "map": "aml",
+      "bouw": "aml",
+      "lezer": "algemeen",
+      "titel": "Anti-money laundering",
+      "en": "The new EU anti-money laundering rules, with a direct entry to the rules on beneficial owners (UBO).",
+      "nl": "De nieuwe Europese antiwitwasregels, met een directe ingang naar de regels over uiteindelijk begunstigden (UBO).",
+      "label": "EU",
+      "kleur": "paars",
+      "soort": {
+        "en": "Regulation (EU) 2024/1624 · Directive (EU) 2024/1640",
+        "nl": "Verordening (EU) 2024/1624 · Richtlijn (EU) 2024/1640"
+      },
+      "register": [
+        "bouw/alle-aml/register.json"
+      ],
+      "feiten": {
+        "en": [
+          "Shortcut to the UBO rules",
+          "English and Dutch side by side",
+          "Applies from 10 July 2027"
+        ],
+        "nl": [
+          "Snelkoppeling naar de UBO-regels",
+          "Engels en Nederlands naast elkaar",
+          "Van toepassing vanaf 10 juli 2027"
+        ]
+      }
     }
   ]
 }

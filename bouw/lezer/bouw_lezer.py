@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Bouwt een leesversie met de algemene lezer, van ophalen tot controle.
+
+Gebruik: python3 bouw/lezer/bouw_lezer.py NAAM [--ophalen]
+  NAAM       de leesversie zoals in site.json (map) en bouw/wetten/NAAM.json, bijvoorbeeld aml
+  --ophalen  eerst de teksten opnieuw ophalen bij Cellar
+
+Stappen: ophalen.py (optioneel) naar bouw/alle-NAAM/, bouwen.py naar bouw/gegevens-NAAM/,
+naar_lezer.py, de pagina samenstellen uit template.html, lezer.css en lezer.js, en controle.py.
+Schrijft site/<map>/index.html. Zie de README, "Twee soorten leesversies".
+"""
+import html, json, os, subprocess, sys
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+BOUW = os.path.dirname(HIER)
+HOOFD = os.path.dirname(BOUW)
+
+def stap(script, *args):
+    print("»", os.path.basename(script), " ".join(os.path.relpath(a, HOOFD) if os.path.isabs(a) else a for a in args))
+    subprocess.run([sys.executable, script, *args], check=True, cwd=BOUW)
+
+def lees(p):
+    return open(p, encoding="utf-8").read()
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if not args:
+        sys.exit(__doc__)
+    naam = args[0]
+    site = json.load(open(os.path.join(HOOFD, "site.json"), encoding="utf-8"))
+    lv = next((l for l in site["leesversies"] if l.get("bouw") == naam or l["map"] == naam), None)
+    if not lv:
+        sys.exit(f"Fout: {naam} staat niet in site.json")
+    cfg = os.path.join(BOUW, "wetten", f"{naam}.json")
+    alle = os.path.join(BOUW, f"alle-{naam}")
+    gegevens = os.path.join(BOUW, f"gegevens-{naam}")
+    blok = os.path.join(BOUW, f"lezer-{naam}.json")
+    if "--ophalen" in sys.argv or not os.path.exists(os.path.join(alle, "register.json")):
+        stap(os.path.join(BOUW, "ophalen.py"), cfg, alle)
+    stap(os.path.join(BOUW, "bouwen.py"), alle, gegevens)
+    stap(os.path.join(HIER, "naar_lezer.py"), cfg, alle, gegevens, blok)
+
+    data = lees(blok)
+    if "</script" in data.lower():
+        sys.exit("Fout: het gegevensblok bevat '</script'.")
+    w = json.loads(data)
+    pagina = lees(os.path.join(HIER, "template.html"))
+    vervang = {
+        "/*@STYLE@*/": lees(os.path.join(HIER, "lezer.css")),
+        "/*@APP@*/": lees(os.path.join(HIER, "lezer.js")),
+        "/*@DATA@*/": data,
+        "@TITEL@": html.escape(w["titel"].get("en") or lv["titel"]),
+        "@WET@": html.escape(w["titel"].get("en") or lv["titel"]),
+        "@KLEUR@": html.escape(lv.get("kleur", "blauw")),
+        "@DESC@": html.escape(lv.get("en", "")),
+    }
+    for k, v in vervang.items():
+        if k not in pagina:
+            sys.exit(f"Fout: plaatshouder {k} ontbreekt in template.html")
+        pagina = pagina.replace(k, v, 1)
+    doel = os.path.join(HOOFD, "site", lv["map"], "index.html")
+    os.makedirs(os.path.dirname(doel), exist_ok=True)
+    open(doel, "w", encoding="utf-8").write(pagina)
+    print(f"Gebouwd: {os.path.relpath(doel, HOOFD)} ({len(pagina.encode('utf-8')):,} bytes)")
+    controle = [os.path.join(BOUW, "controle.py")] + (["--wettekst"] if lv.get("wettekst") else []) + [doel]
+    subprocess.run([sys.executable, *controle], check=True)
+
+if __name__ == "__main__":
+    main()

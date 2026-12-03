@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>@TITEL@ · Readable Law</title>
+<meta name="description" content="@DESC@">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>/*@STYLE@*/</style>
+</head>
+<body class="k-@KLEUR@">
+<div class="bar">
+  <button class="iconbtn" id="tocBtn" type="button" aria-label="Contents" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8"/></svg></button>
+  <div class="brand"><a href="../" title="All legislation">Readable Law</a><span class="wet"> / <b>@WET@</b></span></div>
+  <div class="tabs" id="acts" role="tablist" aria-label="Acts"></div>
+  <div class="sp"></div>
+  <label class="ga"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.5 10.5 3.5 3.5"/></svg><input id="ga" type="search" autocomplete="off" placeholder="Article…" aria-label="Go to article"></label>
+  <div class="tabs" id="talen" role="group" aria-label="Language">
+    <button type="button" data-t="en" aria-pressed="true">EN</button>
+    <button type="button" data-t="nl" aria-pressed="false">NL</button>
+    <button type="button" data-t="both" aria-pressed="false">EN+NL</button>
+  </div>
+</div>
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="Contents"></nav>
+  <main id="main"></main>
+</div>
+<script id="wet" type="application/json">/*@DATA@*/</script>
+<script>/*@APP@*/</script>
+</body>
+</html>

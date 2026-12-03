@@ -439,6 +439,26 @@ def artikel_oj(div):
                 u["paras"].append(huidige_def); continue
         if huidige_def is not None and k.name == "table" and "oj-table" not in klassen(k):
             oj_punten(k, huidige_def, 1); continue
+        # genummerd lid met daarin de definities in tabellen (AMLR art. 2, lid 1) of met punten
+        eerste_p = k.find("p", recursive=False) if k.name == "div" else None
+        m_lid = NUMLID.match(tekst(eerste_p)) if eerste_p is not None and DEF.search(u["title"]) else None
+        if m_lid and k.find("table", recursive=False):
+            lid = Lid(m_lid.group(1), f"{uid}-{m_lid.group(1)}")
+            lid.seg(m_lid.group(2).strip(), 0, None)
+            u["paras"].append(lid); los = None
+            for x in k.children:
+                if x is eerste_p or not isinstance(x, Tag):
+                    continue
+                rijen = list(tabelrijen(x)) if x.name == "table" and "oj-table" not in klassen(x) else []
+                if rijen and all(n and re.fullmatch(r"\d+[a-z]*", n) for _, n, _ in rijen):
+                    for tr, n, td in rijen:
+                        dl = Lid(n, f"{uid}-def-{n}"); dl.k = "d"
+                        oj_inhoud(td, dl, 0)
+                        u["paras"].append(dl)
+                    lid = Lid(None, None); u["paras"].append(lid)   # tekst na de definities hoort bij hetzelfde lid
+                else:
+                    oj_inhoud_een(x, lid)
+            continue
         if DEF.search(u["title"]) and (k.name == "table" or (k.name == "div" and k.find("table", recursive=False))):
             tabellen = [k] if k.name == "table" else k.find_all("table", recursive=False)
             for tb in tabellen:
@@ -495,6 +515,8 @@ def bijlage_oj(div):
     uid = uid.rstrip("-")
     tit = div.find_all("p", class_="oj-doc-ti", recursive=False)
     num = re.sub(r"^(ANNEX|BIJLAGE)\s*", "", tekst(tit[0]).strip(AANHALING + " ")) if tit else ""
+    if re.fullmatch(r"[IVXLC]+", num):   # het nummer uit de kop; het id in de bron is niet altijd betrouwbaar
+        uid = "annex-" + num
     u = {"id": uid, "num": num, "title": tekst(tit[1]) if len(tit) > 1 else "", "annex": True, "paras": []}
     huidig = Lid(None, None); leden = [huidig]
 
