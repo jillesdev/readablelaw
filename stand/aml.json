@@ -9,6 +9,53 @@
    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-aml/32024R1624_nld.xhtml"
   }
  },
+ "config": {
+  "basis": [
+   "32024R1624",
+   "32024L1640"
+  ],
+  "hoofdtekst": "32024R1624",
+  "ingangen": [
+   {
+    "delen": [
+     {
+      "celex": "32024R1624",
+      "deel": "cpt_IV"
+     },
+     {
+      "celex": "32024L1640",
+      "deel": "cpt_II.sct_1"
+     },
+     {
+      "celex": "32026R2354"
+     }
+    ],
+    "titel": {
+     "en": "Beneficial ownership (UBO)",
+     "nl": "Uiteindelijk begunstigden (UBO)"
+    },
+    "uitleg": {
+     "en": "Who the beneficial owners are, what information legal entities must hold, and how the central registers work.",
+     "nl": "Wie de uiteindelijk begunstigden zijn, welke informatie juridische entiteiten moeten bijhouden en hoe de centrale registers werken."
+    }
+   }
+  ],
+  "kort": {
+   "32024L1640": "AMLD6",
+   "32024R1624": "AMLR"
+  },
+  "ook": [
+   "32024L1640"
+  ],
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Anti-money laundering",
+   "nl": "Witwasbestrijding"
+  }
+ },
  "handelingen": [
   {
    "bestanden": {

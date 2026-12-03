@@ -9,6 +9,17 @@
    "nld": "alle/32024R1183_nld.xhtml"
   }
  },
+ "config": {
+  "basis": [
+   "32014R0910",
+   "32024R1183"
+  ],
+  "hoofdtekst": "32014R0910",
+  "talen": [
+   "eng",
+   "nld"
+  ]
+ },
  "handelingen": [
   {
    "bestanden": {

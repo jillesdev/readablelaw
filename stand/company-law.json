@@ -5,6 +5,28 @@
    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32017L1132_nld.xhtml"
   }
  },
+ "config": {
+  "basis": [
+   "32017L1132"
+  ],
+  "hoofdtekst": "32017L1132",
+  "ingangen": [],
+  "kort": {
+   "32017L1132": "2017/1132",
+   "32025L0025": "2025/25"
+  },
+  "ook": [
+   "32025L0025"
+  ],
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Company law",
+   "nl": "Vennootschapsrecht"
+  }
+ },
  "handelingen": [
   {
    "bestanden": {
