@@ -7,8 +7,26 @@
     {
       "map": "eidas",
       "titel": "eIDAS",
-      "en": "Regulation (EU) No 910/2014 on electronic identification and trust services, as amended by Regulation (EU) 2024/1183, with all implementing acts.",
-      "nl": "Verordening (EU) nr. 910/2014 betreffende elektronische identificatie en vertrouwensdiensten, zoals gewijzigd bij Verordening (EU) 2024/1183, met alle uitvoeringshandelingen."
+      "en": "Electronic identification, trust services and the European Digital Identity Wallet, as amended by Regulation (EU) 2024/1183.",
+      "nl": "Elektronische identificatie, vertrouwensdiensten en de Europese portemonnee voor digitale identiteit, zoals gewijzigd bij Verordening (EU) 2024/1183.",
+      "label": "EU",
+      "kleur": "blauw",
+      "soort": {
+        "en": "Regulation (EU) No 910/2014",
+        "nl": "Verordening (EU) nr. 910/2014"
+      },
+      "register": [
+        "bouw/alle/register.json",
+        "stand/register.json"
+      ],
+      "feiten": {
+        "en": [
+          "English and Dutch side by side"
+        ],
+        "nl": [
+          "Engels en Nederlands naast elkaar"
+        ]
+      }
     }
   ]
 }

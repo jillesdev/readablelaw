@@ -1280,3 +1280,11 @@ body.lang-both #tcrumb .nl { display: none !important; }
 #toc:not(.doctoc) a, body.lang-nl #toc:not(.doctoc) a { grid-template-columns: var(--tocn, 26px) minmax(0, 1fr) auto; }
 body.lang-nl #toc:not(.doctoc) a { grid-template-columns: var(--tocn, 38px) minmax(0, 1fr) auto; }
 #toc.doctoc.cirtoc a.crow { grid-template-columns: 8px 30px 1fr; }
+
+/* ---------- terug naar de startpagina van Readable Law ---------- */
+.brand a.home { color: var(--muted); text-decoration: none; text-transform: none; letter-spacing: .02em; }
+.brand a.home:hover { color: var(--ink); text-decoration: underline; }
+.brand .sep { color: var(--faint); }
+.homebtn { display: none; text-decoration: none; }
+@media (max-width: 1000px) { .homebtn { display: inline-flex; } }
+@media print { .homebtn { display: none !important; } }
