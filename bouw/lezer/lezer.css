@@ -132,7 +132,14 @@ article.u.weg{opacity:.6}
 .anum{font-family:var(--mono);font-size:12.5px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .anum a.self{text-decoration:none;color:var(--muted)}.anum a.self:hover{color:var(--ink)}
 h3.at{grid-column:1/-1;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;margin:0;text-wrap:pretty}
-.kol.twee h3.at{font-size:19px;margin:0 0 12px}
+/* EN+NL: rijen met twee gelijke kolommen, zodat elk lid in beide talen op dezelfde hoogte begint */
+.pr,.duo-kop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+.pr.kopr{align-items:center;margin-bottom:4px}
+.pr .nlk{display:flex;align-items:center;gap:10px;min-width:0}
+.pr .nlk .abtns{margin-left:auto}
+.pr.titr{margin-bottom:10px}
+.pr h3.at{grid-column:auto;font-size:19px;margin:0}
+.duo-kop+article.u{border-top:0;margin-top:10px}
 .pill{font-family:var(--sans);font-size:11.5px;font-weight:500;padding:1px 8px;border-radius:99px;white-space:nowrap}
 .pill.I{background:var(--ins-bg);color:var(--ins)}.pill.R{background:var(--rep-bg);color:var(--rep)}.pill.B{background:var(--panel);color:var(--muted)}
 .pill a{color:inherit}
@@ -180,6 +187,9 @@ footer.voet{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);fo
   .bar{gap:8px;padding:6px 10px}
   .tabs button{padding:6px 8px;font-size:12.5px}
   .kol.twee{grid-template-columns:minmax(0,1fr)}
+  .pr,.duo-kop{grid-template-columns:minmax(0,1fr)}
+  .pr>.txt+.txt,.pr.titr>*+*,.duo-kop>*+*{border-top:1px dashed var(--rule);padding-top:6px;margin-top:2px}
+  .pr.kopr .nlk{margin-top:4px}
   .ga{display:none}
   .txt{font-size:16px}
   .ah{grid-template-columns:minmax(0,1fr)}.abtns{grid-row:auto;grid-column:1;justify-content:flex-start}

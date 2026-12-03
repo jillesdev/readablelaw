@@ -163,13 +163,14 @@ function kolom(u, h, taal) {
   return ps.map(p => parHtml(p, u, h, taal)).join('');
 }
 // "Ingevoegd bij 2019/1151" of "Gewijzigd bij 2019/1151, 2019/2121"
-function herkomst(u) {
+function herkomst(u, t) {
+  t = t || UI;
   if (!MARK || !u.st || u.st === 'B') return '';
   const door = new Set();
   [...(u.en || []), ...(u.nl || [])].forEach(p => (p.b || []).forEach(bl => bl.forEach(sg => { if (sg.door) door.add(sg.door); })));
   if (!door.size) return '';
   const lijst = [...door].sort().map(d => { const doel = W.handelingen.find(x => x.kort === d); return doel ? `<a href="#${doel.id}">${esc(d)}</a>` : esc(d); }).join(', ');
-  return `<span class="pill ${u.st === 'I' ? 'I' : 'R'}">${esc(u.st === 'I' ? S[UI].ins : S[UI].gew)} ${lijst}</span>`;
+  return `<span class="pill ${u.st === 'I' ? 'I' : 'R'}">${esc(u.st === 'I' ? S[t].ins : S[t].gew)} ${lijst}</span>`;
 }
 function eenheidHtml(u, h) {
   if (u.weg) {
@@ -177,20 +178,31 @@ function eenheidHtml(u, h) {
     const lt0 = TEKST === 'nl' ? 'nl' : 'en';
     return `<article class="u weg" id="${h.id}/${u.id}"><div class="ah"><div class="anum"><span>${S[lt0].art} ${esc(u.num)}</span><span class="pill B">${esc(S[UI].weg)} ${esc((u.door || []).join(', '))}</span></div><h3 class="at">${esc(L(u.titel, lt0))}</h3></div></article>`;
   }
-  const lt = TEKST === 'nl' ? 'nl' : TEKST === 'en' ? 'en' : UI;   // label in de taal van de tekst
-  const lab = t => `${u.annex ? S[t].annex : S[t].art} ${esc(u.num)}`;
-  const label = TEKST === 'both' ? `${lab('en')} · ${lab('nl')}` : lab(lt);   // bij EN+NL beide talen, zoals op de eIDAS-pagina
-  const tTaal = TEKST === 'nl' && u.nl.length ? 'nl' : 'en';
-  const tEn = zin(L(u.titel, 'en')), tNl = zin(u.titel.nl || '');
-  const titel = TEKST === 'both' ? esc(tEn) + (tNl && tNl !== tEn ? `<span class="nl">${esc(tNl)}</span>` : '') : esc(zin(L(u.titel, tTaal)));
-  let body;
-  // EN+NL: elke titel boven zijn eigen kolom, zodat taal en tekst bij elkaar blijven
-  const kt = t => { const x = t === 'en' ? tEn : tNl; return x ? `<h3 class="at">${esc(x)}</h3>` : ''; };
-  if (TEKST === 'both') body = `<div class="kol twee"><div class="txt"><div class="lt">EN</div>${kt('en')}${kolom(u, h, 'en')}</div><div class="txt"><div class="lt">NL</div>${kt('nl')}${kolom(u, h, 'nl')}</div></div>`;
-  else if (TEKST === 'nl' && !u.nl.length) body = `<div class="mist">${esc(S.nl.notnl)}</div><div class="txt">${kolom(u, h, 'en')}</div>`;
-  else body = `<div class="txt">${kolom(u, h, TEKST)}</div>`;
   const ub = IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id);
-  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}"><div class="ah"><div class="anum"><a class="self" href="#${h.id}/${u.id}" title="${esc(s('link'))}">${label}</a>${herkomst(u)}</div><div class="abtns"></div>${titel && TEKST !== 'both' ? `<h3 class="at">${titel}</h3>` : ''}</div>${body}</article>`;
+  if (TEKST === 'both') return eenheidDuo(u, h, ub);
+  const lt = TEKST === 'nl' ? 'nl' : 'en';   // label in de taal van de tekst
+  const lab = t => `${u.annex ? S[t].annex : S[t].art} ${esc(u.num)}`;
+  const label = lab(lt);
+  const tTaal = TEKST === 'nl' && u.nl.length ? 'nl' : 'en';
+  const titel = esc(zin(L(u.titel, tTaal)));
+  let body;
+  if (TEKST === 'nl' && !u.nl.length) body = `<div class="mist">${esc(S.nl.notnl)}</div><div class="txt">${kolom(u, h, 'en')}</div>`;
+  else body = `<div class="txt">${kolom(u, h, TEKST)}</div>`;
+  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}"><div class="ah"><div class="anum"><a class="self" href="#${h.id}/${u.id}" title="${esc(s('link'))}">${label}</a>${herkomst(u, lt)}</div><div class="abtns"></div>${titel ? `<h3 class="at">${titel}</h3>` : ''}</div>${body}</article>`;
+}
+// EN+NL: twee gelijke kolommen in rijen, zodat elk lid in beide talen op dezelfde hoogte begint (zoals op de eIDAS-pagina)
+function eenheidDuo(u, h, ub) {
+  const kop = t => `<div class="anum"><a class="self" href="#${h.id}/${u.id}" title="${esc(S[t].link)}">${u.annex ? S[t].annex : S[t].art} ${esc(u.num)}</a>${herkomst(u, t)}</div>`;
+  const tit = t => { const x = zin(t === 'en' ? L(u.titel, 'en') : (u.titel.nl || '')); return x ? `<h3 class="at">${esc(x)}</h3>` : '<div></div>'; };
+  const zicht = ps => (ps || []).filter(p => p.k !== 'x' || WIJZ);
+  const en = zicht(u.en), nl = zicht(u.nl);
+  let rijen = '';
+  for (let i = 0; i < Math.max(en.length, nl.length); i++) {
+    const r = en[i] ? parHtml(en[i], u, h, 'en') : '';
+    const l = nl[i] ? parHtml(nl[i], u, h, 'nl') : (i === 0 && !nl.length ? `<div class="mist">${esc(S.nl.notnl2)}</div>` : '');
+    rijen += `<div class="pr"><div class="txt" lang="en">${r}</div><div class="txt" lang="nl">${l}</div></div>`;
+  }
+  return `<article class="u duo${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}"><div class="pr kopr">${kop('en')}<div class="nlk">${kop('nl')}<div class="abtns"></div></div></div><div class="pr titr">${tit('en')}${tit('nl')}</div>${rijen}</article>`;
 }
 
 // ---------- indeling ----------
@@ -326,12 +338,14 @@ function vulOw(h, el) {
 function render(h) {
   HUIDIG = h; tabs(); toc(h);
   const ind = indeling(h), top = topNiveau(ind);
-  const kopVoor = {};
-  ind.forEach(k => {
+  const kopVoor = {}, indNl = h.indeling.nl || [];
+  ind.forEach((k, i) => {
     const eerste = k.items[0] || k.direct[0]; if (!eerste) return;
-    kopVoor[eerste] = (kopVoor[eerste] || '') + (k.niveau === top
-      ? `<h2 class="hst"><span class="k">${esc(k.label)}</span><span class="v">${esc(zin(k.titel))}</span></h2>`
-      : `<h4 class="sct n${Math.min(k.niveau - top, 3)}">${esc(k.label)}<span>${esc(zin(k.titel))}</span></h4>`);
+    const kopEen = x => x.niveau === top
+      ? `<h2 class="hst"><span class="k">${esc(x.label)}</span><span class="v">${esc(zin(x.titel))}</span></h2>`
+      : `<h4 class="sct n${Math.min(x.niveau - top, 3)}">${esc(x.label)}<span>${esc(zin(x.titel))}</span></h4>`;
+    const kn = TEKST === 'both' && indNl.length === ind.length ? indNl[i] : null;
+    kopVoor[eerste] = (kopVoor[eerste] || '') + (TEKST === 'both' ? `<div class="duo-kop">${kopEen(k)}${kn ? kopEen(kn) : '<div></div>'}</div>` : kopEen(k));
   });
   let html = kopHtml(h) + ingangHtml(h) + owHtml(h) + begrHtml(h);
   h.eenheden.forEach(u => { html += (kopVoor[u.id] || '') + eenheidHtml(u, h); });
