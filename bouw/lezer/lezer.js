@@ -169,24 +169,25 @@ function herkomst(u) {
   [...(u.en || []), ...(u.nl || [])].forEach(p => (p.b || []).forEach(bl => bl.forEach(sg => { if (sg.door) door.add(sg.door); })));
   if (!door.size) return '';
   const lijst = [...door].sort().map(d => { const doel = W.handelingen.find(x => x.kort === d); return doel ? `<a href="#${doel.id}">${esc(d)}</a>` : esc(d); }).join(', ');
-  return `<span class="hk-badge ${u.st === 'I' ? 'i' : 'r'}">${esc(u.st === 'I' ? S[UI].ins : S[UI].gew)} ${lijst}</span>`;
+  return `<span class="pill ${u.st === 'I' ? 'I' : 'R'}">${esc(u.st === 'I' ? S[UI].ins : S[UI].gew)} ${lijst}</span>`;
 }
 function eenheidHtml(u, h) {
   if (u.weg) {
     if (!WIJZ) return '';
     const lt0 = TEKST === 'nl' ? 'nl' : 'en';
-    return `<article class="u weg" id="${h.id}/${u.id}"><div class="uh"><span class="n">${S[lt0].art} ${esc(u.num)}</span><h3>${esc(L(u.titel, lt0))}</h3><span class="hk-badge d">${esc(S[UI].weg)} ${esc((u.door || []).join(', '))}</span></div></article>`;
+    return `<article class="u weg" id="${h.id}/${u.id}"><div class="ah"><div class="anum"><span>${S[lt0].art} ${esc(u.num)}</span><span class="pill B">${esc(S[UI].weg)} ${esc((u.door || []).join(', '))}</span></div><h3 class="at">${esc(L(u.titel, lt0))}</h3></div></article>`;
   }
   const lt = TEKST === 'nl' ? 'nl' : TEKST === 'en' ? 'en' : UI;   // label in de taal van de tekst
   const label = u.annex ? `${S[lt].annex} ${esc(u.num)}` : `${S[lt].art} ${esc(u.num)}`;
   const tTaal = TEKST === 'nl' && u.nl.length ? 'nl' : 'en';
-  const titel = TEKST === 'both' ? [L(u.titel, 'en'), u.titel.nl].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(' · ') : L(u.titel, tTaal);
+  const tEn = zin(L(u.titel, 'en')), tNl = zin(u.titel.nl || '');
+  const titel = TEKST === 'both' ? esc(tEn) + (tNl && tNl !== tEn ? `<span class="nl">${esc(tNl)}</span>` : '') : esc(zin(L(u.titel, tTaal)));
   let body;
   if (TEKST === 'both') body = `<div class="kol twee"><div class="txt"><div class="lt">EN</div>${kolom(u, h, 'en')}</div><div class="txt"><div class="lt">NL</div>${kolom(u, h, 'nl')}</div></div>`;
   else if (TEKST === 'nl' && !u.nl.length) body = `<div class="mist">${esc(S.nl.notnl)}</div><div class="txt">${kolom(u, h, 'en')}</div>`;
   else body = `<div class="txt">${kolom(u, h, TEKST)}</div>`;
   const ub = IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id);
-  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}"><div class="uh"><span class="n">${label}</span>${titel ? `<h3>${esc(titel)}</h3>` : ''}${herkomst(u)}<a class="anker" href="#${h.id}/${u.id}" title="${esc(s('link'))}">#</a></div>${body}</article>`;
+  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}"><div class="ah"><div class="anum"><a class="self" href="#${h.id}/${u.id}" title="${esc(s('link'))}">${label}</a>${herkomst(u)}</div><div class="abtns"></div>${titel ? `<h3 class="at">${titel}</h3>` : ''}</div>${body}</article>`;
 }
 
 // ---------- indeling ----------
@@ -209,26 +210,53 @@ let HUIDIG = null;
 function tabs() {
   $('#acts').innerHTML = W.handelingen.map(h => `<button type="button" role="tab" data-h="${h.id}" aria-selected="${h === HUIDIG}">${esc(h.kort)}</button>`).join('');
 }
+// koppen in hoofdletters ("GENERAL PROVISIONS", "CHAPTER II") als zin, zoals op de eIDAS-pagina
+function zin(t) {
+  t = String(t || ''); if (/[a-zà-ÿ]/.test(t) || !/[A-ZÀ-Ý]{2}/.test(t)) return t;
+  const z = t.replace(/[A-ZÀ-Ý]+/g, w => w.length === 1 || /^[IVXLC]+$/.test(w) ? w : w.toLowerCase());   // losse letters en Romeinse cijfers blijven staan
+  return z.charAt(0).toUpperCase() + z.slice(1);
+}
+function kopLabel(l) { return String(l || '').replace(/^([A-ZÀ-Ý])([A-ZÀ-Ý]+)\b/, (m, a, b) => a + b.toLowerCase()); }
+const CHEV = '<svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg>';
 function toc(h) {
   const ind = indeling(h), t = TEKST === 'nl' ? 'nl' : 'en', top = topNiveau(ind);
-  const lnk = u => `<a href="#${h.id}/${u.id}"${IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id) ? ' class="ub"' : ''}${u.vervallen ? ' style="opacity:.55"' : ''}><span class="n">${u.annex ? esc(s('annex').slice(0, 3) + '. ' + u.num) : esc(u.num)}</span><span class="t${L(u.titel, t) ? '' : ' voorproef'}">${esc(L(u.titel, t) || voorproef(u, t))}</span></a>`;
   const per = {}; h.eenheden.forEach(u => { per[u.id] = u; });
-  let out = `<a class="top" href="#${h.id}">${esc(h.overwegingen.length ? s('top') : L(h.naam, t))}</a>`, open = false;
-  const gehad = new Set();
+  const mark = MARK && h.gewijzigd;
+  const lnk = u => `<a class="ua${u.annex ? ' bijl' : ''}${IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id) ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" href="#${h.id}/${u.id}"><span class="dot${mark && (u.st === 'I' || u.st === 'R') ? ' ' + u.st : ''}"></span><span class="n">${u.annex ? esc(s('annex').slice(0, 3) + '. ' + u.num) : esc(u.num)}</span><span class="t${L(u.titel, t) ? '' : ' voorproef'}">${esc(zin(L(u.titel, t)) || voorproef(u, t))}</span></a>`;
+  const kop = (cls, tgt, ids) => {
+    const us = ids.map(id => per[id]).filter(u => u && !u.weg);
+    const nI = us.filter(u => u.st === 'I').length, nR = us.filter(u => u.st === 'R').length;
+    const tgm = mark && (nI || nR) ? `<span class="tgm">${nI ? `<i class="I">${nI}</i>` : ''}${nR ? `<i class="R">${nR}</i>` : ''}</span>` : '';
+    return `<div class="tg ${cls} closed"><button type="button" class="tgh">${CHEV}<span class="tgt">${tgt}</span>${tgm}<span class="tgc">${us.length}</span></button><div class="tgb">`;
+  };
+  let out = `<div class="toctools">${mark ? `<span class="tleg"><i class="I"></i>${esc(t === 'nl' ? 'ingevoegd' : 'inserted')}<i class="R"></i>${esc(t === 'nl' ? 'gewijzigd' : 'amended')}</span>` : ''}<button type="button" data-tt="dicht">${esc(t === 'nl' ? 'Alles dicht' : 'Collapse all')}</button><button type="button" data-tt="open">${esc(t === 'nl' ? 'Alles open' : 'Expand all')}</button></div>`;
+  out += `<a class="top" href="#${h.id}">${esc(h.overwegingen.length ? s('top') : L(h.naam, t))}</a>`;
+  const stapel = [], gehad = new Set();
   ind.forEach(k => {
-    if (k.niveau === top) {
-      if (open) out += '</details>';
-      out += `<details data-c="${esc(k.id)}"><summary><span><span class="hk">${esc(k.label)}</span> ${esc(k.titel)}</span></summary>`;
-      open = true;
-    } else {
-      out += `<div class="sk" style="padding-left:${10 + (k.niveau - top) * 12}px">${esc(k.label)} ${esc(k.titel)}</div>`;
-    }
+    while (stapel.length && stapel[stapel.length - 1] >= k.niveau) { out += '</div></div>'; stapel.pop(); }
+    const tgt = k.niveau === top
+      ? (() => { const nr = String(k.label || '').replace(/^\S+\s+/, ''); return `${nr && nr !== k.label ? `<b>${esc(nr)}</b>` : ''}${esc(zin(k.titel) || kopLabel(k.label))}`; })()
+      : `${esc(kopLabel(k.label))}${k.titel ? ' · ' + esc(zin(k.titel)) : ''}`;
+    out += kop(k.niveau === top ? 'ch' : 'sec', tgt, k.items && k.items.length ? k.items : k.direct);
+    stapel.push(k.niveau);
     k.direct.forEach(id => { if (per[id] && !gehad.has(id)) { out += lnk(per[id]); gehad.add(id); } });
   });
-  if (open) out += '</details>';
+  while (stapel.length) { out += '</div></div>'; stapel.pop(); }
   const rest = h.eenheden.filter(u => !gehad.has(u.id) && !u.weg);
-  if (rest.length) out += (ind.length ? `<details open><summary><span class="hk">${esc(t === 'nl' ? 'Bijlagen en overig' : 'Annexes and other')}</span></summary>` : '') + rest.map(lnk).join('') + (ind.length ? '</details>' : '');
-  $('#toc').innerHTML = out;
+  if (rest.length) out += ind.length ? kop('ch', esc(t === 'nl' ? 'Bijlagen en overig' : 'Annexes and other'), rest.map(u => u.id)) + rest.map(lnk).join('') + '</div></div>' : rest.map(lnk).join('');
+  const nav = $('#toc'); nav.innerHTML = out;
+  // nummerkolom op maat van het langste artikelnummer (monoletter: 0,6 em per teken); bijlagen schuiven zelf op
+  const lang = Math.max(2, ...h.eenheden.filter(u => !u.annex).map(u => String(u.num).length));
+  nav.style.setProperty('--tocn', `${Math.ceil(lang * 0.6 * 11.5) + 4}px`);
+}
+function tocActief(id) {
+  const nav = $('#toc'); if (!nav) return;
+  nav.querySelectorAll('a.ua.on').forEach(a => a.classList.remove('on'));
+  nav.querySelectorAll('.tg.has-on').forEach(g => g.classList.remove('has-on'));
+  const a = nav.querySelector(`a.ua[href="#${CSS.escape(id)}"]`); if (!a) return;
+  a.classList.add('on');
+  for (let g = a.closest('.tg'); g; g = g.parentElement.closest('.tg')) { g.classList.remove('closed'); g.classList.add('has-on'); }
+  if (a.offsetTop < nav.scrollTop + 40 || a.offsetTop > nav.scrollTop + nav.clientHeight - 40) nav.scrollTop = a.offsetTop - nav.clientHeight / 3;
 }
 function ingangHtml(h) {
   if (!W.ingangen.length) return '';
@@ -299,17 +327,19 @@ function render(h) {
   ind.forEach(k => {
     const eerste = k.items[0] || k.direct[0]; if (!eerste) return;
     kopVoor[eerste] = (kopVoor[eerste] || '') + (k.niveau === top
-      ? `<h2 class="hst">${esc(k.label)}<span>${esc(k.titel)}</span></h2>`
-      : `<h4 class="sct n${Math.min(k.niveau - top, 3)}">${esc(k.label)}<span>${esc(k.titel)}</span></h4>`);
+      ? `<h2 class="hst"><span class="k">${esc(k.label)}</span><span class="v">${esc(zin(k.titel))}</span></h2>`
+      : `<h4 class="sct n${Math.min(k.niveau - top, 3)}">${esc(k.label)}<span>${esc(zin(k.titel))}</span></h4>`);
   });
   let html = kopHtml(h) + ingangHtml(h) + owHtml(h) + begrHtml(h);
   h.eenheden.forEach(u => { html += (kopVoor[u.id] || '') + eenheidHtml(u, h); });
   html += `<footer class="voet"><p>${esc(W.voet ? L(W.voet, UI) : s('foot'))}</p><p>${esc(s('checked'))} ${datum(W.opgehaald, UI)}.</p></footer>`;
-  $('#main').innerHTML = html;
+  $('#main').innerHTML = `<div class="col">${html}</div>`;
+  document.body.classList.toggle('lang-both', TEKST === 'both');
   const ow = $('details.ow:not(.begr)'); if (ow) ow.addEventListener('toggle', () => { if (ow.open && !ow.dataset.vol) { vulOw(h, $('.owin', ow)); ow.dataset.vol = 1; } });
   const bg = $('details.begr'); if (bg) bg.addEventListener('toggle', () => { if (bg.open && !bg.dataset.vol) { vulBegr(h, $('.begrin', bg)); bg.dataset.vol = 1; } });
   const om = $('#optMark'); if (om) om.addEventListener('change', () => { MARK = om.checked; try { localStorage.setItem('markering', MARK ? '1' : '0'); } catch (e) {} herteken(); });
   const ow2 = $('#optWijz'); if (ow2) ow2.addEventListener('change', () => { WIJZ = ow2.checked; try { localStorage.setItem('wijzigingen', WIJZ ? '1' : '0'); } catch (e) {} herteken(); });
+  { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); const art = el && el.closest('article.u'); if (art) tocActief(art.id); }
   (window.requestIdleCallback || (f => setTimeout(f, 50)))(() => verwijsKnoppen(h));
   if ($('#ga').value.trim().length >= 3) zoek($('#ga').value.trim(), false);
   document.title = `${h.kort} · ${document.title.split(' · ').slice(-2).join(' · ')}`;
@@ -340,11 +370,11 @@ function verwijsKnoppen(h) {
   if (HUIDIG !== h) return;
   const idx = verwijsIndex();
   document.querySelectorAll('#main article.u').forEach(art => {
-    const set = idx[art.id]; const uh = art.querySelector('.uh');
-    if (!set || !uh || uh.querySelector('.verw')) return;
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'verw';
-    b.dataset.k = art.id; b.textContent = `${S[UI].verw} (${set.size})`;
-    uh.insertBefore(b, uh.querySelector('.anker'));
+    const set = idx[art.id]; const ab = art.querySelector('.abtns');
+    if (!set || !ab || ab.querySelector('.verw')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'abtn verw';
+    b.dataset.k = art.id; b.innerHTML = `${esc(S[UI].verw)} <b>${set.size}</b>`;
+    ab.appendChild(b);
   });
 }
 function toonVerw(knop) {
@@ -413,9 +443,7 @@ function ga(hash, schuif) {
     if (!doel) doel = document.getElementById(`${h.id}/${m[2].replace(/-[^-]+$/, '')}`);
     if (doel) {
       const art = doel.closest('article.u') || doel;
-      const ind = indeling(h), top = topNiveau(ind);
-      const c = (ind.find(k => k.niveau === top && k.items.includes(art.id.split('/')[1])) || {}).id;
-      if (c) { const d = $(`nav.toc details[data-c="${c}"]`); if (d) d.open = true; }
+      tocActief(art.id);
       if (schuif !== false) doel.scrollIntoView({ block: 'start' });
       art.classList.remove('flits'); void art.offsetWidth; art.classList.add('flits');
     }
@@ -434,6 +462,10 @@ document.addEventListener('click', e => {
   if (vk) { toonVerw(vk); return; }
   const wk = e.target.closest('#wissel');
   if (wk) { if (POP && POP.classList.contains('wissel-menu')) sluitPop(); else toonWissel(wk); return; }
+  const tgh = e.target.closest('#toc .tgh');
+  if (tgh) { tgh.parentElement.classList.toggle('closed'); return; }
+  const tt = e.target.closest('#toc .toctools button');
+  if (tt) { document.querySelectorAll('#toc .tg').forEach(g => g.classList.toggle('closed', tt.dataset.tt === 'dicht')); return; }
   if (!e.target.closest('.pop')) sluitPop();
   if (e.target.closest('#tocBtn')) { const open = document.body.classList.toggle('toc-open'); $('#tocBtn').setAttribute('aria-expanded', open); }
 });

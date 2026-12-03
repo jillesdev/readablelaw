@@ -48,6 +48,8 @@ Toegevoegd op 3 december 2026. Alles zit in `bouw/lezer/lezer.js` en `lezer.css`
 - **Wisselknop.** De naam van de wet in de kopbalk opent een menu met alle leesversies van de site.
 - **Wijzigingen.** Alleen bij geconsolideerde teksten. Twee vinkjes onder de titel: *markering* zet een streep in de kantlijn bij ingevoegde (groenblauw) en gewijzigde (oranje) tekst, met bij het artikel een label "Inserted by" of "Amended by". *Wijzigingen tonen* laat ook geschrapte leden en artikelen zien, doorgehaald en met de wijzigende handeling. De keuze wordt per bezoeker onthouden (localStorage). Bron: de markeringen van het Publicatiebureau in de geconsolideerde tekst; Nederlandse wetgeving (BWB) heeft ze niet.
 
+**Opmaak.** Sinds 3 december 2026 volgt de algemene lezer de opmaak van de eIDAS-pagina: tekstkolom van 780 px (breder bij EN+NL), artikelkop met nummer en labels boven en de titel eronder, ronde labels ("Amended by …") en knoppen met een teller, en een inhoudsopgave met inklapbare hoofdstukken, tellers, gekleurde blokjes voor ingevoegde en gewijzigde artikelen en "Alles dicht / Alles open". Koppen en titels die de bron in hoofdletters geeft, staan als gewone zin. Wie de opmaak van de een verandert, past de ander mee aan (zie *Prijs* hierboven).
+
 ## Lokaal bouwen
 
 ```
