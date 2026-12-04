@@ -1,0 +1,53 @@
+# Readable Law (leesversies)
+
+Leesbare versies van wetgeving op https://readablelaw.eu: de actuele tekst, wijzigingen gemarkeerd, uitvoeringshandelingen en toelichtingen bij het artikel, Engels en Nederlands naast elkaar. Doel: het lezen van wetgeving leuker en overzichtelijker maken, eerst voor collega's van de maker (Jilles Verweij), daarna voor iedereen.
+
+## Waar wat staat
+
+- `README.md`: hoe de site werkt (opbouw, twee soorten leesversies, functies, eigen consolidatie, toelichtingen, bijwerken). Openbaar.
+- `Werknotitie.md`: stand van zaken, open punten, keuzes, accounts en verloop. Lees deze aan het begin van elke sessie. Werk aan het eind **Stand nu** bij (overschrijven) en vul **Verloop** aan met datum. Staat niet in git.
+- Een nieuwe functie of werkwijze komt in de README, een keuze of tussenstand in de Werknotitie.
+
+## Harde regels
+
+1. **Openbaar.** De repository en de site zijn openbaar. Geen enkel spoor naar de werkgever van de maker: niet in pagina's, commits, README of code. De verboden termen staan in `VERBODEN` in `bouw/controle.py`. Alleen in de wettekst zelf mag de werkgever voorkomen (`--wettekst`, nu alleen bij het Handelsregister). Geen geheimen of tokens in de repository.
+2. **Werknotitie.md nooit committen.** Ze staat in `.gitignore` en dat blijft zo.
+3. **Geen ETSI-tekst**, alleen nummer, titel en link naar etsi.org (auteursrecht). ARF-tekst mag, onder CC BY 4.0 met naamsvermelding.
+4. **eIDAS blijft gelijk.** Na elke wijziging in de gedeelde bouwstraat (`bouwen.py`, `omzetten.py`, `koppelen.py`, `markeren.py`, `ophalen.py`, `eu_wetgeving.py`) bouw je eIDAS opnieuw en vergelijk je `site/eidas/index.html` byte voor byte met de versie van vóór de wijziging. Een verschil is alleen goed als het bedoeld is, en dan meld je het.
+5. **Twee interfaces gelijk houden.** eIDAS (`bouw/interface/`) en de algemene lezer (`bouw/lezer/`) delen huisstijl, kopbalk en opmaak. Een wijziging in de een pas je in de ander mee aan, of je meldt waarom niet.
+6. **Altijd de nieuwste tekst**, ook als die pas later van toepassing wordt. Een eigen consolidatie heet nooit officieel: de lezer meldt het en heeft een vinkje voor alleen de officiële tekst.
+7. **Bronnen.** EU-wetgeving komt van het Publicatiebureau (Cellar), niet van EUR-Lex. Nederlandse wetgeving komt uit het Basiswettenbestand (repository.officiele-overheidspublicaties.nl). Toelichtingen komen uit de officiële bekendmakingen (SRU van repository.overheid.nl).
+
+## Bouwen en testen
+
+```
+pip install lxml beautifulsoup4
+python3 bouw/bouw_alles.py              # bouwt uit de teksten die al lokaal staan
+python3 bouw/bouw_alles.py --ophalen    # haalt eerst alles op bij de bronnen (enkele minuten)
+python3 bouw/lezer/bouw_lezer.py aml    # één leesversie van de algemene lezer
+python3 bouw/site.py                    # startpagina, robots.txt, sitemap, CNAME
+python3 -m http.server 8765 -d site     # bekijken op http://localhost:8765
+```
+
+- De opgehaalde teksten staan in `bouw/alle/` en `bouw/alle-<naam>/` en zijn niet in git. Ontbreken ze, bouw dan één keer met `--ophalen`.
+- Elke bouw eindigt met `controle.py`. Een bouw die daar stopt, gaat niet online. Los de oorzaak op en zet de controle nooit uit.
+- Bekijk een wijziging in de lezer in Engels, Nederlands en EN+NL, op desktop en op telefoonbreedte (390 px), in licht en donker. Bekijk het resultaat zelf voordat je zegt dat het klaar is.
+- Lees het bouwverslag op regels met **LET OP**: daar staan onderdelen die niet automatisch zijn verwerkt.
+
+## Git en publiceren
+
+- Eén branch: `main`. Een push met een wijziging in `bouw/`, `site.json` of `.github/workflows/` start de workflow `bijwerken.yml`. Die bouwt uit de cache en publiceert op GitHub Pages. Elke maandag om 04:23 UTC haalt de workflow de bronnen op.
+- De workflow legt zelf `stand/` vast. Haal daarom altijd eerst binnen: `git pull --rebase`, dan `git push`.
+- Commit alleen de bestanden die bij de wijziging horen, met naam genoemd. Nooit `git add -A` of `git add .`.
+- Commit en push pas als Jilles daarom vraagt of het voorstel goedkeurt. Commitberichten in het Nederlands, kort en beschrijvend.
+- Na een push: controleer de run (met `gh run list` en `gh run view` als de GitHub CLI is geïnstalleerd, anders vraag je Jilles het verslag te bekijken). Bij een mislukte run lees je eerst het verslag voordat je iets verandert.
+- Het token voor pushen ("push readablelaw") verloopt op 1 januari 2027. Zie de Werknotitie.
+
+## Werkwijze en toon
+
+- Communicatie in het Nederlands, beknopt, conclusie voorop. Geen opsomming van stappen achteraf.
+- Teksten op de site zijn tweetalig (Engels en Nederlands). EU-documenten zijn standaard Engels.
+- Datums voluit: 4 december 2026.
+- Bij een ontwerp- of inrichtingskeuze eerst de opties naast elkaar laten zien (bijvoorbeeld als schermafbeeldingen), dan pas bouwen.
+- Werk de README en de Werknotitie bij in dezelfde sessie als de wijziging.
+- Twijfel over wat de wet zegt of wat een bron bedoelt: melden en voorleggen, niet gokken.
