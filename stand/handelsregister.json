@@ -6,29 +6,45 @@
   "regelingen": [
    {
     "bwb": "BWBR0021777",
-    "kort": "Hrw"
+    "kort": "Hrw",
+    "namen": [
+     "Handelsregisterwet 200"
+    ]
    },
    {
     "bwb": "BWBR0024067",
-    "kort": "Hrb"
+    "kort": "Hrb",
+    "namen": [
+     "Handelsregisterbesluit 2008"
+    ]
    },
    {
     "bwb": "BWBR0034331",
-    "kort": "Wet KVK"
+    "kort": "Wet KVK",
+    "namen": [
+     "Wet op de Kamer van Koophandel"
+    ]
    },
    {
     "bwb": "BWBR0034829",
-    "kort": "Fin. besluit"
+    "kort": "Fin. besluit",
+    "namen": [
+     "Financieel besluit handelsregister 2014"
+    ]
    },
    {
     "bwb": "BWBR0042721",
-    "kort": "Fin. regeling"
+    "kort": "Fin. regeling",
+    "namen": [
+     "Financiële regeling handelsregister 2019"
+    ]
    }
   ],
   "titel": {
    "en": "Commercial register",
    "nl": "Handelsregister"
-  }
+  },
+  "toelichtingen": true
  },
  "regelingen": [
   {
