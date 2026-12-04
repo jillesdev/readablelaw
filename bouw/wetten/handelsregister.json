@@ -1,11 +1,12 @@
 {
   "bron": "bwb",
+  "toelichtingen": true,
   "regelingen": [
-    {"bwb": "BWBR0021777", "kort": "Hrw"},
-    {"bwb": "BWBR0024067", "kort": "Hrb"},
-    {"bwb": "BWBR0034331", "kort": "Wet KVK"},
-    {"bwb": "BWBR0034829", "kort": "Fin. besluit"},
-    {"bwb": "BWBR0042721", "kort": "Fin. regeling"}
+    {"bwb": "BWBR0021777", "namen": ["Handelsregisterwet 200"], "kort": "Hrw"},
+    {"bwb": "BWBR0024067", "namen": ["Handelsregisterbesluit 2008"], "kort": "Hrb"},
+    {"bwb": "BWBR0034331", "namen": ["Wet op de Kamer van Koophandel"], "kort": "Wet KVK"},
+    {"bwb": "BWBR0034829", "namen": ["Financieel besluit handelsregister 2014"], "kort": "Fin. besluit"},
+    {"bwb": "BWBR0042721", "namen": ["Financiële regeling handelsregister 2019"], "kort": "Fin. regeling"}
   ],
   "titel": {"en": "Commercial register", "nl": "Handelsregister"},
   "ingangen": []

@@ -24,7 +24,11 @@ const S = {
         part: 'Part of', link: 'Link to this article', notfound: 'Not found:',
         ontbreekt: 'The Publications Office has not yet included these amendments in a consolidated text. Read them separately:',
         mark: 'Mark amendments', wijz: 'Show changes (old text struck through)', ins: 'Inserted by', gew: 'Amended by', weg: 'Deleted by',
-        begr: 'Definitions', verw: 'Referred to from', zoek: 'Search or article…', alle: 'All legislation', geen: 'No results' },
+        begr: 'Definitions', verw: 'Referred to from', zoek: 'Search or article…', alle: 'All legislation', geen: 'No results',
+        toel: 'Explanatory notes', toelUitleg: 'Newest first. Linked automatically: for the original act by article number, for an amendment through the part of the amending act that changes this article. An explanation of an amendment covers that amendment, not the whole article. Article numbers in an explanatory memorandum follow the bill.',
+        toelGeen: 'No explanation per article found. The explanation is in the document as a whole.', toelLees: 'Read on officielebekendmakingen.nl', toelFout: 'The explanatory notes could not be loaded.',
+        meer: 'Show all', minder: 'Show less',
+        via: { nummer: 'on this article', onderdeel: 'on the part of the amending act', artikel: 'on the amending article', vermeld: 'mentions this article', regeling: 'on the amendment of this regulation', doc: 'document' } },
   nl: { art: 'Artikel', annex: 'Bijlage', recitals: 'Overwegingen', contents: 'Inhoud', goto: 'Artikel…', top: 'Titel en overwegingen',
         oj: 'Tekst: Publicatieblad van de Europese Unie', cons: 'Geconsolideerde versie van', nocons: 'Er is nog geen geconsolideerde versie.',
         eurlex: 'Openen op EUR-Lex', notnl: 'Dit deel staat niet in de Nederlandse versie van het Publicatieblad. De Engelse tekst staat hieronder.',
@@ -33,7 +37,11 @@ const S = {
         part: 'Onderdeel van', link: 'Link naar dit artikel', notfound: 'Niet gevonden:',
         ontbreekt: 'Het Publicatiebureau heeft deze wijzigingen nog niet in een geconsolideerde tekst verwerkt. Lees ze apart:',
         mark: 'Wijzigingen markeren', wijz: 'Wijzigingen tonen (oude tekst doorgestreept)', ins: 'Ingevoegd bij', gew: 'Gewijzigd bij', weg: 'Geschrapt bij',
-        begr: 'Begrippen', verw: 'Verwezen vanuit', zoek: 'Zoeken of artikel…', alle: 'Alle wetgeving', geen: 'Geen treffers' }
+        begr: 'Begrippen', verw: 'Verwezen vanuit', zoek: 'Zoeken of artikel…', alle: 'Alle wetgeving', geen: 'Geen treffers',
+        toel: 'Toelichting', toelUitleg: 'Nieuwste eerst. De koppeling is automatisch gemaakt: bij de oorspronkelijke regeling op artikelnummer, bij een wijziging via het onderdeel van de wijzigingswet dat dit artikel wijzigt. De toelichting bij een wijziging gaat over die wijziging, niet over het hele artikel. Artikelnummers in een memorie van toelichting volgen het wetsvoorstel.',
+        toelGeen: 'Geen toelichting per artikel gevonden. De toelichting staat in het document als geheel.', toelLees: 'Lees op officielebekendmakingen.nl', toelFout: 'De toelichtingen konden niet worden geladen.',
+        meer: 'Toon alles', minder: 'Minder',
+        via: { nummer: 'bij dit artikel', onderdeel: 'bij het onderdeel van de wijziging', artikel: 'bij het wijzigingsartikel', vermeld: 'noemt dit artikel', regeling: 'over de wijziging van deze regeling', doc: 'document' } }
 };
 const s = k => S[UI][k];
 const MAAND = { en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
@@ -188,7 +196,7 @@ function eenheidHtml(u, h) {
   let body;
   if (TEKST === 'nl' && !u.nl.length) body = `<div class="mist">${esc(S.nl.notnl)}</div><div class="txt">${kolom(u, h, 'en')}</div>`;
   else body = `<div class="txt">${kolom(u, h, TEKST)}</div>`;
-  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}"><div class="ah"><div class="anum"><a class="self" href="#${h.id}/${u.id}" title="${esc(s('link'))}">${label}</a>${herkomst(u, lt)}</div><div class="abtns"></div>${titel ? `<h3 class="at">${titel}</h3>` : ''}</div>${body}</article>`;
+  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}"><div class="ah"><div class="anum"><a class="self" href="#${h.id}/${u.id}" title="${esc(s('link'))}">${label}</a>${herkomst(u, lt)}</div><div class="abtns">${u.tl ? `<button type="button" class="abtn tlk" data-k="${h.id}/${u.id}" aria-expanded="false">${esc(S[UI].toel)} <b>${u.tl}</b></button>` : ''}</div>${titel ? `<h3 class="at">${titel}</h3>` : ''}</div>${body}</article>`;
 }
 // EN+NL: twee gelijke kolommen in rijen, zodat elk lid in beide talen op dezelfde hoogte begint (zoals op de eIDAS-pagina)
 function eenheidDuo(u, h, ub) {
@@ -394,6 +402,48 @@ function verwijsKnoppen(h) {
     ab.appendChild(b);
   });
 }
+// ---------- toelichtingen (alleen Nederlandse regelgeving): los bestand, pas geladen bij de eerste klik ----------
+let TOEL = null;
+function laadToel() {
+  if (!TOEL) TOEL = fetch(W.toel).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  return TOEL;
+}
+const MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+function datumTekst(d) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (!m) return '';
+  return UI === 'nl' ? `${+m[3]} ${MND[+m[2] - 1]} ${m[1]}` : new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+function toelHtml(T, lijst) {
+  const s = S[UI]; let h = `<p class="tln">${esc(s.toelUitleg)}</p>`;
+  for (let i = 0; i < lijst.length;) {
+    const d = lijst[i].d, doc = T.docs[d] || {};
+    h += `<section class="tld"><div class="tlh"><b>${esc(doc.soort || '')}</b><span class="cite">${esc(doc.cite || d)}${doc.datum ? ' · ' + esc(datumTekst(doc.datum)) : ''}</span></div>${doc.titel ? `<div class="tlti">${esc(doc.titel)}</div>` : ''}`;
+    for (; i < lijst.length && lijst[i].d === d; i++) {
+      const t = lijst[i];
+      if (!t.f) { h += `<p class="tlgeen">${esc(s.toelGeen)}</p>`; continue; }
+      h += `<div class="tlk2"><span class="via">${esc(s.via[t.v] || t.v)}</span>${esc(t.k)}</div><div class="tlt">${T.frag[t.f] || ''}</div>`;
+    }
+    h += `<a class="tllees" href="${esc(doc.url || '#')}" target="_blank" rel="noopener">${esc(s.toelLees)} ↗</a></section>`;
+  }
+  return h;
+}
+function toonToel(knop) {
+  const art = knop.closest('article'); let p = art.querySelector(':scope > .tlp');
+  if (p) { p.remove(); knop.setAttribute('aria-expanded', 'false'); knop.classList.remove('aan'); return; }
+  p = document.createElement('div'); p.className = 'tlp'; p.innerHTML = `<p class="tln">…</p>`;
+  art.querySelector(':scope > .ah').after(p); knop.setAttribute('aria-expanded', 'true'); knop.classList.add('aan');
+  const [hid, uid] = knop.dataset.k.split('/');
+  laadToel().then(T => {
+    p.innerHTML = toelHtml(T, ((T.per[hid] || {})[uid]) || []);
+    p.querySelectorAll('.tlt').forEach(t => {               // lange passages ingeklapt
+      if (t.scrollHeight > 340) {
+        t.classList.add('clip');
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'tlmeer'; b.textContent = S[UI].meer;
+        t.after(b);
+      }
+    });
+  }).catch(() => { TOEL = null; p.innerHTML = `<p class="tln">${esc(S[UI].toelFout)}</p>`; });
+}
 function toonVerw(knop) {
   sluitPop();
   const set = verwijsIndex()[knop.dataset.k]; if (!set) return;
@@ -475,6 +525,10 @@ document.addEventListener('click', e => {
   if (tl) { zetTekst(tl.dataset.t); return; }
   const term = e.target.closest('.term');
   if (term) { toonTerm(term); return; }
+  const tk = e.target.closest('button.tlk');
+  if (tk) { toonToel(tk); return; }
+  const tm = e.target.closest('button.tlmeer');
+  if (tm) { const t = tm.previousElementSibling; const open = t.classList.toggle('clip'); tm.textContent = open ? S[UI].meer : S[UI].minder; return; }
   const vk = e.target.closest('button.verw');
   if (vk) { toonVerw(vk); return; }
   const wk = e.target.closest('#wissel');

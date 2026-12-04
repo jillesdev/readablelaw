@@ -5,6 +5,7 @@ bouw/blokken/
 bouw/alle-*/
 bouw/gegevens-*/
 bouw/lezer-*.json
+bouw/toelichtingen-*.json
 bouw/__pycache__/
 __pycache__/
 *.pyc

@@ -68,7 +68,7 @@ jobs:
           {
             echo "### Bouwverslag"
             echo '```'
-            grep -E "LET OP|meldingen| - |wijzigingen nog niet|geldt vanaf|Controle|FOUT|Gebouwd|handelingen," bouwlog.txt || true
+            grep -E "LET OP|Toelichtingen:|meldingen| - |wijzigingen nog niet|geldt vanaf|Controle|FOUT|Gebouwd|handelingen," bouwlog.txt || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 

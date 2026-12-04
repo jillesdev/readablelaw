@@ -50,6 +50,20 @@ Toegevoegd op 3 december 2026. Alles zit in `bouw/lezer/lezer.js` en `lezer.css`
 
 **Opmaak.** Sinds 3 december 2026 volgt de algemene lezer de opmaak van de eIDAS-pagina: tekstkolom van 780 px (breder bij EN+NL), artikelkop met nummer en labels boven en de titel eronder, ronde labels ("Amended by …") en knoppen met een teller, en een inhoudsopgave met inklapbare hoofdstukken, tellers, gekleurde blokjes voor ingevoegde en gewijzigde artikelen en "Alles dicht / Alles open". Koppen en titels die de bron in hoofdletters geeft, staan als gewone zin. Wie de opmaak van de een verandert, past de ander mee aan (zie *Prijs* hierboven).
 
+## Toelichtingen bij Nederlandse regelgeving
+
+Toegevoegd op 4 december 2026, voor de leesversie Handelsregister (`"toelichtingen": true` in `bouw/wetten/handelsregister.json`). Bij elk artikel staat een knop "Toelichting" met het aantal. Die opent onder de artikelkop de passages uit de toelichting, nieuwste eerst, met soort, vindplaats en datum, en een link naar officielebekendmakingen.nl. Lange passages zijn ingeklapt ("Toon alles").
+
+**Bronnen.** Per regeling de wetstechnische informatie (WTI) van het BWB: welke wet, welk besluit of welke regeling elk artikel heeft ingevoerd of gewijzigd, met dossiernummer en vindplaats. Bij een wet komt de toelichting uit de memorie van toelichting van het dossier (Kamerstuk, gevonden via de SRU-zoekdienst van repository.overheid.nl), bij een besluit uit de nota van toelichting in het Staatsblad, bij een ministeriële regeling uit de toelichting in de Staatscourant. Alles als XML van de officiële bekendmakingen. Wetsvoorstellen die nog aanhangig zijn en wijzigingen die nog niet gelden, blijven weg, want de leesversie toont de geldende tekst.
+
+**Koppeling.** Bij de oorspronkelijke regeling op artikelnummer ("Artikel 20", "Artikelen 9 tot en met 15"). Bij een wijziging leest het script in de wijzigingswet welk onderdeel het artikel raakt ("Artikel II, onderdeel F: na artikel 16a wordt een artikel ingevoegd") en zoekt dan de kop "Artikel II, onderdeel F" of "Onderdeel F" onder "Artikel II". Lukt dat niet, dan achtereenvolgens: een kop die het onderdeel tussen haakjes noemt, de toelichting bij het hele wijzigingsartikel, een kop die het artikel noemt, de paragraaf over de wijziging van deze regeling. Vindt het niets, dan alleen een link naar het hele document. In de pagina staat bij elke passage hoe de koppeling is gelegd ("bij dit artikel", "bij het onderdeel van de wijziging", enzovoort). Ijkpunt bij de bouw (4 december 2026): de koppeling van de oude Handelsregister-leesversie. Van de 299 passages daaruit vindt het script er 284 terug. Twaalf van de rest horen bij wijzigingen die nog niet gelden.
+
+**Bestanden.** `bouw/toelichting/` bevat `bron.py` (ophalen met cache), `historie.py` (WTI lezen), `blokken.py` (XML van een toelichting naar koppen en alinea's, beide schema's van de officiële bekendmakingen) en `koppel.py`. `bouw/lezer/toelichtingen.py` stuurt het aan en schrijft `site/handelsregister/toelichtingen.json`. Dat bestand laadt pas bij de eerste klik, zodat de pagina zelf licht blijft. De pagina krijgt per artikel alleen het aantal (`tl`).
+
+**Cache en netwerk.** De opgehaalde documenten staan in `bouw/alle-handelsregister/toelichtingen/` en gaan mee in de cache van GitHub Actions. Een document verandert na publicatie niet meer en wordt dus maar één keer opgehaald. De WTI wordt bij elke run met ophalen opnieuw gelezen, zodat een nieuwe wijziging vanzelf meekomt. Een bouw zonder ophalen (een push) gebruikt alleen de cache. Lukt het ophalen niet, dan staat "LET OP" in het verslag en bouwt de site met wat er in de cache staat.
+
+**Bekende beperkingen.** Artikelnummers in een memorie van toelichting volgen het wetsvoorstel. Een artikel dat later in de behandeling is toegevoegd of vernummerd, vindt het script daarom niet op nummer (bijvoorbeeld de artikelen 55a tot en met 55i Hrw). Bij kleine wijzigingen in een verzamelwet of aanpassingswet bespreekt de toelichting vaak alleen het geheel. Dan staat er een link naar het document.
+
 ## Lokaal bouwen
 
 ```

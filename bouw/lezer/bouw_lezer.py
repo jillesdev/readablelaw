@@ -67,17 +67,22 @@ def main():
     bwb = json.load(open(cfg, encoding="utf-8")).get("bron") == "bwb"
     ophaler = os.path.join(BOUW, "ophalen_bwb.py" if bwb else "ophalen.py")
     bronnaam = "overheid.nl (BWB)" if bwb else "Cellar"
+    opgehaald = False
     if nodig(cfg, alle, "--ophalen" in sys.argv):
         try:
             stap(ophaler, cfg, alle)
+            opgehaald = True
         except subprocess.CalledProcessError:
             reg = os.path.join(alle, "register.json")
             if not os.path.exists(reg):
                 raise
             o = json.load(open(reg)).get("opgehaald", "?")
             print(f"LET OP: {bronnaam} niet bereikbaar. Gebouwd met de teksten die op {o} zijn opgehaald (alle-{naam}).")
+    toel = os.path.join(BOUW, f"toelichtingen-{naam}.json")
     if bwb:
         stap(os.path.join(HIER, "naar_lezer_bwb.py"), cfg, alle, blok)
+        if json.load(open(cfg, encoding="utf-8")).get("toelichtingen"):
+            stap(os.path.join(HIER, "toelichtingen.py"), cfg, alle, toel, *(["--online"] if opgehaald else []))
     else:
         stap(os.path.join(BOUW, "bouwen.py"), alle, gegevens)
         stap(os.path.join(HIER, "naar_lezer.py"), cfg, alle, gegevens, blok)
@@ -85,6 +90,15 @@ def main():
     # verwijzingen naar wetten die in een andere leesversie op deze site staan
     w = json.loads(lees(blok))
     w["site"] = andere_leesversies(site, lv)
+    # toelichtingen: per artikel het aantal in de pagina, de tekst in een los bestand dat pas bij een klik laadt
+    if os.path.exists(toel) and json.load(open(cfg, encoding="utf-8")).get("toelichtingen"):
+        per = json.load(open(toel, encoding="utf-8"))["per"]
+        for h in w["handelingen"]:
+            for u in h["eenheden"]:
+                n = len(per.get(h["id"], {}).get(u["id"], []))
+                if n:
+                    u["tl"] = n
+        w["toel"] = "toelichtingen.json"
     w["leesversies"] = [{"map": l["map"], "titel": l["titel"], "label": l.get("label", "EU"), "kleur": l.get("kleur", "blauw"),
                          "hier": l["map"] == lv["map"]} for l in site["leesversies"]]
     json.dump(w, open(blok, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -109,6 +123,9 @@ def main():
     doel = os.path.join(HOOFD, "site", lv["map"], "index.html")
     os.makedirs(os.path.dirname(doel), exist_ok=True)
     open(doel, "w", encoding="utf-8").write(pagina)
+    if w.get("toel"):
+        import shutil
+        shutil.copy(toel, os.path.join(os.path.dirname(doel), w["toel"]))
     print(f"Gebouwd: {os.path.relpath(doel, HOOFD)} ({len(pagina.encode('utf-8')):,} bytes)")
     controle = [os.path.join(BOUW, "controle.py")] + (["--wettekst"] if lv.get("wettekst") else []) + [doel]
     subprocess.run([sys.executable, *controle], check=True)
