@@ -96,6 +96,24 @@
    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32017L1132_eng.xhtml",
    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32017L1132_nld.xhtml"
   },
-  "tekst": "02017L1132-20220812"
+  "tekst": "02017L1132-20220812",
+  "wijzigers": [
+   {
+    "bestanden": {
+     "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32025L0001_eng.xhtml",
+     "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32025L0001_nld.xhtml"
+    },
+    "celex": "32025L0001",
+    "datum": "2024-11-27"
+   },
+   {
+    "bestanden": {
+     "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32025L0025_eng.xhtml",
+     "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-company-law/32025L0025_nld.xhtml"
+    },
+    "celex": "32025L0025",
+    "datum": "2024-12-19"
+   }
+  ]
  }
 }
