@@ -50,6 +50,20 @@ Toegevoegd op 3 december 2026. Alles zit in `bouw/lezer/lezer.js` en `lezer.css`
 
 **Opmaak.** Sinds 3 december 2026 volgt de algemene lezer de opmaak van de eIDAS-pagina: tekstkolom van 780 px (breder bij EN+NL), artikelkop met nummer en labels boven en de titel eronder, ronde labels ("Amended by …") en knoppen met een teller, en een inhoudsopgave met inklapbare hoofdstukken, tellers, gekleurde blokjes voor ingevoegde en gewijzigde artikelen en "Alles dicht / Alles open". Koppen en titels die de bron in hoofdletters geeft, staan als gewone zin. Wie de opmaak van de een verandert, past de ander mee aan (zie *Prijs* hierboven).
 
+## Eigen consolidatie (EU-wetgeving)
+
+Toegevoegd op 4 december 2026. Soms zit een wijziging nog niet in de nieuwste officiële geconsolideerde tekst van het Publicatiebureau. Dan verwerkt de bouwstraat die wijziging zelf. Eerste en nu enige geval: de vennootschapsrichtlijn (EU) 2017/1132, consolidatie van 12 augustus 2022, met Richtlijn (EU) 2025/1 (artikel 91) en Richtlijn (EU) 2025/25 (artikel 2 en de bijlage). Dit geldt alleen voor de algemene lezer, niet voor eIDAS.
+
+**Hoe.** `ophalen.py` zet in het register per handeling welke wijzigingen ontbreken (`ontbreekt`, op datum) en haalt hun teksten op (`wijzigers`). `bouwen.py --eigen` (aangeroepen door `bouw_lezer.py`) laat `wijzigen.py` die wijzigingen per taal toepassen, op volgorde van datum, vóór het koppelen van de Nederlandse nummering. `wijzigen.py` leest de vaste formules uit de Gemeenschappelijke praktische handleiding: "is replaced by" / "wordt vervangen door", "the following … is inserted" / "wordt ingevoegd", "is added" / "wordt toegevoegd", "is deleted" / "wordt geschrapt", "is amended as follows" / "wordt als volgt gewijzigd" met de onderdelen eronder. Het werkt op artikelen, leden, alinea's, punten, streepjes, de eerste zin, artikeltitels, koppen van titels, hoofdstukken en afdelingen, nieuwe bijlagen, en het omzetten van alinea's in een genummerd lid ("become the first … subparagraphs of a new paragraph 1").
+
+**Vangnet.** Wat het script niet zeker kan toepassen, past het niet toe. De opdracht staat dan als tekst bij het artikel ("Wijziging niet automatisch verwerkt") en in het bouwverslag met "LET OP". Het verslag telt per wijzigingsbesluit en per taal hoeveel onderdelen zijn verwerkt (vennootschapsrichtlijn: 2025/1 8 van 8, 2025/25 50 van 50, in het Engels en het Nederlands).
+
+**In de lezer.** Standaard de tekst met de wijzigingen. Een blauwe melding bovenaan zegt dat dit een eigen consolidatie is en geen officiële tekst. Met het vinkje eronder toont de lezer alleen de officiële consolidatie: nieuwe artikelen verdwijnen, gewijzigde artikelen en koppen krijgen hun oude tekst terug (`off` per eenheid, `oud` per kop). Het label bij een gewijzigd artikel noemt de datum van toepassing ("Gewijzigd bij 2025/25 · toe te passen vanaf 31 juli 2028") en heeft een gestippelde rand. Die datum komt uit het artikel over omzetting van het wijzigingsbesluit, met uitzonderingen per artikel ("deels vanaf 1 augustus 2029" bij artikel 19). "Wijzigingen tonen" laat het woordverschil zien met de officiële consolidatie.
+
+**Controle bij de bouw (4 december 2026).** Alle 203 nieuwe tekstdelen staan letterlijk in het wijzigingsbesluit, in beide talen. Leden zonder eigen wijziging zijn gelijk aan de officiële consolidatie. De eIDAS-pagina is byte voor byte gelijk gebleven.
+
+**Vanzelf weer officieel.** Zodra het Publicatiebureau een geconsolideerde versie publiceert waarin de wijziging zit, kiest `ophalen.py` die. De wijziging staat dan niet meer in `ontbreekt` en de eigen verwerking vervalt.
+
 ## Toelichtingen bij Nederlandse regelgeving
 
 Toegevoegd op 4 december 2026, voor de leesversie Handelsregister (`"toelichtingen": true` in `bouw/wetten/handelsregister.json`). Bij elk artikel staat een knop "Toelichting" met het aantal. Die opent onder de artikelkop de passages uit de toelichting, nieuwste eerst, met soort, vindplaats en datum, en een link naar officielebekendmakingen.nl. Lange passages zijn ingeklapt ("Toon alles").

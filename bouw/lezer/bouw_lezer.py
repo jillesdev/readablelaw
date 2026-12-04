@@ -84,7 +84,7 @@ def main():
         if json.load(open(cfg, encoding="utf-8")).get("toelichtingen"):
             stap(os.path.join(HIER, "toelichtingen.py"), cfg, alle, toel, *(["--online"] if opgehaald else []))
     else:
-        stap(os.path.join(BOUW, "bouwen.py"), alle, gegevens)
+        stap(os.path.join(BOUW, "bouwen.py"), alle, gegevens, "--eigen")
         stap(os.path.join(HIER, "naar_lezer.py"), cfg, alle, gegevens, blok)
 
     # verwijzingen naar wetten die in een andere leesversie op deze site staan

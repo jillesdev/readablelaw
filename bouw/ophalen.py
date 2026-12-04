@@ -3,6 +3,8 @@
 
 Gebruik: python3 ophalen.py CONFIG.json UITMAP
 CONFIG: {"basis": ["32014R0910", "32024R1183"], "hoofdtekst": "32014R0910", "talen": ["eng", "nld"]}
+Wijzigingen die nog niet in de nieuwste consolidatie zitten, staan in 'ontbreekt' (op datum); hun teksten
+worden ook opgehaald ('wijzigers'), zodat bouwen.py ze zelf kan verwerken (eigen consolidatie).
 Optioneel "ook": ["32024L1640"]: nog meer hoofdteksten die als handeling meegaan, ook als ze niet op de
 basis zijn gebaseerd (bij de AML-wetgeving staat AMLD6 naast de AMLR). Ze krijgen "hoofd": true in het register.
 
@@ -140,7 +142,11 @@ def main():
             rec["origineel"] = res.get(rec["celex"])
         w = wijzigingen(rec["celex"])
         stand = rec["tekst"].split("-")[1] if "-" in rec["tekst"] else "00000000"
-        rec["ontbreekt"] = [x for x, d in (w or []) if d.replace("-", "") > stand] if w is not None else None
+        rec["ontbreekt"] = [x for x, d in sorted(w or [], key=lambda xd: (xd[1], xd[0])) if d.replace("-", "") > stand] if w is not None else None
+        # de teksten van die wijzigingsbesluiten, voor de eigen consolidatie (wijzigen.py)
+        if rec["ontbreekt"] and "-" in rec["tekst"]:
+            datums = dict(w)
+            rec["wijzigers"] = [{"celex": x, "datum": datums.get(x, ""), "bestanden": haal_een(x, talen, uit)} for x in rec["ontbreekt"]]
     json.dump(register, open(os.path.join(uit, "register.json"), "w"), ensure_ascii=False, indent=1)
     n_cons = sum(1 for r in register["handelingen"] if "-" in r["tekst"])
     print(f"{len(register['handelingen'])} handelingen, {n_cons} uit een officiële consolidatie, "

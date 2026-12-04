@@ -85,8 +85,8 @@ def markeer(cons, orig, cons_nl=None, orig_nl=None):
                 continue
             oud = segmenten(q)
             for i, s in enumerate(segmenten(p)):
-                if s.get("s") not in ("R", "C"):
-                    continue
+                if s.get("s") not in ("R", "C") or s.get("eigen"):
+                    continue   # eigen consolidatie: het woordverschil is al gemaakt tegen de officiële consolidatie
                 kand = [x for x in oud if x.get("l") == s.get("l") and x.get("d") == s.get("d")] if s.get("l") else []
                 tegen = kand[0] if kand else (oud[i] if i < len(oud) else None)
                 if tegen and tegen["t"] != s["t"]:

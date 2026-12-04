@@ -93,6 +93,42 @@ def indeling(s):
                 k["items"].append(aid)
     return koppen
 
+STRUCT = {"title": "title", "titel": "title", "chapter": "chapter", "hoofdstuk": "chapter", "section": "section", "afdeling": "section", "part": "part", "deel": "part"}
+
+def bij_indeling(koppen, eenheden, kopwijzigingen):
+    """Eigen consolidatie in de indeling: nieuwe artikelen bij de kop van het artikel ervoor, en
+    vervangen titels van titels, hoofdstukken en afdelingen (pad zoals 'title I, chapter II, section 2')."""
+    if not koppen:
+        return koppen
+    bekend = {a for k in koppen for a in k["items"]}
+    vorige = None
+    for e in eenheden:
+        if e.get("annex"):
+            continue
+        if e["id"] not in bekend and vorige:
+            for k in koppen:
+                if vorige in k["direct"]:
+                    k["direct"].insert(k["direct"].index(vorige) + 1, e["id"])
+                if vorige in k["items"]:
+                    k["items"].insert(k["items"].index(vorige) + 1, e["id"])
+            bekend.add(e["id"])
+        vorige = e["id"]
+    for w in kopwijzigingen:
+        stapel, doel = [], None
+        for k in koppen:
+            soort = STRUCT.get(k["label"].split()[0].lower()) if k["label"] else None
+            nr = k["label"].split()[-1].upper() if k["label"] else ""
+            while stapel and stapel[-1]["niveau"] >= k["niveau"]:
+                stapel.pop()
+            stapel.append(k)
+            pad = [(STRUCT.get(x["label"].split()[0].lower()), x["label"].split()[-1].upper()) for x in stapel]
+            gezocht = [(STRUCT.get(a), b.upper()) for a, b in w["pad"]]
+            if pad[-len(gezocht):] == gezocht:
+                doel = k; break
+        if doel:
+            doel["oud"] = doel["titel"]; doel["titel"] = w["titel"]; doel["eigen"] = kort_celex(w["door"])
+    return koppen
+
 def naam_uit_celex(celex, taal):
     m = re.match(r"3(\d{4})([RLD])(\d{4})", celex)
     if not m:
@@ -182,6 +218,16 @@ def main():
             e = {"id": u["id"], "num": u.get("num", ""), "annex": bool(u.get("annex")), "st": u.get("st") or "B",
                  "titel": {"en": u.get("title", ""), "nl": (v or {}).get("title", "")},
                  "en": paras(u), "nl": paras(v) if v else []}
+            # eigen consolidatie: officiële tekst van een gewijzigd artikel, nieuw artikel, niet verwerkte opdrachten
+            if u.get("off") or (v or {}).get("off"):
+                uo, vo = u.get("off") or u, (v or {}).get("off") or (v or {})
+                e["off"] = {"titel": {"en": uo.get("title", u.get("title", "")), "nl": vo.get("title", (v or {}).get("title", ""))},
+                            "en": paras(uo), "nl": paras(vo) if vo else []}
+            if u.get("nieuw"):
+                e["nieuw"] = kort_celex(u["nieuw"])
+            opdr = {t: [{"door": kort_celex(o["door"]), "t": o["tekst"]} for o in (x or {}).get("opdrachten", [])] for t, x in (("en", u), ("nl", v))}
+            if opdr["en"] or opdr["nl"]:
+                e["opdr"] = opdr
             eenheden.append(e)
             for taal in ("en", "nl"):
                 for p in e[taal]:
@@ -204,8 +250,13 @@ def main():
             "wijzigt": titel["en"].lower().startswith("amending"),
             "naam": naam, "titel": titel, "datum": datum,
             "tekst": rec.get("tekst", h["celex"]), "geldt_vanaf": rec.get("geldt_vanaf"),
-            "ontbreekt": [{"celex": c, "naam": {t: naam_uit_celex(c, t) for t in ("en", "nl")}} for c in (rec.get("ontbreekt") or [])],
-            "indeling": {t: indeling(s[t]) for t in ("en", "nl")},
+            "ontbreekt": [{"celex": c, "naam": {t: naam_uit_celex(c, t) for t in ("en", "nl")}} for c in (rec.get("ontbreekt") or [])
+                          if c not in {x["celex"] for x in d.get("eigen", [])}],
+            "eigen": [{"celex": x["celex"], "kort": kort_celex(x["celex"]), "naam": {t: naam_uit_celex(x["celex"], t) for t in ("en", "nl")},
+                       "toepassing": x.get("toepassing"),
+                       "toegepast": {t: x[t]["toegepast"] for t in ("en", "nl") if t in x},
+                       "totaal": {t: x[t]["totaal"] for t in ("en", "nl") if t in x}} for x in d.get("eigen", [])],
+            "indeling": {t: bij_indeling(indeling(s[t]), eenheden, d.get("koppen", {}).get(t, [])) for t in ("en", "nl")},
             "eenheden": eenheden, "begrippen": begrippen, "mist_nl": mist,
             "gewijzigd": any(x.get("st") in ("I", "R", "D") for x in eenheden),
             "overwegingen": [{"n": n, "en": ow["en"].get(n, ""), "nl": ow["nl"].get(n, "")} for n in ow["en"]],
