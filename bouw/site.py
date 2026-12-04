@@ -6,10 +6,10 @@ Leest site.json en schrijft site/index.html (startpagina), site/fonts/ (letterty
 site/robots.txt, site/sitemap.xml en site/CNAME (het eigen domein voor GitHub Pages). Zet in elke
 leesversie (site/<map>/index.html) de bezoekersteller van GoatCounter als in site.json een code staat.
 
-Per leesversie in site.json: map, titel, en, nl (korte omschrijving), label (EU of NL), kleur (blauw,
-paars of oranje), soort (en/nl: soort en nummer van de handeling), feiten (en/nl: vaste regels op de kaart)
-en optioneel register (paden naar register.json; het eerste dat bestaat levert het aantal geldende
-uitvoeringshandelingen en de datum van de geconsolideerde tekst).
+Per leesversie in site.json: map, titel (Engels), titel_nl (optioneel, Nederlandse titel), en, nl (korte
+omschrijving), label (EU of NL), kleur (blauw, paars, groen of oranje) en soort (en/nl: soort en nummer van de
+handeling). De startpagina toont de leesversies als genummerde inhoudsopgave. De velden feiten en register
+worden op de startpagina niet meer getoond.
 """
 import base64, datetime, html, json, os, re, sys
 
@@ -103,17 +103,27 @@ header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 h1{margin:0;max-width:820px;font-family:var(--serif);font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1.04;letter-spacing:-.02em}
 h1 em{color:var(--act)}
 .sub{margin:24px 0 0;max-width:640px;font-size:19px;color:var(--muted)}
-.plank{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;padding-bottom:72px}
-.vol{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
-.vol:hover,.vol:focus-visible{transform:translateY(-3px);box-shadow:0 10px 28px rgb(29 34 48/.12);border-color:var(--k)}
-.vol .band{height:10px;background:var(--k)}
-.vol .in{padding:28px 28px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
-.tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
-.tag{background:var(--kb);color:var(--k);padding:4px 8px;border-radius:6px}
-.vol h2{margin:0;font-family:var(--serif);font-weight:600;font-size:36px;letter-spacing:-.01em;line-height:1.1}
-.vol p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
-.feiten{list-style:none;margin:8px 0 0;padding:16px 0 0;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:8px;font-family:var(--mono);font-size:13px}
-.open{margin-top:auto;padding-top:12px;font-weight:600;color:var(--k)}
+.ix{padding-bottom:72px}
+.ix h2{margin:0 0 6px;padding-bottom:10px;border-bottom:2px solid var(--ink);font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ix a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;column-gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.ix .nr{font:500 14px var(--mono);color:var(--k)}
+.ix .t{display:flex;align-items:baseline;gap:14px;min-width:0}
+.ix h3{margin:0;font:600 34px/1.1 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.ix .lijn{flex:1;min-width:40px;border-bottom:2px dotted var(--rule);transform:translateY(-8px)}
+.ix .sr{font:13px var(--mono);color:var(--muted);white-space:nowrap}
+.ix p{grid-column:2;margin:10px 0 0;max-width:680px;font-size:16px;line-height:1.5;color:var(--muted)}
+.ix .pijl{grid-row:1;grid-column:3;font-size:24px;color:var(--k);transition:transform .15s ease}
+.ix a:hover .pijl,.ix a:focus-visible .pijl{transform:translateX(6px)}
+.ix a:hover h3,.ix a:focus-visible h3{color:var(--k)}
+@media (max-width:640px){
+.ix a{grid-template-columns:28px minmax(0,1fr) auto;column-gap:12px;padding:22px 0}
+.ix .t{flex-direction:column;align-items:flex-start;gap:6px}
+.ix h3{font-size:28px;white-space:normal;hyphens:auto}
+.ix .lijn{display:none}
+.ix .sr{white-space:normal;font-size:12px}
+.ix p{font-size:15px}
+.ix .pijl{font-size:20px}
+}
 .k-blauw{--k:var(--act);--kb:var(--act-bg)}.k-paars{--k:var(--cor);--kb:var(--cor-bg)}.k-oranje{--k:var(--rep);--kb:var(--rep-bg)}.k-groen{--k:var(--ins);--kb:var(--ins-bg)}
 .kenmerken{background:var(--panel);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .kenmerken .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;padding-top:56px;padding-bottom:56px}
@@ -157,20 +167,15 @@ def feiten(l):
     en[1:1], nl[1:1] = vast.get("en", []), vast.get("nl", [])
     return en, nl
 
-def kaart(l):
-    en, nl = feiten(l)
+def regel(l, i):
+    """Een regel in de inhoudsopgave van de startpagina: nummer, titel, soort handeling en omschrijving."""
     soort = l.get("soort", {})
-    regels = "".join(f'<li class="en">{E(a)}</li><li class="nl">{E(b)}</li>' for a, b in zip(en, nl))
-    titel = E(l["titel"])
-    return f"""<a class="vol k-{E(l.get('kleur', 'blauw'))}" href="{E(l['map'])}/">
-<span class="band"></span>
-<span class="in">
-<span class="tags"><span class="tag">{E(l.get('label', 'EU'))}</span><span class="en">{E(soort.get('en', ''))}</span><span class="nl">{E(soort.get('nl', ''))}</span></span>
-<h2>{titel}</h2>
+    en, nl = E(l["titel"]), E(l.get("titel_nl", l["titel"]))
+    return f"""<a class="k-{E(l.get('kleur', 'blauw'))}" href="{E(l['map'])}/">
+<span class="nr">{i:02d}</span>
+<div class="t"><h3><span class="en">{en}</span><span class="nl">{nl}</span></h3><span class="lijn" aria-hidden="true"></span><span class="sr">{E(l.get('label', 'EU'))} · <span class="en">{E(soort.get('en', ''))}</span><span class="nl">{E(soort.get('nl', ''))}</span></span></div>
+<span class="pijl" aria-hidden="true">→</span>
 <p class="en">{E(l['en'])}</p><p class="nl">{E(l['nl'])}</p>
-<ul class="feiten">{regels}</ul>
-<span class="open en">Open {titel} →</span><span class="open nl">Open {titel} →</span>
-</span>
 </a>"""
 
 KENMERKEN = """<section class="kenmerken"><div class="wrap">
@@ -209,7 +214,7 @@ def startpagina(cfg, bijgewerkt):
     nl_erbij = any(l.get("label") == "NL" for l in ls)
     boven_en = "EU and Dutch legislation · updated weekly" if nl_erbij else "EU legislation · updated weekly"
     boven_nl = "Europese en Nederlandse wetgeving · wekelijks bijgewerkt" if nl_erbij else "Europese wetgeving · wekelijks bijgewerkt"
-    kaarten = "\n".join(kaart(l) for l in ls)
+    regels = "\n".join(regel(l, i) for i, l in enumerate(ls, 1))
     kenmerken = KENMERKEN if any(l["map"] == "eidas" for l in ls) else ""
     bwb_en = "; Dutch legislation: wetten.overheid.nl" if nl_erbij else ""
     bwb_nl = "; Nederlandse wetgeving: wetten.overheid.nl" if nl_erbij else ""
@@ -239,8 +244,9 @@ def startpagina(cfg, bijgewerkt):
 <p class="sub en">The current text, every amendment marked, implementing acts one click away. English and Dutch side by side, straight from the official sources.</p>
 <p class="sub nl">De actuele tekst, elke wijziging gemarkeerd, uitvoeringshandelingen op één klik. Engels en Nederlands naast elkaar, rechtstreeks uit de officiële bronnen.</p>
 </section>
-<section class="wrap plank">
-{kaarten}
+<section class="wrap ix">
+<h2><span class="en">Contents</span><span class="nl">Inhoud</span></h2>
+{regels}
 </section>
 {kenmerken}
 </main>

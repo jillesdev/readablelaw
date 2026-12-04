@@ -33,6 +33,7 @@
       "bouw": "aml",
       "lezer": "algemeen",
       "titel": "Anti-money laundering",
+      "titel_nl": "Antiwitwas",
       "en": "The new EU anti-money laundering rules, with a direct entry to the rules on beneficial owners (UBO).",
       "nl": "De nieuwe Europese antiwitwasregels, met een directe ingang naar de regels over uiteindelijk begunstigden (UBO).",
       "label": "EU",
@@ -62,6 +63,7 @@
       "bouw": "company-law",
       "lezer": "algemeen",
       "titel": "Company law",
+      "titel_nl": "Vennootschapsrecht",
       "en": "The codified company law directive: formation, capital, mergers and divisions, branches and the business registers interconnection system (BRIS).",
       "nl": "De gecodificeerde vennootschapsrichtlijn: oprichting, kapitaal, fusies en splitsingen, bijkantoren en het systeem van gekoppelde registers (BRIS).",
       "label": "EU",
@@ -76,11 +78,11 @@
       "feiten": {
         "en": [
           "English and Dutch side by side",
-          "Amendments of Directive (EU) 2025/25 shown separately"
+          "Recent amendments incorporated, with their application dates"
         ],
         "nl": [
           "Engels en Nederlands naast elkaar",
-          "Wijzigingen van Richtlijn (EU) 2025/25 apart"
+          "Recente wijzigingen verwerkt, met hun datum van toepassing"
         ]
       }
     },
