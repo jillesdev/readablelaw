@@ -14,18 +14,6 @@
       "soort": {
         "en": "Regulation (EU) No 910/2014",
         "nl": "Verordening (EU) nr. 910/2014"
-      },
-      "register": [
-        "bouw/alle/register.json",
-        "stand/register.json"
-      ],
-      "feiten": {
-        "en": [
-          "English and Dutch side by side"
-        ],
-        "nl": [
-          "Engels en Nederlands naast elkaar"
-        ]
       }
     },
     {
@@ -41,21 +29,6 @@
       "soort": {
         "en": "Regulation (EU) 2024/1624 · Directive (EU) 2024/1640",
         "nl": "Verordening (EU) 2024/1624 · Richtlijn (EU) 2024/1640"
-      },
-      "register": [
-        "bouw/alle-aml/register.json"
-      ],
-      "feiten": {
-        "en": [
-          "Shortcut to the UBO rules",
-          "English and Dutch side by side",
-          "Applies from 10 July 2027"
-        ],
-        "nl": [
-          "Snelkoppeling naar de UBO-regels",
-          "Engels en Nederlands naast elkaar",
-          "Van toepassing vanaf 10 juli 2027"
-        ]
       }
     },
     {
@@ -71,19 +44,6 @@
       "soort": {
         "en": "Directive (EU) 2017/1132",
         "nl": "Richtlijn (EU) 2017/1132"
-      },
-      "register": [
-        "bouw/alle-company-law/register.json"
-      ],
-      "feiten": {
-        "en": [
-          "English and Dutch side by side",
-          "Recent amendments incorporated, with their application dates"
-        ],
-        "nl": [
-          "Engels en Nederlands naast elkaar",
-          "Recente wijzigingen verwerkt, met hun datum van toepassing"
-        ]
       }
     },
     {
@@ -99,21 +59,6 @@
       "soort": {
         "en": "Handelsregisterwet 2007 and related regulations",
         "nl": "Handelsregisterwet 2007 en aanverwante regelingen"
-      },
-      "register": [
-        "bouw/alle-handelsregister/register.json"
-      ],
-      "feiten": {
-        "en": [
-          "Five acts and regulations",
-          "Dutch only (no official translation)",
-          "References link through to wetten.overheid.nl"
-        ],
-        "nl": [
-          "Vijf wetten en regelingen",
-          "Alleen Nederlands (geen officiële vertaling)",
-          "Verwijzingen klikken door naar wetten.overheid.nl"
-        ]
       }
     }
   ]

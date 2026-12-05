@@ -8,8 +8,7 @@ leesversie (site/<map>/index.html) de bezoekersteller van GoatCounter als in sit
 
 Per leesversie in site.json: map, titel (Engels), titel_nl (optioneel, Nederlandse titel), en, nl (korte
 omschrijving), label (EU of NL), kleur (blauw, paars, groen of oranje) en soort (en/nl: soort en nummer van de
-handeling). De startpagina toont de leesversies als genummerde inhoudsopgave. De velden feiten en register
-worden op de startpagina niet meer getoond.
+handeling). De startpagina toont de leesversies als genummerde inhoudsopgave.
 """
 import base64, datetime, html, json, os, re, sys
 
@@ -145,27 +144,6 @@ footer{padding-top:28px;padding-bottom:48px;font-size:14px;color:var(--muted)}
 footer p{margin:0}
 [lang=nl] .en,[lang=en] .nl{display:none}
 """
-
-def feiten(l):
-    """Regels voor de kaart: uit het register (aantal geldende uitvoeringshandelingen, geconsolideerde tekst)
-    plus de vaste regels uit site.json."""
-    en, nl = [], []
-    for pad in l.get("register", []):
-        pad = os.path.join(HOOFD, pad)
-        if not os.path.exists(pad):
-            continue
-        r = json.load(open(pad, encoding="utf-8"))
-        n = sum(1 for h in r.get("handelingen", []) if h.get("geldig") and not h.get("hoofd"))
-        if n:
-            en.append(f"{n} implementing act{'s' if n != 1 else ''}"); nl.append(f"{n} uitvoeringshandeling{'en' if n != 1 else ''}")
-        m = re.search(r"-(\d{4})(\d{2})(\d{2})$", (r.get("hoofdtekst") or {}).get("tekst", ""))
-        if m:
-            iso = "-".join(m.groups())
-            en.append(f"Consolidated text of {datum(iso, 'en')}"); nl.append(f"Geconsolideerde tekst van {datum(iso, 'nl')}")
-        break
-    vast = l.get("feiten", {})
-    en[1:1], nl[1:1] = vast.get("en", []), vast.get("nl", [])
-    return en, nl
 
 def regel(l, i):
     """Een regel in de inhoudsopgave van de startpagina: nummer, titel, soort handeling en omschrijving."""
