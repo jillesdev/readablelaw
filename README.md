@@ -50,6 +50,10 @@ Toegevoegd op 3 december 2026. Alles zit in `bouw/lezer/lezer.js` en `lezer.css`
 
 **Opmaak.** Sinds 3 december 2026 volgt de algemene lezer de opmaak van de eIDAS-pagina: tekstkolom van 780 px (breder bij EN+NL), artikelkop met nummer en labels boven en de titel eronder, ronde labels ("Amended by …") en knoppen met een teller, en een inhoudsopgave met inklapbare hoofdstukken, tellers, gekleurde blokjes voor ingevoegde en gewijzigde artikelen en "Alles dicht / Alles open". Koppen en titels die de bron in hoofdletters geeft, staan als gewone zin. Wie de opmaak van de een verandert, past de ander mee aan (zie *Prijs* hierboven).
 
+**EN+NL.** Sinds 5 december 2026 tonen eIDAS en de algemene lezer EN+NL op dezelfde manier: twee gelijke kolommen, Engels links en Nederlands rechts. Het artikelnummer, de titel, de hoofdstukkop en de afdelingskop staan elk boven de eigen kolom, en elk lid begint in beide talen op dezelfde hoogte. Op de telefoon staan de talen onder elkaar, met een stippellijn ertussen.
+
+**Voetnoten.** Verwijzingen naar voetnoten van het Publicatieblad ("( 39 )") laat de lezer weg, ook in de overwegingen; de tekst van zulke voetnoten staat niet in de leesversie. Staat de voetnoot zelf wel in de tekst, zoals bij tabellen in een bijlage, dan krijgen de noot en de verwijzing een klein nummer in superscript. In eIDAS staat een verwijzing in een uitvoeringshandeling als "(11)".
+
 ## Eigen consolidatie (EU-wetgeving)
 
 Toegevoegd op 4 december 2026. Soms zit een wijziging nog niet in de nieuwste officiële geconsolideerde tekst van het Publicatiebureau. Dan verwerkt de bouwstraat die wijziging zelf. Eerste en nu enige geval: de vennootschapsrichtlijn (EU) 2017/1132, consolidatie van 12 augustus 2022, met Richtlijn (EU) 2025/1 (artikel 91) en Richtlijn (EU) 2025/25 (artikel 2 en de bijlage). Dit geldt alleen voor de algemene lezer, niet voor eIDAS.
@@ -79,6 +83,13 @@ Toegevoegd op 4 december 2026, voor de leesversie Handelsregister (`"toelichting
 **Bekende beperkingen.** Artikelnummers in een memorie van toelichting volgen het wetsvoorstel. Een artikel dat later in de behandeling is toegevoegd of vernummerd, vindt het script daarom niet op nummer (bijvoorbeeld de artikelen 55a tot en met 55i Hrw). Bij kleine wijzigingen in een verzamelwet of aanpassingswet bespreekt de toelichting vaak alleen het geheel. Dan staat er een link naar het document.
 
 ## Lokaal bouwen
+
+De bouw vraagt Python 3.12 of nieuwer, net als de workflow. Op een Mac met een oudere `python3`:
+
+```
+brew install python@3.12
+python3.12 -m venv .venv && .venv/bin/pip install lxml beautifulsoup4   # daarna .venv/bin/python in plaats van python3
+```
 
 ```
 pip install lxml beautifulsoup4

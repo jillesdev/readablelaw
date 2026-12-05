@@ -141,10 +141,10 @@ function link(tekst, d, h) {
 
 // tekst met <ins>, <del> en <b> uit de bouwstraat: alleen die tags blijven staan, de rest wordt ge-escaped
 function veilig(html) {
-  return String(html || '').split(/(<\/?(?:ins|del|b)>)/).map((x, i) => i % 2 ? x : esc(x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'))).join('');
+  return String(html || '').replace(/\s*\{fn:[^}]*\}/g, '').split(/(<\/?(?:ins|del|b)>)/).map((x, i) => i % 2 ? x : esc(x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'))).join('').replace(/\s*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>');
 }
 function fmt(t, h, taal, opts) {
-  let html = esc(String(t || '').replace(/\s*\{fn:[^}]*\}/g, ''));
+  let html = esc(String(t || '').replace(/\s*\{fn:[^}]*\}/g, '')).replace(/\s*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>');
   const tm = !(opts && opts.geenTermen) && termen(h, taal);
   if (tm) html = html.replace(tm.re, (m, voor, term) => {
     const i = tm.per[term.toLowerCase()];

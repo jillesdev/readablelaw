@@ -141,6 +141,8 @@ def overwegingen(s):
         return {}
     uit = {}
     for d in s.find_all("div", id=re.compile(r"^rct_\d+$")):
+        for a in d.find_all("a", href=re.compile(r"^#(E\d+|ntr\d+-)")):   # voetnootverwijzing '( 4 )'
+            a.decompose()
         cellen = d.find_all("td")
         t = tekst(cellen[-1]) if cellen else tekst(d)
         uit[d["id"][4:]] = t
@@ -151,6 +153,25 @@ TERM = {"en": re.compile(r"^‘([^’]+)’"), "nl": re.compile(r"^[“\"]([^”
 def kort_celex(c):
     m = re.match(r"3(\d{4})[A-Z](\d{4})", c or "")
     return f"{m.group(1)}/{int(m.group(2))}" if m else (c or "")
+
+NOOT = re.compile(r"^\( (\d+) \) ")
+
+def noten(ps):
+    """Voetnoten die in de tekst zelf staan (bij tabellen in een bijlage: '( 3 ) Cardinality 0 ...'):
+    de verwijzing {fn:3} en het begin van de noot worden {noot:3}, en de lezer toont daar een 3 in
+    superscript. Een verwijzing naar een voetnoot die niet in de tekst staat, laat de lezer weg. Een
+    noot waarvan de verwijzing in een tabelkop stond (die de lezer niet toont), krijgt alleen het nummer."""
+    segs = [s for p in ps for b in p.get("b", []) for s in b]
+    nrs = {m.group(1) for s in segs for m in [NOOT.match(s.get("t", ""))] if m}
+    if not nrs:
+        return
+    for s in segs:
+        for k in ("t", "hd"):
+            if k in s:
+                s[k] = re.sub(r"\{fn:(\d+)\}", lambda m: "{noot:%s}" % m.group(1) if m.group(1) in nrs else m.group(0), s[k])
+        m = NOOT.match(s.get("t", ""))
+        if m and m.group(1) in nrs:
+            s["t"] = "{noot:%s}" % m.group(1) + s["t"][m.end():]
 
 def paras(eenheid):
     """Wat de lezer nodig heeft: soort, nummer en segmenten (tekst, niveau, label), plus bij een
@@ -223,6 +244,9 @@ def main():
                 uo, vo = u.get("off") or u, (v or {}).get("off") or (v or {})
                 e["off"] = {"titel": {"en": uo.get("title", u.get("title", "")), "nl": vo.get("title", (v or {}).get("title", ""))},
                             "en": paras(uo), "nl": paras(vo) if vo else []}
+            for x in (e, e.get("off") or {}):
+                for taal in ("en", "nl"):
+                    noten(x.get(taal) or [])
             if u.get("nieuw"):
                 e["nieuw"] = kort_celex(u["nieuw"])
             opdr = {t: [{"door": kort_celex(o["door"]), "t": o["tekst"]} for o in (x or {}).get("opdrachten", [])] for t, x in (("en", u), ("nl", v))}

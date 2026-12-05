@@ -217,7 +217,7 @@ function unitHtml(u) {
   h += `<div class="ah"><div class="anum"><a class="self" href="#${u.id}"><span class="en">${u.annex ? esc(u.num) : 'Article ' + esc(u.num)}</span>${N ? `<span class="nl">${esc(N.label)}</span>` : ''}</a>`;
   h += `<span class="pill ${u.st}">${STL[u.st]}</span>`;
   if (u.st === 'B' && u.tst === 'R') h += `<span class="pill R">Titel vervangen</span>`;
-  h += `</div><div class="abtns">`;
+  h += `</div>${N ? `<div class="anum2"><a class="self" href="#${u.id}">${esc(N.label)}</a></div>` : ''}<div class="abtns">`;
   if (nRec) h += `<button class="abtn rec" data-rec="${u.id}" title="Overwegingen bij dit artikel">Overwegingen <b>${nRec}</b></button>`;
   const nUx = uxUnitN(u.id);
   if (nUx) h += `<button class="abtn arfx" data-arfx="u:${u.id}" title="Paragrafen uit de ARF-hoofdtekst die dit artikel toelichten (eigen koppeling, niet bindend)">ARF-uitleg <b>${nUx}</b></button>`;
@@ -273,7 +273,7 @@ U.forEach(u => {
     lastSec = u.sec;
     if (tocSec) { tocH += '</div></div>'; tocSec = false; }
     if (u.sec) {
-      html += `<div class="secth"><span class="sk en">${esc(u.sec.replace('SECTION', 'Section'))}</span><span class="sk nl">${esc(u.sec.replace('SECTION', 'Afdeling'))}</span><span class="sv en">${esc(cap(u.sect))}</span><span class="sv nl">${esc(SECNL[ch + '|' + u.sec] || cap(u.sect))}</span></div>`;
+      html += `<div class="secth"><span class="sg en"><span class="sk">${esc(u.sec.replace('SECTION', 'Section'))}</span><span class="sv">${esc(cap(u.sect))}</span></span><span class="sg nl"><span class="sk">${esc(u.sec.replace('SECTION', 'Afdeling'))}</span><span class="sv">${esc(SECNL[ch + '|' + u.sec] || cap(u.sect))}</span></span></div>`;
       tocH += `<div class="tg sec" data-g="${esc(ch + '|' + u.sec)}"><button type="button" class="tgh" aria-expanded="true">${CHEV}<span class="tgt"><span class="en">${esc(u.sec.replace('SECTION', 'Section'))} · ${esc(cap(u.sect))}</span><span class="nl">${esc(u.sec.replace('SECTION', 'Afdeling'))} · ${esc(SECNL[ch + '|' + u.sec] || cap(u.sect))}</span></span><span class="tgc"></span></button><div class="tgb">`; tocSec = true;
     }
   }
@@ -859,7 +859,7 @@ function sOld(p, q, lab) {
 function sArt(did, k, a, b, door) {
   let h = `<article class="art dart${a.cst ? ' c' + a.cst : ''}" id="${a.id}">${a.tid ? `<span id="${a.tid}"></span>` : ''}`;
   const tE = a.title || a.htitle, tN = b.title || b.htitle;
-  h += `<div class="ah"><div class="anum"><a class="self" href="#doc/${did}/${a.id}"><span class="en">${esc(a.label)} ${esc(a.num)}</span><span class="nl">${esc(b.label)} ${esc(b.num)}</span></a></div><div class="abtns">${uxBtnDoc(did, a.id)}${arfBtnDoc(did, a.id)}</div>`;
+  h += `<div class="ah"><div class="anum"><a class="self" href="#doc/${did}/${a.id}"><span class="en">${esc(a.label)} ${esc(a.num)}</span><span class="nl">${esc(b.label)} ${esc(b.num)}</span></a></div><div class="anum2"><a class="self" href="#doc/${did}/${a.id}">${esc(b.label)} ${esc(b.num)}</a></div><div class="abtns">${uxBtnDoc(did, a.id)}${arfBtnDoc(did, a.id)}</div>`;
   h += `<h2 class="at"><span class="en">${tE}</span><span class="nl">${tN}</span></h2></div>`;
   if (a.am.length) h += a.am.join('');
   const pid = (p, i) => a.id + '-' + (p.n || 'u' + i);

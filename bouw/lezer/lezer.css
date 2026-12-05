@@ -125,6 +125,7 @@ article.u.weg{opacity:.6}
 .txt p.m-R::before{background:var(--rep)}
 .txt ins{color:var(--ins);background:var(--ins-bg);text-decoration:none;border-bottom:1.5px solid var(--ins)}
 .txt del{color:var(--rep);background:var(--rep-bg)}
+.txt sup.noot{font-size:.7em;line-height:0;color:var(--muted);margin:0 .25em 0 .1em}
 .par.weg .gone{color:var(--muted);text-decoration:line-through}
 .par.weg .door{font-family:var(--sans);font-size:12px;color:var(--faint);font-style:italic;margin:2px 0 4px}
 /* artikelkop zoals op de eIDAS-pagina: nummer en labels boven, knoppen rechts, titel eronder */

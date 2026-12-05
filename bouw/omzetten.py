@@ -303,9 +303,10 @@ def bijlage(div):
     return u
 
 def voetnoten(s):
-    """Voetnootverwijzing '(<a href="#E0001">1</a>)' wordt '{fn:1}'."""
-    for a in s.find_all("a", href=re.compile(r"^#E\d+")):
-        n = a.get_text().strip()
+    """Voetnootverwijzing '(<a href="#E0001">1</a>)' wordt '{fn:1}'. In het Publicatieblad staan de
+    haakjes binnen de link: '<a href="#ntr1-...">(<span class="oj-note-tag">1</span>)</a>'."""
+    for a in s.find_all("a", href=re.compile(r"^#(E\d+|ntr\d+-)")):
+        n = a.get_text().strip().strip("()").strip()
         v, na = a.previous_sibling, a.next_sibling
         if isinstance(v, NavigableString) and v.rstrip().endswith("("):
             v.replace_with(NavigableString(v.rstrip()[:-1].rstrip() + " "))

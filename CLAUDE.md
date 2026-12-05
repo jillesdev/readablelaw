@@ -21,13 +21,14 @@ Leesbare versies van wetgeving op https://readablelaw.eu: de actuele tekst, wijz
 ## Bouwen en testen
 
 ```
-pip install lxml beautifulsoup4
-python3 bouw/bouw_alles.py              # bouwt uit de teksten die al lokaal staan
-python3 bouw/bouw_alles.py --ophalen    # haalt eerst alles op bij de bronnen (enkele minuten)
-python3 bouw/lezer/bouw_lezer.py aml    # één leesversie van de algemene lezer
-python3 bouw/site.py                    # startpagina, robots.txt, sitemap, CNAME
-python3 -m http.server 8765 -d site     # bekijken op http://localhost:8765
+.venv/bin/python bouw/bouw_alles.py              # bouwt uit de teksten die al lokaal staan
+.venv/bin/python bouw/bouw_alles.py --ophalen    # haalt eerst alles op bij de bronnen (enkele minuten)
+.venv/bin/python bouw/lezer/bouw_lezer.py aml    # één leesversie van de algemene lezer
+.venv/bin/python bouw/site.py                    # startpagina, robots.txt, sitemap, CNAME
+python3 -m http.server 8765 -d site              # bekijken op http://localhost:8765
 ```
+
+- De bouw vraagt Python 3.12, net als de workflow. De systeem-`python3` van de Mac is 3.9 en werkt niet. `.venv` (niet in git) heeft Python 3.12 met lxml en beautifulsoup4. Ontbreekt die: `brew install python@3.12 && python3.12 -m venv .venv && .venv/bin/pip install lxml beautifulsoup4`.
 
 - De opgehaalde teksten staan in `bouw/alle/` en `bouw/alle-<naam>/` en zijn niet in git. Ontbreken ze, bouw dan één keer met `--ophalen`.
 - Elke bouw eindigt met `controle.py`. Een bouw die daar stopt, gaat niet online. Los de oorzaak op en zet de controle nooit uit.
