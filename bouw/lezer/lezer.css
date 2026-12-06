@@ -201,7 +201,7 @@ article.u.flits{animation:flits 1.6s ease}
 .term:hover,.term.on{text-decoration-color:var(--act);background:var(--act-bg)}
 a.xr{color:var(--acc);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
 a.xr:hover{border-bottom-color:var(--acc)}
-a.ext::after{content:"↗";font-size:.75em;margin-left:1px}
+a.ext::after{content:"\2197\FE0E";font-size:10px;margin-left:2px}
 .pop{position:absolute;z-index:40;max-width:420px;background:var(--card);border:1px solid var(--rule);border-radius:10px;box-shadow:0 14px 36px rgb(0 0 0/.16);padding:12px 14px;font-size:14px;line-height:1.5}
 .pop b{display:block;margin-bottom:4px}
 .pop .src{margin-top:8px;font-size:12.5px}

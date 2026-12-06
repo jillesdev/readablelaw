@@ -29,7 +29,7 @@ def teller(cfg):
 
 def zet_teller(pad, cfg):
     t = open(pad, encoding="utf-8").read()
-    t = re.sub(re.escape(TELLER_MARK) + r"<script[^>]*></script>", "", t)
+    t = re.sub(re.escape(TELLER_MARK) + r"<script[^>]*></script>\n?", "", t)   # ook de regelovergang, anders groeit de pagina bij elke run
     stuk = teller(cfg)
     if stuk:
         t = t.replace("</head>", stuk + "\n</head>", 1)

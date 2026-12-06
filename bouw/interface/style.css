@@ -301,7 +301,7 @@ body.v-doc .col { max-width: 860px; }
 .doc code, .doc pre { font-family: var(--f-mono); font-size: 12.5px; }
 .doc pre { background: var(--panel); padding: 10px 12px; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; }
 .doc hr { border: 0; border-top: 1px solid var(--rule); margin: 22px 0; }
-.doc a.xref.ext::after { content: "↗"; font-size: 10px; margin-left: 2px; }
+.doc a.xref.ext::after { content: "\2197\FE0E"; font-size: 10px; margin-left: 2px; }
 .wm, details.preface { font-family: var(--f-ui); font-size: 13.5px; line-height: 1.5; background: var(--rec-bg); border-radius: 8px; padding: 10px 14px; margin: 10px 0 16px; }
 .wm .wmt, details.preface summary { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--rec); font-weight: 600; margin-bottom: 4px; cursor: pointer; }
 details.preface table { font-size: 12.5px; }
