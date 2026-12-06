@@ -27,7 +27,7 @@ const S = {
         eigen: 'Own consolidation. This text also incorporates {w}, which the Publications Office has not yet included in the consolidated version. This is not an official text; check the amending act on EUR-Lex.',
         eigenOff: 'Official consolidated version only (without {w})', vanaf: 'applies from', deels: 'partly from', eigenTip: 'Incorporated by Readable Law; not yet in the official consolidated text',
         opdr: 'Amendment not incorporated automatically', en_: 'and',
-        begr: 'Definitions', verw: 'Referred to from', zoek: 'Search or article…', alle: 'All legislation', geen: 'No results',
+        begr: 'Definitions', verw: 'Referred to from', verwUitleg: 'Places where the text links to this article. References within the same article are not counted. A reference that was not recognised as a link is not included.', hierH: 'In this act', hierR: 'In this regulation', defHier: 'Definition in', zoek: 'Search or article…', alle: 'All legislation', geen: 'No results',
         toel: 'Explanatory notes', toelUitleg: 'Newest first. Linked automatically: for the original act by article number, for an amendment through the part of the amending act that changes this article. An explanation of an amendment covers that amendment, not the whole article. Article numbers in an explanatory memorandum follow the bill.',
         toelGeen: 'No explanation per article found. The explanation is in the document as a whole.', toelLees: 'Read on officielebekendmakingen.nl', toelFout: 'The explanatory notes could not be loaded.',
         meer: 'Show all', minder: 'Show less',
@@ -43,7 +43,7 @@ const S = {
         eigen: 'Eigen consolidatie. Deze tekst verwerkt ook {w}, die het Publicatiebureau nog niet in de geconsolideerde versie heeft opgenomen. Dit is geen officiële tekst; controleer bij twijfel het wijzigingsbesluit op EUR-Lex.',
         eigenOff: 'Alleen de officiële geconsolideerde versie (zonder {w})', vanaf: 'toe te passen vanaf', deels: 'deels vanaf', eigenTip: 'Verwerkt door Readable Law; nog niet in de officiële geconsolideerde tekst',
         opdr: 'Wijziging niet automatisch verwerkt', en_: 'en',
-        begr: 'Begrippen', verw: 'Verwezen vanuit', zoek: 'Zoeken of artikel…', alle: 'Alle wetgeving', geen: 'Geen treffers',
+        begr: 'Begrippen', verw: 'Verwezen vanuit', verwUitleg: 'Plaatsen waar de tekst met een link naar dit artikel verwijst. Verwijzingen binnen hetzelfde artikel tellen niet mee. Een verwijzing die niet als link is herkend, staat er niet bij.', hierH: 'In deze handeling', hierR: 'In deze regeling', defHier: 'Definitie in', zoek: 'Zoeken of artikel…', alle: 'Alle wetgeving', geen: 'Geen treffers',
         toel: 'Toelichting', toelUitleg: 'Nieuwste eerst. De koppeling is automatisch gemaakt: bij de oorspronkelijke regeling op artikelnummer, bij een wijziging via het onderdeel van de wijzigingswet dat dit artikel wijzigt. De toelichting bij een wijziging gaat over die wijziging, niet over het hele artikel. Artikelnummers in een memorie van toelichting volgen het wetsvoorstel.',
         toelGeen: 'Geen toelichting per artikel gevonden. De toelichting staat in het document als geheel.', toelLees: 'Lees op officielebekendmakingen.nl', toelFout: 'De toelichtingen konden niet worden geladen.',
         meer: 'Toon alles', minder: 'Minder',
@@ -410,6 +410,11 @@ function render(h) {
   document.title = `${h.kort} · ${document.title.split(' · ').slice(-2).join(' · ')}`;
 }
 
+// platte tekst van een segment, voor het fragment in het paneel
+function kaal(t) {
+  const z = String(t || '').replace(/\uE000[^\uE001]*\uE001([^\uE002]*)\uE002/g, '$1').replace(/\s*\{(fn|noot):[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
+  return z.length > 240 ? z.slice(0, 240).replace(/\s\S*$/, '') + '…' : z;
+}
 // ---------- verwezen vanuit: welke artikelen verwijzen naar dit artikel (ook vanuit de andere handelingen) ----------
 let VERW = null;
 function verwijsIndex() {
@@ -425,7 +430,8 @@ function verwijsIndex() {
         if (!doel.eenheden.some(x => x.id === uid)) uid = uid.replace(/-[^-]+$/, '');
         if (!doel.eenheden.some(x => x.id === uid) || (doel === a && uid === u.id)) continue;
         const k = `${doel.id}/${uid}`;
-        (VERW[k] || (VERW[k] = new Set())).add(`${a.id}/${u.id}`);
+        const m2 = VERW[k] || (VERW[k] = new Map()), bron = `${a.id}/${u.id}`;
+        if (!m2.has(bron)) m2.set(bron, kaal(sg.t));
       }
     }))));
   });
@@ -441,6 +447,7 @@ function verwijsKnoppen(h) {
     b.dataset.k = art.id; b.innerHTML = `${esc(S[UI].verw)} <b>${set.size}</b>`;
     ab.appendChild(b);
   });
+  markeerPanelKnop();
 }
 // ---------- toelichtingen (alleen Nederlandse regelgeving): los bestand, pas geladen bij de eerste klik ----------
 let TOEL = null;
@@ -476,11 +483,11 @@ function openPanel(kop, titel, body, k) {
 }
 function closePanel() {
   document.body.classList.remove('panel-open'); $('#panel').setAttribute('aria-hidden', 'true'); PANK = null;
-  document.querySelectorAll('button.tlk.aan').forEach(b => { b.classList.remove('aan'); b.setAttribute('aria-expanded', 'false'); });
+  document.querySelectorAll('.abtns button.aan').forEach(b => { b.classList.remove('aan'); b.setAttribute('aria-expanded', 'false'); });
 }
 function markeerPanelKnop() {
   if (!PANK) return;
-  const b = document.querySelector(`button.tlk[data-k="${CSS.escape(PANK)}"]`);
+  const v = PANK.startsWith('v:'), b = document.querySelector(`button.${v ? 'verw' : 'tlk'}[data-k="${CSS.escape(v ? PANK.slice(2) : PANK)}"]`);
   if (b) { b.classList.add('aan'); b.setAttribute('aria-expanded', 'true'); }
 }
 function toonToel(knop) {
@@ -506,14 +513,27 @@ function toonToel(knop) {
 }
 function toonVerw(knop) {
   sluitPop();
-  const set = verwijsIndex()[knop.dataset.k]; if (!set) return;
-  const lt = TEKST === 'nl' ? 'nl' : 'en';
-  const items = [...set].map(k => { const [a, uid] = k.split('/'); const act = ACTS[a]; const u = act.eenheden.find(x => x.id === uid);
-    const label = `${act === HUIDIG ? '' : act.kort + ' · '}${u.annex ? S[lt].annex : S[lt].art} ${u.num}`;
-    return `<li><a href="#${k}">${esc(label)}</a>${L(u.titel, lt) ? ` <span>${esc(L(u.titel, lt))}</span>` : ''}</li>`; }).join('');
-  POP = document.createElement('div'); POP.className = 'pop';
-  POP.innerHTML = `<b>${esc(S[UI].verw)}</b><ul class="vl">${items}</ul>`;
-  document.body.appendChild(POP); plaats(knop);
+  const k = knop.dataset.k, pk = 'v:' + k;
+  if (PANK === pk) { closePanel(); return; }
+  closePanel();
+  const m = verwijsIndex()[k]; if (!m) return;
+  const [hid, uid] = k.split('/'), doel = ACTS[hid], du = doel.eenheden.find(x => x.id === uid);
+  const lt = doel.bwb || TEKST === 'nl' ? 'nl' : 'en';
+  const lab = (a, u) => `${u.annex ? S[lt].annex : S[lt].art} ${u.num}`;
+  const groep = {}; [...m.keys()].forEach(bron => { const a = bron.split('/')[0]; (groep[a] || (groep[a] = [])).push(bron); });
+  const volg = [doel.id, ...W.handelingen.map(a => a.id).filter(id => id !== doel.id)].filter(id => groep[id]);
+  let b = `<p class="note">${esc(S[UI].verwUitleg)}</p>`;
+  volg.forEach(aid => {
+    const a = ACTS[aid];
+    b += `<div class="rgrp">${esc(a === doel ? (a.bwb ? S[UI].hierR : S[UI].hierH) : a.kort)} · ${groep[aid].length}</div>`;
+    groep[aid].forEach(bron => {
+      const u = a.eenheden.find(x => x.id === bron.split('/')[1]), ti = L(u.titel, lt);
+      b += `<div class="rf"><div class="rfh"><a href="#${bron}">${esc(lab(a, u))}</a>${ti ? `<span class="rft">${esc(zin(ti))}</span>` : ''}</div>${m.get(bron) ? `<div class="rfs">${esc(m.get(bron))}</div>` : ''}</div>`;
+    });
+  });
+  const ti = L(du.titel, lt);
+  openPanel(S[UI].verw, `${lab(doel, du)}${ti ? ' · ' + zin(ti) : ''}`, b, pk);
+  markeerPanelKnop();
 }
 function plaats(el) {
   const r = el.getBoundingClientRect();
@@ -582,9 +602,12 @@ document.addEventListener('click', e => {
   const tab = e.target.closest('#acts button');
   if (tab) { location.hash = tab.dataset.h; return; }
   const tl = e.target.closest('#talen button');
-  if (tl) { zetTekst(tl.dataset.t); return; }
+  if (tl) { if (window.innerWidth <= 720) { const o = ['en', 'nl', 'both']; zetTekst(o[(o.indexOf(TEKST) + 1) % 3]); } else zetTekst(tl.dataset.t); return; }
   const term = e.target.closest('.term');
-  if (term) { toonTerm(term); return; }
+  if (term) { clearTimeout(dT); if (dFor === term && !KAN_HOVER) verbergTerm(); else toonTerm(term); return; }
+  if (e.target.closest('#defpop a')) { verbergTerm(); return; }
+  if (!e.target.closest('#defpop')) verbergTerm();
+  if (e.target.closest('#pbody a') && window.innerWidth <= 720) closePanel();
   const tk = e.target.closest('button.tlk');
   if (tk) { toonToel(tk); return; }
   const tm = e.target.closest('button.tlmeer');
@@ -606,7 +629,7 @@ document.addEventListener('click', e => {
   }
   if (e.target.closest('#tocBtn')) { const open = document.body.classList.toggle('toc-open'); $('#tocBtn').setAttribute('aria-expanded', open); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { sluitPop(); closePanel(); } if (e.key === 'Enter' && e.target.classList.contains('term')) toonTerm(e.target); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { sluitPop(); closePanel(); verbergTerm(); } if (e.key === 'Enter' && e.target.classList.contains('term')) toonTerm(e.target); });
 function herteken() { const y = window.scrollY, h = HUIDIG; HUIDIG = null; render(h); window.scrollTo(0, y); }
 function zetTekst(t) {
   TEKST = t; try { localStorage.setItem('wettekst', t); } catch (e) {}
@@ -632,18 +655,41 @@ $('#ga').addEventListener('keydown', e => {
 // ---------- begrip tonen ----------
 let POP = null;
 function sluitPop() { if (POP) { POP.remove(); POP = null; } }
+// definitie bij aanwijzen met de muis (op een aanraakscherm bij tikken), zoals op de eIDAS-pagina
+const DPOP = document.createElement('div'); DPOP.className = 'defpop'; DPOP.id = 'defpop'; DPOP.setAttribute('role', 'tooltip'); document.body.appendChild(DPOP);
+let dT = null, dFor = null;
+const KAN_HOVER = matchMedia('(hover: hover)').matches;
 function toonTerm(el) {
   sluitPop();
   const h = ACTS[el.dataset.h], t = el.dataset.t, tm = termen(h, t), d = tm && tm.defs[+el.dataset.i];
   if (!d) return;
   const u = h.eenheden.find(x => x.id === d.id);
   const p = u && (u[t] || []).find(x => x.k === 'd' && x.n === d.n);
-  const tekst = p ? p.b.map(bl => bl.map(sg => (sg.l ? `(${sg.l}) ` : '') + sg.t).join(' ')).join(' ').replace(/[^]*([^]*)/g, '$1') : '';
-  POP = document.createElement('div'); POP.className = 'pop';
+  let tekst = p ? p.b.map(bl => bl.map(sg => (sg.l ? `(${sg.l}) ` : '') + sg.t).join(' ')).join(' ').replace(/[^]*([^]*)/g, '$1').replace(/\s*\{(fn|noot):[^}]*\}/g, '') : '';
+  if (tekst.length > 700) tekst = tekst.slice(0, 700) + '…';
   const waar = `${t === 'nl' ? 'Artikel' : 'Article'} ${u ? u.num : ''}${d.n ? (h.bwb ? `, onderdeel ${d.n}` : t === 'nl' ? `, punt ${d.n}` : `, point (${d.n})`) : ''}`;
-  POP.innerHTML = `<b>${esc(d.term)}</b>${esc(tekst.length > 700 ? tekst.slice(0, 700) + '…' : tekst)}<div class="src">${esc(s('defin'))} <a href="#${h.id}/${d.id}-def-${d.n}">${esc(waar)}</a></div>`;
-  document.body.appendChild(POP); plaats(el);
+  const dd = tekst ? esc(tekst).replace(/^(\s*(?:\([^)]*\)\s*)?)([‘„“"'])([^’”"']+)([’”"'])/, '$1$2<b>$3</b>$4') : `<b>${esc(d.term)}</b>`;
+  DPOP.innerHTML = `<div class="dk"><span>${esc(S[UI].defHier)} ${esc(h.kort)}</span><span style="color:var(--faint);font-weight:500">${t.toUpperCase()}</span></div><div class="dd">${dd}</div><div class="dsrc"><a href="#${h.id}/${d.id}-def-${d.n}">${esc(waar)} →</a></div>`;
+  if (dFor) dFor.classList.remove('on');
+  dFor = el; el.classList.add('on');
+  DPOP.style.left = '0px'; DPOP.style.top = '0px'; DPOP.classList.add('show');
+  const rs = el.getClientRects(), r = rs[0] || el.getBoundingClientRect(), rl = rs.length ? rs[rs.length - 1] : r;
+  const pw = DPOP.offsetWidth, ph = DPOP.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight, bar = $('.bar').getBoundingClientRect().bottom;
+  let top = rl.bottom + 8;
+  if (top + ph > vh - 8 && r.top - ph - 8 > bar) top = r.top - ph - 8;
+  if (top + ph > vh - 8) top = Math.max(8, vh - ph - 8);
+  DPOP.style.left = Math.min(Math.max(8, r.left - 12), vw - pw - 8) + 'px'; DPOP.style.top = top + 'px';
 }
+function verbergTerm() { clearTimeout(dT); DPOP.classList.remove('show'); if (dFor) dFor.classList.remove('on'); dFor = null; }
+document.addEventListener('mouseover', e => {
+  if (!KAN_HOVER) return;
+  const el = e.target.closest && e.target.closest('.term');
+  if (el) { clearTimeout(dT); if (dFor !== el) dT = setTimeout(() => toonTerm(el), dFor ? 60 : 160); return; }
+  if (e.target.closest && e.target.closest('#defpop')) { clearTimeout(dT); return; }
+  if (dFor || dT) { clearTimeout(dT); dT = setTimeout(verbergTerm, 260); }
+});
+window.addEventListener('scroll', () => { if (dFor) verbergTerm(); }, { passive: true });
+window.addEventListener('resize', () => { if (dFor) verbergTerm(); });
 
 // ---------- start ----------
 document.documentElement.lang = UI;

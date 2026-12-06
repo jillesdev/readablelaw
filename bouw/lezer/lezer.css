@@ -197,8 +197,8 @@ article.u.flits{animation:flits 1.6s ease}
 .par p.d1{padding-left:2em;text-indent:-2em}.par p.d2{padding-left:4em;text-indent:-2em}.par p.d3{padding-left:6em;text-indent:-2em}
 .par p .lb{display:inline-block;width:2em;text-indent:0;color:var(--muted)}
 .mist{font-family:var(--sans);font-size:13px;color:var(--muted);background:var(--panel);border-radius:6px;padding:6px 10px;margin:0 0 8px}
-.term{text-decoration:underline dotted var(--faint);text-underline-offset:3px;cursor:help}
-.term:hover{text-decoration-color:var(--acc)}
+.term{text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,var(--act) 65%,transparent);text-underline-offset:3px;text-decoration-skip-ink:none;cursor:help;border-radius:2px}
+.term:hover,.term.on{text-decoration-color:var(--act);background:var(--act-bg)}
 a.xr{color:var(--acc);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
 a.xr:hover{border-bottom-color:var(--acc)}
 a.ext::after{content:"↗";font-size:.75em;margin-left:1px}
@@ -239,4 +239,24 @@ body.panel-open aside.panel{transform:none;visibility:visible}
   article.u.ub::before{left:-12px}
   main{padding-top:18px}
 }
+/* 6 december 2026: gelijk aan eIDAS: maten in de kopbalk, Verwezen vanuit in het zijpaneel, definitie bij aanwijzen */
+.iconbtn{height:31px;min-width:31px;padding:0 8px}
+.tabs button{padding:5px 11px}
+#talen button{font-family:var(--mono);font-size:12px;padding:5px 9px}
+@media (max-width:720px){#talen button{padding:5px 8px;font-size:11.5px}#talen button[aria-pressed=false]{display:none}#talen button[aria-pressed=true]::after{content:" ⇄";font-weight:400;color:var(--muted)}}
+.note{font-size:12.5px;color:var(--muted);background:var(--panel);border-radius:6px;padding:8px 10px;margin:0 0 14px}
+.rgrp{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.rgrp:first-of-type{margin-top:4px}
+.rf{padding:9px 0 10px;border-bottom:1px solid var(--rule)}.rf:last-child{border-bottom:0}
+.rfh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:13px;margin-bottom:3px}
+.rfh a{font-family:var(--mono);font-size:12px;color:var(--act);text-decoration:none;font-weight:500}.rfh a:hover{text-decoration:underline}
+.rfh .rft{font-size:12px;color:var(--muted)}
+.rfs{font-family:var(--serif);font-size:14.5px;line-height:1.5;color:var(--muted)}
+.defpop{position:fixed;z-index:45;width:min(440px,calc(100vw - 24px));max-height:min(55vh,380px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-top:3px solid var(--act);border-radius:8px;box-shadow:0 14px 34px -10px rgb(0 0 0/.38);padding:11px 14px 10px;font-family:var(--sans);font-size:13.5px;line-height:1.5;display:none}
+.defpop.show{display:block}
+.defpop .dk{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--act);font-weight:600;margin-bottom:6px}
+.defpop .dd{font-family:var(--serif);font-size:15px;line-height:1.55}
+.defpop .dd b{font-weight:650}
+.defpop .dsrc{margin-top:8px;padding-top:7px;border-top:1px solid var(--rule);font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.defpop .dsrc a{color:var(--act);font-family:var(--mono);text-decoration:none}.defpop .dsrc a:hover{text-decoration:underline}
 @media print{.bar,nav.toc,.ingang,details.ow{display:none!important}.layout{display:block}}

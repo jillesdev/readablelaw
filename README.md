@@ -44,13 +44,16 @@ Toegevoegd op 3 december 2026. Alles zit in `bouw/lezer/lezer.js` en `lezer.css`
 
 - **Zoeken.** Het zoekveld in de kopbalk zoekt in de tekst van het open tabblad en toont het aantal treffers. Enter gaat naar de volgende treffer, Esc wist. Een artikelnummer (bijvoorbeeld `62` of `13a`) springt direct naar dat artikel.
 - **Begrippenlijst.** Boven de tekst een opklapbare lijst van alle gedefinieerde begrippen van de handeling, met de definitie. Een klik gaat naar het definitieartikel.
-- **Verwezen vanuit.** Bij elk artikel een knop met de artikelen die ernaar verwijzen, ook vanuit de andere handelingen in dezelfde leesversie.
+- **Verwezen vanuit.** Bij elk artikel een knop met de artikelen die ernaar verwijzen, ook vanuit de andere handelingen in dezelfde leesversie. Sinds 6 december 2026 in het zijpaneel rechts, zoals op de eIDAS-pagina: per handeling gegroepeerd, met titel en het stuk tekst waarin de verwijzing staat.
+- **Begrippen.** Een gedefinieerd begrip heeft een stippellijn. Wie er met de muis op wijst, ziet de definitie (op een aanraakscherm: tikken), met een link naar de vindplaats. Zo werkt het ook op de eIDAS-pagina.
 - **Wisselknop.** De naam van de wet in de kopbalk opent een menu met alle leesversies van de site.
 - **Wijzigingen.** Alleen bij geconsolideerde teksten. Twee vinkjes onder de titel: *markering* zet een streep in de kantlijn bij ingevoegde (groenblauw) en gewijzigde (oranje) tekst, met bij het artikel een label "Inserted by" of "Amended by". *Wijzigingen tonen* laat ook geschrapte leden en artikelen zien, doorgehaald en met de wijzigende handeling. De keuze wordt per bezoeker onthouden (localStorage). Bron: de markeringen van het Publicatiebureau in de geconsolideerde tekst; Nederlandse wetgeving (BWB) heeft ze niet.
 
 **Opmaak.** Sinds 3 december 2026 volgt de algemene lezer de opmaak van de eIDAS-pagina: tekstkolom van 780 px (breder bij EN+NL), artikelkop met nummer en labels boven en de titel eronder, ronde labels ("Amended by …") en knoppen met een teller, en een inhoudsopgave met inklapbare hoofdstukken, tellers, gekleurde blokjes voor ingevoegde en gewijzigde artikelen en "Alles dicht / Alles open". Koppen en titels die de bron in hoofdletters geeft, staan als gewone zin. Wie de opmaak van de een verandert, past de ander mee aan (zie *Prijs* hierboven).
 
 **EN+NL.** Sinds 5 december 2026 tonen eIDAS en de algemene lezer EN+NL op dezelfde manier: twee gelijke kolommen, Engels links en Nederlands rechts. Het artikelnummer, de titel, de hoofdstukkop en de afdelingskop staan elk boven de eigen kolom, en elk lid begint in beide talen op dezelfde hoogte. Op de telefoon staan de talen onder elkaar, met een stippellijn ertussen.
+
+**Kopbalk.** De knoppen in de kopbalk hebben dezelfde maat als op de eIDAS-pagina. Op de telefoon staat van de taalknoppen alleen de gekozen taal, met ⇄; een tik wisselt naar de volgende (EN, NL, EN+NL).
 
 **Licht en donker.** Sinds 6 december 2026 heeft ook de algemene lezer rechts in de kopbalk de knop voor licht of donker, zoals eIDAS. Zonder keuze volgt de pagina de instelling van het apparaat. De keuze geldt voor de hele site (`eidas-theme` in localStorage), dus ook na wisselen tussen eIDAS en de andere leesversies. De startpagina heeft dezelfde knop.
 
