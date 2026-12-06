@@ -404,6 +404,7 @@ function render(h) {
   const oo = $('#optOff'); if (oo) oo.addEventListener('change', () => { OFF = oo.checked; try { localStorage.setItem('officieel', OFF ? '1' : '0'); } catch (e) {} herteken(); });
   const ow2 = $('#optWijz'); if (ow2) ow2.addEventListener('change', () => { WIJZ = ow2.checked; try { localStorage.setItem('wijzigingen', WIJZ ? '1' : '0'); } catch (e) {} herteken(); });
   { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); const art = el && el.closest('article.u'); if (art) tocActief(art.id); }
+  markeerPanelKnop();
   (window.requestIdleCallback || (f => setTimeout(f, 50)))(() => verwijsKnoppen(h));
   if ($('#ga').value.trim().length >= 3) zoek($('#ga').value.trim(), false);
   document.title = `${h.kort} · ${document.title.split(' · ').slice(-2).join(' · ')}`;
@@ -466,13 +467,33 @@ function toelHtml(T, lijst) {
   }
   return h;
 }
+// zijpaneel rechts, zoals op de eIDAS-pagina
+let PANK = null;
+function openPanel(kop, titel, body, k) {
+  $('#pk').textContent = kop; $('#ptitle').textContent = titel; $('#pbody').innerHTML = body; $('#pbody').scrollTop = 0; PANK = k;
+  $('#panel').style.top = Math.max(0, $('.bar').getBoundingClientRect().bottom) + 'px';
+  document.body.classList.add('panel-open'); $('#panel').setAttribute('aria-hidden', 'false');
+}
+function closePanel() {
+  document.body.classList.remove('panel-open'); $('#panel').setAttribute('aria-hidden', 'true'); PANK = null;
+  document.querySelectorAll('button.tlk.aan').forEach(b => { b.classList.remove('aan'); b.setAttribute('aria-expanded', 'false'); });
+}
+function markeerPanelKnop() {
+  if (!PANK) return;
+  const b = document.querySelector(`button.tlk[data-k="${CSS.escape(PANK)}"]`);
+  if (b) { b.classList.add('aan'); b.setAttribute('aria-expanded', 'true'); }
+}
 function toonToel(knop) {
-  const art = knop.closest('article'); let p = art.querySelector(':scope > .tlp');
-  if (p) { p.remove(); knop.setAttribute('aria-expanded', 'false'); knop.classList.remove('aan'); return; }
-  p = document.createElement('div'); p.className = 'tlp'; p.innerHTML = `<p class="tln">…</p>`;
-  art.querySelector(':scope > .ah').after(p); knop.setAttribute('aria-expanded', 'true'); knop.classList.add('aan');
-  const [hid, uid] = knop.dataset.k.split('/');
+  const k = knop.dataset.k;
+  if (PANK === k) { closePanel(); return; }
+  closePanel();
+  const [hid, uid] = k.split('/'), act = ACTS[hid], u = act.eenheden.find(x => x.id === uid);
+  const lt = act.bwb || TEKST === 'nl' ? 'nl' : 'en', titel = L(u.titel, lt);
+  openPanel(S[UI].toel, `${u.annex ? S[lt].annex : S[lt].art} ${u.num}${titel ? ' · ' + zin(titel) : ''}`, `<p class="tln">…</p>`, k);
+  markeerPanelKnop();
   laadToel().then(T => {
+    if (PANK !== k) return;
+    const p = $('#pbody');
     p.innerHTML = toelHtml(T, ((T.per[hid] || {})[uid]) || []);
     p.querySelectorAll('.tlt').forEach(t => {               // lange passages ingeklapt
       if (t.scrollHeight > 340) {
@@ -481,7 +502,7 @@ function toonToel(knop) {
         t.after(b);
       }
     });
-  }).catch(() => { TOEL = null; p.innerHTML = `<p class="tln">${esc(S[UI].toelFout)}</p>`; });
+  }).catch(() => { TOEL = null; if (PANK === k) $('#pbody').innerHTML = `<p class="tln">${esc(S[UI].toelFout)}</p>`; });
 }
 function toonVerw(knop) {
   sluitPop();
@@ -577,9 +598,15 @@ document.addEventListener('click', e => {
   const tt = e.target.closest('#toc .toctools button');
   if (tt) { document.querySelectorAll('#toc .tg').forEach(g => g.classList.toggle('closed', tt.dataset.tt === 'dicht')); return; }
   if (!e.target.closest('.pop')) sluitPop();
+  if (e.target.closest('#pclose')) { closePanel(); return; }
+  if (e.target.closest('#themeBtn')) {
+    const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('eidas-theme', r.dataset.theme); } catch (e) {}
+    return;
+  }
   if (e.target.closest('#tocBtn')) { const open = document.body.classList.toggle('toc-open'); $('#tocBtn').setAttribute('aria-expanded', open); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') sluitPop(); if (e.key === 'Enter' && e.target.classList.contains('term')) toonTerm(e.target); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { sluitPop(); closePanel(); } if (e.key === 'Enter' && e.target.classList.contains('term')) toonTerm(e.target); });
 function herteken() { const y = window.scrollY, h = HUIDIG; HUIDIG = null; render(h); window.scrollTo(0, y); }
 function zetTekst(t) {
   TEKST = t; try { localStorage.setItem('wettekst', t); } catch (e) {}
@@ -623,6 +650,7 @@ document.documentElement.lang = UI;
 if (ALLEEN_NL) { const tl = $('#talen'); if (tl) tl.hidden = true; }
 $('#ga').placeholder = s('zoek');
 $('#toc').setAttribute('aria-label', s('contents'));
+$('#themeBtn').setAttribute('aria-label', UI === 'nl' ? 'Licht of donker' : 'Light or dark'); $('#pclose').setAttribute('aria-label', UI === 'nl' ? 'Sluiten' : 'Close');
 document.querySelectorAll('#talen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === TEKST));
 ga(location.hash || '#' + W.handelingen[0].id, !!location.hash);
 })();

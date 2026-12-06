@@ -52,6 +52,8 @@ Toegevoegd op 3 december 2026. Alles zit in `bouw/lezer/lezer.js` en `lezer.css`
 
 **EN+NL.** Sinds 5 december 2026 tonen eIDAS en de algemene lezer EN+NL op dezelfde manier: twee gelijke kolommen, Engels links en Nederlands rechts. Het artikelnummer, de titel, de hoofdstukkop en de afdelingskop staan elk boven de eigen kolom, en elk lid begint in beide talen op dezelfde hoogte. Op de telefoon staan de talen onder elkaar, met een stippellijn ertussen.
 
+**Licht en donker.** Sinds 6 december 2026 heeft ook de algemene lezer rechts in de kopbalk de knop voor licht of donker, zoals eIDAS. Zonder keuze volgt de pagina de instelling van het apparaat. De keuze geldt voor de hele site (`eidas-theme` in localStorage), dus ook na wisselen tussen eIDAS en de andere leesversies. De startpagina volgt alleen de instelling van het apparaat.
+
 **Voetnoten.** Verwijzingen naar voetnoten van het Publicatieblad ("( 39 )") laat de lezer weg, ook in de overwegingen; de tekst van zulke voetnoten staat niet in de leesversie. Staat de voetnoot zelf wel in de tekst, zoals bij tabellen in een bijlage, dan krijgen de noot en de verwijzing een klein nummer in superscript. In eIDAS staat een verwijzing in een uitvoeringshandeling als "(11)".
 
 ## Eigen consolidatie (EU-wetgeving)
@@ -70,7 +72,7 @@ Toegevoegd op 4 december 2026. Soms zit een wijziging nog niet in de nieuwste of
 
 ## Toelichtingen bij Nederlandse regelgeving
 
-Toegevoegd op 4 december 2026, voor de leesversie Handelsregister (`"toelichtingen": true` in `bouw/wetten/handelsregister.json`). Bij elk artikel staat een knop "Toelichting" met het aantal. Die opent onder de artikelkop de passages uit de toelichting, nieuwste eerst, met soort, vindplaats en datum, en een link naar officielebekendmakingen.nl. Lange passages zijn ingeklapt ("Toon alles").
+Toegevoegd op 4 december 2026, voor de leesversie Handelsregister (`"toelichtingen": true` in `bouw/wetten/handelsregister.json`). Bij elk artikel staat een knop "Toelichting" met het aantal. Die opent (sinds 6 december 2026) in een zijpaneel rechts, zoals op de eIDAS-pagina, de passages uit de toelichting, nieuwste eerst, met soort, vindplaats en datum, en een link naar officielebekendmakingen.nl. Lange passages zijn ingeklapt ("Toon alles").
 
 **Bronnen.** Per regeling de wetstechnische informatie (WTI) van het BWB: welke wet, welk besluit of welke regeling elk artikel heeft ingevoerd of gewijzigd, met dossiernummer en vindplaats. Bij een wet komt de toelichting uit de memorie van toelichting van het dossier (Kamerstuk, gevonden via de SRU-zoekdienst van repository.overheid.nl), bij een besluit uit de nota van toelichting in het Staatsblad, bij een ministeriële regeling uit de toelichting in de Staatscourant. Alles als XML van de officiële bekendmakingen. Wetsvoorstellen die nog aanhangig zijn en wijzigingen die nog niet gelden, blijven weg, want de leesversie toont de geldende tekst.
 
