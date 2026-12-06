@@ -84,8 +84,10 @@ STIJL = """
 :root{--paper:#fbfbf8;--panel:#f1f2ee;--card:#fff;--ink:#1d2230;--muted:#5d6474;--rule:#dcded6;
 --act:#23407a;--act-bg:#e6ebf5;--cor:#7a2d63;--cor-bg:#f4e3ee;--rep:#8a4709;--rep-bg:#fbecdc;--ins:#0f6b66;--ins-bg:#e2f1ef;
 --serif:"Source Serif 4",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root{--paper:#14171e;--panel:#1b1f28;--card:#1a1e27;--ink:#e4e6eb;--muted:#a0a7b5;--rule:#303643;
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#14171e;--panel:#1b1f28;--card:#1a1e27;--ink:#e4e6eb;--muted:#a0a7b5;--rule:#303643;
 --act:#94b3ef;--act-bg:#1f2b44;--cor:#e09ad0;--cor-bg:#3a2133;--rep:#f0a868;--rep-bg:#3b2a18;--ins:#5fc6bd;--ins-bg:#173532}}
+:root[data-theme=dark]{--paper:#14171e;--panel:#1b1f28;--card:#1a1e27;--ink:#e4e6eb;--muted:#a0a7b5;--rule:#303643;
+--act:#94b3ef;--act-bg:#1f2b44;--cor:#e09ad0;--cor-bg:#3a2133;--rep:#f0a868;--rep-bg:#3b2a18;--ins:#5fc6bd;--ins-bg:#173532}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans)}
 a{color:var(--act)}
@@ -97,6 +99,9 @@ header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 .taal{display:flex;border:1px solid var(--rule);border-radius:999px;padding:3px;font-size:13px}
 .taal button{border:0;background:none;font:inherit;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:32px}
 .taal button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.knoppen{display:flex;align-items:center;gap:10px}
+.thema{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--rule);border-radius:999px;background:none;color:var(--muted);cursor:pointer}
+.thema:hover{color:var(--ink)}
 .held{padding-top:48px;padding-bottom:48px}
 .boven{margin:0 0 18px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 h1{margin:0;max-width:820px;font-family:var(--serif);font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1.04;letter-spacing:-.02em}
@@ -183,6 +188,11 @@ SCRIPT = """<script>
   function zet(l){ document.documentElement.lang = l; document.querySelectorAll('.taal button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.l === l); }); try { localStorage.setItem('taal', l); } catch (e) {} }
   document.querySelectorAll('.taal button').forEach(function(b){ b.addEventListener('click', function(){ zet(b.dataset.l); }); });
   zet(pref);
+  var th = document.getElementById('themeBtn');
+  if (th) th.addEventListener('click', function(){
+    var r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('eidas-theme', r.dataset.theme); } catch (e) {}
+  });
 })();
 </script>"""
 
@@ -207,12 +217,14 @@ def startpagina(cfg, bijgewerkt):
 <meta name="description" content="Readable versions of EU legislation: the current text with every amendment marked, implementing acts next to the article, English and Dutch side by side. Updated weekly from the official sources.">
 <link rel="canonical" href="https://{d}/">
 <link rel="stylesheet" href="fonts/fonts.css">
+<script>try{{var t=localStorage.getItem('eidas-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <style>{STIJL}</style>
 </head>
 <body>
 <header class="wrap top">
 <a class="merk" href="./"><b>{naam}</b><span>{d}</span></a>
-<div class="taal" role="group" aria-label="Language / Taal"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="nl" aria-pressed="false">NL</button></div>
+<div class="knoppen"><div class="taal" role="group" aria-label="Language / Taal"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="nl" aria-pressed="false">NL</button></div>
+<button type="button" class="thema" id="themeBtn" aria-label="Light or dark / Licht of donker"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg></button></div>
 </header>
 <main>
 <section class="wrap held">
