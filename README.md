@@ -14,10 +14,26 @@ Leesbare versies van Europese wetgeving, met alle uitvoeringshandelingen, Engels
 | `bouw/lezer/` | De algemene lezer voor alle wetgeving behalve eIDAS: `bouw_lezer.py` (bouwt één leesversie van ophalen tot controle), `naar_lezer.py` (gegevensblok, plus indeling, titel en overwegingen uit het Publicatieblad), `template.html`, `lezer.css` en `lezer.js`. |
 | `bouw/wetten/` | Eén configuratie per leesversie van de algemene lezer: basishandelingen, hoofdtekst, extra hoofdteksten (`ook`), korte namen (`kort`), titel en ingangen. Voorbeeld: `aml.json`. |
 | `bouw/controle.py` | Laatste controle: stopt de bouw als er ETSI-tekst, een verwijzing naar een werkgever of een eigen pad in de pagina staat. |
-| `bouw/site.py` | Startpagina, `robots.txt`, `sitemap.xml`, `CNAME` (eigen domein) en de bezoekersteller. |
-| `site.json` | Domeinnaam, naam van de site, maker, GoatCounter-code en de lijst leesversies. |
+| `bouw/site.py` | Startpagina (digitale EU-wetgeving per thema), werkset (`site/werkset/`), `robots.txt`, `sitemap.xml`, `CNAME` (eigen domein), de bezoekersteller en `noindex` voor de werkset. |
+| `site.json` | Domeinnaam, naam van de site, maker, GoatCounter-code, de thema's, de werkset en de lijst leesversies (zie *Onderdelen van de site*). |
 | `stand/` | Welke teksten en consolidaties de laatste bouw gebruikte: `register.json` voor eIDAS, `<naam>.json` voor de andere leesversies. De workflow werkt dit bij; de geschiedenis in git laat zien wanneer er bij de bron iets veranderde. |
 | `.github/workflows/bijwerken.yml` | Wekelijks ophalen, bouwen en publiceren op GitHub Pages. |
+
+## Onderdelen van de site
+
+Sinds 7 december 2026 heeft de site twee onderdelen. Elke leesversie in `site.json` heeft een veld `onderdeel`.
+
+| | Digitale EU-wetgeving (`"digitaal"`, standaard) | Werkset (`"werkset"`) |
+|---|---|---|
+| Voor wie | Iedereen | Collega's, alleen via de link |
+| Overzicht | De startpagina: thema's (veld `thema`, lijst `themas` in `site.json`) met per thema de wetten | `site/werkset/`: groepen (veld `groep`, lijst `werkset.groepen`) als genummerde lijst |
+| Vindbaar | In de sitemap | Niet op de startpagina, niet in de sitemap, `noindex` op het overzicht en op elke leesversie |
+| Leesversies | AVG, Dataverordening, Datagovernanceverordening, AI-verordening, NIS2, Verordening cyberweerbaarheid (CRA), DSA, DMA, eIDAS (algemene lezer, map `eidas-regulation`) | eIDAS uitgebreid (`eidas`), Handelsregister, Antiwitwas, Vennootschapsrecht |
+
+- **Wisselmenu en terugknop** tonen alleen het eigen onderdeel. De knop naar het overzicht gaat naar de startpagina of naar de werkset (`gedeeld.site`, `RL` zet de link bij het laden).
+- **Verwijzingen tussen wetten** gaan vanuit een openbare leesversie nooit naar de werkset. Een verwijzing naar eIDAS gaat daar naar de openbare eIDAS-leesversie, vanuit de werkset naar de uitgebreide (`andere_leesversies` in `bouw_lezer.py`).
+- **Nieuwe wet erbij:** een configuratie in `bouw/wetten/`, een regel in `site.json` met `onderdeel`, `thema` (of `groep`), titels, omschrijving en `soort`. De kleur volgt het thema.
+- **Kleuren.** Vijf themakleuren: blauw, paars, groen, oranje en rood (`--red`, sinds 7 december 2026).
 
 ## Twee soorten leesversies
 
@@ -72,7 +88,7 @@ Sinds 7 december 2026. `bouw/gedeeld/` bevat wat de eIDAS-pagina en de algemene 
 - **Taal van de wettekst.** EN, NL of EN+NL, één keuze voor de hele site (`rl-tekst`). Wie bij eIDAS NL kiest, krijgt bij AML ook NL. Een eerdere keuze onder de oude sleutels (`eidas-lang`, `wettekst`) telt mee zolang er nog niets is gekozen. Op de telefoon wisselt een tik naar de volgende taal.
 - **Zijpaneel.** Openen, sluiten met het kruisje of Escape, en de plaats onder de kopbalk (`RL.paneel`).
 - **Definitiepopup.** Tonen bij aanwijzen (op een aanraakscherm bij tikken), plaatsen en verbergen (`RL.definities`). Elke pagina levert zelf de inhoud.
-- **Wisselmenu.** De naam van de wet in de kopbalk opent een menu met alle leesversies, nu ook op de eIDAS-pagina. De lijst komt bij het bouwen uit `site.json` (gegevensblok `#rl-site`).
+- **Wisselmenu.** De naam van de wet in de kopbalk opent een menu met de leesversies van het eigen onderdeel, nu ook op de eIDAS-pagina. De lijst en de link naar het overzicht komen bij het bouwen uit `site.json` (gegevensblok `#rl-site`).
 - **Kopbalk op smalle schermen.** Onder 1000 px staat een pijltje naar de startpagina in plaats van "Readable Law". Onder 720 px blijft de kopbalk op één regel en scrollen de tabbladen opzij.
 - **Knoppenbalk en opbouwbalk.** De opmaak van de vaste balk onder de kop (`.filterbar`, `label.chip`), het schaduwrandje zodra hij vastzit, en de opbouwbalk (`.sbar`).
 - **Citeervenster.** `RL.citeer` tekent het venster, onthoudt de keuze (`eidas-cite`) en kopieert; `RL.citeKnop` maakt de knop. Elke pagina levert zelf de vindplaats (notaties, onderdelen, tekst).

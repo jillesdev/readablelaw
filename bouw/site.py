@@ -7,8 +7,11 @@ site/robots.txt, site/sitemap.xml en site/CNAME (het eigen domein voor GitHub Pa
 leesversie (site/<map>/index.html) de bezoekersteller van GoatCounter als in site.json een code staat.
 
 Per leesversie in site.json: map, titel (Engels), titel_nl (optioneel, Nederlandse titel), en, nl (korte
-omschrijving), label (EU of NL), kleur (blauw, paars, groen of oranje) en soort (en/nl: soort en nummer van de
-handeling). De startpagina toont de leesversies als genummerde inhoudsopgave.
+omschrijving), label (EU of NL), kleur (blauw, paars, groen, oranje of rood), soort (en/nl: soort en nummer van de
+handeling) en onderdeel:
+  "digitaal" (standaard)  openbaar: op de startpagina, per thema (veld thema, zie "themas" in site.json)
+  "werkset"               alleen via een link: op site/werkset/ (per groep, zie "werkset"), niet op de startpagina,
+                          niet in de sitemap, en met noindex zodat zoekmachines de pagina's niet opnemen.
 """
 import base64, datetime, html, json, os, re, sys
 
@@ -27,9 +30,15 @@ def teller(cfg):
     return (f'{TELLER_MARK}<script data-goatcounter="https://{E(code)}.goatcounter.com/count" '
             f'async src="//gc.zgo.at/count.js"></script>')
 
-def zet_teller(pad, cfg):
+NOINDEX = '<meta name="robots" content="noindex">'
+
+def zet_teller(pad, cfg, verborgen=False):
+    """Zet de teller in een leesversie, en noindex als die alleen via een link bereikbaar is (werkset)."""
     t = open(pad, encoding="utf-8").read()
     t = re.sub(re.escape(TELLER_MARK) + r"<script[^>]*></script>\n?", "", t)   # ook de regelovergang, anders groeit de pagina bij elke run
+    t = t.replace(NOINDEX + "\n", "")
+    if verborgen:
+        t = t.replace("</head>", NOINDEX + "\n</head>", 1)
     stuk = teller(cfg)
     if stuk:
         t = t.replace("</head>", stuk + "\n</head>", 1)
@@ -103,7 +112,21 @@ header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 h1{margin:0;max-width:820px;font-family:var(--serif);font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1.04;letter-spacing:-.02em}
 h1 em{color:var(--act)}
 .sub{margin:24px 0 0;max-width:640px;font-size:19px;color:var(--muted)}
+.themas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px;padding-bottom:80px;border-top:2px solid var(--ink)}
+.themas section{padding-top:22px;min-width:0}
+.themas .tn{font:500 13px var(--mono);color:var(--k)}
+.themas h2{margin:4px 0 14px;font:600 27px/1.15 var(--serif);letter-spacing:-.01em}
+.themas a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.themas a span{display:flex;flex-direction:column;min-width:0}
+.themas b{font:600 17px var(--sans);overflow-wrap:break-word;hyphens:auto}
+.themas small{font:12px var(--mono);color:var(--muted);margin-top:2px}
+.themas i{font-style:normal;color:var(--k);transition:transform .15s ease}
+.themas a:hover b,.themas a:focus-visible b{color:var(--k)}
+.themas a:hover i,.themas a:focus-visible i{transform:translateX(4px)}
+@media (max-width:900px){.themas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.themas{grid-template-columns:1fr;gap:28px}}
 .ix{padding-bottom:72px}
+.ix .groep{margin:34px 0 0;font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 .ix h2{margin:0 0 6px;padding-bottom:10px;border-bottom:2px solid var(--ink);font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .ix a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;column-gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
 .ix .nr{font:500 14px var(--mono);color:var(--k)}
@@ -124,7 +147,7 @@ h1 em{color:var(--act)}
 .ix p{font-size:15px}
 .ix .pijl{font-size:20px}
 }
-.k-blauw{--k:var(--act);--kb:var(--act-bg)}.k-paars{--k:var(--cor);--kb:var(--cor-bg)}.k-oranje{--k:var(--rep);--kb:var(--rep-bg)}.k-groen{--k:var(--ins);--kb:var(--ins-bg)}
+.k-blauw{--k:var(--act);--kb:var(--act-bg)}.k-paars{--k:var(--cor);--kb:var(--cor-bg)}.k-oranje{--k:var(--rep);--kb:var(--rep-bg)}.k-groen{--k:var(--ins);--kb:var(--ins-bg)}.k-rood{--k:var(--red);--kb:var(--red-bg)}
 .kenmerken{background:var(--panel);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .kenmerken .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;padding-top:56px;padding-bottom:56px}
 .kenmerk{display:flex;flex-direction:column;gap:12px}
@@ -160,19 +183,19 @@ def regel(l, i):
 KENMERKEN = """<section class="kenmerken"><div class="wrap">
 <div class="kenmerk">
 <h3 class="en">Two languages, one glance</h3><h3 class="nl">Twee talen in één oogopslag</h3>
-<a class="proef twee" href="eidas/#art-5a"><span><small>EN</small>European Digital Identity Wallets</span><span><small>NL</small>Europese portemonnees voor digitale identiteit</span></a>
+<a class="proef twee" href="eidas-regulation/#eidas/art-5a"><span><small>EN</small>European Digital Identity Wallets</span><span><small>NL</small>Europese portemonnees voor digitale identiteit</span></a>
 <p class="en">Compare the official wording without switching tabs.</p><p class="nl">Vergelijk de officiële formulering zonder te wisselen van tabblad.</p>
 </div>
 <div class="kenmerk">
 <h3 class="en">Every amendment visible</h3><h3 class="nl">Elke wijziging zichtbaar</h3>
-<a class="proef en" href="eidas/#art-5"><span class="nr">Article 5 </span><del>Data processing and protection</del> <ins>Pseudonyms in electronic transaction</ins></a>
-<a class="proef nl" href="eidas/#art-5"><span class="nr">Artikel 5 </span><del>Gegevensverwerking en -bescherming</del> <ins>Pseudoniemen in elektronische transacties</ins></a>
+<a class="proef en" href="eidas-regulation/#eidas/art-5"><span class="nr">Article 5 </span><del>Data processing and protection</del> <ins>Pseudonyms in electronic transaction</ins></a>
+<a class="proef nl" href="eidas-regulation/#eidas/art-5"><span class="nr">Artikel 5 </span><del>Gegevensverwerking en -bescherming</del> <ins>Pseudoniemen in elektronische transacties</ins></a>
 <p class="en">See what changed, and by which act.</p><p class="nl">Zie wat er veranderde, en door welke handeling.</p>
 </div>
 <div class="kenmerk">
 <h3 class="en">Implementing acts in place</h3><h3 class="nl">Uitvoeringshandelingen ter plekke</h3>
 <div class="proef chips"><span class="en">Article 5a: implementing acts</span><span class="nl">Artikel 5 bis: uitvoeringshandelingen</span>
-<a href="eidas/#doc/cir-2024-2977">2024/2977</a><a href="eidas/#doc/cir-2024-2979">2024/2979</a><a href="eidas/#doc/cir-2024-2980">2024/2980</a><a href="eidas/#doc/cir-2024-2982">2024/2982</a><a href="eidas/#doc/cir-2026-798">2026/798</a></div>
+<a href="eidas-regulation/#2024-2977">2024/2977</a><a href="eidas-regulation/#2024-2979">2024/2979</a><a href="eidas-regulation/#2024-2980">2024/2980</a><a href="eidas-regulation/#2024-2982">2024/2982</a><a href="eidas-regulation/#2026-798">2026/798</a></div>
 <p class="en">Open the detailed rules right next to the article.</p><p class="nl">Open de uitgewerkte regels direct naast het artikel.</p>
 </div>
 </div></section>"""
@@ -192,14 +215,23 @@ SCRIPT = """<script>
 })();
 </script>"""
 
-def startpagina(cfg, bijgewerkt):
+def thema_blok(t, i, wetten):
+    """Een thema op de startpagina: nummer en naam, daaronder de wetten als regels met naam en nummer."""
+    w = "".join(f'<a href="{E(l["map"])}/"><span><b><span class="en">{E(l["titel"])}</span><span class="nl">{E(l.get("titel_nl", l["titel"]))}</span></b>'
+                f'<small><span class="en">{E(l.get("soort", {}).get("en", ""))}</span><span class="nl">{E(l.get("soort", {}).get("nl", ""))}</span></small></span>'
+                f'<i aria-hidden="true">→</i></a>' for l in wetten)
+    return (f'<section class="k-{E(t.get("kleur", "blauw"))}"><div class="tn">{i:02d}</div>'
+            f'<h2><span class="en">{E(t["en"])}</span><span class="nl">{E(t["nl"])}</span></h2>{w}</section>')
+
+def openbaar(cfg):
+    return [l for l in cfg["leesversies"] if l.get("onderdeel", "digitaal") == "digitaal"]
+
+def werkset(cfg):
+    return [l for l in cfg["leesversies"] if l.get("onderdeel") == "werkset"]
+
+def kader(cfg, bijgewerkt, *, titel, omschrijving, canonical, wortel, held, inhoud, extra_kop="", nl_erbij=False):
+    """De vaste delen van een overzichtspagina: kop, held, inhoud, voet. wortel: pad naar de hoofdmap ("" of "../")."""
     naam, maker, d = E(cfg["naam"]), E(cfg.get("maker", "")), E(cfg["domein"])
-    ls = cfg["leesversies"]
-    nl_erbij = any(l.get("label") == "NL" for l in ls)
-    boven_en = "EU and Dutch legislation · updated weekly" if nl_erbij else "EU legislation · updated weekly"
-    boven_nl = "Europese en Nederlandse wetgeving · wekelijks bijgewerkt" if nl_erbij else "Europese wetgeving · wekelijks bijgewerkt"
-    regels = "\n".join(regel(l, i) for i, l in enumerate(ls, 1))
-    kenmerken = KENMERKEN if any(l["map"] == "eidas" for l in ls) else ""
     bwb_en = "; Dutch legislation: wetten.overheid.nl" if nl_erbij else ""
     bwb_nl = "; Nederlandse wetgeving: wetten.overheid.nl" if nl_erbij else ""
     door_en = f" Made by {maker}." if maker else ""
@@ -209,32 +241,24 @@ def startpagina(cfg, bijgewerkt):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{naam}: legislation you can actually read</title>
-<meta name="description" content="Readable versions of EU legislation: the current text with every amendment marked, implementing acts next to the article, English and Dutch side by side. Updated weekly from the official sources.">
-<link rel="canonical" href="https://{d}/">
-<link rel="stylesheet" href="fonts/fonts.css">
+<title>{titel}</title>
+<meta name="description" content="{omschrijving}">
+{extra_kop}<link rel="canonical" href="https://{d}/{canonical}">
+<link rel="stylesheet" href="{wortel}fonts/fonts.css">
 <script>try{{var t=localStorage.getItem('eidas-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <style>{STIJL}</style>
 </head>
 <body>
 <header class="wrap top">
-<a class="merk" href="./"><b>{naam}</b><span>{d}</span></a>
+<a class="merk" href="{wortel or "./"}"><b>{naam}</b><span>{d}</span></a>
 <div class="knoppen"><div class="taal" role="group" aria-label="Language / Taal"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="nl" aria-pressed="false">NL</button></div>
 <button type="button" class="thema" id="themeBtn" aria-label="Light or dark / Licht of donker"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg></button></div>
 </header>
 <main>
 <section class="wrap held">
-<p class="boven en">{boven_en}</p><p class="boven nl">{boven_nl}</p>
-<h1 class="en">Legislation you can actually <em>read</em>.</h1>
-<h1 class="nl">Wetgeving die je echt kunt <em>lezen</em>.</h1>
-<p class="sub en">The current text, every amendment marked, implementing acts one click away. English and Dutch side by side, straight from the official sources.</p>
-<p class="sub nl">De actuele tekst, elke wijziging gemarkeerd, uitvoeringshandelingen op één klik. Engels en Nederlands naast elkaar, rechtstreeks uit de officiële bronnen.</p>
+{held}
 </section>
-<section class="wrap ix">
-<h2><span class="en">Contents</span><span class="nl">Inhoud</span></h2>
-{regels}
-</section>
-{kenmerken}
+{inhoud}
 </main>
 <footer class="wrap">
 <p class="en">Texts: Publications Office of the European Union (Cellar), © European Union, reused under Decision 2011/833/EU{bwb_en}. Last checked on {datum(bijgewerkt, "en")}.{door_en}</p>
@@ -245,6 +269,50 @@ def startpagina(cfg, bijgewerkt):
 </body>
 </html>
 """
+
+def startpagina(cfg, bijgewerkt):
+    """De openbare startpagina: de digitale EU-wetgeving, per thema (indeling uit "themas" in site.json)."""
+    ls = openbaar(cfg)
+    themas = [t for t in cfg.get("themas", []) if any(l.get("thema") == t["id"] for l in ls)]
+    zonder = [l for l in ls if l.get("thema") not in {t["id"] for t in themas}]
+    if zonder:
+        sys.exit("Fout: leesversie zonder bekend thema: " + ", ".join(l["map"] for l in zonder))
+    blokken = "\n".join(thema_blok(t, i, [l for l in ls if l.get("thema") == t["id"]]) for i, t in enumerate(themas, 1))
+    held = """<p class="boven en">EU digital legislation · updated weekly</p><p class="boven nl">Europese digitale wetgeving · wekelijks bijgewerkt</p>
+<h1 class="en">Digital legislation you can actually <em>read</em>.</h1>
+<h1 class="nl">Digitale wetgeving die je echt kunt <em>lezen</em>.</h1>
+<p class="sub en">The current text of the EU digital laws, every amendment marked, implementing acts one click away and references between the laws as links. English and Dutch side by side, straight from the official sources.</p>
+<p class="sub nl">De actuele tekst van de Europese digitale wetten, elke wijziging gemarkeerd, uitvoeringshandelingen op één klik en verwijzingen tussen de wetten als link. Engels en Nederlands naast elkaar, rechtstreeks uit de officiële bronnen.</p>"""
+    kenmerken = KENMERKEN if any(l["map"] == "eidas-regulation" for l in ls) else ""
+    return kader(cfg, bijgewerkt, titel=f"{E(cfg['naam'])}: EU digital legislation you can actually read",
+                 omschrijving="Readable versions of EU digital legislation (GDPR, AI Act, NIS2, DSA, DMA, Data Act, eIDAS and more): the current text with every amendment marked, implementing acts next to the article, English and Dutch side by side. Updated weekly from the official sources.",
+                 canonical="", wortel="", held=held,
+                 inhoud=f'<section class="wrap"><div class="themas">{blokken}</div></section>\n{kenmerken}')
+
+def werksetpagina(cfg, bijgewerkt):
+    """Het verborgen overzicht: alleen via de link, niet op de startpagina of in de sitemap, met noindex."""
+    ws = cfg.get("werkset", {})
+    ls = werkset(cfg)
+    regels, i = "", 0
+    for g in ws.get("groepen", []):
+        leden = [l for l in ls if l.get("groep") == g["id"]]
+        if not leden:
+            continue
+        regels += f'<div class="groep"><span class="en">{E(g["en"])}</span><span class="nl">{E(g["nl"])}</span></div>'
+        for l in leden:
+            i += 1
+            regels += regel(l, i).replace('href="', 'href="../', 1)
+    held = """<p class="boven en">Work set · only via this link</p><p class="boven nl">Werkset · alleen via deze link</p>
+<h1 class="en">eIDAS and the <em>business register</em>.</h1>
+<h1 class="nl">eIDAS en het <em>handelsregister</em>.</h1>
+<p class="sub en">The extended eIDAS reading version and the legislation around the business register. This page is not on the start page and not in search engines.</p>
+<p class="sub nl">De uitgebreide eIDAS-leesversie en de wetgeving rond het handelsregister. Deze pagina staat niet op de startpagina en niet in zoekmachines.</p>"""
+    inhoud = (f'<section class="wrap ix"><h2><span class="en">Contents</span><span class="nl">Inhoud</span></h2>\n{regels}\n'
+              '<p style="margin-top:26px;color:var(--muted)"><span class="en">Also available: <a href="../">all EU digital legislation</a> →</span>'
+              '<span class="nl">Ook beschikbaar: <a href="../">alle digitale EU-wetgeving</a> →</span></p></section>')
+    return kader(cfg, bijgewerkt, titel=f"{E(cfg['naam'])}: work set", omschrijving="Work set.",
+                 canonical=f"{E(ws.get('map', 'werkset'))}/", wortel="../", held=held, inhoud=inhoud,
+                 extra_kop=NOINDEX + "\n", nl_erbij=any(l.get("label") == "NL" for l in ls))
 
 def main():
     cfg = json.load(open(os.path.join(HOOFD, "site.json"), encoding="utf-8"))
@@ -257,17 +325,21 @@ def main():
     for l in cfg["leesversies"]:
         pad = os.path.join(SITE, l["map"], "index.html")
         if os.path.exists(pad):
-            zet_teller(pad, cfg)
+            zet_teller(pad, cfg, verborgen=l.get("onderdeel") == "werkset")
         else:
             print(f"Let op: {pad} bestaat niet (nog niet gebouwd)")
     lettertypen()
-    open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(startpagina(cfg, bijgewerkt))
-    fouten = controle.controleer(os.path.join(SITE, "index.html"))
-    if fouten:
-        sys.exit("\n".join("FOUT " + f for f in fouten))
+    ws = os.path.join(SITE, cfg.get("werkset", {}).get("map", "werkset"))
+    os.makedirs(ws, exist_ok=True)
+    for pad, inh in ((os.path.join(SITE, "index.html"), startpagina(cfg, bijgewerkt)),
+                     (os.path.join(ws, "index.html"), werksetpagina(cfg, bijgewerkt))):
+        open(pad, "w", encoding="utf-8").write(inh)
+        fouten = controle.controleer(pad)
+        if fouten:
+            sys.exit("\n".join("FOUT " + f for f in fouten))
     d = cfg["domein"]
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: https://{d}/sitemap.xml\n")
-    urls = [f"https://{d}/"] + [f"https://{d}/{l['map']}/" for l in cfg["leesversies"]]
+    urls = [f"https://{d}/"] + [f"https://{d}/{l['map']}/" for l in openbaar(cfg)]   # de werkset niet
     open(os.path.join(SITE, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{bijgewerkt}</lastmod></url>\n" for u in urls) + "</urlset>\n")

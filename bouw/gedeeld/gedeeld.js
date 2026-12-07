@@ -8,6 +8,10 @@ const $ = s => document.querySelector(s);
 const root = document.documentElement;
 const esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const SITE = (() => { const el = document.getElementById('rl-site'); try { return el ? JSON.parse(el.textContent) : { leesversies: [] }; } catch (e) { return { leesversies: [] }; } })();
+// het overzicht van het eigen onderdeel (startpagina of werkset): terugknop en merknaam in de kopbalk
+const ALLE = SITE.alle || { href: '../', en: 'All legislation', nl: 'Alle wetgeving' };
+const zetAlle = () => document.querySelectorAll('.homebtn, .brand > a').forEach(a => { a.href = ALLE.href; });
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zetAlle); else zetAlle();
 const barOnder = () => { const b = $('.bar'); return b ? Math.max(0, b.getBoundingClientRect().bottom) : 0; };
 
 // ---------- thema: licht of donker, één keuze voor de hele site ----------
@@ -104,7 +108,7 @@ function toonMenu(knop) {
   const nl = (root.lang || '').startsWith('nl');
   MENU = document.createElement('div'); MENU.className = 'rl-menu'; MENU.setAttribute('role', 'menu');
   MENU.innerHTML = (SITE.leesversies || []).map(l => `<a role="menuitem" href="../${esc(l.map)}/"${l.hier ? ' aria-current="page"' : ''}><span class="dot k-${esc(l.kleur)}"></span><span>${esc(nl && l.titel_nl ? l.titel_nl : l.titel)}</span><small>${esc(l.label)}</small></a>`).join('')
-    + `<a role="menuitem" class="alle" href="../">${nl ? 'Alle wetgeving' : 'All legislation'} →</a>`;
+    + `<a role="menuitem" class="alle" href="${esc(ALLE.href)}">${esc(nl ? ALLE.nl : ALLE.en)} →</a>`;
   document.body.appendChild(MENU);
   const r = knop.getBoundingClientRect();
   const x = Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - MENU.offsetWidth - 12);

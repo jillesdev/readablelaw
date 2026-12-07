@@ -5,8 +5,161 @@
   "goatcounter": "readablelaw",
   "leesversies": [
     {
-      "map": "eidas",
+      "map": "gdpr",
+      "bouw": "gdpr",
+      "lezer": "algemeen",
+      "titel": "GDPR",
+      "titel_nl": "AVG",
+      "en": "Protection of personal data, with the Commission's adequacy decisions and standard contractual clauses.",
+      "nl": "Bescherming van persoonsgegevens, met de adequaatheidsbesluiten en modelcontractbepalingen van de Commissie.",
+      "label": "EU",
+      "kleur": "groen",
+      "soort": {
+        "en": "Regulation (EU) 2016/679",
+        "nl": "Verordening (EU) 2016/679"
+      },
+      "onderdeel": "digitaal",
+      "thema": "data"
+    },
+    {
+      "map": "data-act",
+      "bouw": "data-act",
+      "lezer": "algemeen",
+      "titel": "Data Act",
+      "titel_nl": "Dataverordening (Data Act)",
+      "en": "Fair access to and use of data from connected products and services.",
+      "nl": "Eerlijke toegang tot en gebruik van data van verbonden producten en diensten.",
+      "label": "EU",
+      "kleur": "groen",
+      "soort": {
+        "en": "Regulation (EU) 2023/2854",
+        "nl": "Verordening (EU) 2023/2854"
+      },
+      "onderdeel": "digitaal",
+      "thema": "data"
+    },
+    {
+      "map": "dga",
+      "bouw": "dga",
+      "lezer": "algemeen",
+      "titel": "Data Governance Act",
+      "titel_nl": "Datagovernanceverordening (DGA)",
+      "en": "Re-use of public-sector data, data intermediation services and data altruism.",
+      "nl": "Hergebruik van overheidsdata, databemiddelingsdiensten en data-altruïsme.",
+      "label": "EU",
+      "kleur": "groen",
+      "soort": {
+        "en": "Regulation (EU) 2022/868",
+        "nl": "Verordening (EU) 2022/868"
+      },
+      "onderdeel": "digitaal",
+      "thema": "data"
+    },
+    {
+      "map": "ai",
+      "bouw": "ai",
+      "lezer": "algemeen",
+      "titel": "AI Act",
+      "titel_nl": "AI-verordening",
+      "en": "Rules for AI systems according to risk, and for general-purpose AI models.",
+      "nl": "Regels voor AI-systemen naar risico, en voor AI-modellen voor algemene doeleinden.",
+      "label": "EU",
+      "kleur": "paars",
+      "soort": {
+        "en": "Regulation (EU) 2024/1689",
+        "nl": "Verordening (EU) 2024/1689"
+      },
+      "onderdeel": "digitaal",
+      "thema": "ai"
+    },
+    {
+      "map": "nis2",
+      "bouw": "nis2",
+      "lezer": "algemeen",
+      "titel": "NIS2",
+      "titel_nl": "NIS2",
+      "en": "Cybersecurity risk management and incident reporting for essential and important entities.",
+      "nl": "Beheer van cyberrisico's en melden van incidenten door essentiële en belangrijke entiteiten.",
+      "label": "EU",
+      "kleur": "rood",
+      "soort": {
+        "en": "Directive (EU) 2022/2555",
+        "nl": "Richtlijn (EU) 2022/2555"
+      },
+      "onderdeel": "digitaal",
+      "thema": "cyber"
+    },
+    {
+      "map": "cra",
+      "bouw": "cra",
+      "lezer": "algemeen",
+      "titel": "Cyber Resilience Act",
+      "titel_nl": "Verordening cyberweerbaarheid (CRA)",
+      "en": "Security requirements for products with digital elements.",
+      "nl": "Beveiligingseisen voor producten met digitale elementen.",
+      "label": "EU",
+      "kleur": "rood",
+      "soort": {
+        "en": "Regulation (EU) 2024/2847",
+        "nl": "Verordening (EU) 2024/2847"
+      },
+      "onderdeel": "digitaal",
+      "thema": "cyber"
+    },
+    {
+      "map": "dsa",
+      "bouw": "dsa",
+      "lezer": "algemeen",
+      "titel": "Digital Services Act",
+      "titel_nl": "Digitaledienstenverordening (DSA)",
+      "en": "Obligations for intermediary services and very large online platforms.",
+      "nl": "Verplichtingen voor tussenhandelsdiensten en zeer grote onlineplatforms.",
+      "label": "EU",
+      "kleur": "oranje",
+      "soort": {
+        "en": "Regulation (EU) 2022/2065",
+        "nl": "Verordening (EU) 2022/2065"
+      },
+      "onderdeel": "digitaal",
+      "thema": "platforms"
+    },
+    {
+      "map": "dma",
+      "bouw": "dma",
+      "lezer": "algemeen",
+      "titel": "Digital Markets Act",
+      "titel_nl": "Digitalemarktenverordening (DMA)",
+      "en": "Rules for gatekeepers in the digital sector.",
+      "nl": "Regels voor poortwachters in de digitale sector.",
+      "label": "EU",
+      "kleur": "oranje",
+      "soort": {
+        "en": "Regulation (EU) 2022/1925",
+        "nl": "Verordening (EU) 2022/1925"
+      },
+      "onderdeel": "digitaal",
+      "thema": "platforms"
+    },
+    {
+      "map": "eidas-regulation",
+      "bouw": "eidas-regulation",
+      "lezer": "algemeen",
       "titel": "eIDAS",
+      "titel_nl": "eIDAS",
+      "en": "Electronic identification, trust services and the European Digital Identity Wallet, with the implementing acts.",
+      "nl": "Elektronische identificatie, vertrouwensdiensten en de Europese portemonnee voor digitale identiteit, met de uitvoeringshandelingen.",
+      "label": "EU",
+      "kleur": "blauw",
+      "soort": {
+        "en": "Regulation (EU) No 910/2014",
+        "nl": "Verordening (EU) nr. 910/2014"
+      },
+      "onderdeel": "digitaal",
+      "thema": "identiteit"
+    },
+    {
+      "map": "eidas",
+      "titel": "eIDAS (extended)",
       "en": "Electronic identification, trust services and the European Digital Identity Wallet, as amended by Regulation (EU) 2024/1183.",
       "nl": "Elektronische identificatie, vertrouwensdiensten en de Europese portemonnee voor digitale identiteit, zoals gewijzigd bij Verordening (EU) 2024/1183.",
       "label": "EU",
@@ -14,37 +167,10 @@
       "soort": {
         "en": "Regulation (EU) No 910/2014",
         "nl": "Verordening (EU) nr. 910/2014"
-      }
-    },
-    {
-      "map": "aml",
-      "bouw": "aml",
-      "lezer": "algemeen",
-      "titel": "Anti-money laundering",
-      "titel_nl": "Antiwitwas",
-      "en": "The new EU anti-money laundering rules, with a direct entry to the rules on beneficial owners (UBO).",
-      "nl": "De nieuwe Europese antiwitwasregels, met een directe ingang naar de regels over uiteindelijk begunstigden (UBO).",
-      "label": "EU",
-      "kleur": "paars",
-      "soort": {
-        "en": "Regulation (EU) 2024/1624 · Directive (EU) 2024/1640",
-        "nl": "Verordening (EU) 2024/1624 · Richtlijn (EU) 2024/1640"
-      }
-    },
-    {
-      "map": "company-law",
-      "bouw": "company-law",
-      "lezer": "algemeen",
-      "titel": "Company law",
-      "titel_nl": "Vennootschapsrecht",
-      "en": "The codified company law directive: formation, capital, mergers and divisions, branches and the business registers interconnection system (BRIS).",
-      "nl": "De gecodificeerde vennootschapsrichtlijn: oprichting, kapitaal, fusies en splitsingen, bijkantoren en het systeem van gekoppelde registers (BRIS).",
-      "label": "EU",
-      "kleur": "groen",
-      "soort": {
-        "en": "Directive (EU) 2017/1132",
-        "nl": "Richtlijn (EU) 2017/1132"
-      }
+      },
+      "onderdeel": "werkset",
+      "groep": "eidas",
+      "titel_nl": "eIDAS (uitgebreid)"
     },
     {
       "map": "handelsregister",
@@ -59,7 +185,94 @@
       "soort": {
         "en": "Handelsregisterwet 2007 and related regulations",
         "nl": "Handelsregisterwet 2007 en aanverwante regelingen"
-      }
+      },
+      "onderdeel": "werkset",
+      "groep": "handelsregister"
+    },
+    {
+      "map": "aml",
+      "bouw": "aml",
+      "lezer": "algemeen",
+      "titel": "Anti-money laundering",
+      "titel_nl": "Antiwitwas",
+      "en": "The new EU anti-money laundering rules, with a direct entry to the rules on beneficial owners (UBO).",
+      "nl": "De nieuwe Europese antiwitwasregels, met een directe ingang naar de regels over uiteindelijk begunstigden (UBO).",
+      "label": "EU",
+      "kleur": "paars",
+      "soort": {
+        "en": "Regulation (EU) 2024/1624 · Directive (EU) 2024/1640",
+        "nl": "Verordening (EU) 2024/1624 · Richtlijn (EU) 2024/1640"
+      },
+      "onderdeel": "werkset",
+      "groep": "handelsregister"
+    },
+    {
+      "map": "company-law",
+      "bouw": "company-law",
+      "lezer": "algemeen",
+      "titel": "Company law",
+      "titel_nl": "Vennootschapsrecht",
+      "en": "The codified company law directive: formation, capital, mergers and divisions, branches and the business registers interconnection system (BRIS).",
+      "nl": "De gecodificeerde vennootschapsrichtlijn: oprichting, kapitaal, fusies en splitsingen, bijkantoren en het systeem van gekoppelde registers (BRIS).",
+      "label": "EU",
+      "kleur": "groen",
+      "soort": {
+        "en": "Directive (EU) 2017/1132",
+        "nl": "Richtlijn (EU) 2017/1132"
+      },
+      "onderdeel": "werkset",
+      "groep": "handelsregister"
     }
-  ]
+  ],
+  "themas": [
+    {
+      "id": "data",
+      "en": "Data and privacy",
+      "nl": "Data en privacy",
+      "kleur": "groen"
+    },
+    {
+      "id": "ai",
+      "en": "Artificial intelligence",
+      "nl": "Artificiële intelligentie",
+      "kleur": "paars"
+    },
+    {
+      "id": "cyber",
+      "en": "Cybersecurity",
+      "nl": "Cyberveiligheid",
+      "kleur": "rood"
+    },
+    {
+      "id": "platforms",
+      "en": "Platforms and online services",
+      "nl": "Platforms en online diensten",
+      "kleur": "oranje"
+    },
+    {
+      "id": "identiteit",
+      "en": "Digital identity",
+      "nl": "Digitale identiteit",
+      "kleur": "blauw"
+    }
+  ],
+  "werkset": {
+    "map": "werkset",
+    "knop": {
+      "en": "Work set",
+      "nl": "Werkset"
+    },
+    "groepen": [
+      {
+        "id": "eidas",
+        "en": "eIDAS",
+        "nl": "eIDAS"
+      },
+      {
+        "id": "handelsregister",
+        "en": "Business register",
+        "nl": "Handelsregister"
+      }
+    ]
+  }
 }

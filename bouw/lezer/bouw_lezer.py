@@ -31,10 +31,16 @@ def sleutel(celex, kort):
     return (kort.get(celex) or f"{jaar}/{int(nr)}").lower().replace("/", "-").replace(" ", "-")
 
 def andere_leesversies(site, huidig):
-    """CELEX -> adres van die wet elders op de site, met een patroon voor artikelen ({n})."""
+    """CELEX -> adres van die wet elders op de site, met een patroon voor artikelen ({n}).
+    Een openbare leesversie linkt niet naar de werkset (die is alleen via een link bereikbaar). Staat een wet in
+    beide onderdelen (eIDAS), dan wint de versie uit het eigen onderdeel: die komt als laatste in de lijst."""
     uit = {}
-    for l in site["leesversies"]:
+    eigen = gedeeld.onderdeel(huidig)
+    volgorde = sorted(site["leesversies"], key=lambda l: gedeeld.onderdeel(l) == eigen)
+    for l in volgorde:
         if l["map"] == huidig["map"]:
+            continue
+        if eigen == "digitaal" and gedeeld.onderdeel(l) == "werkset":
             continue
         basis = f"../{l['map']}/"
         if l.get("lezer") == "algemeen":

@@ -1,0 +1,18 @@
+{
+  "basis": [
+    "32014R0910",
+    "32024R1183"
+  ],
+  "hoofdtekst": "32014R0910",
+  "talen": [
+    "eng",
+    "nld"
+  ],
+  "titel": {
+    "en": "eIDAS",
+    "nl": "eIDAS"
+  },
+  "kort": {
+    "32014R0910": "eIDAS"
+  }
+}

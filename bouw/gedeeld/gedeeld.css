@@ -3,15 +3,15 @@
    hierop aanvullen, maar zet deze onderdelen niet opnieuw neer. Ook het kleurenpalet staat hier. */
 /* Huisstijl: kleuren en lettertypen, licht en donker. Gelijk aan de startpagina (bouw/site.py). */
 :root{--paper:#fbfbf8;--panel:#f1f2ee;--card:#fff;--ink:#1d2230;--muted:#5d6474;--faint:#8a90a0;--rule:#dcded6;
---act:#23407a;--act-bg:#e6ebf5;--ins:#0f6b66;--ins-bg:#e2f1ef;--cor:#7a2d63;--cor-bg:#f4e3ee;--rep:#8a4709;--rep-bg:#fbecdc;--rec:#6d5a0a;--rec-bg:#f3edd3;--hl:#fff1a8;
+--act:#23407a;--act-bg:#e6ebf5;--ins:#0f6b66;--ins-bg:#e2f1ef;--cor:#7a2d63;--cor-bg:#f4e3ee;--rep:#8a4709;--rep-bg:#fbecdc;--rec:#6d5a0a;--rec-bg:#f3edd3;--red:#a3283f;--red-bg:#f8e4e8;--hl:#fff1a8;
 --f-text:"Source Serif 4",Georgia,serif;--f-ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 --serif:var(--f-text);--sans:var(--f-ui);--mono:var(--f-mono);
 color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#14171e;--panel:#1b1f28;--card:#1a1e27;--ink:#e4e6eb;--muted:#a0a7b5;--faint:#7a8191;--rule:#303643;
---act:#94b3ef;--act-bg:#1f2b44;--ins:#5fc6bd;--ins-bg:#173532;--cor:#e09ad0;--cor-bg:#3a2133;--rep:#f0a868;--rep-bg:#3b2a18;--rec:#e3c766;--rec-bg:#36301a;--hl:#5a4a12;color-scheme:dark}}
+--act:#94b3ef;--act-bg:#1f2b44;--ins:#5fc6bd;--ins-bg:#173532;--cor:#e09ad0;--cor-bg:#3a2133;--rep:#f0a868;--rep-bg:#3b2a18;--rec:#e3c766;--rec-bg:#36301a;--red:#f08a9c;--red-bg:#3b1d24;--hl:#5a4a12;color-scheme:dark}}
 :root[data-theme=dark]{--paper:#14171e;--panel:#1b1f28;--card:#1a1e27;--ink:#e4e6eb;--muted:#a0a7b5;--faint:#7a8191;--rule:#303643;
---act:#94b3ef;--act-bg:#1f2b44;--ins:#5fc6bd;--ins-bg:#173532;--cor:#e09ad0;--cor-bg:#3a2133;--rep:#f0a868;--rep-bg:#3b2a18;--rec:#e3c766;--rec-bg:#36301a;--hl:#5a4a12;color-scheme:dark}
-.k-blauw{--acc:var(--act);--acc-bg:var(--act-bg)}.k-paars{--acc:var(--cor);--acc-bg:var(--cor-bg)}.k-oranje{--acc:var(--rep);--acc-bg:var(--rep-bg)}.k-groen{--acc:var(--ins);--acc-bg:var(--ins-bg)}
+--act:#94b3ef;--act-bg:#1f2b44;--ins:#5fc6bd;--ins-bg:#173532;--cor:#e09ad0;--cor-bg:#3a2133;--rep:#f0a868;--rep-bg:#3b2a18;--rec:#e3c766;--rec-bg:#36301a;--red:#f08a9c;--red-bg:#3b1d24;--hl:#5a4a12;color-scheme:dark}
+.k-blauw{--acc:var(--act);--acc-bg:var(--act-bg)}.k-paars{--acc:var(--cor);--acc-bg:var(--cor-bg)}.k-oranje{--acc:var(--rep);--acc-bg:var(--rep-bg)}.k-groen{--acc:var(--ins);--acc-bg:var(--ins-bg)}.k-rood{--acc:var(--red);--acc-bg:var(--red-bg)}
 
 /* kopbalk */
 .iconbtn{border:1px solid var(--rule);background:var(--paper);border-radius:6px;height:31px;min-width:31px;padding:0 8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none}
