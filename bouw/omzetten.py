@@ -492,8 +492,13 @@ def artikel_oj(div):
             tabellen = [k] if k.name == "table" else k.find_all("table", recursive=False)
             for tb in tabellen:
                 for tr, n, td in tabelrijen(tb):
-                    if n and re.fullmatch(r"\d+[a-z]*", n):
+                    # genummerd met cijfers (1, 2a) of met letters (a, b: DSA art. 3)
+                    if n and re.fullmatch(r"\d+[a-z]*|[a-z]{1,4}", n):
                         dl = Lid(n, f"{uid}-def-{n}"); dl.k = "d"
+                        oj_inhoud(td, dl, 0)
+                        u["paras"].append(dl)
+                    else:   # niet herkend: niet weglaten, als gewone alinea houden
+                        dl = Lid(None, None)
                         oj_inhoud(td, dl, 0)
                         u["paras"].append(dl)
             if k.name == "div":

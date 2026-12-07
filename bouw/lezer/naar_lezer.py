@@ -149,6 +149,7 @@ def overwegingen(s):
     return uit
 
 TERM = {"en": re.compile(r"^‘([^’]+)’"), "nl": re.compile(r"^[“„\"]([^”\"]+)[”\"]")}
+DEFART = re.compile(r"^(Definitions?|Definities)$")   # artikel met definities, op de Engelse titel
 
 def kort_celex(c):
     m = re.match(r"3(\d{4})[A-Z](\d{4})", c or "")
@@ -253,12 +254,20 @@ def main():
             if opdr["en"] or opdr["nl"]:
                 e["opdr"] = opdr
             eenheden.append(e)
+            defart = bool(DEFART.match(u.get("title", "")))
             for taal in ("en", "nl"):
                 for p in e[taal]:
                     if p.get("k") == "d" and p["b"] and p["b"][0]:
                         m = TERM[taal].match(p["b"][0][0].get("t", ""))
                         if m:
                             begrippen.append({"taal": taal, "term": m.group(1), "id": u["id"], "n": p.get("n")})
+                    elif defart and p.get("k") != "x":
+                        # definities als punten binnen een lid (EHDS art. 2: "1. ... definities: a) „term”: ...")
+                        for blok in p.get("b", []):
+                            for sg in blok:
+                                m = TERM[taal].match(sg.get("t", "")) if sg.get("d") and sg.get("l") else None
+                                if m:
+                                    begrippen.append({"taal": taal, "term": m.group(1), "id": u["id"], "n": p.get("n"), "p": sg["l"]})
         # geheel geschrapte artikelen op hun oude plaats, alleen zichtbaar als de lezer wijzigingen toont
         nl_weg = {g["id"]: g for g in d.get("nl", {}).get("geschrapt", [])}
         for g in d["en"].get("geschrapt", []):

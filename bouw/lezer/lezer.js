@@ -457,10 +457,26 @@ function begrHtml(h) {
   const n = h.begrippen.filter(b => b.taal === t).length;
   return n ? `<details class="ow begr" id="${h.id}/begrippen"><summary>${esc(S[t].begr)} (${n})</summary><div class="begrin"></div></details>` : '';
 }
-function defTekst(h, d, t) {
+// de tekst van een definitie: een eigen alinea (k 'd'), of een punt binnen een lid (d.p, zoals EHDS art. 2)
+function defSegs(h, d, t) {
   const u = h.eenheden.find(x => x.id === d.id);
-  const p = u && (u[t] || []).find(x => x.k === 'd' && x.n === d.n);
-  return p ? p.b.map(bl => bl.map(sg => (sg.l ? `(${sg.l}) ` : '') + sg.t).join(' ')).join(' ').replace(/[^]*([^]*)/g, '$1') : '';
+  if (!d.p) { const p = u && (u[t] || []).find(x => x.k === 'd' && x.n === d.n); return p ? p.b.flat() : null; }
+  const p = u && (u[t] || []).find(x => x.k !== 'd' && x.k !== 'x' && (x.n || null) === (d.n || null) && x.b.flat().some(sg => sg.l === d.p && sg.d));
+  if (!p) return null;
+  const segs = p.b.flat(), i = segs.findIndex(sg => sg.l === d.p && sg.d), diep = segs[i].d, uit = [segs[i]];
+  for (let j = i + 1; j < segs.length && (segs[j].d || 0) > diep; j++) uit.push(segs[j]);
+  return uit;
+}
+function defTekst(h, d, t) {
+  const segs = defSegs(h, d, t);
+  return segs ? segs.map(sg => (sg.l && !(d.p && sg === segs[0]) ? `(${sg.l}) ` : '') + (sg.t || '')).join(' ').replace(/[^]*([^]*)/g, '$1') : '';
+}
+// adres en vindplaats van een definitie
+function defAnker(h, d) { return d.p ? (d.n ? `${h.id}/${d.id}-${d.n}` : `${h.id}/${d.id}`) : `${h.id}/${d.id}-def-${d.n}`; }
+function defWaar(h, d, t, u) {
+  const art = `${t === 'nl' ? 'Artikel' : 'Article'} ${u ? u.num : ''}`;
+  if (d.p) return t === 'nl' ? `${art}${d.n ? `, lid ${d.n}` : ''}, punt ${d.p}` : `${art}${d.n ? `(${d.n})` : ''}, point (${d.p})`;
+  return `${art}${d.n ? (h.bwb ? `, onderdeel ${d.n}` : t === 'nl' ? `, punt ${d.n}` : `, point (${d.n})`) : ''}`;
 }
 function vulBegr(h, el) {
   const t = TEKST === 'nl' || ALLEEN_NL ? 'nl' : 'en';
@@ -468,7 +484,7 @@ function vulBegr(h, el) {
   el.innerHTML = lijst.map(b => {
     const u = h.eenheden.find(x => x.id === b.id);
     let tekst = defTekst(h, b, t); tekst = tekst.length > 260 ? tekst.slice(0, 260).replace(/\s\S*$/, '') + '…' : tekst;
-    return `<div class="rij"><b><a href="#${h.id}/${b.id}-def-${b.n}">${esc(b.term)}</a></b><div>${esc(tekst)}</div></div>`;
+    return `<div class="rij"><b><a href="#${defAnker(h, b)}">${esc(b.term)}</a></b><div>${esc(tekst)}</div></div>`;
   }).join('');
 }
 function owHtml(h) {
@@ -761,12 +777,11 @@ function termHtml(el) {
   const h = ACTS[el.dataset.h], t = el.dataset.t, tm = termen(h, t), d = tm && tm.defs[+el.dataset.i];
   if (!d) return '';
   const u = h.eenheden.find(x => x.id === d.id);
-  const p = u && (u[t] || []).find(x => x.k === 'd' && x.n === d.n);
-  let tekst = p ? p.b.map(bl => bl.map(sg => (sg.l ? `(${sg.l}) ` : '') + sg.t).join(' ')).join(' ').replace(/[^]*([^]*)/g, '$1').replace(/\s*\{(fn|noot):[^}]*\}/g, '') : '';
+  let tekst = defTekst(h, d, t).replace(/\s*\{(fn|noot):[^}]*\}/g, '');
   if (tekst.length > 700) tekst = tekst.slice(0, 700) + '…';
-  const waar = `${t === 'nl' ? 'Artikel' : 'Article'} ${u ? u.num : ''}${d.n ? (h.bwb ? `, onderdeel ${d.n}` : t === 'nl' ? `, punt ${d.n}` : `, point (${d.n})`) : ''}`;
+  const waar = defWaar(h, d, t, u);
   const dd = tekst ? esc(tekst).replace(/^(\s*(?:\([^)]*\)\s*)?)([‘„“"'])([^’”"']+)([’”"'])/, '$1$2<b>$3</b>$4') : `<b>${esc(d.term)}</b>`;
-  return `<div class="dk"><span>${esc(S[UI].defHier)} ${esc(h.kort)}</span><span style="color:var(--faint);font-weight:500">${t.toUpperCase()}</span></div><div class="dd">${dd}</div><div class="dsrc"><a href="#${h.id}/${d.id}-def-${d.n}">${esc(waar)} →</a></div>`;
+  return `<div class="dk"><span>${esc(S[UI].defHier)} ${esc(h.kort)}</span><span style="color:var(--faint);font-weight:500">${t.toUpperCase()}</span></div><div class="dd">${dd}</div><div class="dsrc"><a href="#${defAnker(h, d)}">${esc(waar)} →</a></div>`;
 }
 const DEFPOP = RL.definities({ kies: '.term', vul: termHtml, aan: () => DEFS, boven: () => { const f = $('#filterbar'); return f && f.offsetParent ? Math.max(RL.barOnder(), f.getBoundingClientRect().bottom) : RL.barOnder(); } });
 document.body.classList.toggle('nodefs', !DEFS);
