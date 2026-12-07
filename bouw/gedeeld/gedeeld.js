@@ -1,5 +1,5 @@
 // Gedeeld door de eIDAS-pagina (bouw/interface/) en de algemene lezer (bouw/lezer/):
-// thema, taal van de wettekst, zijpaneel, definitiepopup, wisselmenu en sneltoets.
+// thema, taal van de wettekst, zijpaneel, definitiepopup, wisselmenu, citeervenster en sneltoets.
 // De bouw zet dit script vóór het eigen script van de pagina. Wie hier iets verandert,
 // bekijkt het resultaat op beide pagina's.
 window.RL = (function () {
@@ -124,6 +124,71 @@ window.addEventListener('scroll', () => {
   document.querySelectorAll('.filterbar').forEach(f => { if (f.offsetParent) f.classList.toggle('stuck', f.getBoundingClientRect().top <= barOnder() + 1); });
 }, { passive: true });
 
+// ---------- citeren: knop bij een lid of definitie, venster met notatie, onderdeel en tekst ----------
+// Elke pagina maakt de vindplaats zelf; dit deel tekent het venster en kopieert.
+// ctx(knop) geeft { kop, notaties: [[sleutel, label]], onderdelen: ['a', 'b'], heel, ptLabel(f, x),
+//   heeftTekst(f), str(f, onderdeel), txt(f, onderdeel) }. woorden() geeft de teksten van het venster.
+const CITEER_ICOON = '<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M3 4.5h4v4.2c0 2.3-1.2 3.6-3.4 4.1l-.5-1.2c1.2-.4 1.8-1.1 1.9-2.2H3V4.5Zm6 0h4v4.2c0 2.3-1.2 3.6-3.4 4.1l-.5-1.2c1.2-.4 1.8-1.1 1.9-2.2H9V4.5Z"/></svg>';
+const citeKnop = (attrs, titel) => `<button class="citeb" type="button" ${attrs} title="${esc(titel)}" aria-label="${esc(titel)}">${CITEER_ICOON}</button>`;
+async function kopieer(s) {
+  try { await navigator.clipboard.writeText(s); return true; } catch (e) {}
+  try { const ta = document.createElement('textarea'); ta.value = s; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; }
+}
+function citeer({ ctx, woorden, boven = barOnder, voorOpenen = () => {} }) {
+  const CS = { f: 'kort', tx: 0, pt: '' };
+  try { Object.assign(CS, JSON.parse(localStorage.getItem('eidas-cite') || '{}')); } catch (e) {}
+  CS.pt = '';
+  const pop = document.createElement('div'); pop.className = 'citepop'; pop.id = 'citepop'; document.body.appendChild(pop);
+  let voor = null;
+  const bewaar = () => { try { localStorage.setItem('eidas-cite', JSON.stringify({ f: CS.f, tx: CS.tx })); } catch (e) {} };
+  // een notatie die deze bepaling niet kent (Engels bij Nederlandse wetgeving): de eerste, zonder de keuze te overschrijven
+  const vorm = C => C.notaties.some(n => n[0] === CS.f) ? CS.f : C.notaties[0][0];
+  function uit() {
+    const C = voor.ctx, f = vorm(C), c = C.str(f, CS.pt);
+    if (!CS.tx) return c;
+    const tx = C.txt(f, CS.pt);
+    return tx ? `${c}:\n${tx}` : c;
+  }
+  function teken() {
+    const C = voor.ctx, f = vorm(C), w = woorden(), heeft = C.heeftTekst(f);
+    const fb = (k, l) => `<button type="button" data-cf="${k}" aria-pressed="${f === k}">${esc(l)}</button>`;
+    const pl = C.ptLabel || ((g, x) => g === 'en' ? '(' + x + ')' : x + ')');
+    pop.innerHTML = `<div class="ck"><span>${esc(w.titel)}</span><span style="font-weight:500">${esc(C.kop)}</span></div>
+    <div class="crow"><span>${esc(w.notatie)}</span>${C.notaties.map(n => fb(n[0], n[1])).join('')}</div>
+    ${C.onderdelen.length ? `<div class="crow"><span>${esc(w.onderdeel)}</span><select id="cpt"><option value="">${esc(C.heel)}</option>${C.onderdelen.map(x => `<option value="${esc(x)}"${CS.pt === x ? ' selected' : ''}>${esc(pl(f, x))}</option>`).join('')}</select></div>` : ''}
+    <div class="crow"><span>${esc(w.tekst)}</span><button type="button" data-ct="0" aria-pressed="${!CS.tx}">${esc(w.alleen)}</button><button type="button" data-ct="1" aria-pressed="${!!CS.tx}"${heeft ? '' : ` disabled title="${esc(w.geenTekst)}"`}>${esc(w.met)}</button></div>
+    <div class="cprev" id="cprev"></div>
+    <div class="cact"><button type="button" id="ccopy">${esc(w.kopieer)}</button><span class="ok" id="cok"></span></div>`;
+    pop.querySelector('#cprev').textContent = uit();
+  }
+  function plaats(knop) {
+    const r = knop.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const left = Math.min(Math.max(8, r.left), vw - pw - 8); let top = r.bottom + 6;
+    if (top + ph > vh - 8) top = Math.max(boven() + 6, r.top - ph - 6);
+    pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  }
+  function toon(knop) {
+    if (voor && voor.knop) voor.knop.classList.remove('on');
+    const C = ctx(knop); if (!C) return;
+    voor = { knop, ctx: C }; CS.pt = ''; knop.classList.add('on');
+    voorOpenen(); teken(); pop.classList.add('show'); plaats(knop);
+  }
+  function verberg() { pop.classList.remove('show'); if (voor && voor.knop) voor.knop.classList.remove('on'); voor = null; }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest && e.target.closest('.citeb');
+    if (b) { e.preventDefault(); e.stopPropagation(); if (voor && voor.knop === b) verberg(); else toon(b); return; }
+    if (!voor) return;
+    if (!e.target.closest('#citepop')) { verberg(); return; }
+    const cf = e.target.closest('[data-cf]'); if (cf) { CS.f = cf.dataset.cf; bewaar(); teken(); return; }
+    const ct = e.target.closest('[data-ct]'); if (ct && !ct.disabled) { CS.tx = +ct.dataset.ct; bewaar(); teken(); return; }
+    if (e.target.closest('#ccopy')) { const ok = await kopieer(uit()); const w = woorden(); pop.querySelector('#cok').textContent = ok ? w.ok : w.mislukt; }
+  }, true);
+  document.addEventListener('change', e => { if (e.target.id === 'cpt' && voor) { CS.pt = e.target.value; pop.querySelector('#cprev').textContent = uit(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && voor) verberg(); });
+  window.addEventListener('scroll', () => { if (voor && voor.knop) { const r = voor.knop.getBoundingClientRect(); if (!voor.knop.isConnected || r.bottom < 0 || r.top > window.innerHeight) verberg(); else plaats(voor.knop); } }, { passive: true });
+  return { verberg, get open() { return !!voor; } };
+}
+
 // ---------- sneltoets: / gaat naar het zoekveld ----------
 // zoekveld(): het invoerveld dat de toets krijgt, of leeg als er nu geen is.
 function sneltoets(zoekveld) {
@@ -135,5 +200,5 @@ function sneltoets(zoekveld) {
   });
 }
 
-return { esc, SITE, barOnder, wisselThema, tekstTaal, bewaarTekstTaal, volgendeTaal, paneel, definities, sluitMenu, sneltoets };
+return { esc, SITE, barOnder, wisselThema, tekstTaal, bewaarTekstTaal, volgendeTaal, paneel, definities, sluitMenu, sneltoets, citeer, citeKnop, kopieer };
 })();

@@ -111,8 +111,25 @@ label.chip .lgi i{display:block;width:3px;height:11px;border-radius:2px}
   .sbcells{margin-top:0}
   .sbc{height:12px}
 }
+/* citeren: knop in de kantlijn bij een lid (eIDAS .pp, lezer .par) en het venster */
+.citeb { display: block; margin: 6px 0 0 -3px; border: 0; background: none; color: var(--faint); opacity: 0; cursor: pointer; padding: 2px 3px; border-radius: 4px; line-height: 0; }
+.pp:hover .citeb, .par:hover .citeb, .citeb:focus-visible, .citeb.on { opacity: 1; }
+.citeb:hover, .citeb.on { color: var(--act); background: var(--act-bg); }
+@media (hover: none) { .citeb { opacity: .5; } }
+.citepop { position: fixed; z-index: 46; width: min(460px, calc(100vw - 24px)); background: var(--card); color: var(--ink); border: 1px solid var(--rule); border-top: 3px solid var(--ink); border-radius: 8px; box-shadow: 0 14px 34px -10px rgb(0 0 0 / .38); padding: 11px 14px 12px; font-family: var(--f-ui); font-size: 13px; display: none; }
+.citepop.show { display: block; }
+.citepop .ck { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+.citepop .crow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; }
+.citepop .crow > span { font-size: 12px; color: var(--muted); min-width: 64px; }
+.citepop .crow button { border: 1px solid var(--rule); background: var(--card); border-radius: 99px; padding: 3px 10px; font-size: 12px; cursor: pointer; color: var(--muted); }
+.citepop .crow button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.citepop select { font: inherit; font-size: 12.5px; padding: 3px 6px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); color: var(--ink); }
+.citepop .cprev { font-family: var(--f-text); font-size: 14px; line-height: 1.5; background: var(--panel); border-radius: 6px; padding: 8px 10px; max-height: 180px; overflow: auto; white-space: pre-wrap; margin: 4px 0 10px; }
+.citepop .cact { display: flex; gap: 10px; align-items: center; }
+.citepop .cact button { border: 0; background: var(--ink); color: var(--paper); border-radius: 6px; padding: 6px 14px; font-size: 13px; cursor: pointer; font-weight: 500; }
+.citepop .cact .ok { color: var(--ins); font-size: 12.5px; }
 @media print{
-  .homebtn,.bar,nav.toc,aside.panel,.defpop,.rl-menu,.abtns,.filterbar,.sbar{display:none!important}
+  .homebtn,.bar,nav.toc,aside.panel,.defpop,.rl-menu,.abtns,.filterbar,.sbar,.citeb,.citepop{display:none!important}
   .layout{display:block}
   body.panel-open main{margin-right:0}
 }

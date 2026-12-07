@@ -196,7 +196,7 @@ function parNum(x, nl) {
 }
 function parHtml(x, lang, uid, i, id) {
   const nl = lang === 'nl', num = parNum(x, nl);
-  const cb = uid ? `<button class="citeb" type="button" data-cu="${uid}" data-ci="${i}" title="Citeer deze bepaling" aria-label="Citeer deze bepaling"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M3 4.5h4v4.2c0 2.3-1.2 3.6-3.4 4.1l-.5-1.2c1.2-.4 1.8-1.1 1.9-2.2H3V4.5Zm6 0h4v4.2c0 2.3-1.2 3.6-3.4 4.1l-.5-1.2c1.2-.4 1.8-1.1 1.9-2.2H9V4.5Z"/></svg></button>` : '';
+  const cb = uid ? RL.citeKnop(`data-cu="${uid}" data-ci="${i}"`, 'Citeer deze bepaling') : '';
   const ob = x.oldBlock ? `<div class="oldblk"><span class="ol">${nl ? 'Tekst 2014, vervangen' : 'Text 2014, replaced'}</span><del>${x.oldBlock}</del></div>` : '';
   return `<div class="par ${lang}${x.k === 'd' ? ' def' : ''}"><div class="pn">${id && num ? `<a class="pn" href="#${id}" title="Link naar dit onderdeel">${num}</a>` : num}${cb}</div><div class="pb"><div class="langtag">${nl ? 'NL' : 'EN'}</div>${ob}${blocksOf(x).map(b => `<div class="blk">${segsHtml(b, nl)}</div>`).join('')}</div></div>`;
 }
@@ -844,7 +844,7 @@ let CONSON = true;
 try { CONSON = localStorage.getItem('eidas-cons') !== '0'; } catch (e) {}
 const SRC = id => (CONSON && CONS[id]) ? CONS[id] : STR[id];
 const CNOTE = (wat, ref, door) => `<p class="delnote cdeln">[${wat} geschrapt bij ${esc(door.replace('cir-', '').replace('-', '/'))}${ref ? ', ' + esc(ref) : ''}]</p>`;
-const CITEB_D = (did, k, i) => `<button class="citeb" type="button" data-cd="${did}" data-ck="${k}" data-ci="${i}" title="Citeer deze bepaling" aria-label="Citeer deze bepaling"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M3 4.5h4v4.2c0 2.3-1.2 3.6-3.4 4.1l-.5-1.2c1.2-.4 1.8-1.1 1.9-2.2H3V4.5Zm6 0h4v4.2c0 2.3-1.2 3.6-3.4 4.1l-.5-1.2c1.2-.4 1.8-1.1 1.9-2.2H9V4.5Z"/></svg></button>`;
+const CITEB_D = (did, k, i) => RL.citeKnop(`data-cd="${did}" data-ck="${k}" data-ci="${i}"`, 'Citeer deze bepaling');
 function sLab(l, nl) { if (l === '—' || l === '–') return '—'; return nl ? l + ')' : '(' + l + ')'; }
 function sSegs(segs, nl, pst, door) {
   let h = '';
@@ -1103,11 +1103,6 @@ function refsPanel(id) {
 }
 
 /* ---------- citation ---------- */
-let CS = {f: 'kort', tx: 0, pt: ''};
-try { Object.assign(CS, JSON.parse(localStorage.getItem('eidas-cite') || '{}')); } catch (e) {}
-CS.pt = '';
-const cpop = document.createElement('div'); cpop.className = 'citepop'; cpop.id = 'citepop'; document.body.appendChild(cpop);
-let citeFor = null;
 function nlNumOf(u, i) {
   const N = NLD.cons[u.id], p = u.paras[i];
   if (N && N.ok) { const g = N.groups[N.rows[i]]; if (g && g.n) return g.n.replace(/[„“”]/g, '').trim(); }
@@ -1143,8 +1138,9 @@ function citeString(u, i, f, pt) {
     return s + ' of Regulation (EU) No 910/2014';
   }
   if (f === 'off') {
-    if (u.annex) return `bijlage ${roman}` + (nlN ? `, punt ${nlN}` : '') + (pt ? `, punt ${pt})` : '') + ', bij Verordening (EU) nr. 910/2014';
-    return `artikel ${nlArt}` + (nlN ? (isDef ? `, punt ${nlN}` : `, lid ${nlN}`) : '') + (pt ? `, punt ${pt})` : '') + ', van Verordening (EU) nr. 910/2014';
+    if (u.annex) { const x = (nlN ? `, punt ${nlN}` : '') + (pt ? `, punt ${pt})` : ''); return `bijlage ${roman}` + x + (x ? ', bij' : ' bij') + ' Verordening (EU) nr. 910/2014'; }
+    const x = (nlN ? (isDef ? `, punt ${nlN}` : `, lid ${nlN}`) : '') + (pt ? `, punt ${pt})` : '');
+    return `artikel ${nlArt}` + x + (x ? ', van' : ' van') + ' Verordening (EU) nr. 910/2014';
   }
   if (u.annex) return `bijlage ${roman}` + (nlN ? ` punt ${nlN}` : '') + (pt ? ` onder ${pt}` : '') + ' eIDAS';
   return `artikel ${nlArt}` + (nlN ? (isDef ? ` punt ${nlN}` : ` lid ${nlN}`) : '') + (pt ? ` onder ${pt}` : '') + ' eIDAS';
@@ -1155,10 +1151,12 @@ function citeText(u, i, f, pt) {
   if (N && N.ok) { const g = N.groups[N.rows[i]]; if (g) return segText(g.segs, pt, true); }
   return '';
 }
+const NOTATIES = [['kort', 'Kort (NL)'], ['off', 'Officieel (NL)'], ['en', 'English']];
 function regCtx(uid, i) {
   const u = byId[uid], p = u.paras[i];
-  return {head: unitLabel(u) + (p.n ? (p.k === 'd' ? ', punt ' : ', lid ') + p.n : ''), pts: pointsOf(p), whole: p.k === 'd' ? 'heel punt' : 'heel lid',
-    nlOk: !!(NLD.cons[u.id] && NLD.cons[u.id].ok), str: (f, pt) => citeString(u, i, f, pt), txt: (f, pt) => citeText(u, i, f, pt)};
+  const nlOk = !!(NLD.cons[u.id] && NLD.cons[u.id].ok);
+  return {kop: unitLabel(u) + (p.n ? (p.k === 'd' ? ', punt ' : ', lid ') + p.n : ''), onderdelen: pointsOf(p), heel: p.k === 'd' ? 'heel punt' : 'heel lid', notaties: NOTATIES,
+    heeftTekst: f => nlOk || f === 'en', str: (f, pt) => citeString(u, i, f, pt), txt: (f, pt) => citeText(u, i, f, pt)};
 }
 function docCtx(did, k, i) {
   const S = SRC(did), a = S.en[k], b = S.nl[k], p = a.paras[i], q = a.rows ? b.paras[a.rows[i]] : null;
@@ -1169,60 +1167,18 @@ function docCtx(did, k, i) {
   const str = (f, pt) => {
     if (f === 'en') return `Article ${a.num}` + (p.n ? `(${p.n})` : '') + (pt ? `, point (${pt}),` : '') + ` of ${enName}`;
     const an = b && b.num ? b.num : a.num, ln = q && q.n ? q.n : p.n;
-    if (f === 'off') return `artikel ${an}` + (ln ? `, lid ${ln}` : '') + (pt ? (isNum(pt) ? `, punt ${pt}` : `, punt ${pt})`) : '') + `, van ${nlName}`;
+    if (f === 'off') { const x = (ln ? `, lid ${ln}` : '') + (pt ? (isNum(pt) ? `, punt ${pt}` : `, punt ${pt})`) : ''); return `artikel ${an}` + x + (x ? ', van ' : ' van ') + nlName; }
     return `artikel ${an}` + (ln ? ` lid ${ln}` : '') + (pt ? (isNum(pt) ? ` punt ${pt}` : ` onder ${pt}`) : '') + ` ${nlName}`;
   };
   const txt = (f, pt) => f === 'en' ? segText(p.segs, pt, false) : (q ? segText(q.segs, pt, true) : '');
-  return {head: docCode(did) + ' · art. ' + a.num + (p.n ? ', lid ' + p.n : ''), pts, whole: p.n ? 'heel lid' : 'hele alinea', nlOk: !!q, str, txt};
+  return {kop: docCode(did) + ' · art. ' + a.num + (p.n ? ', lid ' + p.n : ''), onderdelen: pts, heel: p.n ? 'heel lid' : 'hele alinea', notaties: NOTATIES, heeftTekst: f => !!q || f === 'en', str, txt};
 }
-function citeOut() {
-  const C = citeFor.ctx;
-  const c = C.str(CS.f, CS.pt);
-  if (!CS.tx) return c;
-  const tx = C.txt(CS.f, CS.pt);
-  return tx ? `${c}:\n${tx}` : c;
-}
-function drawCite() {
-  const C = citeFor.ctx, pts = C.pts;
-  const nlOk = C.nlOk || CS.f === 'en';
-  const fb = (k, l) => `<button type="button" data-cf="${k}" aria-pressed="${CS.f === k}">${l}</button>`;
-  cpop.innerHTML = `<div class="ck"><span>Citeren</span><span style="font-weight:500">${esc(C.head)}</span></div>
-    <div class="crow"><span>Notatie</span>${fb('kort', 'Kort (NL)')}${fb('off', 'Officieel (NL)')}${fb('en', 'English')}</div>
-    ${pts.length ? `<div class="crow"><span>Onderdeel</span><select id="cpt"><option value="">${C.whole}</option>${pts.map(x => `<option value="${esc(x)}"${CS.pt === x ? ' selected' : ''}>${CS.f === 'en' ? '(' + esc(x) + ')' : esc(x) + ')'}</option>`).join('')}</select></div>` : ''}
-    <div class="crow"><span>Tekst</span><button type="button" data-ct="0" aria-pressed="${!CS.tx}">Alleen vindplaats</button><button type="button" data-ct="1" aria-pressed="${!!CS.tx}"${nlOk ? '' : ' disabled title="Geen Nederlandse tekst per lid beschikbaar"'}>Met tekst</button></div>
-    <div class="cprev" id="cprev"></div>
-    <div class="cact"><button type="button" id="ccopy">Kopiëren</button><span class="ok" id="cok"></span></div>`;
-  $('#cprev').textContent = citeOut();
-}
-function placeCite(btn) {
-  const r = btn.getBoundingClientRect(), pw = cpop.offsetWidth, ph = cpop.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
-  let left = Math.min(Math.max(8, r.left), vw - pw - 8), top = r.bottom + 6;
-  if (top + ph > vh - 8) top = Math.max(headerH() + 6, r.top - ph - 6);
-  cpop.style.left = left + 'px'; cpop.style.top = top + 'px';
-}
-function showCite(btn) {
-  if (citeFor && citeFor.btn) citeFor.btn.classList.remove('on');
-  citeFor = {btn, ctx: btn.dataset.cd ? docCtx(btn.dataset.cd, +btn.dataset.ck, +btn.dataset.ci) : regCtx(btn.dataset.cu, +btn.dataset.ci)}; CS.pt = ''; btn.classList.add('on');
-  hideDef(); drawCite(); cpop.classList.add('show'); placeCite(btn);
-}
-function hideCite() { cpop.classList.remove('show'); if (citeFor && citeFor.btn) citeFor.btn.classList.remove('on'); citeFor = null; }
-function saveCS() { try { localStorage.setItem('eidas-cite', JSON.stringify({f: CS.f, tx: CS.tx})); } catch (e) {} }
-async function copyText(s) {
-  try { await navigator.clipboard.writeText(s); return true; } catch (e) {}
-  try { const ta = document.createElement('textarea'); ta.value = s; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; }
-}
-document.addEventListener('click', async e => {
-  const b = e.target.closest('.citeb');
-  if (b) { e.preventDefault(); e.stopPropagation(); if (citeFor && citeFor.btn === b) hideCite(); else showCite(b); return; }
-  if (!citeFor) return;
-  if (!e.target.closest('#citepop')) { hideCite(); return; }
-  const cf = e.target.closest('[data-cf]'); if (cf) { CS.f = cf.dataset.cf; saveCS(); drawCite(); return; }
-  const ct = e.target.closest('[data-ct]'); if (ct && !ct.disabled) { CS.tx = +ct.dataset.ct; saveCS(); drawCite(); return; }
-  if (e.target.closest('#ccopy')) { const ok = await copyText(citeOut()); $('#cok').textContent = ok ? 'Gekopieerd' : 'Kopiëren lukte niet, selecteer de tekst hierboven'; }
-}, true);
-document.addEventListener('change', e => { if (e.target.id === 'cpt') { CS.pt = e.target.value; $('#cprev').textContent = citeOut(); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && citeFor) hideCite(); });
-window.addEventListener('scroll', () => { if (citeFor && citeFor.btn) { const r = citeFor.btn.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) hideCite(); else placeCite(citeFor.btn); } }, {passive: true});
+const CITE = RL.citeer({
+  ctx: b => b.dataset.cd ? docCtx(b.dataset.cd, +b.dataset.ck, +b.dataset.ci) : regCtx(b.dataset.cu, +b.dataset.ci),
+  woorden: () => ({titel: 'Citeren', notatie: 'Notatie', onderdeel: 'Onderdeel', tekst: 'Tekst', alleen: 'Alleen vindplaats', met: 'Met tekst',
+    geenTekst: 'Geen Nederlandse tekst per lid beschikbaar', kopieer: 'Kopiëren', ok: 'Gekopieerd', mislukt: 'Kopiëren lukte niet, selecteer de tekst hierboven'}),
+  boven: headerH, voorOpenen: () => hideDef()
+});
 
 /* ---------- glossary ---------- */
 let GF = 'all';
@@ -1896,7 +1852,7 @@ function setLang(l) {
   renderRecs();
   if (curView === 'doc' && curDoc) { const c = curDoc; curDoc = null; renderDoc(c); }
   if (document.body.classList.contains('panel-open') && lastPanel && ['Overwegingen', 'Verwezen vanuit'].includes($('#pk').textContent)) lastPanel();
-  renderGloss(); renderDl(); renderLayers(); if (window.DKREADY) renderDek(); if (citeFor) hideCite(); if (typeof renderStart === 'function') renderStart();
+  renderGloss(); renderDl(); renderLayers(); if (window.DKREADY) renderDek(); CITE.verberg(); if (typeof renderStart === 'function') renderStart();
   restoreAnchor(keep);
   if (curView === 'map') drawLines();
 }

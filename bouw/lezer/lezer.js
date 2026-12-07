@@ -57,6 +57,7 @@ const S = {
         via: { nummer: 'bij dit artikel', onderdeel: 'bij het onderdeel van de wijziging', artikel: 'bij het wijzigingsartikel', vermeld: 'noemt dit artikel', regeling: 'over de wijziging van deze regeling', doc: 'document' } }
 };
 const s = k => S[UI][k];
+let CITE = null;   // citeervenster, gemaakt na de definitiepopup
 const MAAND = { en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
                 nl: ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'] };
 const datum = (iso, t) => { const m = /^(\d{4})-?(\d{2})-?(\d{2})$/.exec(iso || ''); return m ? `${+m[3]} ${MAAND[t][+m[2] - 1]} ${m[1]}` : ''; };
@@ -175,7 +176,9 @@ function parHtml(p, u, h, taal) {
     const inhoud = WIJZ && sg.hd ? veilig(sg.hd) : fmt(sg.t, h, taal, { geenTermen: def });
     binnen += `<p class="d${d}${m}"${m && sg.door ? ` title="${esc((sg.s === 'I' ? S[UI].ins : S[UI].gew) + ' ' + sg.door)}"` : ''}>${sg.l ? `<span class="lb">(${esc(sg.l)})</span>` : ''}${inhoud}</p>`;
   }));
-  return `<div class="par${def ? ' d' : ''}"${id && taal === TEKST1() ? ` id="${h.id}/${id}"` : ''}><span class="pn">${nr}</span><div>${binnen}</div></div>`;
+  const ci = (u[taal] || []).indexOf(p);
+  const knop = ci < 0 ? '' : RL.citeKnop(`data-ch="${h.id}" data-cu="${u.id}" data-ct="${taal}" data-ci="${ci}"`, CW[UI].knop);
+  return `<div class="par${def ? ' d' : ''}"${id && taal === TEKST1() ? ` id="${h.id}/${id}"` : ''}><span class="pn">${nr}${knop}</span><div>${binnen}</div></div>`;
 }
 const TEKST1 = () => (TEKST === 'nl' ? 'nl' : 'en');   // de taal die de ankers draagt
 function kolom(u, h, taal) {
@@ -480,6 +483,7 @@ function vulOw(h, el) {
   }).join('');
 }
 function render(h) {
+  if (CITE) CITE.verberg();
   HUIDIG = h; tabs(); toc(h);
   const ind = indeling(h), top = topNiveau(ind);
   const kopVoor = {}, indNl = h.indeling.nl || [];
@@ -736,6 +740,8 @@ function hulpHtml() {
   const r = [];
   if (H.length > 1) r.push(nl ? li('Handelingen', 'De tabbladen bovenin wisselen tussen de handelingen van deze leesversie.') : li('Acts', 'The tabs at the top switch between the acts in this reading version.'));
   if (!ALLEEN_NL) r.push(nl ? li('Taal', 'Met EN, NL en EN+NL kies je de taal van de wettekst. EN+NL zet beide talen naast elkaar, elk lid op dezelfde hoogte. De keuze geldt voor alle leesversies op de site.') : li('Language', 'EN, NL and EN+NL choose the language of the legal text. EN+NL puts both side by side, each paragraph at the same height. The choice applies to every reading version on the site.'));
+  r.push(nl ? li('Citeren', HUIDIG && HUIDIG.bwb ? 'Wijs een lid of onderdeel aan en klik op het aanhalingsteken onder het nummer. Je kiest de korte notatie (art. 18 lid 1 sub a Hrw) of de officiële (artikel 18, eerste lid, onderdeel a, van de Handelsregisterwet 2007), eventueel een onderdeel, en of de tekst erbij moet.' : 'Wijs een lid of definitie aan en klik op het aanhalingsteken onder het nummer. Je kiest de korte, de officiële Nederlandse of de Engelse notatie, eventueel een onderdeel, en of de tekst erbij moet.')
+    : li('Citing', 'Point at a paragraph or definition and click the quotation mark below its number. Choose the short or official Dutch notation' + (HUIDIG && HUIDIG.bwb ? '' : ' or the English one') + ', optionally a point, and whether to include the text.'));
   r.push(nl ? li('Zoeken', 'Het zoekveld zoekt in de tekst van het open tabblad en telt de treffers. Enter gaat naar de volgende treffer, Shift+Enter naar de vorige, Esc wist. Artikelen met een treffer of met het woord in de titel krijgen een rand in de inhoudsopgave. Met de knop "Alleen artikelen met treffer" verdwijnen de andere artikelen. Met <kbd>/</kbd> sta je direct in het zoekveld.') : li('Search', 'The search box searches the text of the open tab and counts the hits. Enter goes to the next hit, Shift+Enter to the previous one, Esc clears. Articles with a hit, or with the word in their title, get a border in the contents. "Only articles with a hit" hides the other articles. Press <kbd>/</kbd> to jump to the search box.'));
   r.push(nl ? li('Naar een artikel', 'Typ een artikelnummer (bijvoorbeeld 13a) of een bijlage (II) in het zoekveld en druk op Enter.') : li('Go to an article', 'Type an article number (for example 13a) or an annex (II) in the search box and press Enter.'));
   r.push(nl ? li('Knoppenbalk', 'De balk onder de kop blijft staan tijdens het lezen. Een knop met een vinkje staat aan. "Definities" zet de onderstreping van begrippen aan of uit. Daarboven staat de opbouw van de handeling: een vak per hoofdstuk en een streepje per artikel; een klik gaat erheen.') : li('Button bar', 'The bar below the heading stays in place while you read. A button with a tick is on. "Definitions" turns the underlining of defined terms on or off. Above it is the structure of the act: a box per chapter and a stripe per article; click to go there.'));
@@ -764,6 +770,99 @@ function termHtml(el) {
 }
 const DEFPOP = RL.definities({ kies: '.term', vul: termHtml, aan: () => DEFS, boven: () => { const f = $('#filterbar'); return f && f.offsetParent ? Math.max(RL.barOnder(), f.getBoundingClientRect().bottom) : RL.barOnder(); } });
 document.body.classList.toggle('nodefs', !DEFS);
+
+// ---------- citeren ----------
+// EU-wetgeving zoals op de eIDAS-pagina: kort (NL), officieel (NL), Engels.
+// Nederlandse wetgeving: kort ("art. 18 lid 1 sub a Hrw") en officieel volgens de Aanwijzingen voor de regelgeving
+// ("artikel 18, eerste lid, onderdeel a, van de Handelsregisterwet 2007"); geen Engelse notatie, want er is geen officiële Engelse titel.
+// In de korte notatie staat de korte naam alleen als die gangbaar is (één woord, zoals Hrw of AMLR); anders de citeertitel.
+const CW = {
+  en: { titel: 'Cite', notatie: 'Format', onderdeel: 'Point', tekst: 'Text', alleen: 'Reference only', met: 'With text', geenTekst: 'No text in this language',
+        kopieer: 'Copy', ok: 'Copied', mislukt: 'Copying failed, select the text above', knop: 'Cite this provision',
+        kortNl: 'Short (NL)', offNl: 'Official (NL)', kort: 'Short', off: 'Official', heelLid: 'whole paragraph', heelPunt: 'whole point', heelArt: 'whole article', lid: 'para.', punt: 'point', ond: 'point' },
+  nl: { titel: 'Citeren', notatie: 'Notatie', onderdeel: 'Onderdeel', tekst: 'Tekst', alleen: 'Alleen vindplaats', met: 'Met tekst', geenTekst: 'Geen tekst in deze taal',
+        kopieer: 'Kopiëren', ok: 'Gekopieerd', mislukt: 'Kopiëren lukte niet, selecteer de tekst hierboven', knop: 'Citeer deze bepaling',
+        kortNl: 'Kort (NL)', offNl: 'Officieel (NL)', kort: 'Kort', off: 'Officieel', heelLid: 'heel lid', heelPunt: 'heel punt', heelArt: 'heel artikel', lid: 'lid', punt: 'punt', ond: 'onderdeel' }
+};
+const RANG = ['', 'eerste', 'tweede', 'derde', 'vierde', 'vijfde', 'zesde', 'zevende', 'achtste', 'negende', 'tiende', 'elfde', 'twaalfde', 'dertiende',
+  'veertiende', 'vijftiende', 'zestiende', 'zeventiende', 'achttiende', 'negentiende', 'twintigste'];
+const lidVoluit = n => /^\d+$/.test(n) && RANG[+n] ? RANG[+n] + ' lid' : 'lid ' + n;   // ingevoegd lid (2a): "lid 2a"
+const platCite = t => String(t || '').replace(/[^]*([^]*)/g, '$1').replace(/[-]/g, '').replace(/\s*\{fn:[^}]*\}/g, '').replace(/\s*\{noot:\d+\}/g, '');
+// tekst van een lid of van één onderdeel daarin; stijl van de letters: (a) Engels, a) EU in het Nederlands, a. Nederlandse wetgeving
+function citeTekst(P, pt, stijl) {
+  if (!P || !P.b) return '';
+  let aan = !pt, d0 = 0; const regels = [];
+  P.b.flat().forEach(sg => {
+    if (pt) {
+      if (!aan && sg.l === pt && sg.d === 1) { aan = true; d0 = sg.d; }
+      else if (aan && sg.l && sg.d <= d0 && sg.l !== pt) aan = false;
+      else if (aan && !sg.l && (sg.d || 0) < d0) aan = false;
+    }
+    if (!aan) return;
+    const lab = sg.l ? (sg.l === '—' || sg.l === '–' ? '— ' : stijl === 'en' ? '(' + sg.l + ') ' : stijl === 'bwb' ? sg.l + '. ' : sg.l + ') ') : '';
+    regels.push('  '.repeat(Math.max(0, (sg.d || 0) - (pt ? 1 : 0))) + lab + platCite(sg.t));
+  });
+  return regels.join('\n');
+}
+// het lid waarin een definitie staat: het eerste lid boven de definities
+function lidVanDef(arr, j) {
+  for (let k = j - 1; k >= 0; k--) { const q = arr[k]; if (q && q.k !== 'd' && q.k !== 'x') return q.n || ''; }
+  return '';
+}
+function citeCtx(b) {
+  const h = W.handelingen.find(x => x.id === b.dataset.ch); if (!h) return null;
+  const u0 = h.eenheden.find(x => x.id === b.dataset.cu), u = u0 && zichtbaar(u0); if (!u) return null;
+  const taal = b.dataset.ct, i = +b.dataset.ci, p = (u[taal] || [])[i]; if (!p) return null;
+  const w = CW[UI], def = p.k === 'd', bwb = !!h.bwb, num = u.num || '';
+  const P = f => bwb ? p : ((f === 'en' ? u.en : u.nl) || [])[i] || null;
+  const nrs = f => { const q = P(f) || p, arr = (bwb ? u[taal] : f === 'en' ? u.en : u.nl) || []; return { n: q.n || '', lid: def ? lidVanDef(arr, i) : (q.n || '') }; };
+  const onderdelen = []; (p.b || []).flat().forEach(sg => { if (sg.l && sg.d === 1 && sg.l !== '—' && sg.l !== '–') onderdelen.push(sg.l); });
+  const nlNaam = L(h.naam, 'nl'), enNaam = L(h.naam, 'en');
+  const gangbaar = /^[A-Z][A-Za-z]*\d*$/.test(h.kort || '');
+  const bijl = (woord, sep) => woord + (num ? sep + num : '');
+  let str;
+  if (bwb) {
+    const kortNaam = gangbaar ? h.kort : nlNaam, lidw = /besluit/i.test(nlNaam) ? 'het ' : 'de ';
+    str = (f, pt) => {
+      const { n, lid } = nrs(f), od = def ? n : pt, sub = def ? pt : '';
+      if (f === 'off') {
+        const d = [u.annex ? bijl('bijlage', ' ') : 'artikel ' + num];
+        if (lid) d.push(lidVoluit(lid));
+        if (od) d.push('onderdeel ' + od + (sub ? ', onder ' + sub : ''));
+        return d.join(', ') + (d.length > 1 ? ', ' : ' ') + (u.annex ? 'bij ' : 'van ') + lidw + nlNaam;
+      }
+      return (u.annex ? bijl('bijlage', ' ') : 'art. ' + num) + (lid ? ' lid ' + lid : '') + (od ? ' sub ' + od : '') + (sub ? ' onder ' + sub : '') + ' ' + kortNaam;
+    };
+  } else {
+    const kortNaam = /^\d/.test(h.kort || '') ? nlNaam.replace(/\s*\((?:EU|EG|EEG|Euratom)\)/, '').replace(/^./, c => c.toLowerCase()) : h.kort;
+    str = (f, pt) => {
+      const { n, lid } = nrs(f);
+      if (f === 'en') {
+        if (u.annex) return (n ? `point ${n}${pt ? '(' + pt + ')' : ''} of ` : (pt ? `point (${pt}) of ` : '')) + bijl('Annex', ' ') + ' to ' + enNaam;
+        let r = `Article ${num}` + (lid ? `(${lid})` : '');
+        if (def) r += `, point (${n})${pt ? '(' + pt + ')' : ''},`; else if (pt) r += `, point (${pt}),`;
+        return r + ' of ' + enNaam;
+      }
+      if (f === 'off') {
+        if (u.annex) { const x = (n ? `, punt ${n}` : '') + (pt ? `, punt ${pt})` : ''); return bijl('bijlage', ' ') + x + (x ? ', bij ' : ' bij ') + nlNaam; }
+        const x = (lid ? `, lid ${lid}` : '') + (def ? `, punt ${n}` : '') + (pt ? `, punt ${pt})` : '');
+        return `artikel ${num}` + x + (x ? ', van ' : ' van ') + nlNaam;
+      }
+      if (u.annex) return bijl('bijlage', ' ') + (n ? ` punt ${n}` : '') + (pt ? ` onder ${pt}` : '') + ' ' + kortNaam;
+      return `artikel ${num}` + (lid ? ` lid ${lid}` : '') + (def ? ` punt ${n}` : '') + (pt ? ` onder ${pt}` : '') + ' ' + kortNaam;
+    };
+  }
+  const kop = `${h.kort} · ${u.annex ? S[UI].annex : S[UI].art} ${num}` + (p.n ? `, ${def ? (bwb ? w.ond : w.punt) : w.lid} ${p.n}` : '');
+  return {
+    kop, onderdelen, str,
+    heel: def ? w.heelPunt : p.n ? w.heelLid : w.heelArt,
+    notaties: bwb ? [['kort', w.kort], ['off', w.off]] : [['kort', w.kortNl], ['off', w.offNl], ['en', 'English']],
+    ptLabel: bwb ? (f, x) => x : null,
+    heeftTekst: f => !!(P(f) && P(f).b),
+    txt: (f, pt) => citeTekst(P(f), pt, bwb ? 'bwb' : f === 'en' ? 'en' : 'nl')
+  };
+}
+CITE = RL.citeer({ ctx: citeCtx, woorden: () => CW[UI], boven: () => { const f = $('#filterbar'); return f && f.offsetParent ? Math.max(RL.barOnder(), f.getBoundingClientRect().bottom) : RL.barOnder(); }, voorOpenen: () => DEFPOP.verberg() });
 
 // ---------- start ----------
 document.documentElement.lang = UI;
