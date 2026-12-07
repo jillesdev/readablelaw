@@ -507,20 +507,26 @@ function markText(node, re) {
 }
 let qTimer;
 let ROL = null;
+// zoeken: alle treffers markeren, Enter springt naar de volgende (zoals in de algemene lezer);
+// filteren op treffer alleen met de knop "Alleen artikelen met treffer"
+let HITS = [], HITI = -1;
 function applyFilters() {
   const q = ($('#q').value || $('#q2').value || '').trim();
-  const only = $('#optOnly').checked, onlyActs = $('#optActs').checked;
+  const only = $('#optOnly').checked, onlyActs = $('#optActs').checked, onlyHits = $('#optHits').checked;
   const re = q.length > 1 ? new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi') : null;
-  let shown = 0, firstHit = null;
+  $('#hitsChip').hidden = !re;
+  let shown = 0, firstHit = null, nArt = 0;
+  document.querySelectorAll('#toc a.hit').forEach(l => l.classList.remove('hit'));
   arts.forEach(a => {
     clearMarks(a);
-    let ok = true;
+    let ok = true, hit = false;
     if (only && a.dataset.st === 'B') ok = false;
     if (onlyActs && a.dataset.acts === '0') ok = false;
-    if (ok && re) { const tx = a.textContent; re.lastIndex = 0; ok = re.test(tx); re.lastIndex = 0; }
+    if (re) { const tx = a.textContent; re.lastIndex = 0; hit = re.test(tx); re.lastIndex = 0; }
+    if (re && onlyHits && !hit) ok = false;
     a.classList.toggle('hit-hide', !ok);
-    const l = tocLinks[a.id]; if (l) l.classList.toggle('hide', !ok);
-    if (ok) { shown++; if (re) { markText(a, re); a.dataset.marked = 1; if (!firstHit) firstHit = a; } }
+    const l = tocLinks[a.id]; if (l) { l.classList.toggle('hide', !ok); if (ok && hit) { l.classList.add('hit'); gotoOpen(l); } }
+    if (ok) { shown++; if (hit) { markText(a, re); a.dataset.marked = 1; nArt++; if (!firstHit) firstHit = a; } }
   });
   document.querySelectorAll('.chap, .secth').forEach(h => {
     let n = h.nextElementSibling, any = false;
@@ -532,18 +538,33 @@ function applyFilters() {
     g.classList.toggle('hide', !v);
     const c = g.querySelector(':scope > .tgh .tgc'); if (c) c.textContent = v;
   });
-  $('#toc').classList.toggle('searching', !!re);
+  $('#toc').classList.toggle('searching', !!re && onlyHits);
   TOCNAV.counts();
-  $('#count').textContent = (q || only || onlyActs) ? `${shown} van ${arts.length}` : '';
+  HITS = [...document.querySelectorAll('#text mark')]; HITI = -1;
+  const filt = only || onlyActs || (re && onlyHits);
+  $('#count').innerHTML = re ? `<b>${HITS.length} ${HITS.length === 1 ? 'treffer' : 'treffers'}</b> · ${nArt} ${nArt === 1 ? 'artikel' : 'artikelen'}${filt ? ` · ${shown} van ${arts.length}` : ''}`
+    : filt ? `${shown} van ${arts.length}` : '';
   return firstHit;
 }
-function resetFilters() { $('#q').value = ''; $('#q2').value = ''; $('#optOnly').checked = false; $('#optActs').checked = false; applyFilters(); }
+function nextHit(r) {
+  if (!HITS.length) return;
+  if (HITI >= 0 && HITS[HITI]) HITS[HITI].classList.remove('nu');
+  HITI = (HITI + r + HITS.length) % HITS.length;
+  const m = HITS[HITI]; m.classList.add('nu'); m.scrollIntoView({block: 'center'});
+  const c = $('#count b'); if (c) c.textContent = `${HITI + 1}/${HITS.length} ${HITS.length === 1 ? 'treffer' : 'treffers'}`;
+}
+function resetFilters() { $('#q').value = ''; $('#q2').value = ''; $('#optOnly').checked = false; $('#optActs').checked = false; $('#optHits').checked = false; applyFilters(); }
 ['#q', '#q2'].forEach(s => $(s).addEventListener('input', e => {
   if (s === '#q') $('#q2').value = e.target.value; else $('#q').value = e.target.value;
   if ($('#v-text').hidden) showView('text');
   clearTimeout(qTimer); qTimer = setTimeout(() => { const f = applyFilters(); if (f && e.target.value.trim().length > 1) f.scrollIntoView({block: 'start'}); }, 220);
 }));
 $('#optOnly').onchange = applyFilters; $('#optActs').onchange = applyFilters;
+$('#optHits').onchange = applyFilters;
+['#q', '#q2'].forEach(s => $(s).addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); if (!$('#v-text').hidden) nextHit(e.shiftKey ? -1 : 1); }
+  else if (e.key === 'Escape') { $('#q').value = ''; $('#q2').value = ''; applyFilters(); e.target.blur(); }
+}));
 $('#optMark').onchange = e => document.body.classList.toggle('nomark', !e.target.checked);
 applyFilters();
 
@@ -996,9 +1017,7 @@ function renderDoc(id) {
   curDoc = id; return true;
 }
 
-/* ---------- sticky filter strip ---------- */
-const fbar = document.getElementById('filterbar');
-window.addEventListener('scroll', () => { if (fbar.offsetParent) fbar.classList.toggle('stuck', fbar.getBoundingClientRect().top <= document.querySelector('.bar').offsetHeight + 1); }, {passive: true});
+/* ---------- sticky filter strip: schaduw bij vastzitten in bouw/gedeeld/gedeeld.js ---------- */
 
 /* ---------- changes vs 2014 ---------- */
 let DIFF = false;

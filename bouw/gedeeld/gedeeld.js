@@ -119,6 +119,11 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') sluitMenu(); });
 window.addEventListener('resize', sluitMenu);
 
+// ---------- vaste balk met knoppen: schaduw zodra hij onder de kopbalk vastzit ----------
+window.addEventListener('scroll', () => {
+  document.querySelectorAll('.filterbar').forEach(f => { if (f.offsetParent) f.classList.toggle('stuck', f.getBoundingClientRect().top <= barOnder() + 1); });
+}, { passive: true });
+
 // ---------- sneltoets: / gaat naar het zoekveld ----------
 // zoekveld(): het invoerveld dat de toets krijgt, of leeg als er nu geen is.
 function sneltoets(zoekveld) {

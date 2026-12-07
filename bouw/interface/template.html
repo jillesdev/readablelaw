@@ -52,8 +52,9 @@
             <ul class="helpl">
               <li><b>Kop.</b> Het tabblad Tekst begint met de stand van de tekst, een balk met de opbouw van de verordening (één vakje per artikel, klik om erheen te gaan), en de eerstvolgende termijnen. Het wijzigingsoverzicht, de bronnen en de legenda staan op de pagina Over.</li>
               <li><b>Taal.</b> Met EN, NL en EN+NL bovenin wissel je van taal.</li>
-              <li><b>Inhoudsopgave.</b> Klik op een hoofdstuk of afdeling om die in of uit te klappen. Alt-klik klapt alle andere dicht. Bij zoeken klapt alles tijdelijk open.</li>
-              <li><b>Filterbalk.</b> "Markering" toont de gekleurde balk bij wat 2024/1183 heeft ingevoegd of gewijzigd. "Wijzigingen t.o.v. 2014" toont nieuwe woorden groen en vervallen woorden doorgehaald, met geschrapte leden en artikelen. Bij een lid dat in zijn geheel is vervangen staat de tekst van 2014 links en de geldende tekst rechts. "Alleen gewijzigd" en "Alleen met uitvoering" beperken de tekst.</li>
+              <li><b>Inhoudsopgave.</b> Klik op een hoofdstuk of afdeling om die in of uit te klappen. Alt-klik klapt alle andere dicht. Artikelen met een zoektreffer krijgen een rand.</li>
+              <li><b>Zoeken.</b> Het zoekveld bovenin markeert alle treffers en telt ze. Enter gaat naar de volgende treffer, Shift+Enter naar de vorige, Esc wist. Met de knop "Alleen artikelen met treffer" verdwijnen de andere artikelen.</li>
+              <li><b>Knoppenbalk.</b> De balk onder de kop blijft staan tijdens het lezen; een knop met een vinkje staat aan. "Markering" toont de gekleurde balk bij wat 2024/1183 heeft ingevoegd of gewijzigd. "Wijzigingen t.o.v. 2014" toont nieuwe woorden groen en vervallen woorden doorgehaald, met geschrapte leden en artikelen. Bij een lid dat in zijn geheel is vervangen staat de tekst van 2014 links en de geldende tekst rechts. "Definities" zet de onderstreping van begrippen aan of uit. "Alleen gewijzigd" en "Alleen met uitvoering" beperken de tekst.</li>
               <li><b>Definities.</b> Begrippen met een stippellijn zijn gedefinieerd. Wijs ze aan of tik erop voor de definitie. In een handeling gaat een eigen definitie voor die van artikel 3.</li>
               <li><b>Knoppen bij een artikel.</b> "Overwegingen" toont de overwegingen die erbij horen, "Verwezen vanuit" waar naar het artikel wordt verwezen, "ARF" de gekoppelde eisen uit de ARF. Een knop staat er alleen als er iets achter zit.</li>
               <li><b>Keten.</b> Onder de titel van een artikel met uitvoeringshandelingen staat de keten: de handelingen op grond van het artikel, met wat ze later heeft gewijzigd, en daaronder de ETSI-normen waarnaar ze verwijzen en hoe die doorwerken. Klik op "Uitvoering" voor de toelichting per handeling.</li>
@@ -64,14 +65,14 @@
           </template>
           <div class="mobsearch"><input id="q2" type="search" placeholder="Zoeken in tekst…" autocomplete="off"></div>
         </div>
-        <div class="controls filterbar" id="filterbar" role="toolbar" aria-label="Weergave en filters">
-          <label title="Toon de gekleurde balk bij bepalingen die 2024/1183 heeft ingevoegd of gewijzigd"><input type="checkbox" id="optMark" checked> Markering<span class="mkleg" aria-hidden="true"><i class="I"></i>ingevoegd<i class="R"></i>gewijzigd</span></label>
-          <label title="Toon wat 2024/1183 heeft veranderd ten opzichte van de tekst van 2014"><input type="checkbox" id="optDiff"> Wijzigingen t.o.v. 2014</label>
-          <label title="Onderstreep begrippen die in de definities zijn omschreven en toon de definitie bij aanwijzen met de muis"><input type="checkbox" id="optDefs" checked> Definities</label>
+        <div class="filterbar" id="filterbar" role="toolbar" aria-label="Weergave en filters">
+          <label class="chip" title="Toon de gekleurde balk bij bepalingen die 2024/1183 heeft ingevoegd (groenblauw) of gewijzigd (oranje)"><input type="checkbox" id="optMark" checked><span class="lgi" aria-hidden="true"><i class="I"></i><i class="R"></i></span>Markering</label>
+          <label class="chip" title="Toon wat 2024/1183 heeft veranderd ten opzichte van de tekst van 2014"><input type="checkbox" id="optDiff">Wijzigingen t.o.v. 2014</label>
+          <label class="chip" title="Onderstreep begrippen die in de definities zijn omschreven en toon de definitie bij aanwijzen met de muis"><input type="checkbox" id="optDefs" checked>Definities</label>
           <span class="fsep" aria-hidden="true"></span>
-          <label title="Toon alleen artikelen die 2024/1183 heeft ingevoegd of gewijzigd"><input type="checkbox" id="optOnly"> Alleen gewijzigd</label>
-          <label title="Toon alleen artikelen met een uitvoeringshandeling"><input type="checkbox" id="optActs"> Alleen met uitvoering</label>
-          <span class="fsep" aria-hidden="true"></span>
+          <label class="chip" title="Toon alleen artikelen die 2024/1183 heeft ingevoegd of gewijzigd"><input type="checkbox" id="optOnly">Alleen gewijzigd</label>
+          <label class="chip" title="Toon alleen artikelen met een uitvoeringshandeling"><input type="checkbox" id="optActs">Alleen met uitvoering</label>
+          <label class="chip" id="hitsChip" title="Toon alleen artikelen waarin het zoekwoord staat" hidden><input type="checkbox" id="optHits">Alleen artikelen met treffer</label>
           <span class="count" id="count"></span>
         </div>
         <div class="txt" id="text"></div>
