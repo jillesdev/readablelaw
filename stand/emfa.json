@@ -1,0 +1,40 @@
+{
+ "basis": {
+  "32024R1083": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-emfa/32024R1083_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-emfa/32024R1083_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32024R1083"
+  ],
+  "hoofdtekst": "32024R1083",
+  "kort": {
+   "32024R1083": "EMFA"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "European Media Freedom Act (EMFA)",
+   "nl": "Europese verordening mediavrijheid (EMFA)"
+  }
+ },
+ "handelingen": [],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-emfa/32024R1083_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-emfa/32024R1083_nld.xhtml"
+  },
+  "celex": "32024R1083",
+  "consolidaties": [
+   "02024R1083-20240417"
+  ],
+  "geldt_vanaf": null,
+  "melding": "02024R1083-20240417 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+  "ontbreekt": [],
+  "tekst": "32024R1083"
+ }
+}

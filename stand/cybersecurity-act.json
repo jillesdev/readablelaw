@@ -1,0 +1,123 @@
+{
+ "basis": {
+  "32019R0881": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/32019R0881_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/32019R0881_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32019R0881"
+  ],
+  "hoofdtekst": "32019R0881",
+  "kort": {
+   "32019R0881": "CSA"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Cybersecurity Act",
+   "nl": "Cyberbeveiligingsverordening (Cybersecurity Act)"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/02024R0482-20251229_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/02024R0482-20251229_nld.xhtml"
+   },
+   "celex": "32024R0482",
+   "consolidaties": [
+    "02024R0482-20240207",
+    "02024R0482-20250108",
+    "02024R0482-20251229"
+   ],
+   "datum": "2024-01-31",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/32024R0482_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/32024R0482_nld.xhtml"
+   },
+   "tekst": "02024R0482-20251229",
+   "titel": "Commission Implementing Regulation (EU) 2024/482 of 31 January 2024 laying down rules for the application of Regulation (EU) 2019/881 of the European Parliament and of the Council as regards the adoption of the European Common Criteria-based cybersecurity certification scheme (EUCC)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/32024R3143_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/32024R3143_nld.xhtml"
+   },
+   "celex": "32024R3143",
+   "consolidaties": [],
+   "datum": "2024-12-18",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32024R3143",
+   "titel": "Commission Implementing Regulation (EU) 2024/3143 of 18 December 2024 establishing the circumstances, formats and procedures for notifications pursuant to Article 61(5) of Regulation (EU) 2019/881 of the European Parliament and of the Council on ENISA (the European Union Agency for Cybersecurity) and on information and communications technology cybersecurity certification"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/32024R3144_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/32024R3144_nld.xhtml"
+   },
+   "celex": "32024R3144",
+   "consolidaties": [],
+   "datum": "2024-12-18",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32024R3144",
+   "titel": "Commission Implementing Regulation (EU) 2024/3144 of 18 December 2024 amending Implementing Regulation (EU) 2024/482 as regards applicable international standards and correcting that Implementing Regulation"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/32025R2462_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/32025R2462_nld.xhtml"
+   },
+   "celex": "32025R2462",
+   "consolidaties": [],
+   "datum": "2025-12-08",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R2462",
+   "titel": "Commission Implementing Regulation (EU) 2025/2462 of 8 December 2025 amending Implementing Regulation (EU) 2024/482 as regards definitions, ICT product series certification, assurance continuity and state-of-the-art documents"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/32025R2540_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/32025R2540_nld.xhtml"
+   },
+   "celex": "32025R2540",
+   "consolidaties": [],
+   "datum": "2025-12-09",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R2540",
+   "titel": "Commission Implementing Regulation (EU) 2025/2540 of 9 December 2025 laying down rules for the application of Regulation (EU) 2019/881 of the European Parliament and of the Council as regards the establishment of the plan for peer review"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/02019R0881-20250204_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/02019R0881-20250204_nld.xhtml"
+  },
+  "celex": "32019R0881",
+  "consolidaties": [
+   "02019R0881-20190607",
+   "02019R0881-20250204"
+  ],
+  "geldt_vanaf": null,
+  "ontbreekt": [],
+  "origineel": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/32019R0881_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cybersecurity-act/32019R0881_nld.xhtml"
+  },
+  "tekst": "02019R0881-20250204"
+ }
+}

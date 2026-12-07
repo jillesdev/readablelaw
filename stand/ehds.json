@@ -1,0 +1,97 @@
+{
+ "basis": {
+  "32025R0327": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ehds/32025R0327_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ehds/32025R0327_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32025R0327"
+  ],
+  "hoofdtekst": "32025R0327",
+  "kort": {
+   "32025R0327": "EHDS"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "European Health Data Space (EHDS)",
+   "nl": "Verordening Europese ruimte voor gezondheidsgegevens (EHDS)"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ehds/32026R0771_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ehds/32026R0771_nld.xhtml"
+   },
+   "celex": "32026R0771",
+   "consolidaties": [],
+   "datum": "2026-04-07",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026R0771",
+   "titel": "Commission Implementing Regulation (EU) 2026/771 of 7 April 2026 laying down the necessary measures for the establishment and operation of the European Health Data Space Board"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ehds/32026R2083_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ehds/32026R2083_nld.xhtml"
+   },
+   "celex": "32026R2083",
+   "consolidaties": [],
+   "datum": "2026-09-18",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026R2083",
+   "titel": "Commission Implementing Regulation (EU) 2026/2083 of 18 September 2026 on MyHealth@EU"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ehds/32026R2098_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ehds/32026R2098_nld.xhtml"
+   },
+   "celex": "32026R2098",
+   "consolidaties": [],
+   "datum": "2026-09-18",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026R2098",
+   "titel": "Commission Implementing Regulation (EU) 2026/2098 of 18 September 2026 laying down the minimum metadata elements and their characteristics to be provided by health data holders for dataset descriptions for the secondary use of electronic health data under Article 77(4) of Regulation (EU) 2025/327 establishing the European Health Data Space"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ehds/32026R2099_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ehds/32026R2099_nld.xhtml"
+   },
+   "celex": "32026R2099",
+   "consolidaties": [],
+   "datum": "2026-09-21",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026R2099",
+   "titel": "Commission Implementing Regulation (EU) 2026/2099 of 21 September 2026 on an interoperable, cross-border identification and authentication mechanism for natural persons, health professionals and healthcare providers for the purposes of the cross-border exchange of personal electronic health data"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ehds/32025R0327_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ehds/32025R0327_nld.xhtml"
+  },
+  "celex": "32025R0327",
+  "consolidaties": [
+   "02025R0327-20250305"
+  ],
+  "geldt_vanaf": null,
+  "melding": "02025R0327-20250305 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+  "ontbreekt": [],
+  "tekst": "32025R0327"
+ }
+}

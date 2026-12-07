@@ -1,0 +1,40 @@
+{
+ "basis": {
+  "32019L0882": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-accessibility-act/32019L0882_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-accessibility-act/32019L0882_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32019L0882"
+  ],
+  "hoofdtekst": "32019L0882",
+  "kort": {
+   "32019L0882": "EAA"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "European Accessibility Act",
+   "nl": "Toegankelijkheidsrichtlijn (European Accessibility Act)"
+  }
+ },
+ "handelingen": [],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-accessibility-act/32019L0882_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-accessibility-act/32019L0882_nld.xhtml"
+  },
+  "celex": "32019L0882",
+  "consolidaties": [
+   "02019L0882-20190607"
+  ],
+  "geldt_vanaf": null,
+  "melding": "02019L0882-20190607 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+  "ontbreekt": [],
+  "tekst": "32019L0882"
+ }
+}

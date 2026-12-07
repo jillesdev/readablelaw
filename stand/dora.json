@@ -1,0 +1,230 @@
+{
+ "basis": {
+  "32022R2554": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32022R2554_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32022R2554_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32022R2554"
+  ],
+  "hoofdtekst": "32022R2554",
+  "kort": {
+   "32022R2554": "DORA"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Digital Operational Resilience Act (DORA)",
+   "nl": "Verordening digitale operationele weerbaarheid (DORA)"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32024R1502_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32024R1502_nld.xhtml"
+   },
+   "celex": "32024R1502",
+   "consolidaties": [],
+   "datum": "2024-02-22",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32024R1502",
+   "titel": "Commission Delegated Regulation (EU) 2024/1502 of 22 February 2024 supplementing Regulation (EU) 2022/2554 of the European Parliament and of the Council by specifying the criteria for the designation of ICT third-party service providers as critical for financial entities"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32024R1505_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32024R1505_nld.xhtml"
+   },
+   "celex": "32024R1505",
+   "consolidaties": [],
+   "datum": "2024-02-22",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32024R1505",
+   "titel": "Commission Delegated Regulation (EU) 2024/1505 of 22 February 2024 supplementing Regulation (EU) 2022/2554 of the European Parliament and of the Council by determining the amount of the oversight fees to be charged by the Lead Overseer to critical ICT third-party service providers and the way in which those fees are to be paid"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32024R1772_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32024R1772_nld.xhtml"
+   },
+   "celex": "32024R1772",
+   "consolidaties": [],
+   "datum": "2024-03-13",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32024R1772",
+   "titel": "Commission Delegated Regulation (EU) 2024/1772 of 13 March 2024 supplementing Regulation (EU) 2022/2554 of the European Parliament and of the Council with regard to regulatory technical standards specifying the criteria for the classification of ICT-related incidents and cyber threats, setting out materiality thresholds and specifying the details of reports of major incidents"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32024R1773_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32024R1773_nld.xhtml"
+   },
+   "celex": "32024R1773",
+   "consolidaties": [],
+   "datum": "2024-03-13",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32024R1773",
+   "titel": "Commission Delegated Regulation (EU) 2024/1773 of 13 March 2024 supplementing Regulation (EU) 2022/2554 of the European Parliament and of the Council with regard to regulatory technical standards specifying the detailed content of the policy regarding contractual arrangements on the use of ICT services supporting critical or important functions provided by ICT third-party service providers"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/02024R1774-20240625_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/02024R1774-20240625_nld.xhtml"
+   },
+   "celex": "32024R1774",
+   "consolidaties": [
+    "02024R1774-20240625"
+   ],
+   "datum": "2024-03-13",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32024R1774_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32024R1774_nld.xhtml"
+   },
+   "tekst": "02024R1774-20240625",
+   "titel": "Commission Delegated Regulation (EU) 2024/1774 of 13 March 2024 supplementing Regulation (EU) 2022/2554 of the European Parliament and of the Council with regard to regulatory technical standards specifying ICT risk management tools, methods, processes, and policies and the simplified ICT risk management framework"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32025R0301_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32025R0301_nld.xhtml"
+   },
+   "celex": "32025R0301",
+   "consolidaties": [
+    "02025R0301-20250220"
+   ],
+   "datum": "2024-10-23",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02025R0301-20250220 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32025R0301",
+   "titel": "Commission Delegated Regulation (EU) 2025/301 of 23 October 2024 supplementing Regulation (EU) 2022/2554 of the European Parliament and of the Council with regard to regulatory technical standards specifying the content and time limits for the initial notification of, and intermediate and final report on, major ICT-related incidents, and the content of the voluntary notification for significant cyber threats"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32025R0302_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32025R0302_nld.xhtml"
+   },
+   "celex": "32025R0302",
+   "consolidaties": [
+    "02025R0302-20250220"
+   ],
+   "datum": "2024-10-23",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02025R0302-20250220 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32025R0302",
+   "titel": "Commission Implementing Regulation (EU) 2025/302 of 23 October 2024 laying down implementing technical standards for the application of Regulation (EU) 2022/2554 of the European Parliament and of the Council with regard to the standard forms, templates, and procedures for financial entities to report a major ICT-related incident and to notify a significant cyber threat"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32025R0295_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32025R0295_nld.xhtml"
+   },
+   "celex": "32025R0295",
+   "consolidaties": [],
+   "datum": "2024-10-24",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R0295",
+   "titel": "Commission Delegated Regulation (EU) 2025/295 of 24 October 2024 supplementing Regulation (EU) 2022/2554 of the European Parliament and of the Council with regard to regulatory technical standards on harmonisation of conditions enabling the conduct of the oversight activities"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/02024R2956-20241202_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/02024R2956-20241202_nld.xhtml"
+   },
+   "celex": "32024R2956",
+   "consolidaties": [
+    "02024R2956-20241202"
+   ],
+   "datum": "2024-11-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32024R2956_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32024R2956_nld.xhtml"
+   },
+   "tekst": "02024R2956-20241202",
+   "titel": "Commission Implementing Regulation (EU) 2024/2956 of 29 November 2024 laying down implementing technical standards for the application of Regulation (EU) 2022/2554 of the European Parliament and of the Council with regard to standard templates for the register of information"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32025R0420_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32025R0420_nld.xhtml"
+   },
+   "celex": "32025R0420",
+   "consolidaties": [],
+   "datum": "2024-12-16",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R0420",
+   "titel": "Commission Delegated Regulation (EU) 2025/420 of 16 December 2024 supplementing Regulation (EU) 2022/2554 of the European Parliament and of the Council with regard to regulatory technical standards to specify the criteria for determining the composition of the joint examination team ensuring a balanced participation of staff members from the ESAs and from the relevant competent authorities, their designation, tasks and working arrangements"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32025R1190_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32025R1190_nld.xhtml"
+   },
+   "celex": "32025R1190",
+   "consolidaties": [
+    "02025R1190-20250618"
+   ],
+   "datum": "2025-02-13",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02025R1190-20250618 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32025R1190",
+   "titel": "Commission Delegated Regulation (EU) 2025/1190 of 13 February 2025 supplementing Regulation (EU) 2022/2554 of the European Parliament and of the Council with regard to regulatory technical standards specifying the criteria used for identifying financial entities required to perform threat-led penetration testing, the requirements and standards governing the use of internal testers, the requirements in relation to the scope, testing methodology and approach for each phase of the testing, results, closure and remediation stages and the type of supervisory and other relevant cooperation needed for the implementation of TLPT and for the facilitation of mutual recognition"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32025R0532_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32025R0532_nld.xhtml"
+   },
+   "celex": "32025R0532",
+   "consolidaties": [],
+   "datum": "2025-03-24",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R0532",
+   "titel": "Commission Delegated Regulation (EU) 2025/532 of 24 March 2025 supplementing Regulation (EU) 2022/2554 of the European Parliament and of the Council with regard to regulatory technical standards specifying the elements that a financial entity has to determine and assess when subcontracting ICT services supporting critical or important functions"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32022R2554_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dora/32022R2554_nld.xhtml"
+  },
+  "celex": "32022R2554",
+  "consolidaties": [
+   "02022R2554-20221227"
+  ],
+  "geldt_vanaf": null,
+  "melding": "02022R2554-20221227 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+  "ontbreekt": [],
+  "tekst": "32022R2554"
+ }
+}
