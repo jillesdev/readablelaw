@@ -61,6 +61,8 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ]; then OPHALEN=""; else OPHALEN="--ophalen"; fi
           python3 bouw/bouw_alles.py $OPHALEN 2>&1 | tee bouwlog.txt
           python3 bouw/site.py
+          # controle van de gebouwde site: een FOUT houdt de site offline, LET OP komt in het verslag
+          python3 bouw/test_leesversies.py 2>&1 | tee -a bouwlog.txt
 
       - name: Verslag
         if: always()
@@ -68,7 +70,7 @@ jobs:
           {
             echo "### Bouwverslag"
             echo '```'
-            grep -E "LET OP|Toelichtingen:|meldingen| - |wijzigingen nog niet|geldt vanaf|Controle|FOUT|Gebouwd|handelingen," bouwlog.txt || true
+            grep -E "LET OP|Toelichtingen:|meldingen| - |wijzigingen nog niet|geldt vanaf|Controle|FOUT|Gebouwd|handelingen,|test_" bouwlog.txt || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 

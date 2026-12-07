@@ -6,7 +6,8 @@ Gebruik: python3 bouw/bouw_alles.py [--ophalen] [DOEL.html]   (standaard site/ei
              alleen opgehaald wat nieuw is of waarvan de configuratie veranderde (ophalen_nodig.py).
 Stappen: ophalen.py (optioneel), bouwen.py, naar_interface.py (verordening),
 handelingen_naar_interface.py (uitvoeringshandelingen), zonder_etsi.py, interface/bouw_pagina.py,
-controle.py (stopt als er iets in staat dat niet online mag).
+controle.py (stopt als er iets in staat dat niet online mag). Vooraf: test_omzetten.py (bekende lastige gevallen).
+Na site.py: test_leesversies.py (controle van de gebouwde site; de workflow draait het).
 Daarna elke leesversie uit site.json met "lezer": "algemeen" via lezer/bouw_lezer.py
 (zie de README, "Twee soorten leesversies"). Met een DOEL wordt alleen eIDAS gebouwd.
 """
@@ -29,6 +30,7 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     doel = os.path.abspath(args[0]) if args else os.path.join(os.path.dirname(HIER), "site", "eidas", "index.html")
     os.makedirs(os.path.dirname(doel), exist_ok=True)
+    stap("test_omzetten.py")   # eerder opgeloste fouten in de omzetting mogen niet terugkomen
     blokken = os.path.join(HIER, "blokken")
     shutil.rmtree(blokken, ignore_errors=True)
     if nodig(os.path.join(HIER, "eidas.json"), os.path.join(HIER, "alle"), "--ophalen" in sys.argv):

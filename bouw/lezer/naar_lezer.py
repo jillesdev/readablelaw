@@ -206,6 +206,30 @@ def paras(eenheid):
         uit.append(rec)
     return uit
 
+def begrippen_van(e, titel):
+    """De gedefinieerde begrippen in een eenheid (e: met "id", "en" en "nl", zoals in het gegevensblok; titel: de
+    Engelse titel). Herkent een definitie als eigen alinea (k "d") en, in een eenheid met de titel "Definitions" of
+    met de zin "the following definitions (shall) apply", ook binnen een alinea of lid: als punt (EHDS art. 2:
+    "a) „term”: ..."), met het nummer in de tekst (ECB-besluit 2026/1942: "(1) ‘processing’ ..."), of zonder nummer
+    (bijlage bij 2015/1502). pi en si wijzen dan de plek aan: alinea en segment. Getest in test_omzetten.py."""
+    uit = []
+    defart = bool(DEFART.match(titel)) or any(DEFZIN.search(sg.get("t", "")) for p in e["en"] for blok in p.get("b", []) for sg in blok)
+    for taal in ("en", "nl"):
+        for pi, p in enumerate(e[taal]):
+            if p.get("k") == "d" and p["b"] and p["b"][0]:
+                m = TERM[taal].match(p["b"][0][0].get("t", ""))
+                if m:
+                    uit.append({"taal": taal, "term": m.group(1), "id": e["id"], "n": p.get("n")})
+            elif defart and p.get("k") != "x":
+                for si, sg in enumerate(x for blok in p.get("b", []) for x in blok):
+                    t = sg.get("t", "")
+                    mn = NRTEKST.match(t)
+                    m = TERM[taal].match(t[mn.end():] if mn else t)
+                    if m:
+                        uit.append({"taal": taal, "term": m.group(1), "id": e["id"], "n": p.get("n"),
+                                    "p": sg.get("l") or (mn.group(1) if mn else None), "pi": pi, "si": si})
+    return uit
+
 def main():
     cfg_pad, alle, gegevens, uitpad = sys.argv[1:5]
     cfg = json.load(open(cfg_pad, encoding="utf-8"))
@@ -256,26 +280,7 @@ def main():
             if opdr["en"] or opdr["nl"]:
                 e["opdr"] = opdr
             eenheden.append(e)
-            # een eenheid met definities: titel "Definitions", of de zin "the following definitions (shall) apply"
-            defart = bool(DEFART.match(u.get("title", ""))) or any(
-                DEFZIN.search(sg.get("t", "")) for p in e["en"] for blok in p.get("b", []) for sg in blok)
-            for taal in ("en", "nl"):
-                for pi, p in enumerate(e[taal]):
-                    if p.get("k") == "d" and p["b"] and p["b"][0]:
-                        m = TERM[taal].match(p["b"][0][0].get("t", ""))
-                        if m:
-                            begrippen.append({"taal": taal, "term": m.group(1), "id": u["id"], "n": p.get("n")})
-                    elif defart and p.get("k") != "x":
-                        # definities binnen een alinea of lid: als punt (EHDS art. 2: "a) „term”: ..."), met het nummer
-                        # in de tekst (ECB-besluit 2026/1942: "(1) ‘processing’ ..."), of zonder nummer (bijlage 2015/1502).
-                        # pi en si wijzen de plek aan: alinea en segment.
-                        for si, sg in enumerate(x for blok in p.get("b", []) for x in blok):
-                            t = sg.get("t", "")
-                            mn = NRTEKST.match(t)
-                            m = TERM[taal].match(t[mn.end():] if mn else t)
-                            if m:
-                                begrippen.append({"taal": taal, "term": m.group(1), "id": u["id"], "n": p.get("n"),
-                                                  "p": sg.get("l") or (mn.group(1) if mn else None), "pi": pi, "si": si})
+            begrippen += begrippen_van(e, u.get("title", ""))
         # geheel geschrapte artikelen op hun oude plaats, alleen zichtbaar als de lezer wijzigingen toont
         nl_weg = {g["id"]: g for g in d.get("nl", {}).get("geschrapt", [])}
         for g in d["en"].get("geschrapt", []):

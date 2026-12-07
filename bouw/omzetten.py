@@ -408,28 +408,55 @@ def omzetten(pad):
 # ------------------------------------------------------------------ Publicatieblad-opmaak (oj-*)
 NUMLID = re.compile(r"^(\d+[a-z]*)\.\s+(.*)$", re.S)
 
-def oj_punten(tabel, lid, d):
-    for tr, lab, td2 in tabelrijen(tabel):
-        tds = [None, td2]
-        ruw = tekst(tr.find_all("td", recursive=False)[0])
-        open_q = ruw if ruw[:1] in AANHALING else None
-        gehad = False
-        for k in tds[1].children:
-            if isinstance(k, NavigableString):
-                if k.strip() and lid.b and lid.b[-1]:
-                    lid.b[-1][-1]["t"] += k.strip()
-                continue
-            if k.name == "table":
-                oj_punten(k, lid, d + 1); continue
+def kader(td, lid, d):
+    """Een tabel met één kolom is een kader rond tekst (bijvoorbeeld aangehaalde wetsartikelen in bijlage I bij
+    2022/254). Werd overgeslagen omdat alleen rijen met twee kolommen (label en tekst) meetelden (7 december 2026)."""
+    for k in td.children:
+        if not isinstance(k, Tag):
+            continue
+        if k.name == "table":
+            oj_punten(k, lid, d)
+        elif k.name == "div" and k.find(["p", "table"]) is not None:
+            kader(k, lid, d)
+        else:
             t = tekst(k)
-            if not t:
-                continue
-            if not gehad:
-                lid.seg(t, d, lab); gehad = True
-                if open_q:
-                    lid.b[-1][-1]["q"] = open_q
-            else:
-                lid.seg(t, d, None, cont=True)
+            if t:
+                lid.seg(t, d, None)
+
+def oj_punten(tabel, lid, d):
+    """Rijen van een opsommingstabel in volgorde: twee kolommen (label en tekst) is een punt, één kolom een kader."""
+    for tr in tabel.find_all("tr"):
+        if tr.find_parent("table") is not tabel:
+            continue
+        tds = tr.find_all("td", recursive=False)
+        if len(tds) == 3 and not tekst(tds[0]):
+            tds = tds[1:]  # lijst met een lege inspringkolom
+        if len(tds) == 1:
+            kader(tds[0], lid, d)
+        elif len(tds) == 2:
+            oj_punt(tr, label(tekst(tds[0])), tds[1], lid, d)
+
+def oj_punt(tr, lab, td2, lid, d):
+    tds = [None, td2]
+    ruw = tekst(tr.find_all("td", recursive=False)[0])
+    open_q = ruw if ruw[:1] in AANHALING else None
+    gehad = False
+    for k in tds[1].children:
+        if isinstance(k, NavigableString):
+            if k.strip() and lid.b and lid.b[-1]:
+                lid.b[-1][-1]["t"] += k.strip()
+            continue
+        if k.name == "table":
+            oj_punten(k, lid, d + 1); continue
+        t = tekst(k)
+        if not t:
+            continue
+        if not gehad:
+            lid.seg(t, d, lab); gehad = True
+            if open_q:
+                lid.b[-1][-1]["q"] = open_q
+        else:
+            lid.seg(t, d, None, cont=True)
 
 def oj_inhoud(el, lid, d=0):
     for k in el.children:

@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Testgevallen voor de omzetting: fouten die eerder voorkwamen, mogen niet terugkomen.
+
+Gebruik: python3 bouw/test_omzetten.py   (stopt met een foutmelding als een geval niet meer klopt)
+bouw_alles.py draait dit vóór het bouwen. Elk geval noemt de fout die het bewaakt. De bronstukjes staan in
+bouw/testgevallen/. Een nieuw lastig geval: voeg een stukje bron en een functie toe.
+"""
+import json, os, sys, warnings
+HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HIER)
+sys.path.insert(0, os.path.join(HIER, "lezer"))
+warnings.filterwarnings("ignore")
+import omzetten
+from naar_lezer import begrippen_van
+
+GEVALLEN = []
+def geval(f):
+    GEVALLEN.append(f)
+    return f
+
+def bron(naam):
+    return omzetten.omzetten(os.path.join(HIER, "testgevallen", naam))
+
+def seg(t, d=0, l=None):
+    return {"t": t, **({"d": d} if d else {}), **({"l": l} if l else {})}
+
+# ---------- omzetting ----------
+
+@geval
+def definities_met_letters():
+    """DSA art. 3: definities genummerd (a), (b), (c). Werden overgeslagen (7 december 2026)."""
+    u = next(e for e in bron("dsa_art3.xhtml") if e["id"] == "art-3")
+    defs = [p for p in u["paras"] if p.get("k") == "d"]
+    assert [p["n"] for p in defs] == ["a", "b", "c"], [p.get("n") for p in u["paras"]]
+    assert defs[0]["b"][0][0]["t"].startswith("‘information society service’"), defs[0]
+
+@geval
+def voetnoot_bij_geciteerde_tekst():
+    """Richtlijn 2025/25: de noot *1 hoort bij de geciteerde tekst en stond als '( *1 )' in de lezer (7 december 2026)."""
+    t = json.dumps(bron("voetnoot_geciteerd.xhtml"), ensure_ascii=False)
+    assert "OJ L 169" not in t, "de tekst van de noot staat er nog"
+    assert "( *1 )" not in t and "(*1)" not in t, "de verwijzing staat er nog als tekst"
+
+@geval
+def kader_in_bijlage():
+    """Uitvoeringsbesluit 2022/254, bijlage I: aangehaalde wetsartikelen in een tabel met één kolom. Werden overgeslagen
+    (bijna de helft van de bijlage, gevonden met test_leesversies.py op 7 december 2026)."""
+    u = next(e for e in bron("kader_bijlage.xhtml") if e["id"] == "annex-I")
+    t = [sg["t"] for p in u["paras"] for blok in p["b"] for sg in blok]
+    verwacht = ["Supplementary rules", "Article 3 (Principles", "(2) The controller", "Where special provisions", "The Act applies"]
+    plek = [next((i for i, x in enumerate(t) if x.startswith(v)), None) for v in verwacht]
+    assert None not in plek, f"ontbreekt: {[v for v, p in zip(verwacht, plek) if p is None]}"
+    assert plek == sorted(plek), f"volgorde klopt niet: {t}"
+
+# ---------- definities in de lezer ----------
+
+def termen(e, titel, taal="en"):
+    return [(b["term"], b.get("p")) for b in begrippen_van(e, titel) if b["taal"] == taal]
+
+@geval
+def definitie_als_eigen_alinea():
+    """De gewone vorm (AI-verordening art. 3, DSA art. 3)."""
+    e = {"id": "art-3", "en": [{"k": "d", "n": "1", "b": [[seg("‘AI system’ means a machine-based system;")]]}],
+         "nl": [{"k": "d", "n": "1", "b": [[seg("„AI-systeem”: een machinegebaseerd systeem;")]]}]}
+    assert termen(e, "Definitions") == [("AI system", None)]
+    assert termen(e, "Definitions", "nl") == [("AI-systeem", None)]
+
+@geval
+def definities_als_punten_in_een_lid():
+    """EHDS art. 2, lid 2: 'a) „term”: ...' binnen het lid. Werden niet herkend (7 december 2026)."""
+    e = {"id": "art-2", "en": [{"n": "2", "b": [[seg("In addition, the following definitions apply:"),
+                                                 seg("‘personal electronic health data’ means data concerning health;", 1, "a"),
+                                                 seg("‘dataset’ means a structured collection;", 1, "b")]]}],
+         "nl": [{"n": "2", "b": [[seg("Voorts gelden de volgende definities:"),
+                                 seg("“persoonlijke elektronische gezondheidsgegevens”: gegevens over gezondheid;", 1, "a")]]}]}
+    assert termen(e, "Definitions") == [("personal electronic health data", "a"), ("dataset", "b")]
+    assert termen(e, "Definitions", "nl") == [("persoonlijke elektronische gezondheidsgegevens", "a")]
+
+@geval
+def nummer_in_de_tekst():
+    """ECB-besluit 2026/1942 art. 2: '(1) ‘processing’ ...' en '1) “verwerking”: ...'. Werden niet herkend (7 december 2026)."""
+    e = {"id": "art-2", "en": [{"b": [[seg("For the purposes of this Decision, the following definitions apply:")],
+                                      [seg("(1) ‘processing’ means processing as defined in Article 3;")]]}],
+         "nl": [{"b": [[seg("Voor de toepassing van dit besluit gelden de volgende definities:")],
+                       [seg("1) “verwerking”: verwerking als gedefinieerd in artikel 3;")]]}]}
+    assert termen(e, "Definitions") == [("processing", "1")]
+    assert termen(e, "Definitions", "nl") == [("verwerking", "1")]
+
+@geval
+def definities_in_een_bijlage_zonder_nummer():
+    """Bijlage bij 2015/1502: titel is geen 'Definitions', wel 'the following definitions shall apply'."""
+    e = {"id": "annex", "en": [{"b": [[seg("For the purposes of this Annex, the following definitions shall apply:")],
+                                      [seg("‘authoritative source’ means any source that can be relied upon;")]]}],
+         "nl": [{"b": [[seg("Voor de toepassing van deze bijlage wordt verstaan onder:")],
+                       [seg("1. „gezaghebbende bron”: elke bron;")]]}]}
+    assert termen(e, "Technical specifications") == [("authoritative source", None)]
+    assert termen(e, "Technical specifications", "nl") == [("gezaghebbende bron", "1")]
+
+@geval
+def geen_definities_buiten_een_definitieartikel():
+    """DSA-auditverordening art. 8: 'positive', 'negative' zijn beoordelingen, geen begrippen."""
+    e = {"id": "art-8", "en": [{"n": "1", "b": [[seg("The audit conclusions shall be either:"),
+                                                 seg("‘positive’, where the provider complies;", 1, "a")]]}], "nl": []}
+    assert termen(e, "Audit opinion") == []
+
+def main():
+    fout = 0
+    for f in GEVALLEN:
+        try:
+            f()
+            print(f"  ok    {f.__name__}")
+        except AssertionError as e:
+            fout += 1
+            print(f"  FOUT  {f.__name__}: {(f.__doc__ or '').strip()}\n        {e}")
+    print(f"test_omzetten: {len(GEVALLEN) - fout} van {len(GEVALLEN)} gevallen in orde")
+    if fout:
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()

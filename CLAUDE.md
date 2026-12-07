@@ -25,6 +25,8 @@ Leesbare versies van wetgeving op https://readablelaw.eu: de actuele tekst, wijz
 .venv/bin/python bouw/bouw_alles.py --ophalen    # haalt eerst alles op bij de bronnen (enkele minuten)
 .venv/bin/python bouw/lezer/bouw_lezer.py aml    # één leesversie van de algemene lezer
 .venv/bin/python bouw/site.py                    # startpagina, robots.txt, sitemap, CNAME
+.venv/bin/python bouw/test_omzetten.py          # lastige gevallen van de omzetting (draait ook in bouw_alles.py)
+.venv/bin/python bouw/test_leesversies.py        # controle van de gebouwde site; --eidas OUD.html voor regel 4
 python3 -m http.server 8765 -d site              # bekijken op http://localhost:8765
 ```
 
@@ -34,6 +36,7 @@ python3 -m http.server 8765 -d site              # bekijken op http://localhost:
 - Elke bouw eindigt met `controle.py`. Een bouw die daar stopt, gaat niet online. Los de oorzaak op en zet de controle nooit uit.
 - Bekijk een wijziging in de lezer in Engels, Nederlands en EN+NL, op desktop en op telefoonbreedte (390 px), in licht en donker. Bekijk het resultaat zelf voordat je zegt dat het klaar is.
 - Lees het bouwverslag op regels met **LET OP**: daar staan onderdelen die niet automatisch zijn verwerkt.
+- Na een wijziging in de bouwstraat: draai `test_leesversies.py`. Een fout die je oplost, krijgt een geval in `test_omzetten.py`, zodat hij niet terugkomt.
 
 ## Git en publiceren
 

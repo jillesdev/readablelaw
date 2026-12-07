@@ -99,6 +99,19 @@ Sinds 7 december 2026. `bouw/gedeeld/` bevat wat de eIDAS-pagina en de algemene 
 
 Wat niet gedeeld is: de kopbalk zelf en alle overige opmaak.
 
+## Controle en tests
+
+Sinds 7 december 2026. Twee scripts vangen fouten die je bij het bouwen niet ziet, zoals tekst die bij het omzetten stilletjes wegvalt.
+
+- **`bouw/test_omzetten.py`**: lastige gevallen die eerder fout gingen, met een stukje bron in `bouw/testgevallen/`. Definities met letters (DSA), voetnoten bij geciteerde tekst, kaders in een bijlage (tabel met één kolom), en de herkenning van definities (`begrippen_van` in `naar_lezer.py`). `bouw_alles.py` draait het vooraf; een fout stopt de bouw. Een nieuw lastig geval: stukje bron erbij en een functie met `@geval`.
+- **`bouw/test_leesversies.py`**: controleert de gebouwde site, na `site.py` (de workflow draait het, het verslag toont de uitkomst).
+  - **FOUT** (de site gaat niet online): een leesversie niet gebouwd; de werkset lekt (link vanaf een openbare pagina, in de sitemap, geen `noindex`); resten van de bron in de tekst (►, ◄, ▼, "( *1 )", opmaakcode).
+  - **LET OP**: een artikel zonder tekst of met alleen een aanhef; minder begrippen dan termen tussen aanhalingstekens in een artikel "Definitions"; Engels en Nederlands lopen uiteen; een artikel is veel korter dan in de bron in `bouw/alle-*/` (minder dan 60%).
+  - Nagekeken meldingen die kloppen, staan met reden in `bouw/test_uitzonderingen.json`.
+  - `--eidas OUD.html` vergelijkt `site/eidas/index.html` byte voor byte met een eerdere versie (harde regel 4).
+
+Het script vond bij de eerste keer bijna de helft van bijlage I bij het Korea-besluit (2022/254) terug, en ook tekst in 2019/419, 2023/1795 en 2026/1731: kaders werden overgeslagen.
+
 ## Eigen consolidatie (EU-wetgeving)
 
 Toegevoegd op 4 december 2026. Soms zit een wijziging nog niet in de nieuwste officiële geconsolideerde tekst van het Publicatiebureau. Dan verwerkt de bouwstraat die wijziging zelf. Eerste en nu enige geval: de vennootschapsrichtlijn (EU) 2017/1132, consolidatie van 12 augustus 2022, met Richtlijn (EU) 2025/1 (artikel 91) en Richtlijn (EU) 2025/25 (artikel 2 en de bijlage). Dit geldt alleen voor de algemene lezer, niet voor eIDAS.
