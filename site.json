@@ -56,6 +56,23 @@
       "thema": "data"
     },
     {
+      "map": "ehds",
+      "bouw": "ehds",
+      "lezer": "algemeen",
+      "onderdeel": "digitaal",
+      "thema": "data",
+      "titel": "European Health Data Space (EHDS)",
+      "titel_nl": "Verordening Europese ruimte voor gezondheidsgegevens (EHDS)",
+      "en": "Access to and exchange of electronic health data, and its re-use for research, innovation and policy.",
+      "nl": "Toegang tot en uitwisseling van elektronische gezondheidsgegevens, en hergebruik ervan voor onderzoek, innovatie en beleid.",
+      "label": "EU",
+      "kleur": "groen",
+      "soort": {
+        "en": "Regulation (EU) 2025/327",
+        "nl": "Verordening (EU) 2025/327"
+      }
+    },
+    {
       "map": "ai",
       "bouw": "ai",
       "lezer": "algemeen",
@@ -107,6 +124,40 @@
       "thema": "cyber"
     },
     {
+      "map": "cybersecurity-act",
+      "bouw": "cybersecurity-act",
+      "lezer": "algemeen",
+      "onderdeel": "digitaal",
+      "thema": "cyber",
+      "titel": "Cybersecurity Act",
+      "titel_nl": "Cyberbeveiligingsverordening (Cybersecurity Act)",
+      "en": "ENISA and the European cybersecurity certification framework for ICT products, services and processes.",
+      "nl": "ENISA en het Europese kader voor cyberbeveiligingscertificering van ICT-producten, -diensten en -processen.",
+      "label": "EU",
+      "kleur": "rood",
+      "soort": {
+        "en": "Regulation (EU) 2019/881",
+        "nl": "Verordening (EU) 2019/881"
+      }
+    },
+    {
+      "map": "dora",
+      "bouw": "dora",
+      "lezer": "algemeen",
+      "onderdeel": "digitaal",
+      "thema": "cyber",
+      "titel": "Digital Operational Resilience Act (DORA)",
+      "titel_nl": "Verordening digitale operationele weerbaarheid (DORA)",
+      "en": "ICT risk management, incident reporting, resilience testing and ICT third-party risk in the financial sector.",
+      "nl": "ICT-risicobeheer, melden van incidenten, testen van weerbaarheid en risico's van ICT-dienstverleners in de financiële sector.",
+      "label": "EU",
+      "kleur": "rood",
+      "soort": {
+        "en": "Regulation (EU) 2022/2554",
+        "nl": "Verordening (EU) 2022/2554"
+      }
+    },
+    {
       "map": "dsa",
       "bouw": "dsa",
       "lezer": "algemeen",
@@ -139,6 +190,40 @@
       },
       "onderdeel": "digitaal",
       "thema": "platforms"
+    },
+    {
+      "map": "emfa",
+      "bouw": "emfa",
+      "lezer": "algemeen",
+      "onderdeel": "digitaal",
+      "thema": "platforms",
+      "titel": "European Media Freedom Act (EMFA)",
+      "titel_nl": "Europese verordening mediavrijheid (EMFA)",
+      "en": "Media pluralism and editorial independence, and media content on very large online platforms.",
+      "nl": "Mediapluriformiteit en redactionele onafhankelijkheid, en media-inhoud op zeer grote onlineplatforms.",
+      "label": "EU",
+      "kleur": "oranje",
+      "soort": {
+        "en": "Regulation (EU) 2024/1083",
+        "nl": "Verordening (EU) 2024/1083"
+      }
+    },
+    {
+      "map": "accessibility-act",
+      "bouw": "accessibility-act",
+      "lezer": "algemeen",
+      "onderdeel": "digitaal",
+      "thema": "platforms",
+      "titel": "European Accessibility Act",
+      "titel_nl": "Toegankelijkheidsrichtlijn (European Accessibility Act)",
+      "en": "Accessibility requirements for products and services such as computers, smartphones, e-books, banking services and online shops.",
+      "nl": "Toegankelijkheidseisen voor producten en diensten zoals computers, smartphones, e-books, bankdiensten en webwinkels.",
+      "label": "EU",
+      "kleur": "oranje",
+      "soort": {
+        "en": "Directive (EU) 2019/882",
+        "nl": "Richtlijn (EU) 2019/882"
+      }
     },
     {
       "map": "eidas-regulation",

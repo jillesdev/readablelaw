@@ -28,11 +28,12 @@ Sinds 7 december 2026 heeft de site twee onderdelen. Elke leesversie in `site.js
 | Voor wie | Iedereen | Collega's, alleen via de link |
 | Overzicht | De startpagina: thema's (veld `thema`, lijst `themas` in `site.json`) met per thema de wetten | `site/werkset/`: groepen (veld `groep`, lijst `werkset.groepen`) als genummerde lijst |
 | Vindbaar | In de sitemap | Niet op de startpagina, niet in de sitemap, `noindex` op het overzicht en op elke leesversie |
-| Leesversies | AVG, Dataverordening, Datagovernanceverordening, AI-verordening, NIS2, Verordening cyberweerbaarheid (CRA), DSA, DMA, eIDAS (algemene lezer, map `eidas-regulation`) | eIDAS uitgebreid (`eidas`), Handelsregister, Antiwitwas, Vennootschapsrecht |
+| Leesversies | AVG, Data Act, DGA, EHDS, AI-verordening, NIS2, CRA, Cybersecurity Act, DORA, DSA, DMA, EMFA, Toegankelijkheidsrichtlijn, eIDAS (algemene lezer, map `eidas-regulation`) | eIDAS uitgebreid (`eidas`), Handelsregister, Antiwitwas, Vennootschapsrecht |
 
 - **Wisselmenu en terugknop** tonen alleen het eigen onderdeel. De knop naar het overzicht gaat naar de startpagina of naar de werkset (`gedeeld.site`, `RL` zet de link bij het laden).
 - **Verwijzingen tussen wetten** gaan vanuit een openbare leesversie nooit naar de werkset. Een verwijzing naar eIDAS gaat daar naar de openbare eIDAS-leesversie, vanuit de werkset naar de uitgebreide (`andere_leesversies` in `bouw_lezer.py`).
 - **Nieuwe wet erbij:** een configuratie in `bouw/wetten/`, een regel in `site.json` met `onderdeel`, `thema` (of `groep`), titels, omschrijving en `soort`. De kleur volgt het thema.
+- **Namen.** De Nederlandse naam volgt de korte titel in de verordening zelf of de naam van de Nederlandse uitvoeringswet. Gebruiken Rijksoverheid en toezichthouders vooral de Engelse naam, dan staat de afkorting erachter, bijvoorbeeld "Digitaledienstenverordening (DSA)".
 - **Kleuren.** Vijf themakleuren: blauw, paars, groen, oranje en rood (`--red`, sinds 7 december 2026).
 
 ## Twee soorten leesversies

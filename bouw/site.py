@@ -118,7 +118,7 @@ h1 em{color:var(--act)}
 .themas h2{margin:4px 0 14px;font:600 27px/1.15 var(--serif);letter-spacing:-.01em}
 .themas a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--rule);text-decoration:none;color:var(--ink)}
 .themas a span{display:flex;flex-direction:column;min-width:0}
-.themas b{font:600 17px var(--sans);overflow-wrap:break-word;hyphens:auto}
+.themas b{font:600 17px var(--sans);overflow-wrap:break-word}
 .themas small{font:12px var(--mono);color:var(--muted);margin-top:2px}
 .themas i{font-style:normal;color:var(--k);transition:transform .15s ease}
 .themas a:hover b,.themas a:focus-visible b{color:var(--k)}
