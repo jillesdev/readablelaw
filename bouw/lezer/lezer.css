@@ -224,3 +224,19 @@ footer.voet{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);fo
 @media print{.ingang,details.ow,.toctools{display:none!important}}
 /* telefoon: een lang label (Gewijzigd bij ...) mag over twee regels */
 @media (max-width:720px){.pill{white-space:normal}}
+/* handelingen: menu met uitvoeringshandelingen (knop #hknop in de balk bovenin, menu .hmenu los op de pagina) */
+#hknop{display:inline-flex;align-items:center;gap:6px;max-width:360px}
+#hknop .hond{overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:inherit}
+#hknop .hc{font:600 11px var(--mono);background:var(--panel);border-radius:9px;padding:1px 6px;color:var(--muted)}
+#hknop .hpijl{font-size:10px;color:var(--muted)}
+.hmenu{position:fixed;z-index:60;width:460px;overflow:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--rule);border-radius:10px;box-shadow:0 12px 32px rgb(0 0 0/.16);padding:4px 0 8px;font-family:var(--sans)}
+.hmenu .hzk{display:block;width:calc(100% - 24px);margin:8px 12px 4px;padding:8px 10px;border:1px solid var(--rule);border-radius:7px;font:14px var(--sans);background:var(--paper);color:var(--ink)}
+.hmenu .hgk{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:12px 14px 4px}
+.hmenu a{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;margin:0 6px;padding:7px 8px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.35}
+.hmenu a b{font:600 12.5px var(--mono);color:var(--act)}
+.hmenu a span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hmenu a:hover,.hmenu a:focus-visible,.hmenu a[aria-current]{background:var(--act-bg);outline:none}
+.hmenu .hgeen{margin:12px 14px;color:var(--muted);font-size:13.5px}
+.hmenu [hidden]{display:none}
+@media (max-width:720px){#hknop .hond{display:none}.hmenu{left:8px!important;right:8px;width:auto}}
+@media print{.hmenu{display:none}}

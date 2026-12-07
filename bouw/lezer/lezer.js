@@ -253,9 +253,71 @@ const topNiveau = ind => ind.length ? Math.min(...ind.map(k => k.niveau)) : 0;
 
 // ---------- weergave ----------
 let HUIDIG = null;
-function tabs() {
-  $('#acts').innerHTML = W.handelingen.map(h => `<button type="button" role="tab" data-h="${h.id}" aria-selected="${h === HUIDIG}">${esc(h.kort)}</button>`).join('');
+// handelingen bovenin: een knop per hoofdtekst; de overige handelingen in een menu als het er meer dan één zijn
+const HW = {
+  en: { uitv: 'Implementing acts', wijz: 'Amending acts', zoek: 'Search by number or subject…', geen: 'Nothing found',
+        g: { uvo: 'Implementing regulations', ub: 'Implementing decisions', gedel: 'Delegated acts', wijz: 'Amending acts', overig: 'Other acts' } },
+  nl: { uitv: 'Uitvoeringshandelingen', wijz: 'Wijzigingen', zoek: 'Zoek op nummer of onderwerp…', geen: 'Niets gevonden',
+        g: { uvo: 'Uitvoeringsverordeningen', ub: 'Uitvoeringsbesluiten', gedel: 'Gedelegeerde handelingen', wijz: 'Wijzigingen', overig: 'Overige handelingen' } },
+};
+const GROEPEN = ['uvo', 'ub', 'gedel', 'wijz', 'overig'];
+function soortVan(h) {
+  const n = (h.naam && h.naam.en) || '';
+  if (h.wijzigt) return 'wijz';
+  if (/Delegated/i.test(n)) return 'gedel';
+  if (/Implementing Regulation/i.test(n)) return 'uvo';
+  if (/Implementing Decision/i.test(n)) return 'ub';
+  return 'overig';
 }
+const overige = () => W.handelingen.filter(h => !h.hoofd);
+const onderwerpVan = h => (h.onderwerp && (h.onderwerp[UI] || h.onderwerp.en)) || '';
+function tabs() {
+  const knop = h => `<button type="button" role="tab" data-h="${h.id}" aria-selected="${h === HUIDIG}">${esc(h.kort)}</button>`;
+  const rest = overige(), w = HW[UI];
+  let html = W.handelingen.filter(h => h.hoofd).map(knop).join('');
+  if (rest.length === 1) html += knop(rest[0]);
+  else if (rest.length > 1) {
+    const open = rest.includes(HUIDIG);
+    const naam = rest.every(h => h.wijzigt) ? w.wijz : w.uitv;
+    const lab = open ? `${esc(HUIDIG.kort)}<span class="hond"> · ${esc(onderwerpVan(HUIDIG))}</span>` : esc(naam);
+    html += `<button type="button" id="hknop" aria-haspopup="true" aria-expanded="${!!HMENU}" aria-selected="${open}" title="${esc(naam)}">${lab}<span class="hc">${rest.length}</span><span class="hpijl" aria-hidden="true">▾</span></button>`;
+  }
+  $('#acts').innerHTML = html;
+}
+let HMENU = null;
+function sluitHmenu() { if (HMENU) { HMENU.remove(); HMENU = null; const k = $('#hknop'); if (k) k.setAttribute('aria-expanded', 'false'); } }
+function toonHmenu(knop) {
+  sluitHmenu();
+  const rest = overige(), w = HW[UI];
+  const rij = h => `<a role="menuitem" href="#${esc(h.id)}"${h === HUIDIG ? ' aria-current="true"' : ''} data-z="${esc((h.kort + ' ' + onderwerpVan(h) + ' ' + (h.titel && h.titel[UI] || '')).toLowerCase())}"><b>${esc(h.kort)}</b><span>${esc(onderwerpVan(h))}</span></a>`;
+  const groepen = GROEPEN.map(g => [g, rest.filter(h => soortVan(h) === g)]).filter(([, l]) => l.length);
+  const kop = groepen.length > 1 || rest.length > 6;
+  HMENU = document.createElement('div'); HMENU.className = 'hmenu'; HMENU.setAttribute('role', 'menu');
+  HMENU.innerHTML = (rest.length > 10 ? `<input class="hzk" type="search" placeholder="${esc(w.zoek)}" aria-label="${esc(w.zoek)}">` : '')
+    + groepen.map(([g, l]) => `<div class="hgr">${kop ? `<div class="hgk">${esc(w.g[g])} (${l.length})</div>` : ''}${l.map(rij).join('')}</div>`).join('')
+    + `<p class="hgeen" hidden>${esc(w.geen)}</p>`;
+  document.body.appendChild(HMENU);
+  const r = knop.getBoundingClientRect(), br = document.documentElement.clientWidth;
+  HMENU.style.left = Math.max(8, Math.min(r.left, br - HMENU.offsetWidth - 8)) + 'px';
+  HMENU.style.top = (r.bottom + 6) + 'px';
+  HMENU.style.maxHeight = (window.innerHeight - r.bottom - 18) + 'px';
+  knop.setAttribute('aria-expanded', 'true');
+  const hier = HMENU.querySelector('[aria-current]'); if (hier) hier.scrollIntoView({ block: 'nearest' });
+  const zk = HMENU.querySelector('.hzk');
+  if (zk) {
+    if (window.innerWidth > 720) zk.focus();
+    zk.addEventListener('input', () => {
+      const q = zk.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0;
+      HMENU.querySelectorAll('a').forEach(a => { const ok = q.every(x => a.dataset.z.includes(x)); a.hidden = !ok; if (ok) n++; });
+      HMENU.querySelectorAll('.hgr').forEach(g => { g.hidden = !g.querySelector('a:not([hidden])'); });
+      HMENU.querySelector('.hgeen').hidden = n > 0;
+    });
+    zk.addEventListener('keydown', e => { if (e.key === 'Enter') { const a = HMENU.querySelector('a:not([hidden])'); if (a) { a.click(); } } });
+  }
+}
+window.addEventListener('resize', sluitHmenu);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && HMENU) { sluitHmenu(); const k = $('#hknop'); if (k) k.focus(); } });
 // koppen in hoofdletters ("GENERAL PROVISIONS", "CHAPTER II") als zin, zoals op de eIDAS-pagina
 function zin(t) {
   t = String(t || ''); if (/[a-zà-ÿ]/.test(t) || !/[A-ZÀ-Ý]{2}/.test(t)) return t;
@@ -700,6 +762,9 @@ function ga(hash, schuif) {
 }
 window.addEventListener('hashchange', () => ga(location.hash));
 document.addEventListener('click', e => {
+  const hk = e.target.closest('#hknop');
+  if (hk) { if (HMENU) sluitHmenu(); else toonHmenu(hk); return; }
+  if (HMENU) { const a = e.target.closest('.hmenu a'); if (a || !e.target.closest('.hmenu')) sluitHmenu(); if (a) return; if (e.target.closest('.hmenu')) return; }
   const tab = e.target.closest('#acts button');
   if (tab) { location.hash = tab.dataset.h; return; }
   const tl = e.target.closest('#talen button');
@@ -756,7 +821,7 @@ function hulpHtml() {
   const nl = UI === 'nl', H = W.handelingen;
   const li = (k, t) => `<li><b>${k}.</b> ${t}</li>`;
   const r = [];
-  if (H.length > 1) r.push(nl ? li('Handelingen', 'De tabbladen bovenin wisselen tussen de handelingen van deze leesversie.') : li('Acts', 'The tabs at the top switch between the acts in this reading version.'));
+  if (H.length > 1) r.push(nl ? li('Handelingen', 'De knoppen bovenin wisselen tussen de handelingen van deze leesversie. Zijn er meer uitvoeringshandelingen, dan staan die in een menu, ingedeeld naar soort, met een kort onderwerp en (vanaf elf) een zoekveld.') : li('Acts', 'The buttons at the top switch between the acts in this reading version. If there are several implementing acts, they are in a menu, grouped by type, with a short subject and (from eleven) a search field.'));
   if (!ALLEEN_NL) r.push(nl ? li('Taal', 'Met EN, NL en EN+NL kies je de taal van de wettekst. EN+NL zet beide talen naast elkaar, elk lid op dezelfde hoogte. De keuze geldt voor alle leesversies op de site.') : li('Language', 'EN, NL and EN+NL choose the language of the legal text. EN+NL puts both side by side, each paragraph at the same height. The choice applies to every reading version on the site.'));
   r.push(nl ? li('Citeren', HUIDIG && HUIDIG.bwb ? 'Wijs een lid of onderdeel aan en klik op het aanhalingsteken onder het nummer. Je kiest de korte notatie (art. 18 lid 1 onderdeel a Hrw) of de officiële (artikel 18, eerste lid, onderdeel a, van de Handelsregisterwet 2007), eventueel een onderdeel, en of de tekst erbij moet.' : 'Wijs een lid of definitie aan en klik op het aanhalingsteken onder het nummer. Je kiest de korte, de officiële Nederlandse of de Engelse notatie, eventueel een onderdeel, en of de tekst erbij moet.')
     : li('Citing', 'Point at a paragraph or definition and click the quotation mark below its number. Choose the short or official Dutch notation' + (HUIDIG && HUIDIG.bwb ? '' : ' or the English one') + ', optionally a point, and whether to include the text.'));

@@ -206,6 +206,35 @@ def paras(eenheid):
         uit.append(rec)
     return uit
 
+# kort onderwerp uit de titel, voor het menu met uitvoeringshandelingen: het deel na "as regards", "wat betreft" enz.
+ONDERWERP = {
+    "en": [r"\bsupplementing .*? by (?:specifying|determining|laying down|establishing|setting out) (.*)$",
+           r"\bsupplementing .*? (?:with regard to|as regards) (.*)$", r"\bas regards (.*)$", r"\bwith regard to (.*)$", r"\bconcerning (.*)$", r"\blaying down (.*)$", r"\bsetting out (.*)$",
+           r"\bon (.*)$", r"\bestablishing (.*)$", r"\bspecifying (.*)$"],
+    "nl": [r"\btot aanvulling van .*? (?:door|met) (?:de |het )?(?:vaststelling van|nadere bepaling van|nadere specificatie van) (.*)$",
+           r"\btot aanvulling van .*? (?:wat betreft|met betrekking tot|inzake) (.*)$",
+           r"\btot aanvulling van .*? met (?:technische reguleringsnormen (?:tot nadere bepaling van|tot specificatie van|voor|inzake|betreffende) )?(.*)$",
+           r"\bwat betreft (.*)$", r"\bmet betrekking tot (.*)$", r"\binzake (.*)$", r"\bbetreffende (.*)$",
+           r"\btot vaststelling van (.*)$", r"\bover (.*)$"],
+}
+ONDERWERP_STAART = re.compile(r",? (pursuant to|in accordance with|referred to in|under|provided for in|for the purposes of|of Regulation|of Directive|"
+                              r"overeenkomstig|krachtens|bedoeld in|als bedoeld in|uit hoofde van|op grond van|van Verordening|van Richtlijn) .*$")
+
+def onderwerp(titel, taal):
+    """Een kort onderwerp uit een lange titel; een eigen onderwerp kan in de configuratie van de wet ("onderwerp")."""
+    t = re.sub(r"\s+", " ", titel or "").strip()
+    t = re.sub(r"\s*\((Text with EEA relevance|Voor de EER relevante tekst)\)\s*", "", t)
+    for p in ONDERWERP[taal]:
+        m = re.search(p, t)
+        if m:
+            s = ONDERWERP_STAART.sub("", m.group(1)).strip(" .,;")
+            s = re.sub(r"^(regulatory|implementing) technical standards (?:specifying|to specify|on|for|setting out) ", "", s, flags=re.I)
+            s = re.sub(r"^technische (?:regulerings|uitvoerings)normen (?:tot nadere bepaling van|voor|inzake|met betrekking tot) ", "", s, flags=re.I)
+            s = re.sub(r"^(the|a|an|de|het|een) ", "", s, flags=re.I)
+            if len(s) >= 8:
+                return s[0].upper() + s[1:]
+    return t
+
 def begrippen_van(e, titel):
     """De gedefinieerde begrippen in een eenheid (e: met "id", "en" en "nl", zoals in het gegevensblok; titel: de
     Engelse titel). Herkent een definitie als eigen alinea (k "d") en, in een eenheid met de titel "Definitions" of
@@ -295,6 +324,7 @@ def main():
             "hoofd": h["celex"] in volgorde,
             "wijzigt": titel["en"].lower().startswith("amending"),
             "naam": naam, "titel": titel, "datum": datum,
+            "onderwerp": {t: (cfg.get("onderwerp", {}).get(h["celex"]) or {}).get(t) or onderwerp(titel[t], t) for t in ("en", "nl")},
             "tekst": rec.get("tekst", h["celex"]), "geldt_vanaf": rec.get("geldt_vanaf"),
             "ontbreekt": [{"celex": c, "naam": {t: naam_uit_celex(c, t) for t in ("en", "nl")}} for c in (rec.get("ontbreekt") or [])
                           if c not in {x["celex"] for x in d.get("eigen", [])}],
