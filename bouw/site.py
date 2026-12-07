@@ -164,6 +164,19 @@ a.proef:hover{border-color:var(--act)}
 .chips span{color:var(--muted);width:100%}
 .chips a{background:var(--act-bg);color:var(--act);padding:4px 8px;border-radius:6px;text-decoration:none}
 .chips a:hover{text-decoration:underline}
+/* chorddiagram: verwijzingen tussen de wetten (bouw/verbanden.js) */
+.vb{margin-top:8px;margin-bottom:48px}.vb .kop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:14px}
+.vb h2{font:400 30px/1.15 var(--serif);margin:0}.vb .uitleg{color:var(--muted);font-size:15px;max-width:560px;margin:6px 0 0}
+.vb .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);max-width:520px}.vb .leg>span{display:inline-flex;align-items:center;gap:6px}.vb .leg i{width:10px;height:10px;border-radius:50%;background:var(--k)}
+.vb .info{font:13px var(--mono);color:var(--muted);min-height:20px;margin-top:14px}
+.vb svg{display:block;width:100%;max-width:980px;height:auto;margin:0 auto;overflow:visible}
+.vb .band{opacity:.5;transition:opacity .15s}.vb .wet{cursor:pointer;transition:opacity .15s}.vb .wet:focus{outline:none}.vb .wet:focus path{stroke:var(--ink);stroke-width:2px}
+.vb .wet text{font:600 12.5px var(--sans);fill:var(--ink)}
+.vb.dim .band{opacity:.05}.vb.dim .wet{opacity:.3}.vb.dim .band.aan{opacity:.75}.vb.dim .wet.aan{opacity:1}
+.vb .vb-lijst,.vb .vb-smal{display:none}
+@media (max-width:640px){.vb svg,.vb .info,.vb .leg,.vb .vb-wijs{display:none}.vb .vb-smal{display:block;margin-top:14px}.vb .vb-lijst{display:grid;gap:8px;margin-top:8px}
+.vb .vb-lijst a{display:grid;grid-template-columns:minmax(0,9em) 1fr 2.5em;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:14px}
+.vb .vb-lijst a>span{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vb .vb-lijst i{display:block;height:10px;border-radius:5px}.vb .vb-lijst small{font:12px var(--mono);color:var(--muted);text-align:right}}
 footer{padding-top:28px;padding-bottom:48px;font-size:14px;color:var(--muted)}
 footer p{margin:0}
 [lang=nl] .en,[lang=en] .nl{display:none}
@@ -270,6 +283,33 @@ def kader(cfg, bijgewerkt, *, titel, omschrijving, canonical, wortel, held, inho
 </html>
 """
 
+KLEUR_VAR = {"groen": "--ins", "paars": "--cor", "rood": "--red", "oranje": "--rep", "blauw": "--act", "geel": "--rec"}
+
+def verbanden(cfg, ls, themas):
+    """Het chorddiagram: verwijzingen tussen de wetten uit site/verbanden.json (bouw/verwijzingen.py), alleen vanuit
+    de hoofdteksten. Geen gegevens: geen diagram."""
+    pad = os.path.join(SITE, "verbanden.json")
+    if not os.path.exists(pad):
+        return ""
+    v = json.load(open(pad, encoding="utf-8"))
+    volg = [l for t in themas for l in ls if l.get("thema") == t["id"] and l.get("lezer") == "algemeen"]
+    I = {l["map"]: i for i, l in enumerate(volg)}
+    wetten = [{"m": l["map"], "en": l.get("afk", {}).get("en", l["titel"]), "nl": l.get("afk", {}).get("nl", l.get("titel_nl", l["titel"])),
+               "t": l["thema"], "k": l.get("kleur", "blauw")} for l in volg]
+    paren = [[I[p["van"]], I[p["naar"]], p["hoofd"]] for p in v["paren"] if p.get("hoofd") and p["van"] in I and p["naar"] in I]
+    if not paren:
+        return ""
+    data = json.dumps({"wetten": wetten, "paren": paren}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    leg = "".join(f'<span style="--k:var({KLEUR_VAR.get(t.get("kleur"), "--act")})"><i></i><span class="en">{E(t["en"])}</span><span class="nl">{E(t["nl"])}</span></span>' for t in themas)
+    js = open(os.path.join(HOOFD, "bouw", "verbanden.js"), encoding="utf-8").read()
+    n = sum(p[2] for p in paren)
+    return f"""<section class="wrap vb"><div class="kop"><div><h2><span class="en">How the laws connect</span><span class="nl">Hoe de wetten samenhangen</span></h2>
+<p class="uitleg"><span class="en">{n} references between the laws on this site, counted in their articles and annexes. Each band runs from the law that refers to the law it cites.<span class="vb-wijs"> Hover over a law to see its connections; click to read it.</span></span><span class="nl">{n} verwijzingen tussen de wetten op deze site, geteld in de artikelen en bijlagen. Elke band loopt van de wet die verwijst naar de wet die genoemd wordt.<span class="vb-wijs"> Wijs een wet aan om de verbanden te zien; klik om hem te lezen.</span></span></p>
+<p class="uitleg vb-smal"><span class="en">Most cited:</span><span class="nl">Meest genoemd:</span></p></div>
+<div class="leg">{leg}</div></div><div class="info" aria-live="polite"></div>
+<svg role="img" aria-label="Verwijzingen tussen de wetten / References between the laws"></svg><div class="vb-lijst"></div>
+<script type="application/json" id="verbanden-data">{data}</script><script>{js}</script></section>"""
+
 def startpagina(cfg, bijgewerkt):
     """De openbare startpagina: de digitale EU-wetgeving, per thema (indeling uit "themas" in site.json)."""
     ls = openbaar(cfg)
@@ -287,7 +327,7 @@ def startpagina(cfg, bijgewerkt):
     return kader(cfg, bijgewerkt, titel=f"{E(cfg['naam'])}: EU digital legislation you can actually read",
                  omschrijving="Readable versions of EU digital legislation (GDPR, AI Act, NIS2, DSA, DMA, Data Act, eIDAS and more): the current text with every amendment marked, implementing acts next to the article, English and Dutch side by side. Updated weekly from the official sources.",
                  canonical="", wortel="", held=held,
-                 inhoud=f'<section class="wrap"><div class="themas">{blokken}</div></section>\n{kenmerken}')
+                 inhoud=f'{verbanden(cfg, ls, themas)}\n<section class="wrap"><div class="themas">{blokken}</div></section>\n{kenmerken}')
 
 def werksetpagina(cfg, bijgewerkt):
     """Het verborgen overzicht: alleen via de link, niet op de startpagina of in de sitemap, met noindex."""
@@ -329,6 +369,8 @@ def main():
         else:
             print(f"Let op: {pad} bestaat niet (nog niet gebouwd)")
     lettertypen()
+    import verwijzingen
+    verwijzingen.main()   # site/verbanden.json: verwijzingen tussen de wetten, voor het chorddiagram
     ws = os.path.join(SITE, cfg.get("werkset", {}).get("map", "werkset"))
     os.makedirs(ws, exist_ok=True)
     for pad, inh in ((os.path.join(SITE, "index.html"), startpagina(cfg, bijgewerkt)),

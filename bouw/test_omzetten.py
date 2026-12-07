@@ -123,6 +123,19 @@ def geen_definities_buiten_een_definitieartikel():
                                                  seg("‘positive’, where the provider complies;", 1, "a")]]}], "nl": []}
     assert termen(e, "Audit opinion") == []
 
+# ---------- verwijzingen tussen de wetten ----------
+
+@geval
+def verwijzingen_herkennen():
+    """bouw/verwijzingen.py: nummers in drie vormen en het artikel ervoor (chorddiagram, 7 december 2026)."""
+    import verwijzingen as V
+    t = "personal data as defined in Article 4, point (1), of Regulation (EU) 2016/679, Regulation (EU) No 910/2014 and Directive 2002/58/EC"
+    ms = list(V.HANDELING.finditer(t))
+    assert [V.celex(m.group(1), m.group(2) or m.group(4), m.group(3) or m.group(5)) for m in ms] == ["32016R0679", "32014R0910", "32002L0058"], ms
+    voor = t[:ms[0].start()]
+    assert V.ARTIKEL_VOOR.search(voor).group(1) == "4"
+    assert V.DEFINITIE.search(voor)
+
 def main():
     fout = 0
     for f in GEVALLEN:

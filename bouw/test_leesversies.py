@@ -11,11 +11,13 @@ FOUT (stopt de workflow, de site gaat dan niet online):
   - resten van de bron in de tekst: tekens van de consolidatie (►, ◄, ▼), voetnootverwijzingen als tekst ("( *1 )"),
     losse opmaakcode
   - een afbeelding in de tekst zonder bestand in site/<map>/img/
+  - site/verbanden.json ontbreekt of noemt een wet uit de werkset
 LET OP (melden, de site gaat wel online):
   - een artikel zonder tekst, of met alleen een aanhef die eindigt op een dubbele punt
   - een artikel "Definitions" zonder begrippen, of met minder begrippen dan termen tussen aanhalingstekens
   - Engels en Nederlands lopen uiteen: een artikel ontbreekt in een taal of is veel korter of langer
   - een artikel is veel korter dan in de bron (bouw/alle-*/): er is bij het omzetten tekst verloren gegaan
+  - veel minder verwijzingen tussen de wetten dan verwacht (MIN_VERWIJZINGEN)
 """
 import glob, html, json, os, re, sys, warnings
 from lxml import etree
@@ -42,6 +44,7 @@ FN = re.compile(r"\s*\{(fn|noot):[^}]*\}")
 MIN_BRON = 0.6          # artikel op de pagina minstens 60% van de tekst in de bron
 TAAL = (0.55, 1.9)      # Nederlands tussen 55% en 190% van het Engels
 MIN_LENGTE = 400        # alleen artikelen met minstens zoveel tekens vergelijken
+MIN_VERWIJZINGEN = 400  # verwijzingen tussen de wetten vanuit de hoofdteksten (7 december 2026: 497)
 
 def gegevens(pad):
     t = open(pad, encoding="utf-8").read()
@@ -183,6 +186,18 @@ def site_controle(cfg):
         for m in werkset_mappen:
             if f"/{m}/<" in t:
                 fout("sitemap.xml", f"noemt de werkset ({m})")
+    # verwijzingen tussen de wetten (chorddiagram op de startpagina, bouw/verwijzingen.py)
+    vb = os.path.join(SITE, "verbanden.json")
+    if not os.path.exists(vb):
+        fout("verbanden.json", "ontbreekt (bouw/verwijzingen.py, draait in site.py)")
+    else:
+        v = json.load(open(vb, encoding="utf-8"))
+        for w in v["wetten"]:
+            if w["map"] in werkset_mappen:
+                fout("verbanden.json", f"noemt de werkset ({w['map']})")
+        n = sum(p.get("hoofd", 0) for p in v["paren"])
+        if n < MIN_VERWIJZINGEN:
+            let_op("verbanden.json", f"maar {n} verwijzingen tussen de wetten (verwacht minstens {MIN_VERWIJZINGEN}): herkenning stuk?")
     start = os.path.join(SITE, "index.html")
     if os.path.exists(start):
         t = open(start, encoding="utf-8").read()

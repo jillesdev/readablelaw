@@ -19,7 +19,11 @@
         "nl": "Verordening (EU) 2016/679"
       },
       "onderdeel": "digitaal",
-      "thema": "data"
+      "thema": "data",
+      "afk": {
+        "en": "GDPR",
+        "nl": "AVG"
+      }
     },
     {
       "map": "data-act",
@@ -36,7 +40,11 @@
         "nl": "Verordening (EU) 2023/2854"
       },
       "onderdeel": "digitaal",
-      "thema": "data"
+      "thema": "data",
+      "afk": {
+        "en": "Data Act",
+        "nl": "Data Act"
+      }
     },
     {
       "map": "dga",
@@ -53,7 +61,11 @@
         "nl": "Verordening (EU) 2022/868"
       },
       "onderdeel": "digitaal",
-      "thema": "data"
+      "thema": "data",
+      "afk": {
+        "en": "DGA",
+        "nl": "DGA"
+      }
     },
     {
       "map": "ehds",
@@ -70,6 +82,10 @@
       "soort": {
         "en": "Regulation (EU) 2025/327",
         "nl": "Verordening (EU) 2025/327"
+      },
+      "afk": {
+        "en": "EHDS",
+        "nl": "EHDS"
       }
     },
     {
@@ -87,7 +103,11 @@
         "nl": "Richtlijn (EU) 2016/680"
       },
       "onderdeel": "digitaal",
-      "thema": "data"
+      "thema": "data",
+      "afk": {
+        "en": "LED",
+        "nl": "LED"
+      }
     },
     {
       "map": "eudpr",
@@ -104,7 +124,11 @@
         "nl": "Verordening (EU) 2018/1725"
       },
       "onderdeel": "digitaal",
-      "thema": "data"
+      "thema": "data",
+      "afk": {
+        "en": "EUDPR",
+        "nl": "EUVG"
+      }
     },
     {
       "map": "free-flow",
@@ -121,7 +145,11 @@
         "nl": "Verordening (EU) 2018/1807"
       },
       "onderdeel": "digitaal",
-      "thema": "data"
+      "thema": "data",
+      "afk": {
+        "en": "Free Flow",
+        "nl": "Vrij verkeer gegevens"
+      }
     },
     {
       "map": "open-data",
@@ -138,7 +166,11 @@
         "nl": "Richtlijn (EU) 2019/1024"
       },
       "onderdeel": "digitaal",
-      "thema": "data"
+      "thema": "data",
+      "afk": {
+        "en": "Open Data",
+        "nl": "Open data"
+      }
     },
     {
       "map": "ai",
@@ -155,7 +187,11 @@
         "nl": "Verordening (EU) 2024/1689"
       },
       "onderdeel": "digitaal",
-      "thema": "ai"
+      "thema": "ai",
+      "afk": {
+        "en": "AI Act",
+        "nl": "AI-verordening"
+      }
     },
     {
       "map": "nis2",
@@ -172,7 +208,11 @@
         "nl": "Richtlijn (EU) 2022/2555"
       },
       "onderdeel": "digitaal",
-      "thema": "cyber"
+      "thema": "cyber",
+      "afk": {
+        "en": "NIS2",
+        "nl": "NIS2"
+      }
     },
     {
       "map": "cra",
@@ -189,7 +229,11 @@
         "nl": "Verordening (EU) 2024/2847"
       },
       "onderdeel": "digitaal",
-      "thema": "cyber"
+      "thema": "cyber",
+      "afk": {
+        "en": "CRA",
+        "nl": "CRA"
+      }
     },
     {
       "map": "cybersecurity-act",
@@ -206,6 +250,10 @@
       "soort": {
         "en": "Regulation (EU) 2019/881",
         "nl": "Verordening (EU) 2019/881"
+      },
+      "afk": {
+        "en": "Cybersecurity Act",
+        "nl": "Cybersecurity Act"
       }
     },
     {
@@ -223,6 +271,10 @@
       "soort": {
         "en": "Regulation (EU) 2022/2554",
         "nl": "Verordening (EU) 2022/2554"
+      },
+      "afk": {
+        "en": "DORA",
+        "nl": "DORA"
       }
     },
     {
@@ -240,7 +292,11 @@
         "nl": "Verordening (EU) 2025/38"
       },
       "onderdeel": "digitaal",
-      "thema": "cyber"
+      "thema": "cyber",
+      "afk": {
+        "en": "Cyber Solidarity Act",
+        "nl": "Cybersolidariteit"
+      }
     },
     {
       "map": "dsa",
@@ -257,7 +313,11 @@
         "nl": "Verordening (EU) 2022/2065"
       },
       "onderdeel": "digitaal",
-      "thema": "platforms"
+      "thema": "platforms",
+      "afk": {
+        "en": "DSA",
+        "nl": "DSA"
+      }
     },
     {
       "map": "dma",
@@ -274,7 +334,11 @@
         "nl": "Verordening (EU) 2022/1925"
       },
       "onderdeel": "digitaal",
-      "thema": "platforms"
+      "thema": "platforms",
+      "afk": {
+        "en": "DMA",
+        "nl": "DMA"
+      }
     },
     {
       "map": "emfa",
@@ -291,6 +355,10 @@
       "soort": {
         "en": "Regulation (EU) 2024/1083",
         "nl": "Verordening (EU) 2024/1083"
+      },
+      "afk": {
+        "en": "EMFA",
+        "nl": "EMFA"
       }
     },
     {
@@ -308,6 +376,10 @@
       "soort": {
         "en": "Directive (EU) 2019/882",
         "nl": "Richtlijn (EU) 2019/882"
+      },
+      "afk": {
+        "en": "Accessibility Act",
+        "nl": "Toegankelijkheid"
       }
     },
     {
@@ -325,7 +397,11 @@
         "nl": "Verordening (EU) 2024/900"
       },
       "onderdeel": "digitaal",
-      "thema": "platforms"
+      "thema": "platforms",
+      "afk": {
+        "en": "TTPA",
+        "nl": "TTPA"
+      }
     },
     {
       "map": "platform-work",
@@ -342,7 +418,11 @@
         "nl": "Richtlijn (EU) 2024/2831"
       },
       "onderdeel": "digitaal",
-      "thema": "platforms"
+      "thema": "platforms",
+      "afk": {
+        "en": "Platform Work",
+        "nl": "Platformwerk"
+      }
     },
     {
       "map": "digital-content",
@@ -359,7 +439,11 @@
         "nl": "Richtlijn (EU) 2019/770"
       },
       "onderdeel": "digitaal",
-      "thema": "platforms"
+      "thema": "platforms",
+      "afk": {
+        "en": "Digital Content",
+        "nl": "Digitale inhoud"
+      }
     },
     {
       "map": "eidas-regulation",
@@ -376,7 +460,11 @@
         "nl": "Verordening (EU) nr. 910/2014"
       },
       "onderdeel": "digitaal",
-      "thema": "identiteit"
+      "thema": "identiteit",
+      "afk": {
+        "en": "eIDAS",
+        "nl": "eIDAS"
+      }
     },
     {
       "map": "single-digital-gateway",
@@ -393,7 +481,11 @@
         "nl": "Verordening (EU) 2018/1724"
       },
       "onderdeel": "digitaal",
-      "thema": "identiteit"
+      "thema": "identiteit",
+      "afk": {
+        "en": "SDG",
+        "nl": "SDG"
+      }
     },
     {
       "map": "interoperable-europe",
@@ -410,7 +502,11 @@
         "nl": "Verordening (EU) 2024/903"
       },
       "onderdeel": "digitaal",
-      "thema": "identiteit"
+      "thema": "identiteit",
+      "afk": {
+        "en": "Interoperable Europe",
+        "nl": "Interoperabel Europa"
+      }
     },
     {
       "map": "eecc",
@@ -427,7 +523,11 @@
         "nl": "Richtlijn (EU) 2018/1972"
       },
       "onderdeel": "digitaal",
-      "thema": "netwerken"
+      "thema": "netwerken",
+      "afk": {
+        "en": "EECC",
+        "nl": "EECC"
+      }
     },
     {
       "map": "gigabit",
@@ -444,7 +544,11 @@
         "nl": "Verordening (EU) 2024/1309"
       },
       "onderdeel": "digitaal",
-      "thema": "netwerken"
+      "thema": "netwerken",
+      "afk": {
+        "en": "GIA",
+        "nl": "GIA"
+      }
     },
     {
       "map": "roaming",
@@ -461,7 +565,11 @@
         "nl": "Verordening (EU) 2022/612"
       },
       "onderdeel": "digitaal",
-      "thema": "netwerken"
+      "thema": "netwerken",
+      "afk": {
+        "en": "Roaming",
+        "nl": "Roaming"
+      }
     },
     {
       "map": "chips-act",
@@ -478,7 +586,11 @@
         "nl": "Verordening (EU) 2023/1781"
       },
       "onderdeel": "digitaal",
-      "thema": "netwerken"
+      "thema": "netwerken",
+      "afk": {
+        "en": "Chips Act",
+        "nl": "Chipsverordening"
+      }
     },
     {
       "map": "eidas",
