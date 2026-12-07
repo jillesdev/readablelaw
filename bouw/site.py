@@ -7,7 +7,7 @@ site/robots.txt, site/sitemap.xml en site/CNAME (het eigen domein voor GitHub Pa
 leesversie (site/<map>/index.html) de bezoekersteller van GoatCounter als in site.json een code staat.
 
 Per leesversie in site.json: map, titel (Engels), titel_nl (optioneel, Nederlandse titel), en, nl (korte
-omschrijving), label (EU of NL), kleur (blauw, paars, groen, oranje of rood), soort (en/nl: soort en nummer van de
+omschrijving), label (EU of NL), kleur (blauw, paars, groen, oranje, rood of geel), soort (en/nl: soort en nummer van de
 handeling) en onderdeel:
   "digitaal" (standaard)  openbaar: op de startpagina, per thema (veld thema, zie "themas" in site.json)
   "werkset"               alleen via een link: op site/werkset/ (per groep, zie "werkset"), niet op de startpagina,
@@ -147,7 +147,7 @@ h1 em{color:var(--act)}
 .ix p{font-size:15px}
 .ix .pijl{font-size:20px}
 }
-.k-blauw{--k:var(--act);--kb:var(--act-bg)}.k-paars{--k:var(--cor);--kb:var(--cor-bg)}.k-oranje{--k:var(--rep);--kb:var(--rep-bg)}.k-groen{--k:var(--ins);--kb:var(--ins-bg)}.k-rood{--k:var(--red);--kb:var(--red-bg)}
+.k-blauw{--k:var(--act);--kb:var(--act-bg)}.k-paars{--k:var(--cor);--kb:var(--cor-bg)}.k-oranje{--k:var(--rep);--kb:var(--rep-bg)}.k-groen{--k:var(--ins);--kb:var(--ins-bg)}.k-rood{--k:var(--red);--kb:var(--red-bg)}.k-geel{--k:var(--rec);--kb:var(--rec-bg)}
 .kenmerken{background:var(--panel);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .kenmerken .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;padding-top:56px;padding-bottom:56px}
 .kenmerk{display:flex;flex-direction:column;gap:12px}

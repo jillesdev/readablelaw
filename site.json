@@ -73,6 +73,74 @@
       }
     },
     {
+      "map": "law-enforcement-directive",
+      "bouw": "law-enforcement-directive",
+      "lezer": "algemeen",
+      "titel": "Law Enforcement Directive",
+      "titel_nl": "Richtlijn gegevensbescherming opsporing en vervolging (LED)",
+      "en": "Protection of personal data processed by police and justice authorities for criminal law enforcement.",
+      "nl": "Bescherming van persoonsgegevens die politie en justitie verwerken voor opsporing en vervolging.",
+      "label": "EU",
+      "kleur": "groen",
+      "soort": {
+        "en": "Directive (EU) 2016/680",
+        "nl": "Richtlijn (EU) 2016/680"
+      },
+      "onderdeel": "digitaal",
+      "thema": "data"
+    },
+    {
+      "map": "eudpr",
+      "bouw": "eudpr",
+      "lezer": "algemeen",
+      "titel": "EUDPR",
+      "titel_nl": "Verordening gegevensbescherming EU-instellingen (EUVG)",
+      "en": "Protection of personal data processed by the EU institutions, bodies, offices and agencies.",
+      "nl": "Bescherming van persoonsgegevens die de instellingen, organen en instanties van de EU verwerken.",
+      "label": "EU",
+      "kleur": "groen",
+      "soort": {
+        "en": "Regulation (EU) 2018/1725",
+        "nl": "Verordening (EU) 2018/1725"
+      },
+      "onderdeel": "digitaal",
+      "thema": "data"
+    },
+    {
+      "map": "free-flow",
+      "bouw": "free-flow",
+      "lezer": "algemeen",
+      "titel": "Free Flow of Non-Personal Data Regulation",
+      "titel_nl": "Verordening vrij verkeer van niet-persoonsgebonden gegevens",
+      "en": "No data localisation requirements for non-personal data within the EU.",
+      "nl": "Geen eisen over de plaats van opslag van niet-persoonsgebonden gegevens binnen de EU.",
+      "label": "EU",
+      "kleur": "groen",
+      "soort": {
+        "en": "Regulation (EU) 2018/1807",
+        "nl": "Verordening (EU) 2018/1807"
+      },
+      "onderdeel": "digitaal",
+      "thema": "data"
+    },
+    {
+      "map": "open-data",
+      "bouw": "open-data",
+      "lezer": "algemeen",
+      "titel": "Open Data Directive",
+      "titel_nl": "Open-datarichtlijn",
+      "en": "Open data and the re-use of public sector information.",
+      "nl": "Open data en het hergebruik van overheidsinformatie.",
+      "label": "EU",
+      "kleur": "groen",
+      "soort": {
+        "en": "Directive (EU) 2019/1024",
+        "nl": "Richtlijn (EU) 2019/1024"
+      },
+      "onderdeel": "digitaal",
+      "thema": "data"
+    },
+    {
       "map": "ai",
       "bouw": "ai",
       "lezer": "algemeen",
@@ -158,6 +226,23 @@
       }
     },
     {
+      "map": "cyber-solidarity-act",
+      "bouw": "cyber-solidarity-act",
+      "lezer": "algemeen",
+      "titel": "Cyber Solidarity Act",
+      "titel_nl": "Verordening cybersolidariteit (Cyber Solidarity Act)",
+      "en": "Detecting, preparing for and responding to large-scale cyber threats and incidents together.",
+      "nl": "Samen grootschalige cyberdreigingen en -incidenten opsporen, erop voorbereiden en erop reageren.",
+      "label": "EU",
+      "kleur": "rood",
+      "soort": {
+        "en": "Regulation (EU) 2025/38",
+        "nl": "Verordening (EU) 2025/38"
+      },
+      "onderdeel": "digitaal",
+      "thema": "cyber"
+    },
+    {
       "map": "dsa",
       "bouw": "dsa",
       "lezer": "algemeen",
@@ -226,6 +311,57 @@
       }
     },
     {
+      "map": "political-advertising",
+      "bouw": "political-advertising",
+      "lezer": "algemeen",
+      "titel": "Political Advertising Regulation",
+      "titel_nl": "Verordening transparantie en gerichte politieke reclame (TTPA)",
+      "en": "Transparency and targeting of political advertising.",
+      "nl": "Transparantie en gerichte politieke reclame.",
+      "label": "EU",
+      "kleur": "oranje",
+      "soort": {
+        "en": "Regulation (EU) 2024/900",
+        "nl": "Verordening (EU) 2024/900"
+      },
+      "onderdeel": "digitaal",
+      "thema": "platforms"
+    },
+    {
+      "map": "platform-work",
+      "bouw": "platform-work",
+      "lezer": "algemeen",
+      "titel": "Platform Work Directive",
+      "titel_nl": "Richtlijn platformwerk",
+      "en": "Working conditions in platform work and algorithmic management.",
+      "nl": "Arbeidsvoorwaarden bij platformwerk en algoritmisch management.",
+      "label": "EU",
+      "kleur": "oranje",
+      "soort": {
+        "en": "Directive (EU) 2024/2831",
+        "nl": "Richtlijn (EU) 2024/2831"
+      },
+      "onderdeel": "digitaal",
+      "thema": "platforms"
+    },
+    {
+      "map": "digital-content",
+      "bouw": "digital-content",
+      "lezer": "algemeen",
+      "titel": "Digital Content Directive",
+      "titel_nl": "Richtlijn digitale inhoud",
+      "en": "Contracts for the supply of digital content and digital services to consumers.",
+      "nl": "Overeenkomsten voor de levering van digitale inhoud en digitale diensten aan consumenten.",
+      "label": "EU",
+      "kleur": "oranje",
+      "soort": {
+        "en": "Directive (EU) 2019/770",
+        "nl": "Richtlijn (EU) 2019/770"
+      },
+      "onderdeel": "digitaal",
+      "thema": "platforms"
+    },
+    {
       "map": "eidas-regulation",
       "bouw": "eidas-regulation",
       "lezer": "algemeen",
@@ -241,6 +377,108 @@
       },
       "onderdeel": "digitaal",
       "thema": "identiteit"
+    },
+    {
+      "map": "single-digital-gateway",
+      "bouw": "single-digital-gateway",
+      "lezer": "algemeen",
+      "titel": "Single Digital Gateway Regulation",
+      "titel_nl": "Verordening één digitale toegangspoort (SDG)",
+      "en": "One online entry point to information, procedures and assistance across the EU.",
+      "nl": "Eén online toegang tot informatie, procedures en hulp in de hele EU.",
+      "label": "EU",
+      "kleur": "blauw",
+      "soort": {
+        "en": "Regulation (EU) 2018/1724",
+        "nl": "Verordening (EU) 2018/1724"
+      },
+      "onderdeel": "digitaal",
+      "thema": "identiteit"
+    },
+    {
+      "map": "interoperable-europe",
+      "bouw": "interoperable-europe",
+      "lezer": "algemeen",
+      "titel": "Interoperable Europe Act",
+      "titel_nl": "Verordening Interoperabel Europa",
+      "en": "Interoperability of public sector services across the EU.",
+      "nl": "Interoperabiliteit van overheidsdiensten in de hele EU.",
+      "label": "EU",
+      "kleur": "blauw",
+      "soort": {
+        "en": "Regulation (EU) 2024/903",
+        "nl": "Verordening (EU) 2024/903"
+      },
+      "onderdeel": "digitaal",
+      "thema": "identiteit"
+    },
+    {
+      "map": "eecc",
+      "bouw": "eecc",
+      "lezer": "algemeen",
+      "titel": "European Electronic Communications Code",
+      "titel_nl": "Europees wetboek voor elektronische communicatie (EECC)",
+      "en": "Rules for electronic communications networks and services.",
+      "nl": "Regels voor elektronische-communicatienetwerken en -diensten.",
+      "label": "EU",
+      "kleur": "geel",
+      "soort": {
+        "en": "Directive (EU) 2018/1972",
+        "nl": "Richtlijn (EU) 2018/1972"
+      },
+      "onderdeel": "digitaal",
+      "thema": "netwerken"
+    },
+    {
+      "map": "gigabit",
+      "bouw": "gigabit",
+      "lezer": "algemeen",
+      "titel": "Gigabit Infrastructure Act",
+      "titel_nl": "Gigabitinfrastructuurverordening (GIA)",
+      "en": "Lowering the cost of rolling out gigabit networks.",
+      "nl": "Lagere kosten voor de uitrol van gigabitnetwerken.",
+      "label": "EU",
+      "kleur": "geel",
+      "soort": {
+        "en": "Regulation (EU) 2024/1309",
+        "nl": "Verordening (EU) 2024/1309"
+      },
+      "onderdeel": "digitaal",
+      "thema": "netwerken"
+    },
+    {
+      "map": "roaming",
+      "bouw": "roaming",
+      "lezer": "algemeen",
+      "titel": "Roaming Regulation",
+      "titel_nl": "Roamingverordening",
+      "en": "Roaming on mobile networks within the EU.",
+      "nl": "Roaming op mobiele netwerken binnen de EU.",
+      "label": "EU",
+      "kleur": "geel",
+      "soort": {
+        "en": "Regulation (EU) 2022/612",
+        "nl": "Verordening (EU) 2022/612"
+      },
+      "onderdeel": "digitaal",
+      "thema": "netwerken"
+    },
+    {
+      "map": "chips-act",
+      "bouw": "chips-act",
+      "lezer": "algemeen",
+      "titel": "Chips Act",
+      "titel_nl": "Chipsverordening (Chips Act)",
+      "en": "Strengthening Europe's semiconductor ecosystem.",
+      "nl": "Versterking van het Europese halfgeleiderecosysteem.",
+      "label": "EU",
+      "kleur": "geel",
+      "soort": {
+        "en": "Regulation (EU) 2023/1781",
+        "nl": "Verordening (EU) 2023/1781"
+      },
+      "onderdeel": "digitaal",
+      "thema": "netwerken"
     },
     {
       "map": "eidas",
@@ -336,9 +574,15 @@
     },
     {
       "id": "identiteit",
-      "en": "Digital identity",
-      "nl": "Digitale identiteit",
+      "en": "Digital identity and government",
+      "nl": "Digitale identiteit en overheid",
       "kleur": "blauw"
+    },
+    {
+      "id": "netwerken",
+      "en": "Networks and infrastructure",
+      "nl": "Netwerken en infrastructuur",
+      "kleur": "geel"
     }
   ],
   "werkset": {

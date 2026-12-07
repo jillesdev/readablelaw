@@ -78,7 +78,13 @@ def bron_eenheden(pad):
         for n in el.xpath('.//*[contains(@class,"oj-note") or contains(@class,"note")]'):
             n.getparent().remove(n)
         t = re.sub(r"[►◄▼][A-Z]?\d*|\s+", " ", "".join(el.itertext())).strip()
-        uit[("art-" if m.group(1) == "art" else "annex-") + m.group(2)] = len(t)
+        sleutel = ("art-" if m.group(1) == "art" else "annex-") + m.group(2)
+        if sleutel in uit:
+            # hetzelfde id twee keer in de bron (2022/2359: bijlage XV heeft het id van bijlage V): naam uit de kop
+            k = re.match(r"(?:ANNEX|BIJLAGE) ([IVXLC]+)\b", t)
+            sleutel = "annex-" + k.group(1) if k and m.group(1) == "anx" else None
+        if sleutel and sleutel not in uit:
+            uit[sleutel] = len(t)
     _BRON[pad] = uit
     return uit
 
