@@ -740,7 +740,7 @@ function hulpHtml() {
   const r = [];
   if (H.length > 1) r.push(nl ? li('Handelingen', 'De tabbladen bovenin wisselen tussen de handelingen van deze leesversie.') : li('Acts', 'The tabs at the top switch between the acts in this reading version.'));
   if (!ALLEEN_NL) r.push(nl ? li('Taal', 'Met EN, NL en EN+NL kies je de taal van de wettekst. EN+NL zet beide talen naast elkaar, elk lid op dezelfde hoogte. De keuze geldt voor alle leesversies op de site.') : li('Language', 'EN, NL and EN+NL choose the language of the legal text. EN+NL puts both side by side, each paragraph at the same height. The choice applies to every reading version on the site.'));
-  r.push(nl ? li('Citeren', HUIDIG && HUIDIG.bwb ? 'Wijs een lid of onderdeel aan en klik op het aanhalingsteken onder het nummer. Je kiest de korte notatie (art. 18 lid 1 sub a Hrw) of de officiële (artikel 18, eerste lid, onderdeel a, van de Handelsregisterwet 2007), eventueel een onderdeel, en of de tekst erbij moet.' : 'Wijs een lid of definitie aan en klik op het aanhalingsteken onder het nummer. Je kiest de korte, de officiële Nederlandse of de Engelse notatie, eventueel een onderdeel, en of de tekst erbij moet.')
+  r.push(nl ? li('Citeren', HUIDIG && HUIDIG.bwb ? 'Wijs een lid of onderdeel aan en klik op het aanhalingsteken onder het nummer. Je kiest de korte notatie (art. 18 lid 1 onderdeel a Hrw) of de officiële (artikel 18, eerste lid, onderdeel a, van de Handelsregisterwet 2007), eventueel een onderdeel, en of de tekst erbij moet.' : 'Wijs een lid of definitie aan en klik op het aanhalingsteken onder het nummer. Je kiest de korte, de officiële Nederlandse of de Engelse notatie, eventueel een onderdeel, en of de tekst erbij moet.')
     : li('Citing', 'Point at a paragraph or definition and click the quotation mark below its number. Choose the short or official Dutch notation' + (HUIDIG && HUIDIG.bwb ? '' : ' or the English one') + ', optionally a point, and whether to include the text.'));
   r.push(nl ? li('Zoeken', 'Het zoekveld zoekt in de tekst van het open tabblad en telt de treffers. Enter gaat naar de volgende treffer, Shift+Enter naar de vorige, Esc wist. Artikelen met een treffer of met het woord in de titel krijgen een rand in de inhoudsopgave. Met de knop "Alleen artikelen met treffer" verdwijnen de andere artikelen. Met <kbd>/</kbd> sta je direct in het zoekveld.') : li('Search', 'The search box searches the text of the open tab and counts the hits. Enter goes to the next hit, Shift+Enter to the previous one, Esc clears. Articles with a hit, or with the word in their title, get a border in the contents. "Only articles with a hit" hides the other articles. Press <kbd>/</kbd> to jump to the search box.'));
   r.push(nl ? li('Naar een artikel', 'Typ een artikelnummer (bijvoorbeeld 13a) of een bijlage (II) in het zoekveld en druk op Enter.') : li('Go to an article', 'Type an article number (for example 13a) or an annex (II) in the search box and press Enter.'));
@@ -773,7 +773,7 @@ document.body.classList.toggle('nodefs', !DEFS);
 
 // ---------- citeren ----------
 // EU-wetgeving zoals op de eIDAS-pagina: kort (NL), officieel (NL), Engels.
-// Nederlandse wetgeving: kort ("art. 18 lid 1 sub a Hrw") en officieel volgens de Aanwijzingen voor de regelgeving
+// Nederlandse wetgeving: kort ("art. 18 lid 1 onderdeel a Hrw", zoals de generator van de Leidraad voor juridische auteurs 2025) en officieel volgens de Aanwijzingen voor de regelgeving
 // ("artikel 18, eerste lid, onderdeel a, van de Handelsregisterwet 2007"); geen Engelse notatie, want er is geen officiële Engelse titel.
 // In de korte notatie staat de korte naam alleen als die gangbaar is (één woord, zoals Hrw of AMLR); anders de citeertitel.
 const CW = {
@@ -831,7 +831,7 @@ function citeCtx(b) {
         if (od) d.push('onderdeel ' + od + (sub ? ', onder ' + sub : ''));
         return d.join(', ') + (d.length > 1 ? ', ' : ' ') + (u.annex ? 'bij ' : 'van ') + lidw + nlNaam;
       }
-      return (u.annex ? bijl('bijlage', ' ') : 'art. ' + num) + (lid ? ' lid ' + lid : '') + (od ? ' sub ' + od : '') + (sub ? ' onder ' + sub : '') + ' ' + kortNaam;
+      return (u.annex ? bijl('bijlage', ' ') : 'art. ' + num) + (lid ? ' lid ' + lid : '') + (od ? ' onderdeel ' + od : '') + (sub ? ', onder ' + sub : '') + ' ' + kortNaam;
     };
   } else {
     const kortNaam = /^\d/.test(h.kort || '') ? nlNaam.replace(/\s*\((?:EU|EG|EEG|Euratom)\)/, '').replace(/^./, c => c.toLowerCase()) : h.kort;
