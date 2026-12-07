@@ -150,6 +150,8 @@ def overwegingen(s):
 
 TERM = {"en": re.compile(r"^‘([^’]+)’"), "nl": re.compile(r"^[“„\"]([^”\"]+)[”\"]")}
 DEFART = re.compile(r"^(Definitions?|Definities)$")   # artikel met definities, op de Engelse titel
+DEFZIN = re.compile(r"following definitions (shall )?apply", re.I)
+NRTEKST = re.compile(r"^\s*\(?([0-9]+[a-z]*|[a-z]{1,4})(?:\)|\.(?=\s))\s*")   # nummer in de tekst: "(1) ", "1) ", "1. ", "(a) "
 
 def kort_celex(c):
     m = re.match(r"3(\d{4})[A-Z](\d{4})", c or "")
@@ -254,20 +256,26 @@ def main():
             if opdr["en"] or opdr["nl"]:
                 e["opdr"] = opdr
             eenheden.append(e)
-            defart = bool(DEFART.match(u.get("title", "")))
+            # een eenheid met definities: titel "Definitions", of de zin "the following definitions (shall) apply"
+            defart = bool(DEFART.match(u.get("title", ""))) or any(
+                DEFZIN.search(sg.get("t", "")) for p in e["en"] for blok in p.get("b", []) for sg in blok)
             for taal in ("en", "nl"):
-                for p in e[taal]:
+                for pi, p in enumerate(e[taal]):
                     if p.get("k") == "d" and p["b"] and p["b"][0]:
                         m = TERM[taal].match(p["b"][0][0].get("t", ""))
                         if m:
                             begrippen.append({"taal": taal, "term": m.group(1), "id": u["id"], "n": p.get("n")})
                     elif defart and p.get("k") != "x":
-                        # definities als punten binnen een lid (EHDS art. 2: "1. ... definities: a) „term”: ...")
-                        for blok in p.get("b", []):
-                            for sg in blok:
-                                m = TERM[taal].match(sg.get("t", "")) if sg.get("d") and sg.get("l") else None
-                                if m:
-                                    begrippen.append({"taal": taal, "term": m.group(1), "id": u["id"], "n": p.get("n"), "p": sg["l"]})
+                        # definities binnen een alinea of lid: als punt (EHDS art. 2: "a) „term”: ..."), met het nummer
+                        # in de tekst (ECB-besluit 2026/1942: "(1) ‘processing’ ..."), of zonder nummer (bijlage 2015/1502).
+                        # pi en si wijzen de plek aan: alinea en segment.
+                        for si, sg in enumerate(x for blok in p.get("b", []) for x in blok):
+                            t = sg.get("t", "")
+                            mn = NRTEKST.match(t)
+                            m = TERM[taal].match(t[mn.end():] if mn else t)
+                            if m:
+                                begrippen.append({"taal": taal, "term": m.group(1), "id": u["id"], "n": p.get("n"),
+                                                  "p": sg.get("l") or (mn.group(1) if mn else None), "pi": pi, "si": si})
         # geheel geschrapte artikelen op hun oude plaats, alleen zichtbaar als de lezer wijzigingen toont
         nl_weg = {g["id"]: g for g in d.get("nl", {}).get("geschrapt", [])}
         for g in d["en"].get("geschrapt", []):

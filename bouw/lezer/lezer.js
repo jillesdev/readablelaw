@@ -460,23 +460,25 @@ function begrHtml(h) {
 // de tekst van een definitie: een eigen alinea (k 'd'), of een punt binnen een lid (d.p, zoals EHDS art. 2)
 function defSegs(h, d, t) {
   const u = h.eenheden.find(x => x.id === d.id);
-  if (!d.p) { const p = u && (u[t] || []).find(x => x.k === 'd' && x.n === d.n); return p ? p.b.flat() : null; }
-  const p = u && (u[t] || []).find(x => x.k !== 'd' && x.k !== 'x' && (x.n || null) === (d.n || null) && x.b.flat().some(sg => sg.l === d.p && sg.d));
-  if (!p) return null;
-  const segs = p.b.flat(), i = segs.findIndex(sg => sg.l === d.p && sg.d), diep = segs[i].d, uit = [segs[i]];
-  for (let j = i + 1; j < segs.length && (segs[j].d || 0) > diep; j++) uit.push(segs[j]);
+  if (d.si == null) { const p = u && (u[t] || []).find(x => x.k === 'd' && x.n === d.n); return p ? p.b.flat() : null; }
+  const p = u && (u[t] || [])[d.pi];
+  const segs = p ? p.b.flat() : [];
+  if (!segs[d.si]) return null;
+  const diep = segs[d.si].d || 0, uit = [segs[d.si]];
+  for (let j = d.si + 1; j < segs.length && (segs[j].d || 0) > diep; j++) uit.push(segs[j]);
   return uit;
 }
 function defTekst(h, d, t) {
   const segs = defSegs(h, d, t);
-  return segs ? segs.map(sg => (sg.l && !(d.p && sg === segs[0]) ? `(${sg.l}) ` : '') + (sg.t || '')).join(' ').replace(/[^]*([^]*)/g, '$1') : '';
+  return segs ? segs.map(sg => (sg.l && !(d.si != null && sg === segs[0]) ? `(${sg.l}) ` : '') + (sg.t || '')).join(' ').replace(/[^]*([^]*)/g, '$1') : '';
 }
 // adres en vindplaats van een definitie
-function defAnker(h, d) { return d.p ? (d.n ? `${h.id}/${d.id}-${d.n}` : `${h.id}/${d.id}`) : `${h.id}/${d.id}-def-${d.n}`; }
+function defAnker(h, d) { return d.si != null ? (d.n ? `${h.id}/${d.id}-${d.n}` : `${h.id}/${d.id}`) : `${h.id}/${d.id}-def-${d.n}`; }
 function defWaar(h, d, t, u) {
-  const art = `${t === 'nl' ? 'Artikel' : 'Article'} ${u ? u.num : ''}`;
-  if (d.p) return t === 'nl' ? `${art}${d.n ? `, lid ${d.n}` : ''}, punt ${d.p}` : `${art}${d.n ? `(${d.n})` : ''}, point (${d.p})`;
-  return `${art}${d.n ? (h.bwb ? `, onderdeel ${d.n}` : t === 'nl' ? `, punt ${d.n}` : `, point (${d.n})`) : ''}`;
+  const nl = t === 'nl', bijl = u && u.annex;
+  const art = bijl ? (nl ? 'Bijlage' : 'Annex') + (u.num && !/^annex$/i.test(u.num) ? ` ${u.num}` : '') : `${nl ? 'Artikel' : 'Article'} ${u ? u.num : ''}`;
+  if (d.si != null) return nl ? `${art}${d.n ? `, lid ${d.n}` : ''}${d.p ? `, punt ${d.p}` : ''}` : `${art}${d.n ? `(${d.n})` : ''}${d.p ? `, point (${d.p})` : ''}`;
+  return `${art}${d.n ? (h.bwb ? `, onderdeel ${d.n}` : nl ? `, punt ${d.n}` : `, point (${d.n})`) : ''}`;
 }
 function vulBegr(h, el) {
   const t = TEKST === 'nl' || ALLEEN_NL ? 'nl' : 'en';
