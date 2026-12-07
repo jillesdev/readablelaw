@@ -1,0 +1,40 @@
+{
+ "basis": {
+  "32019L0770": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-digital-content/32019L0770_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-digital-content/32019L0770_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32019L0770"
+  ],
+  "hoofdtekst": "32019L0770",
+  "kort": {
+   "32019L0770": "Digital Content Directive"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Digital Content Directive",
+   "nl": "Richtlijn digitale inhoud"
+  }
+ },
+ "handelingen": [],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-digital-content/32019L0770_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-digital-content/32019L0770_nld.xhtml"
+  },
+  "celex": "32019L0770",
+  "consolidaties": [
+   "02019L0770-20190522"
+  ],
+  "geldt_vanaf": null,
+  "melding": "02019L0770-20190522 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+  "ontbreekt": [],
+  "tekst": "32019L0770"
+ }
+}

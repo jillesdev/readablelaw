@@ -1,0 +1,69 @@
+{
+ "basis": {
+  "32024R0900": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-political-advertising/32024R0900_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-political-advertising/32024R0900_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32024R0900"
+  ],
+  "hoofdtekst": "32024R0900",
+  "kort": {
+   "32024R0900": "TTPA"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Political Advertising Regulation",
+   "nl": "Verordening transparantie en gerichte politieke reclame (TTPA)"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-political-advertising/32025R1410_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-political-advertising/32025R1410_nld.xhtml"
+   },
+   "celex": "32025R1410",
+   "consolidaties": [],
+   "datum": "2025-07-09",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R1410",
+   "titel": "Commission Implementing Regulation (EU) 2025/1410 of 9 July 2025 on the format, template and technical specifications of the labels and transparency notices of political advertisements in accordance with Articles 11 and 12 of Regulation (EU) 2024/900 of the European Parliament and of the Council"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-political-advertising/32026R0818_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-political-advertising/32026R0818_nld.xhtml"
+   },
+   "celex": "32026R0818",
+   "consolidaties": [],
+   "datum": "2026-04-09",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026R0818",
+   "titel": "Commission Implementing Regulation (EU) 2026/818 of 9 April 2026 setting out detailed arrangements for the provision of a common data structure, standardised metadata, standardised authentication and common application programming interface for the European repository for online political advertisements in accordance with Regulation (EU) 2024/900 of the European Parliament and of the Council"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-political-advertising/32024R0900_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-political-advertising/32024R0900_nld.xhtml"
+  },
+  "celex": "32024R0900",
+  "consolidaties": [
+   "02024R0900-20240320"
+  ],
+  "geldt_vanaf": null,
+  "melding": "02024R0900-20240320 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+  "ontbreekt": [],
+  "tekst": "32024R0900"
+ }
+}

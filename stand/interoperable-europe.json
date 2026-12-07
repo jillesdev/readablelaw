@@ -1,0 +1,52 @@
+{
+ "basis": {
+  "32024R0903": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-interoperable-europe/32024R0903_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-interoperable-europe/32024R0903_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32024R0903"
+  ],
+  "hoofdtekst": "32024R0903",
+  "kort": {
+   "32024R0903": "Interoperable Europe Act"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Interoperable Europe Act",
+   "nl": "Verordening Interoperabel Europa"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-interoperable-europe/32025R1420_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-interoperable-europe/32025R1420_nld.xhtml"
+   },
+   "celex": "32025R1420",
+   "consolidaties": [],
+   "datum": "2025-07-17",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R1420",
+   "titel": "Commission Implementing Regulation (EU) 2025/1420 of 17 July 2025 laying down rules for the application of Regulation (EU) 2024/903 of the European Parliament and of the Council, as regards the establishment and the operation of the interoperability regulatory sandboxes"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-interoperable-europe/32024R0903_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-interoperable-europe/32024R0903_nld.xhtml"
+  },
+  "celex": "32024R0903",
+  "consolidaties": [],
+  "geldt_vanaf": null,
+  "ontbreekt": [],
+  "tekst": "32024R0903"
+ }
+}

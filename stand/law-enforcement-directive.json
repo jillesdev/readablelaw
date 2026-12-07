@@ -1,0 +1,108 @@
+{
+ "basis": {
+  "32016L0680": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/32016L0680_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/32016L0680_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32016L0680"
+  ],
+  "hoofdtekst": "32016L0680",
+  "kort": {
+   "32016L0680": "LED"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Law Enforcement Directive",
+   "nl": "Richtlijn gegevensbescherming opsporing en vervolging (LED)"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/02021D1773-20251223_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/02021D1773-20251223_nld.xhtml"
+   },
+   "celex": "32021D1773",
+   "consolidaties": [
+    "02021D1773-20211011",
+    "02021D1773-20250626",
+    "02021D1773-20251223"
+   ],
+   "datum": "2021-06-28",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/32021D1773_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/32021D1773_nld.xhtml"
+   },
+   "tekst": "02021D1773-20251223",
+   "titel": "Commission Implementing Decision (EU) 2021/1773 of 28 June 2021 pursuant to Directive (EU) 2016/680 of the European Parliament and of the Council on the adequate protection of personal data by the United Kingdom (notified under document C(2021) 4801)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/32022D0480_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/32022D0480_nld.xhtml"
+   },
+   "celex": "32022D0480",
+   "consolidaties": [],
+   "datum": "2022-03-10",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32022D0480",
+   "titel": "Decision (EU) 2022/480 of the European Parliament of 10 March 2022 on setting up a committee of inquiry to investigate the use of the Pegasus and equivalent surveillance spyware, and defining the subject of the inquiry, as well as the responsibilities, numerical strength and term of office of the committee"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/32025D1225_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/32025D1225_nld.xhtml"
+   },
+   "celex": "32025D1225",
+   "consolidaties": [],
+   "datum": "2025-06-24",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025D1225",
+   "titel": "Commission Implementing Decision (EU) 2025/1225 of 24 June 2025 amending Implementing Decision (EU) 2021/1773 pursuant to Directive (EU) 2016/680 of the European Parliament and of the Council on the adequate protection of personal data by the United Kingdom (notified under document C(2025) 3898)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/32025D2571_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/32025D2571_nld.xhtml"
+   },
+   "celex": "32025D2571",
+   "consolidaties": [],
+   "datum": "2025-12-19",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025D2571",
+   "titel": "Commission Implementing Decision (EU) 2025/2571 of 19 December 2025 amending Commission Implementing Decision (EU) 2021/1773 pursuant to Directive (EU) 2016/680 of the European Parliament and of the Council on the adequate protection of personal data by the United Kingdom (notified under document C(2025) 8782)"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/02016L0680-20160504_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/02016L0680-20160504_nld.xhtml"
+  },
+  "celex": "32016L0680",
+  "consolidaties": [
+   "02016L0680-20160504"
+  ],
+  "geldt_vanaf": null,
+  "ontbreekt": [],
+  "origineel": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/32016L0680_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-law-enforcement-directive/32016L0680_nld.xhtml"
+  },
+  "tekst": "02016L0680-20160504"
+ }
+}

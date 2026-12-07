@@ -1,0 +1,37 @@
+{
+ "basis": {
+  "32018R1807": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-free-flow/32018R1807_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-free-flow/32018R1807_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32018R1807"
+  ],
+  "hoofdtekst": "32018R1807",
+  "kort": {
+   "32018R1807": "Free Flow Regulation"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Free Flow of Non-Personal Data Regulation",
+   "nl": "Verordening vrij verkeer van niet-persoonsgebonden gegevens"
+  }
+ },
+ "handelingen": [],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-free-flow/32018R1807_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-free-flow/32018R1807_nld.xhtml"
+  },
+  "celex": "32018R1807",
+  "consolidaties": [],
+  "geldt_vanaf": null,
+  "ontbreekt": [],
+  "tekst": "32018R1807"
+ }
+}

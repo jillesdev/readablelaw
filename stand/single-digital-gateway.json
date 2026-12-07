@@ -1,0 +1,80 @@
+{
+ "basis": {
+  "32018R1724": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/32018R1724_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/32018R1724_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32018R1724"
+  ],
+  "hoofdtekst": "32018R1724",
+  "kort": {
+   "32018R1724": "SDG"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Single Digital Gateway Regulation",
+   "nl": "Verordening één digitale toegangspoort (SDG)"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/32020R1121_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/32020R1121_nld.xhtml"
+   },
+   "celex": "32020R1121",
+   "consolidaties": [],
+   "datum": "2020-07-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32020R1121",
+   "titel": "Commission Implementing Regulation (EU) 2020/1121 of 29 July 2020 on the collection and sharing of user statistics and feedback on the services of the single digital gateway in accordance with Regulation (EU) 2018/1724 of the European Parliament and of the Council (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/32022R1463_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/32022R1463_nld.xhtml"
+   },
+   "celex": "32022R1463",
+   "consolidaties": [
+    "02022R1463-20220906"
+   ],
+   "datum": "2022-08-05",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02022R1463-20220906 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32022R1463",
+   "titel": "Commission Implementing Regulation (EU) 2022/1463 of 5 August 2022 setting out technical and operational specifications of the technical system for the cross-border automated exchange of evidence and application of the ‘once-only’ principle in accordance with Regulation (EU) 2018/1724 of the European Parliament and of the Council (Text with EEA relevance)"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/02018R1724-20260520_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/02018R1724-20260520_nld.xhtml"
+  },
+  "celex": "32018R1724",
+  "consolidaties": [
+   "02018R1724-20181121",
+   "02018R1724-20230924",
+   "02018R1724-20240523",
+   "02018R1724-20240629",
+   "02018R1724-20250119",
+   "02018R1724-20260520"
+  ],
+  "geldt_vanaf": null,
+  "ontbreekt": [],
+  "origineel": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/32018R1724_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/32018R1724_nld.xhtml"
+  },
+  "tekst": "02018R1724-20260520"
+ }
+}

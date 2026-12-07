@@ -1,0 +1,43 @@
+{
+ "basis": {
+  "32024R1309": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gigabit/32024R1309_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gigabit/32024R1309_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32024R1309"
+  ],
+  "hoofdtekst": "32024R1309",
+  "kort": {
+   "32024R1309": "GIA"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Gigabit Infrastructure Act",
+   "nl": "Gigabitinfrastructuurverordening (GIA)"
+  }
+ },
+ "handelingen": [],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gigabit/02024R1309-20240508_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gigabit/02024R1309-20240508_nld.xhtml"
+  },
+  "celex": "32024R1309",
+  "consolidaties": [
+   "02024R1309-20240508"
+  ],
+  "geldt_vanaf": null,
+  "ontbreekt": [],
+  "origineel": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gigabit/32024R1309_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gigabit/32024R1309_nld.xhtml"
+  },
+  "tekst": "02024R1309-20240508"
+ }
+}

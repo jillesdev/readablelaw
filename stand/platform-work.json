@@ -1,0 +1,40 @@
+{
+ "basis": {
+  "32024L2831": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-platform-work/32024L2831_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-platform-work/32024L2831_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32024L2831"
+  ],
+  "hoofdtekst": "32024L2831",
+  "kort": {
+   "32024L2831": "Platform Work Directive"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Platform Work Directive",
+   "nl": "Richtlijn platformwerk"
+  }
+ },
+ "handelingen": [],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-platform-work/32024L2831_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-platform-work/32024L2831_nld.xhtml"
+  },
+  "celex": "32024L2831",
+  "consolidaties": [
+   "02024L2831-20241111"
+  ],
+  "geldt_vanaf": null,
+  "melding": "02024L2831-20241111 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+  "ontbreekt": [],
+  "tekst": "32024L2831"
+ }
+}

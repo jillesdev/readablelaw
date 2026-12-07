@@ -1,0 +1,37 @@
+{
+ "basis": {
+  "32023R1781": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-chips-act/32023R1781_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-chips-act/32023R1781_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32023R1781"
+  ],
+  "hoofdtekst": "32023R1781",
+  "kort": {
+   "32023R1781": "Chips Act"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Chips Act",
+   "nl": "Chipsverordening (Chips Act)"
+  }
+ },
+ "handelingen": [],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-chips-act/32023R1781_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-chips-act/32023R1781_nld.xhtml"
+  },
+  "celex": "32023R1781",
+  "consolidaties": [],
+  "geldt_vanaf": null,
+  "ontbreekt": [],
+  "tekst": "32023R1781"
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "basis": {
+  "32018L1972": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32018L1972_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32018L1972_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32018L1972"
+  ],
+  "hoofdtekst": "32018L1972",
+  "kort": {
+   "32018L1972": "EECC"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "European Electronic Communications Code",
+   "nl": "Europees wetboek voor elektronische communicatie (EECC)"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32019D0235_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32019D0235_nld.xhtml"
+   },
+   "celex": "32019D0235",
+   "consolidaties": [],
+   "datum": "2019-01-24",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32019D0235",
+   "titel": "Commission Implementing Decision (EU) 2019/235 of 24 January 2019 on amending Decision 2008/411/EC as regards an update of relevant technical conditions applicable to the 3400-3800 MHz frequency band (notified under document C(2019) 262) (Text with EEA relevance.)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/02019R2243-20191230_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/02019R2243-20191230_nld.xhtml"
+   },
+   "celex": "32019R2243",
+   "consolidaties": [
+    "02019R2243-20191230"
+   ],
+   "datum": "2019-12-17",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32019R2243_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32019R2243_nld.xhtml"
+   },
+   "tekst": "02019R2243-20191230",
+   "titel": "Commission Implementing Regulation (EU) 2019/2243 of 17 Decembre 2019 establishing a template for the contract summary to be used by providers of publicly available electronic communications services pursuant to Directive (EU) 2018/1972 of the European Parliament and of the Council (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32020R0911_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32020R0911_nld.xhtml"
+   },
+   "celex": "32020R0911",
+   "consolidaties": [],
+   "datum": "2020-06-30",
+   "geldig": false,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32020R0911",
+   "titel": "Commission Implementing Regulation (EU) 2020/911 of 30 June 2020 specifying the characteristics of small-area wireless access points pursuant to Article 57(2) of Directive (EU) 2018/1972 of the European Parliament and the Council establishing the European Electronic Communications Code (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/02020R1070-20240814_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/02020R1070-20240814_nld.xhtml"
+   },
+   "celex": "32020R1070",
+   "consolidaties": [
+    "02020R1070-20240814"
+   ],
+   "datum": "2020-07-20",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32020R1070_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32020R1070_nld.xhtml"
+   },
+   "tekst": "02020R1070-20240814",
+   "titel": "Commission Implementing Regulation (EU) 2020/1070 of 20 July 2020 on specifying the characteristics of small-area wireless access points pursuant to Article 57 paragraph 2 of Directive (EU) 2018/1972 of the European Parliament and the Council establishing the European Electronic Communications Code (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32021R0654_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32021R0654_nld.xhtml"
+   },
+   "celex": "32021R0654",
+   "consolidaties": [
+    "02021R0654-20210422"
+   ],
+   "datum": "2020-12-18",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02021R0654-20210422 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32021R0654",
+   "titel": "Commission Delegated Regulation (EU) 2021/654 of 18 December 2020 supplementing Directive (EU) 2018/1972 of the European Parliament and of the Council by setting a single maximum Union-wide mobile voice termination rate and a single maximum Union-wide fixed voice termination rate (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32022D0173_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32022D0173_nld.xhtml"
+   },
+   "celex": "32022D0173",
+   "consolidaties": [
+    "02022D0173-20220209"
+   ],
+   "datum": "2022-02-07",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02022D0173-20220209 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32022D0173",
+   "titel": "Commission Implementing Decision (EU) 2022/173 of 7 February 2022 on the harmonisation of the 900 MHz and 1800 MHz frequency bands for terrestrial systems capable of providing electronic communications services in the Union and repealing Decision 2009/766/EC (notified under document C(2022) 605) (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32023D0468_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32023D0468_nld.xhtml"
+   },
+   "celex": "32023D0468",
+   "consolidaties": [],
+   "datum": "2022-11-25",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32023D0468",
+   "titel": "Commission Implementing Decision (EU) 2023/468 of 25 November 2022 amending Decision 2007/116/EC as regards the introduction of an additional reserved number beginning with 116 (notified under document C(2022) 8407)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/02023R0444-20230302_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/02023R0444-20230302_nld.xhtml"
+   },
+   "celex": "32023R0444",
+   "consolidaties": [
+    "02023R0444-20230302"
+   ],
+   "datum": "2022-12-16",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32023R0444_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32023R0444_nld.xhtml"
+   },
+   "tekst": "02023R0444-20230302",
+   "titel": "Commission Delegated Regulation (EU) 2023/444 of 16 December 2022 supplementing Directive (EU) 2018/1972 of the European Parliament and of the Council with measures to ensure effective access to emergency services through emergency communications to the single European emergency number ‘112’ (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32024R2000_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32024R2000_nld.xhtml"
+   },
+   "celex": "32024R2000",
+   "consolidaties": [],
+   "datum": "2024-07-24",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32024R2000",
+   "titel": "Commission Implementing Regulation (EU) 2024/2000 of 24 July 2024 amending Implementing Regulation (EU) 2020/1070 to rationalise reporting on its application and to enable the usage of active antenna systems"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/02018L1972-20241018_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/02018L1972-20241018_nld.xhtml"
+  },
+  "celex": "32018L1972",
+  "consolidaties": [
+   "02018L1972-20181217",
+   "02018L1972-20241018"
+  ],
+  "geldt_vanaf": null,
+  "ontbreekt": [],
+  "origineel": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32018L1972_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eecc/32018L1972_nld.xhtml"
+  },
+  "tekst": "02018L1972-20241018"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "basis": {
+  "32019L1024": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-open-data/32019L1024_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-open-data/32019L1024_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32019L1024"
+  ],
+  "hoofdtekst": "32019L1024",
+  "kort": {
+   "32019L1024": "Open Data Directive"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Open Data Directive",
+   "nl": "Open-datarichtlijn"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-open-data/32023R0138_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-open-data/32023R0138_nld.xhtml"
+   },
+   "celex": "32023R0138",
+   "consolidaties": [
+    "02023R0138-20230120"
+   ],
+   "datum": "2022-12-21",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02023R0138-20230120 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32023R0138",
+   "titel": "Commission Implementing Regulation (EU) 2023/138 of 21 December 2022 laying down a list of specific high-value datasets and the arrangements for their publication and re-use (Text with EEA relevance)"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-open-data/32019L1024_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-open-data/32019L1024_nld.xhtml"
+  },
+  "celex": "32019L1024",
+  "consolidaties": [],
+  "geldt_vanaf": null,
+  "ontbreekt": [],
+  "tekst": "32019L1024"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "basis": {
+  "32025R0038": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cyber-solidarity-act/32025R0038_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cyber-solidarity-act/32025R0038_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32025R0038"
+  ],
+  "hoofdtekst": "32025R0038",
+  "kort": {
+   "32025R0038": "Cyber Solidarity Act"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Cyber Solidarity Act",
+   "nl": "Verordening cybersolidariteit (Cyber Solidarity Act)"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cyber-solidarity-act/32025D1458_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cyber-solidarity-act/32025D1458_nld.xhtml"
+   },
+   "celex": "32025D1458",
+   "consolidaties": [],
+   "datum": "2025-07-14",
+   "geldig": false,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025D1458",
+   "titel": "Council Implementing Decision (EU) 2025/1458 of 14 July 2025 authorising support from the EU Cybersecurity Reserve for Moldova (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cyber-solidarity-act/32026D1354_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cyber-solidarity-act/32026D1354_nld.xhtml"
+   },
+   "celex": "32026D1354",
+   "consolidaties": [],
+   "datum": "2026-06-15",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026D1354",
+   "titel": "Council Implementing Decision (EU) 2026/1354 of 15 June 2026 authorising the provision of support from the EU Cybersecurity Reserve to Ukraine"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cyber-solidarity-act/32026D1725_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cyber-solidarity-act/32026D1725_nld.xhtml"
+   },
+   "celex": "32026D1725",
+   "consolidaties": [],
+   "datum": "2026-07-10",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026D1725",
+   "titel": "Council Implementing Decision (EU) 2026/1725 of 10 July 2026 authorising the provision of support from the EU Cybersecurity Reserve to the Republic of Moldova (Text with EEA relevance)"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cyber-solidarity-act/02025R0038-20250115_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cyber-solidarity-act/02025R0038-20250115_nld.xhtml"
+  },
+  "celex": "32025R0038",
+  "consolidaties": [
+   "02025R0038-20250115"
+  ],
+  "geldt_vanaf": null,
+  "ontbreekt": [],
+  "origineel": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cyber-solidarity-act/32025R0038_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cyber-solidarity-act/32025R0038_nld.xhtml"
+  },
+  "tekst": "02025R0038-20250115"
+ }
+}

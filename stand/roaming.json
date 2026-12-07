@@ -1,0 +1,40 @@
+{
+ "basis": {
+  "32022R0612": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-roaming/32022R0612_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-roaming/32022R0612_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32022R0612"
+  ],
+  "hoofdtekst": "32022R0612",
+  "kort": {
+   "32022R0612": "Roaming Regulation"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Roaming Regulation",
+   "nl": "Roamingverordening"
+  }
+ },
+ "handelingen": [],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-roaming/32022R0612_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-roaming/32022R0612_nld.xhtml"
+  },
+  "celex": "32022R0612",
+  "consolidaties": [
+   "02022R0612-20220413"
+  ],
+  "geldt_vanaf": null,
+  "melding": "02022R0612-20220413 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+  "ontbreekt": [],
+  "tekst": "32022R0612"
+ }
+}
