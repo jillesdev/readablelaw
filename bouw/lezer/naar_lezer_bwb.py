@@ -174,6 +174,17 @@ class Omzetter:
         loop(wettekst, 1, [])
         return koppen
 
+def intitule_tekst(el):
+    """Tekst van de intitule zonder het blok meta-data (Staatsblad, datums), dat in de XML binnen de intitule staat."""
+    if el is None:
+        return ""
+    delen = [el.text or ""]
+    for k in el:
+        if k.tag != "meta-data":
+            delen.append("".join(k.itertext()))
+        delen.append(k.tail or "")
+    return re.sub(r"\s+", " ", "".join(delen)).strip()
+
 def main():
     cfg_pad, alle, uitpad = sys.argv[1:4]
     cfg = json.load(open(cfg_pad, encoding="utf-8"))
@@ -189,7 +200,7 @@ def main():
         if wettekst is None:
             wettekst = root.find(".//regeling-tekst")   # ministeriële regeling
         naam = (root.findtext(".//citeertitel") or kort[bwb]).strip()
-        intitule = re.sub(r"\s+", " ", "".join(root.find(".//intitule").itertext())).strip() if root.find(".//intitule") is not None else ""
+        intitule = intitule_tekst(root.find(".//intitule"))
         begrippen, eenheden = [], []
         for a in wettekst.iter("artikel"):
             eenheden.append(om.artikel(a, begrippen))
