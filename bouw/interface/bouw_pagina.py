@@ -7,6 +7,8 @@ blokken die daar staan (bijvoorbeeld data.json en nl.json uit naar_interface.py)
 """
 import sys, json, os
 HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HIER), "gedeeld"))
+import gedeeld
 
 def lees(p):
     with open(p, encoding="utf-8", newline="") as f:
@@ -15,8 +17,9 @@ def lees(p):
 def bouw(extra=None):
     html = lees(os.path.join(HIER, "template.html"))
     # De lettertypen staan niet in de pagina maar in site/fonts/ (gemaakt door bouw/site.py).
-    html = html.replace("/*@STYLE@*/", lees(os.path.join(HIER, "style.css")), 1)
-    html = html.replace("/*@APP@*/", lees(os.path.join(HIER, "tocnav.js")) + "\n" + lees(os.path.join(HIER, "app.js")), 1)
+    html = html.replace("/*@STYLE@*/", gedeeld.opmaak(lees(os.path.join(HIER, "style.css"))), 1)
+    html = html.replace("/*@APP@*/", gedeeld.script(lees(os.path.join(HIER, "tocnav.js")) + "\n" + lees(os.path.join(HIER, "app.js"))), 1)
+    html = html.replace("/*@SITE@*/", gedeeld.site("eidas"), 1)
     for naam in lees(os.path.join(HIER, "data", "volgorde.txt")).split():
         pad = os.path.join(extra, f"{naam}.json") if extra and os.path.exists(os.path.join(extra, f"{naam}.json")) else os.path.join(HIER, "data", f"{naam}.json")
         blok = lees(pad)

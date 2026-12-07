@@ -50,7 +50,7 @@ const normActs = k => [...new Set((ETSI[k] ? ETSI[k].refs.map(r => r.nr).filter(
 const cvChips = nr => cvKeys(nr).map(k => echip(k).replace('class="echip', 'class="echip cv').replace(/title="([^"]*)"/, (m, t) => `title="${t} · ${esc(cvTxt(nr, k))}"`).replace('</button>', `<small>via ${esc(CREF[nr][k].join(', '))}</small></button>`)).join('');
 const cvTxt = (nr, k) => CREF[nr] && CREF[nr][k] ? `sinds ${CREF[nr][k].map(d => (A[d] || {code: d}).code).join(', ')} (geconsolideerde tekst)` : '';
 let LANG = 'en';
-try { LANG = localStorage.getItem('eidas-lang') || 'en'; } catch (e) {}
+LANG = RL.tekstTaal('en');   // gedeeld met de andere leesversies (bouw/gedeeld/gedeeld.js)
 if (!['en', 'nl', 'both'].includes(LANG)) LANG = 'en';
 document.body.classList.add('lang-' + LANG);
 const TST = {volledig: 'Volledige tekst', gedeeltelijk: 'Tekst deels samengevat', samenvatting: 'Alleen samenvatting', geen: 'Tekst niet beschikbaar'};
@@ -62,14 +62,7 @@ const STL = {I: 'Ingevoegd bij 2024/1183', R: 'Gewijzigd bij 2024/1183', B: 'Ong
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 const unitLabel = u => u.annex ? u.num.replace('ANNEX', 'Annex') : 'Art. ' + u.num;
 
-/* ---------- theme ---------- */
-const root = document.documentElement;
-try { const t = localStorage.getItem('eidas-theme'); if (t) root.dataset.theme = t; } catch (e) {}
-$('#themeBtn').onclick = () => {
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = dark ? 'light' : 'dark';
-  try { localStorage.setItem('eidas-theme', root.dataset.theme); } catch (e) {}
-};
+/* ---------- theme: in bouw/gedeeld/gedeeld.js ---------- */
 
 const EX = JSON.parse(document.getElementById('extra').textContent);
 /* Nederlandse titel voor de inhoudsopgave: bij bijlagen staat die soms alleen als eerste regel en in hoofdletters */
@@ -306,19 +299,16 @@ const STAND = JSON.parse(document.getElementById('standdata').textContent);
 })();
 
 /* ---------- panel ---------- */
-const panel = $('#panel');
 let lastPanel = null;
 let PKIND = null;
 const LOSPANEL = ['Hulp']; // panelen die niet bij een weergave horen en bij wisselen dichtgaan
 function panelSync() {}
-function openPanel(kind, title, body) {
-  PKIND = kind; $('#pk').textContent = kind; $('#ptitle').innerHTML = title; $('#pbody').innerHTML = body; $('#pbody').scrollTop = 0;
-  document.body.classList.add('panel-open'); panel.setAttribute('aria-hidden', 'false'); panelSync();
-}
-function closePanel() { document.body.classList.remove('panel-open'); panel.setAttribute('aria-hidden', 'true'); panelSync(); }
-$('#pclose').onclick = closePanel;
+// openen, sluiten, kruisje en Escape: RL.paneel in bouw/gedeeld/gedeeld.js
+function openPanel(kind, title, body) { PKIND = kind; RL.paneel.open(kind, title, body, null, true); panelSync(); }
+function closePanel() { RL.paneel.sluit(); }
+RL.paneel.naSluiten(panelSync);
 $('#helpBtn').onclick = () => openPanel('Hulp', 'Zo werkt de leesversie', document.getElementById('helptxt').innerHTML);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePanel(); document.body.classList.remove('toc-open'); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('toc-open'); });
 
 function refLink(r) {
   const m = r.match(/^(\d+[a-z]{0,2})(?:\((\d+[a-z]?)\))?$/);
@@ -1033,11 +1023,9 @@ function setDefs(on) {
   if (!on) hideDef();
 }
 $('#optDefs').onchange = e => setDefs(e.target.checked);
-const pop = document.createElement('div'); pop.className = 'defpop'; pop.id = 'defpop'; pop.setAttribute('role', 'tooltip'); document.body.appendChild(pop);
-let popT = null, popFor = null;
 function boldTerm(h) { return h.replace(/^(\s*)([‘„“"'])([^’”"']+)([’”"'])/, '$1$2<b>$3</b>$4'); }
 function showDef(el) {
-  const S = defSet(el.dataset.dc, el.dataset.dl), x = S.list[+el.dataset.di]; if (!x) return;
+  const S = defSet(el.dataset.dc, el.dataset.dl), x = S.list[+el.dataset.di]; if (!x) return '';
   let src, href, kind;
   if (x.doc) {
     const T = docTitle(DOCS[x.doc]);
@@ -1050,38 +1038,12 @@ function showDef(el) {
     kind = '<span>Definitie in de verordening</span>';
   }
   const sameDoc = el.dataset.dc !== 'reg';
-  pop.innerHTML = `<div class="dk">${kind}<span style="color:var(--faint);font-weight:500">${el.dataset.dl.toUpperCase()}</span></div><div class="dd">${boldTerm(x.h)}</div><div class="dsrc"><a href="${href}">${esc(src)} →</a>${sameDoc && !x.doc ? '<span>Geldt ook voor deze handeling</span>' : ''}</div>`;
-  if (popFor) popFor.classList.remove('on');
-  popFor = el; el.classList.add('on');
-  pop.style.left = '0px'; pop.style.top = '0px'; pop.classList.add('show');
-  const rs = el.getClientRects(), r = rs[0] || el.getBoundingClientRect();
-  const pw = pop.offsetWidth, ph = pop.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
-  const rl = rs.length ? rs[rs.length - 1] : r;
-  let top = rl.bottom + 8;
-  if (top + ph > vh - 8 && r.top - ph - 8 > headerH()) top = r.top - ph - 8;
-  if (top + ph > vh - 8) top = Math.max(8, vh - ph - 8);
-  const left = Math.min(Math.max(8, r.left - 12), vw - pw - 8);
-  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  return `<div class="dk">${kind}<span style="color:var(--faint);font-weight:500">${el.dataset.dl.toUpperCase()}</span></div><div class="dd">${boldTerm(x.h)}</div><div class="dsrc"><a href="${href}">${esc(src)} →</a>${sameDoc && !x.doc ? '<span>Geldt ook voor deze handeling</span>' : ''}</div>`;
 }
-function hideDef() { clearTimeout(popT); pop.classList.remove('show'); if (popFor) popFor.classList.remove('on'); popFor = null; }
+// tonen, plaatsen, aanwijzen en tikken: RL.definities in bouw/gedeeld/gedeeld.js
 const canHover = matchMedia('(hover: hover)').matches;
-document.addEventListener('mouseover', e => {
-  if (!DEFS_ON || !canHover) return;
-  const el = e.target.closest && e.target.closest('.dft');
-  if (el) { clearTimeout(popT); if (popFor !== el) popT = setTimeout(() => showDef(el), popFor ? 60 : 160); return; }
-  if (e.target.closest && e.target.closest('#defpop')) { clearTimeout(popT); return; }
-  if (popFor || popT) { clearTimeout(popT); popT = setTimeout(hideDef, 260); }
-});
-document.addEventListener('click', e => {
-  if (!DEFS_ON) return;
-  const el = e.target.closest('.dft');
-  if (el && !e.target.closest('a')) { clearTimeout(popT); if (popFor === el && !canHover) hideDef(); else showDef(el); return; }
-  if (e.target.closest('#defpop a')) { hideDef(); return; }
-  if (!e.target.closest('#defpop')) hideDef();
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') hideDef(); });
-window.addEventListener('scroll', () => { if (popFor) hideDef(); }, {passive: true});
-window.addEventListener('resize', () => { if (popFor) hideDef(); });
+const DEFPOP = RL.definities({ kies: '.dft', vul: showDef, aan: () => DEFS_ON, boven: headerH });
+function hideDef() { DEFPOP.verberg(); }
 document.body.classList.toggle('nodefs', !DEFS_ON); $('#optDefs').checked = DEFS_ON;
 
 
@@ -1909,7 +1871,7 @@ function restoreAnchor(k) {
 function setLang(l) {
   const keep = topAnchor();
   LANG = l;
-  try { localStorage.setItem('eidas-lang', l); } catch (e) {}
+  RL.bewaarTekstTaal(l);
   ['en', 'nl', 'both'].forEach(x => document.body.classList.toggle('lang-' + x, x === l));
   document.querySelectorAll('#langsw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   renderRecs();
@@ -1920,7 +1882,7 @@ function setLang(l) {
   if (curView === 'map') drawLines();
 }
 document.querySelectorAll('#langsw button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.lang === LANG); b.onclick = () => {
-  if (window.innerWidth <= 720) { const order = ['en', 'nl', 'both']; setLang(order[(order.indexOf(LANG) + 1) % 3]); }
+  if (window.innerWidth <= 720) setLang(RL.volgendeTaal(LANG));
   else setLang(b.dataset.lang);
 }; });
 

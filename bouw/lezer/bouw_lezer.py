@@ -12,6 +12,8 @@ Schrijft site/<map>/index.html. Zie de README, "Twee soorten leesversies".
 import html, json, os, subprocess, sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HIER), "gedeeld"))
+import gedeeld
 BOUW = os.path.dirname(HIER)
 HOOFD = os.path.dirname(BOUW)
 
@@ -99,8 +101,6 @@ def main():
                 if n:
                     u["tl"] = n
         w["toel"] = "toelichtingen.json"
-    w["leesversies"] = [{"map": l["map"], "titel": l["titel"], "label": l.get("label", "EU"), "kleur": l.get("kleur", "blauw"),
-                         "hier": l["map"] == lv["map"]} for l in site["leesversies"]]
     json.dump(w, open(blok, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     data = lees(blok)
     if "</script" in data.lower():
@@ -108,8 +108,9 @@ def main():
     taal = "nl" if w.get("talen") == ["nl"] else "en"
     pagina = lees(os.path.join(HIER, "template.html"))
     vervang = {
-        "/*@STYLE@*/": lees(os.path.join(HIER, "lezer.css")),
-        "/*@APP@*/": lees(os.path.join(HIER, "lezer.js")),
+        "/*@STYLE@*/": gedeeld.opmaak(lees(os.path.join(HIER, "lezer.css"))),
+        "/*@APP@*/": gedeeld.script(lees(os.path.join(HIER, "lezer.js"))),
+        "/*@SITE@*/": gedeeld.site(lv["map"]),
         "/*@DATA@*/": data,
         "@TITEL@": html.escape(w["titel"].get(taal) or lv["titel"]),
         "@WET@": html.escape(w["titel"].get(taal) or lv["titel"]),

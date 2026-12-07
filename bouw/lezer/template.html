@@ -12,15 +12,17 @@
 <body class="k-@KLEUR@">
 <div class="bar">
   <button class="iconbtn" id="tocBtn" type="button" aria-label="Contents" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8"/></svg></button>
-  <div class="brand"><a href="../" title="All legislation">Readable Law</a><span class="wet"> / <button type="button" id="wissel" aria-haspopup="true"><b>@WET@</b><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button></span></div>
+  <a class="iconbtn homebtn" href="../" aria-label="Readable Law: all legislation" title="Readable Law: all legislation"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></a>
+  <div class="brand"><a href="../" title="All legislation">Readable Law</a><span class="wet"> / <button type="button" id="wissel" aria-haspopup="true" aria-expanded="false"><b>@WET@</b><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button></span></div>
   <div class="tabs" id="acts" role="tablist" aria-label="Acts"></div>
   <div class="sp"></div>
   <label class="ga"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.5 10.5 3.5 3.5"/></svg><input id="ga" type="search" autocomplete="off" placeholder="Search or article…" aria-label="Search or go to article"><span id="zkTel" aria-live="polite"></span></label>
-  <div class="tabs" id="talen" role="group" aria-label="Language">
+  <div class="tabs taalsw" id="talen" role="group" aria-label="Language">
     <button type="button" data-t="en" aria-pressed="true">EN</button>
     <button type="button" data-t="nl" aria-pressed="false">NL</button>
     <button type="button" data-t="both" aria-pressed="false">EN+NL</button>
   </div>
+  <button class="iconbtn" id="helpBtn" type="button" aria-label="How this works" title="How this works"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.5"/><circle cx="8" cy="11.6" r=".5" fill="currentColor" stroke="none"/></svg></button>
   <button class="iconbtn" id="themeBtn" type="button" aria-label="Light or dark"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg></button>
 </div>
 <div class="layout">
@@ -31,6 +33,7 @@
   <div class="ph"><div><div class="pk" id="pk"></div><h3 id="ptitle"></h3></div><button class="iconbtn x" id="pclose" type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3.5 3.5 9 9m0-9-9 9"/></svg></button></div>
   <div class="pbody" id="pbody"></div>
 </aside>
+<script id="rl-site" type="application/json">/*@SITE@*/</script>
 <script id="wet" type="application/json">/*@DATA@*/</script>
 <script>/*@APP@*/</script>
 </body>

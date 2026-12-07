@@ -9,8 +9,7 @@ const PER_CELEX = {}; W.handelingen.forEach(h => { PER_CELEX[h.celex] = h; });
 // ---------- talen: UI volgt de taal van de site, de wettekst kies je apart ----------
 let UI = 'en';
 try { UI = localStorage.getItem('taal') || ((navigator.language || '').toLowerCase().startsWith('nl') ? 'nl' : 'en'); } catch (e) {}
-let TEKST = UI;
-try { TEKST = localStorage.getItem('wettekst') || UI; } catch (e) {}
+let TEKST = RL.tekstTaal(UI);   // gedeeld met de andere leesversies (bouw/gedeeld/gedeeld.js)
 let MARK = true, WIJZ = false, OFF = false;   // OFF: officiële consolidatie in plaats van de eigen consolidatie
 try { MARK = localStorage.getItem('markering') !== '0'; WIJZ = localStorage.getItem('wijzigingen') === '1'; OFF = localStorage.getItem('officieel') === '1'; } catch (e) {}
 const ALLEEN_NL = Array.isArray(W.talen) && W.talen.length === 1 && W.talen[0] === 'nl';
@@ -27,6 +26,7 @@ const S = {
         eigen: 'Own consolidation. This text also incorporates {w}, which the Publications Office has not yet included in the consolidated version. This is not an official text; check the amending act on EUR-Lex.',
         eigenOff: 'Official consolidated version only (without {w})', vanaf: 'applies from', deels: 'partly from', eigenTip: 'Incorporated by Readable Law; not yet in the official consolidated text',
         opdr: 'Amendment not incorporated automatically', en_: 'and',
+        hulpKop: 'Help', hulpTitel: 'How this reading version works',
         begr: 'Definitions', verw: 'Referred to from', verwUitleg: 'Places where the text links to this article. References within the same article are not counted. A reference that was not recognised as a link is not included.', hierH: 'In this act', hierR: 'In this regulation', defHier: 'Definition in', zoek: 'Search or article…', alle: 'All legislation', geen: 'No results',
         toel: 'Explanatory notes', toelUitleg: 'Newest first. Linked automatically: for the original act by article number, for an amendment through the part of the amending act that changes this article. An explanation of an amendment covers that amendment, not the whole article. Article numbers in an explanatory memorandum follow the bill.',
         toelGeen: 'No explanation per article found. The explanation is in the document as a whole.', toelLees: 'Read on officielebekendmakingen.nl', toelFout: 'The explanatory notes could not be loaded.',
@@ -43,6 +43,7 @@ const S = {
         eigen: 'Eigen consolidatie. Deze tekst verwerkt ook {w}, die het Publicatiebureau nog niet in de geconsolideerde versie heeft opgenomen. Dit is geen officiële tekst; controleer bij twijfel het wijzigingsbesluit op EUR-Lex.',
         eigenOff: 'Alleen de officiële geconsolideerde versie (zonder {w})', vanaf: 'toe te passen vanaf', deels: 'deels vanaf', eigenTip: 'Verwerkt door Readable Law; nog niet in de officiële geconsolideerde tekst',
         opdr: 'Wijziging niet automatisch verwerkt', en_: 'en',
+        hulpKop: 'Hulp', hulpTitel: 'Zo werkt de leesversie',
         begr: 'Begrippen', verw: 'Verwezen vanuit', verwUitleg: 'Plaatsen waar de tekst met een link naar dit artikel verwijst. Verwijzingen binnen hetzelfde artikel tellen niet mee. Een verwijzing die niet als link is herkend, staat er niet bij.', hierH: 'In deze handeling', hierR: 'In deze regeling', defHier: 'Definitie in', zoek: 'Zoeken of artikel…', alle: 'Alle wetgeving', geen: 'Geen treffers',
         toel: 'Toelichting', toelUitleg: 'Nieuwste eerst. De koppeling is automatisch gemaakt: bij de oorspronkelijke regeling op artikelnummer, bij een wijziging via het onderdeel van de wijzigingswet dat dit artikel wijzigt. De toelichting bij een wijziging gaat over die wijziging, niet over het hele artikel. Artikelnummers in een memorie van toelichting volgen het wetsvoorstel.',
         toelGeen: 'Geen toelichting per artikel gevonden. De toelichting staat in het document als geheel.', toelLees: 'Lees op officielebekendmakingen.nl', toelFout: 'De toelichtingen konden niet worden geladen.',
@@ -474,32 +475,25 @@ function toelHtml(T, lijst) {
   }
   return h;
 }
-// zijpaneel rechts, zoals op de eIDAS-pagina
-let PANK = null;
-function openPanel(kop, titel, body, k) {
-  $('#pk').textContent = kop; $('#ptitle').textContent = titel; $('#pbody').innerHTML = body; $('#pbody').scrollTop = 0; PANK = k;
-  $('#panel').style.top = Math.max(0, $('.bar').getBoundingClientRect().bottom) + 'px';
-  document.body.classList.add('panel-open'); $('#panel').setAttribute('aria-hidden', 'false');
-}
-function closePanel() {
-  document.body.classList.remove('panel-open'); $('#panel').setAttribute('aria-hidden', 'true'); PANK = null;
-  document.querySelectorAll('.abtns button.aan').forEach(b => { b.classList.remove('aan'); b.setAttribute('aria-expanded', 'false'); });
-}
+// zijpaneel rechts: RL.paneel in bouw/gedeeld/gedeeld.js (openen, sluiten, kruisje, Escape)
+const openPanel = (kop, titel, body, k) => RL.paneel.open(kop, titel, body, k);
+const closePanel = () => RL.paneel.sluit();
+RL.paneel.naSluiten(() => document.querySelectorAll('.abtns button.aan').forEach(b => { b.classList.remove('aan'); b.setAttribute('aria-expanded', 'false'); }));
 function markeerPanelKnop() {
-  if (!PANK) return;
+  const PANK = RL.paneel.sleutel; if (!PANK || PANK === 'hulp') return;
   const v = PANK.startsWith('v:'), b = document.querySelector(`button.${v ? 'verw' : 'tlk'}[data-k="${CSS.escape(v ? PANK.slice(2) : PANK)}"]`);
   if (b) { b.classList.add('aan'); b.setAttribute('aria-expanded', 'true'); }
 }
 function toonToel(knop) {
   const k = knop.dataset.k;
-  if (PANK === k) { closePanel(); return; }
+  if (RL.paneel.sleutel === k) { closePanel(); return; }
   closePanel();
   const [hid, uid] = k.split('/'), act = ACTS[hid], u = act.eenheden.find(x => x.id === uid);
   const lt = act.bwb || TEKST === 'nl' ? 'nl' : 'en', titel = L(u.titel, lt);
   openPanel(S[UI].toel, `${u.annex ? S[lt].annex : S[lt].art} ${u.num}${titel ? ' · ' + zin(titel) : ''}`, `<p class="tln">…</p>`, k);
   markeerPanelKnop();
   laadToel().then(T => {
-    if (PANK !== k) return;
+    if (RL.paneel.sleutel !== k) return;
     const p = $('#pbody');
     p.innerHTML = toelHtml(T, ((T.per[hid] || {})[uid]) || []);
     p.querySelectorAll('.tlt').forEach(t => {               // lange passages ingeklapt
@@ -509,12 +503,11 @@ function toonToel(knop) {
         t.after(b);
       }
     });
-  }).catch(() => { TOEL = null; if (PANK === k) $('#pbody').innerHTML = `<p class="tln">${esc(S[UI].toelFout)}</p>`; });
+  }).catch(() => { TOEL = null; if (RL.paneel.sleutel === k) $('#pbody').innerHTML = `<p class="tln">${esc(S[UI].toelFout)}</p>`; });
 }
 function toonVerw(knop) {
-  sluitPop();
   const k = knop.dataset.k, pk = 'v:' + k;
-  if (PANK === pk) { closePanel(); return; }
+  if (RL.paneel.sleutel === pk) { closePanel(); return; }
   closePanel();
   const m = verwijsIndex()[k]; if (!m) return;
   const [hid, uid] = k.split('/'), doel = ACTS[hid], du = doel.eenheden.find(x => x.id === uid);
@@ -535,12 +528,6 @@ function toonVerw(knop) {
   openPanel(S[UI].verw, `${lab(doel, du)}${ti ? ' · ' + zin(ti) : ''}`, b, pk);
   markeerPanelKnop();
 }
-function plaats(el) {
-  const r = el.getBoundingClientRect();
-  const x = Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - POP.offsetWidth - 12);
-  POP.style.left = Math.max(8, x) + 'px'; POP.style.top = (window.scrollY + r.bottom + 6) + 'px';
-}
-
 // ---------- zoeken in de tekst ----------
 const ZK = { treffers: [], i: -1, q: '' };
 function wisZoek() {
@@ -570,15 +557,6 @@ function volgende(r) {
   mk.scrollIntoView({ block: 'center' }); tel();
 }
 
-// ---------- wisselknop tussen wetten ----------
-function toonWissel(knop) {
-  sluitPop();
-  POP = document.createElement('div'); POP.className = 'pop wissel-menu';
-  POP.innerHTML = (W.leesversies || []).map(l => `<a href="../${esc(l.map)}/"${l.hier ? ' aria-current="page"' : ''}><span class="dot k-${esc(l.kleur)}"></span><span>${esc(l.titel)}</span><small>${esc(l.label)}</small></a>`).join('')
-    + `<a class="alle" href="../">${esc(S[UI].alle)} →</a>`;
-  document.body.appendChild(POP); plaats(knop);
-}
-
 // ---------- navigatie ----------
 function ga(hash, schuif) {
   const m = /^#?([^/]+)(?:\/(.+))?$/.exec(decodeURIComponent(hash || ''));
@@ -602,11 +580,7 @@ document.addEventListener('click', e => {
   const tab = e.target.closest('#acts button');
   if (tab) { location.hash = tab.dataset.h; return; }
   const tl = e.target.closest('#talen button');
-  if (tl) { if (window.innerWidth <= 720) { const o = ['en', 'nl', 'both']; zetTekst(o[(o.indexOf(TEKST) + 1) % 3]); } else zetTekst(tl.dataset.t); return; }
-  const term = e.target.closest('.term');
-  if (term) { clearTimeout(dT); if (dFor === term && !KAN_HOVER) verbergTerm(); else toonTerm(term); return; }
-  if (e.target.closest('#defpop a')) { verbergTerm(); return; }
-  if (!e.target.closest('#defpop')) verbergTerm();
+  if (tl) { if (window.innerWidth <= 720) { zetTekst(RL.volgendeTaal(TEKST)); } else zetTekst(tl.dataset.t); return; }
   if (e.target.closest('#pbody a') && window.innerWidth <= 720) closePanel();
   const tk = e.target.closest('button.tlk');
   if (tk) { toonToel(tk); return; }
@@ -614,89 +588,89 @@ document.addEventListener('click', e => {
   if (tm) { const t = tm.previousElementSibling; const open = t.classList.toggle('clip'); tm.textContent = open ? S[UI].meer : S[UI].minder; return; }
   const vk = e.target.closest('button.verw');
   if (vk) { toonVerw(vk); return; }
-  const wk = e.target.closest('#wissel');
-  if (wk) { if (POP && POP.classList.contains('wissel-menu')) sluitPop(); else toonWissel(wk); return; }
   const tgh = e.target.closest('#toc .tgh');
   if (tgh) { tgh.parentElement.classList.toggle('closed'); return; }
   const tt = e.target.closest('#toc .toctools button');
   if (tt) { document.querySelectorAll('#toc .tg').forEach(g => g.classList.toggle('closed', tt.dataset.tt === 'dicht')); return; }
-  if (!e.target.closest('.pop')) sluitPop();
-  if (e.target.closest('#pclose')) { closePanel(); return; }
-  if (e.target.closest('#themeBtn')) {
-    const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('eidas-theme', r.dataset.theme); } catch (e) {}
-    return;
-  }
+  if (e.target.closest('#helpBtn')) { if (RL.paneel.sleutel === 'hulp') closePanel(); else { closePanel(); openPanel(S[UI].hulpKop, S[UI].hulpTitel, hulpHtml(), 'hulp'); } return; }
   if (e.target.closest('#tocBtn')) { const open = document.body.classList.toggle('toc-open'); $('#tocBtn').setAttribute('aria-expanded', open); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { sluitPop(); closePanel(); verbergTerm(); } if (e.key === 'Enter' && e.target.classList.contains('term')) toonTerm(e.target); });
 function herteken() { const y = window.scrollY, h = HUIDIG; HUIDIG = null; render(h); window.scrollTo(0, y); }
 function zetTekst(t) {
-  TEKST = t; try { localStorage.setItem('wettekst', t); } catch (e) {}
+  TEKST = t; RL.bewaarTekstTaal(t);
   document.querySelectorAll('#talen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
   const y = window.scrollY, h = HUIDIG; HUIDIG = null; render(h); window.scrollTo(0, y);
 }
 let ZKT = null;
-$('#ga').addEventListener('input', e => { clearTimeout(ZKT); const v = e.target.value.trim(); ZKT = setTimeout(() => (v.length >= 3 && !artikelDoel(v) ? zoek(v, false) : wisZoek()), 250); });
+$('#ga').addEventListener('input', e => { clearTimeout(ZKT); const v = e.target.value.trim(); ZKT = setTimeout(() => { tocZoek(v); (v.length >= 3 && !artikelDoel(v) ? zoek(v, false) : wisZoek()); }, 250); });
+// artikelen in de inhoudsopgave die passen bij wat in het zoekveld staat: op nummer of op een woord uit de titel (zoals op de eIDAS-pagina)
+function tocZoek(v) {
+  const nav = $('#toc'); if (!nav) return;
+  nav.querySelectorAll('a.ua.match, a.ua.exact').forEach(a => a.classList.remove('match', 'exact'));
+  const doel = v ? artikelDoel(v) : null, q = v.toLowerCase();
+  const ms = doel ? [...nav.querySelectorAll(`a.ua[href="#${CSS.escape(HUIDIG.id + '/' + doel)}"]`)]
+    : q.length >= 3 ? [...nav.querySelectorAll('a.ua')].filter(a => { const t = a.querySelector('.t'); return t && t.textContent.toLowerCase().includes(q); }) : [];
+  ms.forEach(a => { a.classList.add(doel ? 'exact' : 'match'); for (let g = a.closest('.tg'); g; g = g.parentElement.closest('.tg')) g.classList.remove('closed'); });
+  const a = ms[0]; if (a && nav.offsetParent) nav.scrollTop = a.offsetTop - nav.clientHeight / 3;
+}
+RL.sneltoets(() => { const i = $('#ga'); return i && i.offsetParent ? i : null; });
 function artikelDoel(v) {
   const k = v.replace(/^(art(ikel|icle)?\.?|annex|bijlage)\s*/i, '').trim();
   if (!/^[0-9]+[a-z]{0,3}$|^[IVXL]+[A-Z]?$/i.test(k)) return null;
   return [`art-${k.toLowerCase()}`, `annex-${k.toUpperCase()}`].find(id => HUIDIG.eenheden.some(u => u.id === id && !u.weg)) || null;
 }
 $('#ga').addEventListener('keydown', e => {
-  if (e.key === 'Escape') { e.target.value = ''; wisZoek(); return; }
+  if (e.key === 'Escape') { e.target.value = ''; wisZoek(); tocZoek(''); e.target.blur(); e.stopPropagation(); return; }
   if (e.key !== 'Enter') return;
   const v = e.target.value.trim(); if (!v) return;
   const id = artikelDoel(v);
-  if (id) { location.hash = `${HUIDIG.id}/${id}`; e.target.value = ''; wisZoek(); return; }
+  if (id) { location.hash = `${HUIDIG.id}/${id}`; e.target.value = ''; wisZoek(); tocZoek(''); return; }
   if (ZK.q === v && ZK.treffers.length) volgende(e.shiftKey ? -1 : 1); else zoek(v);
 });
 
+// ---------- hulp: knop (?) in de kopbalk, zoals op de eIDAS-pagina ----------
+function hulpHtml() {
+  const nl = UI === 'nl', H = W.handelingen;
+  const li = (k, t) => `<li><b>${k}.</b> ${t}</li>`;
+  const r = [];
+  if (H.length > 1) r.push(nl ? li('Handelingen', 'De tabbladen bovenin wisselen tussen de handelingen van deze leesversie.') : li('Acts', 'The tabs at the top switch between the acts in this reading version.'));
+  if (!ALLEEN_NL) r.push(nl ? li('Taal', 'Met EN, NL en EN+NL kies je de taal van de wettekst. EN+NL zet beide talen naast elkaar, elk lid op dezelfde hoogte. De keuze geldt voor alle leesversies op de site.') : li('Language', 'EN, NL and EN+NL choose the language of the legal text. EN+NL puts both side by side, each paragraph at the same height. The choice applies to every reading version on the site.'));
+  r.push(nl ? li('Zoeken', 'Het zoekveld zoekt in de tekst van het open tabblad en telt de treffers. Enter gaat naar de volgende treffer, Shift+Enter naar de vorige, Esc wist. Artikelen met het woord in de titel lichten op in de inhoudsopgave. Met <kbd>/</kbd> sta je direct in het zoekveld.') : li('Search', 'The search box searches the text of the open tab and counts the hits. Enter goes to the next hit, Shift+Enter to the previous one, Esc clears. Articles with the word in their title light up in the contents. Press <kbd>/</kbd> to jump to the search box.'));
+  r.push(nl ? li('Naar een artikel', 'Typ een artikelnummer (bijvoorbeeld 13a) of een bijlage (II) in het zoekveld en druk op Enter.') : li('Go to an article', 'Type an article number (for example 13a) or an annex (II) in the search box and press Enter.'));
+  r.push(nl ? li('Inhoudsopgave', 'Klik op een hoofdstuk of afdeling om die in of uit te klappen, of gebruik Alles dicht en Alles open.') : li('Contents', 'Click a chapter or section to fold it in or out, or use Collapse all and Expand all.'));
+  if (H.some(h => h.begrippen && h.begrippen.length)) r.push(nl ? li('Begrippen', 'Een gedefinieerd begrip heeft een stippellijn. Wijs het aan (op een telefoon: tik erop) voor de definitie. De lijst van alle begrippen staat boven de tekst.') : li('Definitions', 'A defined term has a dotted underline. Point at it (on a phone: tap it) to see the definition. The list of all definitions is above the text.'));
+  r.push(nl ? li('Verwezen vanuit', 'De knop bij een artikel toont rechts waar de tekst naar dat artikel verwijst, ook vanuit de andere handelingen.') : li('Referred to from', 'The button at an article shows on the right where the text refers to that article, also from the other acts.'));
+  if (W.toel) r.push(li(nl ? 'Toelichting' : 'Explanatory notes', nl ? 'De knop bij een artikel toont rechts de passages uit de toelichting bij dat artikel, nieuwste eerst, met een link naar officielebekendmakingen.nl.' : 'The button at an article shows on the right the passages from the explanatory notes on that article, newest first, with a link to officielebekendmakingen.nl.'));
+  if (H.some(h => h.gewijzigd)) r.push(nl ? li('Wijzigingen', '"Wijzigingen markeren" zet een streep bij ingevoegde (groenblauw) en gewijzigde (oranje) tekst. "Wijzigingen tonen" laat ook geschrapte tekst zien, doorgehaald.') : li('Amendments', '"Mark amendments" puts a bar next to inserted (teal) and amended (orange) text. "Show changes" also shows deleted text, struck through.'));
+  if (H.some(h => h.eigen && h.eigen.length)) r.push(nl ? li('Eigen consolidatie', 'Een blauwe melding zegt welke wijzigingen deze leesversie zelf heeft verwerkt. Dat is geen officiële tekst. Met het vinkje erin zie je alleen de officiële consolidatie.') : li('Own consolidation', 'A blue notice says which amendments this reading version has incorporated itself. That is not an official text. Tick the box in it to see the official consolidated version only.'));
+  r.push(nl ? li('Andere wetgeving', 'De naam van de wet in de kopbalk opent een menu met alle leesversies van de site.') : li('Other legislation', 'The name of the law in the top bar opens a menu with every reading version on the site.'));
+  return `<ul class="helpl">${r.join('')}</ul>`;
+}
+
 // ---------- begrip tonen ----------
-let POP = null;
-function sluitPop() { if (POP) { POP.remove(); POP = null; } }
-// definitie bij aanwijzen met de muis (op een aanraakscherm bij tikken), zoals op de eIDAS-pagina
-const DPOP = document.createElement('div'); DPOP.className = 'defpop'; DPOP.id = 'defpop'; DPOP.setAttribute('role', 'tooltip'); document.body.appendChild(DPOP);
-let dT = null, dFor = null;
-const KAN_HOVER = matchMedia('(hover: hover)').matches;
-function toonTerm(el) {
-  sluitPop();
+// definitie bij aanwijzen met de muis (op een aanraakscherm bij tikken): RL.definities in bouw/gedeeld/gedeeld.js
+function termHtml(el) {
   const h = ACTS[el.dataset.h], t = el.dataset.t, tm = termen(h, t), d = tm && tm.defs[+el.dataset.i];
-  if (!d) return;
+  if (!d) return '';
   const u = h.eenheden.find(x => x.id === d.id);
   const p = u && (u[t] || []).find(x => x.k === 'd' && x.n === d.n);
   let tekst = p ? p.b.map(bl => bl.map(sg => (sg.l ? `(${sg.l}) ` : '') + sg.t).join(' ')).join(' ').replace(/[^]*([^]*)/g, '$1').replace(/\s*\{(fn|noot):[^}]*\}/g, '') : '';
   if (tekst.length > 700) tekst = tekst.slice(0, 700) + '…';
   const waar = `${t === 'nl' ? 'Artikel' : 'Article'} ${u ? u.num : ''}${d.n ? (h.bwb ? `, onderdeel ${d.n}` : t === 'nl' ? `, punt ${d.n}` : `, point (${d.n})`) : ''}`;
   const dd = tekst ? esc(tekst).replace(/^(\s*(?:\([^)]*\)\s*)?)([‘„“"'])([^’”"']+)([’”"'])/, '$1$2<b>$3</b>$4') : `<b>${esc(d.term)}</b>`;
-  DPOP.innerHTML = `<div class="dk"><span>${esc(S[UI].defHier)} ${esc(h.kort)}</span><span style="color:var(--faint);font-weight:500">${t.toUpperCase()}</span></div><div class="dd">${dd}</div><div class="dsrc"><a href="#${h.id}/${d.id}-def-${d.n}">${esc(waar)} →</a></div>`;
-  if (dFor) dFor.classList.remove('on');
-  dFor = el; el.classList.add('on');
-  DPOP.style.left = '0px'; DPOP.style.top = '0px'; DPOP.classList.add('show');
-  const rs = el.getClientRects(), r = rs[0] || el.getBoundingClientRect(), rl = rs.length ? rs[rs.length - 1] : r;
-  const pw = DPOP.offsetWidth, ph = DPOP.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight, bar = $('.bar').getBoundingClientRect().bottom;
-  let top = rl.bottom + 8;
-  if (top + ph > vh - 8 && r.top - ph - 8 > bar) top = r.top - ph - 8;
-  if (top + ph > vh - 8) top = Math.max(8, vh - ph - 8);
-  DPOP.style.left = Math.min(Math.max(8, r.left - 12), vw - pw - 8) + 'px'; DPOP.style.top = top + 'px';
+  return `<div class="dk"><span>${esc(S[UI].defHier)} ${esc(h.kort)}</span><span style="color:var(--faint);font-weight:500">${t.toUpperCase()}</span></div><div class="dd">${dd}</div><div class="dsrc"><a href="#${h.id}/${d.id}-def-${d.n}">${esc(waar)} →</a></div>`;
 }
-function verbergTerm() { clearTimeout(dT); DPOP.classList.remove('show'); if (dFor) dFor.classList.remove('on'); dFor = null; }
-document.addEventListener('mouseover', e => {
-  if (!KAN_HOVER) return;
-  const el = e.target.closest && e.target.closest('.term');
-  if (el) { clearTimeout(dT); if (dFor !== el) dT = setTimeout(() => toonTerm(el), dFor ? 60 : 160); return; }
-  if (e.target.closest && e.target.closest('#defpop')) { clearTimeout(dT); return; }
-  if (dFor || dT) { clearTimeout(dT); dT = setTimeout(verbergTerm, 260); }
-});
-window.addEventListener('scroll', () => { if (dFor) verbergTerm(); }, { passive: true });
-window.addEventListener('resize', () => { if (dFor) verbergTerm(); });
+RL.definities({ kies: '.term', vul: termHtml });
 
 // ---------- start ----------
 document.documentElement.lang = UI;
 if (ALLEEN_NL) { const tl = $('#talen'); if (tl) tl.hidden = true; }
 $('#ga').placeholder = s('zoek');
 $('#toc').setAttribute('aria-label', s('contents'));
-$('#themeBtn').setAttribute('aria-label', UI === 'nl' ? 'Licht of donker' : 'Light or dark'); $('#pclose').setAttribute('aria-label', UI === 'nl' ? 'Sluiten' : 'Close');
+$('#themeBtn').setAttribute('aria-label', UI === 'nl' ? 'Licht of donker' : 'Light or dark');
+{ const hb = $('#helpBtn'); if (hb) { hb.setAttribute('aria-label', S[UI].hulpTitel); hb.title = S[UI].hulpTitel; } }
+{ const hb = $('.homebtn'); if (hb) { const t = UI === 'nl' ? 'Readable Law: alle wetgeving' : 'Readable Law: all legislation'; hb.title = t; hb.setAttribute('aria-label', t); } }
+{ const wk = $('#wissel'); if (wk) wk.title = UI === 'nl' ? 'Andere wetgeving' : 'Other legislation'; } $('#pclose').setAttribute('aria-label', UI === 'nl' ? 'Sluiten' : 'Close');
 document.querySelectorAll('#talen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === TEKST));
 ga(location.hash || '#' + W.handelingen[0].id, !!location.hash);
 })();

@@ -9,6 +9,7 @@ Leesbare versies van Europese wetgeving, met alle uitvoeringshandelingen, Engels
 | `bouw/` | De scripts die ophalen, omzetten en de pagina bouwen. Startpunt: `bouw/bouw_alles.py`. |
 | `bouw/eidas.json` | Welke wetgeving: de basishandelingen, de hoofdtekst en de talen. |
 | `bouw/duiding/` | Eigen duiding: overwegingen per artikel, open punten, tijdlijn, wijzigingslog (`stand.json`). |
+| `bouw/gedeeld/` | Wat de eIDAS-pagina en de algemene lezer delen: `gedeeld.css` en `gedeeld.js` (thema, taal van de wettekst, zijpaneel, definitiepopup, wisselmenu, sneltoets `/`) en `gedeeld.py`, dat ze bij het bouwen in beide pagina's zet, samen met de lijst leesversies uit `site.json`. |
 | `bouw/interface/` | Sjabloon, opmaak en script van de pagina, plus de vaste gegevensblokken (`data/`). |
 | `bouw/lezer/` | De algemene lezer voor alle wetgeving behalve eIDAS: `bouw_lezer.py` (bouwt één leesversie van ophalen tot controle), `naar_lezer.py` (gegevensblok, plus indeling, titel en overwegingen uit het Publicatieblad), `template.html`, `lezer.css` en `lezer.js`. |
 | `bouw/wetten/` | Eén configuratie per leesversie van de algemene lezer: basishandelingen, hoofdtekst, extra hoofdteksten (`ook`), korte namen (`kort`), titel en ingangen. Voorbeeld: `aml.json`. |
@@ -30,11 +31,11 @@ Besloten op 3 december 2026. De site kent twee soorten leesversies. Ze delen de 
 | Bron | Cellar | Cellar (EU-wetgeving) of het Basiswettenbestand van overheid.nl (Nederlandse wetgeving, `"bron": "bwb"`, via `ophalen_bwb.py` en `lezer/naar_lezer_bwb.py`) |
 | Bouwen | `bouw_alles.py`, eIDAS-deel | `bouw_alles.py`, via `bouw/lezer/bouw_lezer.py` |
 
-**Gedeeld:** ophalen bij Cellar (`ophalen.py`, `eu_wetgeving.py`), omzetten naar artikelen en leden in het Engels en Nederlands (`bouwen.py`, `omzetten.py`, `koppelen.py`, `markeren.py`), de controle (`controle.py`), de startpagina, de lettertypen in `site/fonts/` en de huisstijl (kleuren, kopbalk met de link naar de startpagina).
+**Gedeeld:** de onderdelen in `bouw/gedeeld/` (zie *Gedeelde interface*), ophalen bij Cellar (`ophalen.py`, `eu_wetgeving.py`), omzetten naar artikelen en leden in het Engels en Nederlands (`bouwen.py`, `omzetten.py`, `koppelen.py`, `markeren.py`), de controle (`controle.py`), de startpagina, de lettertypen in `site/fonts/` en de huisstijl (kleuren, kopbalk met de link naar de startpagina).
 
 **Waarom.** De eIDAS-interface hangt af van eigen duiding en van gegevens uit de oorspronkelijke, met de hand gemaakte versie. Die interface algemeen maken is veel werk en raakt telkens de eIDAS-versie, die goed werkt. Een aparte, slankere lezer is sneller klaar en zonder risico voor eIDAS. Ook het Handelsregister gaat die lezer gebruiken, met teksten van overheid.nl in plaats van Cellar.
 
-**Prijs.** Twee interfaces om te onderhouden. Een wijziging in de kopbalk of de opmaak moet op twee plekken. Houd die twee daarom zoveel mogelijk gelijk.
+**Prijs.** Twee interfaces om te onderhouden. Houd die twee daarom zoveel mogelijk gelijk. Wat beide nodig hebben, staat sinds 7 december 2026 één keer in `bouw/gedeeld/` (zie *Gedeelde interface*). De rest van de kopbalk en de opmaak moet nog op twee plekken.
 
 **Later één regime.** Als de algemene lezer volwassen is, kunnen de eIDAS-extra's er als losse modules bij komen (tijdlijn, eigen duiding, verwante documenten). Dan kan eIDAS overstappen en blijft er één interface over. Dat is ook de weg als een andere wet zo'n extra nodig heeft.
 
@@ -57,7 +58,24 @@ Toegevoegd op 3 december 2026. Alles zit in `bouw/lezer/lezer.js` en `lezer.css`
 
 **Licht en donker.** Sinds 6 december 2026 heeft ook de algemene lezer rechts in de kopbalk de knop voor licht of donker, zoals eIDAS. Zonder keuze volgt de pagina de instelling van het apparaat. De keuze geldt voor de hele site (`eidas-theme` in localStorage), dus ook na wisselen tussen eIDAS en de andere leesversies. De startpagina heeft dezelfde knop.
 
+**Hulp en zoeken (7 december 2026).** Ook de algemene lezer heeft de knop (?) met een korte uitleg in het zijpaneel, in het Engels of Nederlands, met alleen de functies die de leesversie heeft (toelichting alleen bij het Handelsregister, eigen consolidatie alleen bij de vennootschapsrichtlijn). Het zoekveld licht ook de artikelen op waarvan de titel het zoekwoord bevat, of het artikel met dat nummer, zoals het veld "Ga naar" op de eIDAS-pagina. Met `/` sta je in het zoekveld. Bij printen vallen kopbalk, inhoudsopgave, zijpaneel, knoppen en vinkjes weg.
+
 **Voetnoten.** Verwijzingen naar voetnoten van het Publicatieblad ("( 39 )") laat de lezer weg, ook in de overwegingen; de tekst van zulke voetnoten staat niet in de leesversie. Staat de voetnoot zelf wel in de tekst, zoals bij tabellen in een bijlage, dan krijgen de noot en de verwijzing een klein nummer in superscript. In eIDAS staat een verwijzing in een uitvoeringshandeling als "(11)".
+
+## Gedeelde interface
+
+Sinds 7 december 2026. `bouw/gedeeld/` bevat wat de eIDAS-pagina en de algemene lezer delen. `interface/bouw_pagina.py` en `lezer/bouw_lezer.py` zetten `gedeeld.css` vóór de eigen opmaak en `gedeeld.js` vóór het eigen script. Zo blijft elke pagina één bestand. Een wijziging in `bouw/gedeeld/` geldt dus voor beide pagina's: bekijk ze allebei.
+
+- **Thema.** De knop voor licht en donker; de keuze geldt voor de hele site (`eidas-theme`).
+- **Taal van de wettekst.** EN, NL of EN+NL, één keuze voor de hele site (`rl-tekst`). Wie bij eIDAS NL kiest, krijgt bij AML ook NL. Een eerdere keuze onder de oude sleutels (`eidas-lang`, `wettekst`) telt mee zolang er nog niets is gekozen. Op de telefoon wisselt een tik naar de volgende taal.
+- **Zijpaneel.** Openen, sluiten met het kruisje of Escape, en de plaats onder de kopbalk (`RL.paneel`).
+- **Definitiepopup.** Tonen bij aanwijzen (op een aanraakscherm bij tikken), plaatsen en verbergen (`RL.definities`). Elke pagina levert zelf de inhoud.
+- **Wisselmenu.** De naam van de wet in de kopbalk opent een menu met alle leesversies, nu ook op de eIDAS-pagina. De lijst komt bij het bouwen uit `site.json` (gegevensblok `#rl-site`).
+- **Kopbalk op smalle schermen.** Onder 1000 px staat een pijltje naar de startpagina in plaats van "Readable Law". Onder 720 px blijft de kopbalk op één regel en scrollen de tabbladen opzij.
+- **Sneltoets.** `/` zet de cursor in het zoekveld (in de lezer het zoekveld in de kopbalk, bij eIDAS het veld "Ga naar" in de inhoudsopgave).
+- **Opmaak.** Merknaam, knoppen, taalknoppen, wisselmenu, zijpaneel, definitiepopup, hulptekst en printen.
+
+Wat niet gedeeld is: de kleuren (beide pagina's hebben hun eigen palet; het oranje van eIDAS is iets lichter dan op de rest van de site), de kopbalk zelf en alle overige opmaak.
 
 ## Eigen consolidatie (EU-wetgeving)
 
