@@ -80,14 +80,10 @@ def lettertypen():
 
 # ---------- startpagina ----------
 
-STIJL = """
-:root{--paper:#fbfbf8;--panel:#f1f2ee;--card:#fff;--ink:#1d2230;--muted:#5d6474;--rule:#dcded6;
---act:#23407a;--act-bg:#e6ebf5;--cor:#7a2d63;--cor-bg:#f4e3ee;--rep:#8a4709;--rep-bg:#fbecdc;--ins:#0f6b66;--ins-bg:#e2f1ef;
---serif:"Source Serif 4",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#14171e;--panel:#1b1f28;--card:#1a1e27;--ink:#e4e6eb;--muted:#a0a7b5;--rule:#303643;
---act:#94b3ef;--act-bg:#1f2b44;--cor:#e09ad0;--cor-bg:#3a2133;--rep:#f0a868;--rep-bg:#3b2a18;--ins:#5fc6bd;--ins-bg:#173532}}
-:root[data-theme=dark]{--paper:#14171e;--panel:#1b1f28;--card:#1a1e27;--ink:#e4e6eb;--muted:#a0a7b5;--rule:#303643;
---act:#94b3ef;--act-bg:#1f2b44;--cor:#e09ad0;--cor-bg:#3a2133;--rep:#f0a868;--rep-bg:#3b2a18;--ins:#5fc6bd;--ins-bg:#173532}
+# kleuren en lettertypen: het palet uit bouw/gedeeld/gedeeld.css, zodat de hele site één palet heeft
+_G = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gedeeld", "gedeeld.css"), encoding="utf-8").read()
+PALET = _G[_G.index("/* Huisstijl"):_G.index(".k-blauw{")]
+STIJL = PALET + """
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans)}
 a{color:var(--act)}

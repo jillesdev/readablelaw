@@ -74,8 +74,9 @@ Sinds 7 december 2026. `bouw/gedeeld/` bevat wat de eIDAS-pagina en de algemene 
 - **Kopbalk op smalle schermen.** Onder 1000 px staat een pijltje naar de startpagina in plaats van "Readable Law". Onder 720 px blijft de kopbalk op één regel en scrollen de tabbladen opzij.
 - **Sneltoets.** `/` zet de cursor in het zoekveld (in de lezer het zoekveld in de kopbalk, bij eIDAS het veld "Ga naar" in de inhoudsopgave).
 - **Opmaak.** Merknaam, knoppen, taalknoppen, wisselmenu, zijpaneel, definitiepopup, hulptekst en printen.
+- **Kleuren en lettertypen.** Eén palet voor licht en donker, met `color-scheme`, zodat schuifbalken en invoervelden in donker meekleuren. Ook de startpagina neemt het over: `site.py` leest het uit `gedeeld.css`. Sinds 7 december 2026; daarvoor was het oranje op de eIDAS-pagina iets lichter (#a5560c) dan op de rest van de site (#8a4709).
 
-Wat niet gedeeld is: de kleuren (beide pagina's hebben hun eigen palet; het oranje van eIDAS is iets lichter dan op de rest van de site), de kopbalk zelf en alle overige opmaak.
+Wat niet gedeeld is: de kopbalk zelf en alle overige opmaak.
 
 ## Eigen consolidatie (EU-wetgeving)
 

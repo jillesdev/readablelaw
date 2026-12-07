@@ -1,13 +1,6 @@
-/* Algemene lezer van Readable Law. Kleuren en lettertypen gelijk aan de startpagina en de eIDAS-pagina. */
-:root{--paper:#fbfbf8;--panel:#f1f2ee;--card:#fff;--ink:#1d2230;--muted:#5d6474;--faint:#8a90a0;--rule:#dcded6;
---act:#23407a;--act-bg:#e6ebf5;--ins:#0f6b66;--ins-bg:#e2f1ef;--cor:#7a2d63;--cor-bg:#f4e3ee;--rep:#8a4709;--rep-bg:#fbecdc;--hl:#fff1a8;
---serif:"Source Serif 4",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
---bar-h:52px;--toc-w:300px;--panel-w:440px;
---f-ui:var(--sans);--f-mono:var(--mono);--f-text:var(--serif)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#14171e;--panel:#1b1f28;--card:#1a1e27;--ink:#e4e6eb;--muted:#a0a7b5;--faint:#7a8191;--rule:#303643;
---act:#94b3ef;--act-bg:#1f2b44;--ins:#5fc6bd;--ins-bg:#173532;--cor:#e09ad0;--cor-bg:#3a2133;--rep:#f0a868;--rep-bg:#3b2a18;--hl:#5a4a12}}
-:root[data-theme=dark]{--paper:#14171e;--panel:#1b1f28;--card:#1a1e27;--ink:#e4e6eb;--muted:#a0a7b5;--faint:#7a8191;--rule:#303643;
---act:#94b3ef;--act-bg:#1f2b44;--ins:#5fc6bd;--ins-bg:#173532;--cor:#e09ad0;--cor-bg:#3a2133;--rep:#f0a868;--rep-bg:#3b2a18;--hl:#5a4a12}
+/* Algemene lezer van Readable Law. */
+/* kleuren en lettertypen: bouw/gedeeld/gedeeld.css */
+:root{--bar-h:52px;--toc-w:300px;--panel-w:440px}
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--bar-h) + 16px)}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}
