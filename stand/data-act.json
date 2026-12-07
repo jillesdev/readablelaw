@@ -1,0 +1,40 @@
+{
+ "basis": {
+  "32023R2854": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-data-act/32023R2854_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-data-act/32023R2854_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32023R2854"
+  ],
+  "hoofdtekst": "32023R2854",
+  "kort": {
+   "32023R2854": "Data Act"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Data Act",
+   "nl": "Dataverordening (Data Act)"
+  }
+ },
+ "handelingen": [],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-data-act/32023R2854_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-data-act/32023R2854_nld.xhtml"
+  },
+  "celex": "32023R2854",
+  "consolidaties": [
+   "02023R2854-20231222"
+  ],
+  "geldt_vanaf": null,
+  "melding": "02023R2854-20231222 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+  "ontbreekt": [],
+  "tekst": "32023R2854"
+ }
+}

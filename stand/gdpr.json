@@ -1,0 +1,242 @@
+{
+ "basis": {
+  "32016R0679": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32016R0679_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32016R0679_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32016R0679"
+  ],
+  "hoofdtekst": "32016R0679",
+  "kort": {
+   "32016R0679": "GDPR"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Data protection (GDPR)",
+   "nl": "Gegevensbescherming (AVG)"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32019D0419_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32019D0419_nld.xhtml"
+   },
+   "celex": "32019D0419",
+   "consolidaties": [],
+   "datum": "2019-01-23",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32019D0419",
+   "titel": "Commission Implementing Decision (EU) 2019/419 of 23 January 2019 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate protection of personal data by Japan under the Act on the Protection of Personal Information (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32021D0915_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32021D0915_nld.xhtml"
+   },
+   "celex": "32021D0915",
+   "consolidaties": [
+    "02021D0915-20210607"
+   ],
+   "datum": "2021-06-04",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02021D0915-20210607 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32021D0915",
+   "titel": "Commission Implementing Decision (EU) 2021/915 of 4 June 2021 on standard contractual clauses between controllers and processors under Article 28(7) of Regulation (EU) 2016/679 of the European Parliament and of the Council and Article 29(7) of Regulation (EU) 2018/1725 of the European Parliament and of the Council (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32021D0914_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32021D0914_nld.xhtml"
+   },
+   "celex": "32021D0914",
+   "consolidaties": [
+    "02021D0914-20210607"
+   ],
+   "datum": "2021-06-04",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02021D0914-20210607 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32021D0914",
+   "titel": "Commission Implementing Decision (EU) 2021/914 of 4 June 2021 on standard contractual clauses for the transfer of personal data to third countries pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/02021D1772-20251223_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/02021D1772-20251223_nld.xhtml"
+   },
+   "celex": "32021D1772",
+   "consolidaties": [
+    "02021D1772-20250626",
+    "02021D1772-20251223"
+   ],
+   "datum": "2021-06-28",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "origineel": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32021D1772_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32021D1772_nld.xhtml"
+   },
+   "tekst": "02021D1772-20251223",
+   "titel": "Commission Implementing Decision (EU) 2021/1772 of 28 June 2021 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate protection of personal data by the United Kingdom (notified under document C(2021)4800) (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32022D0254_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32022D0254_nld.xhtml"
+   },
+   "celex": "32022D0254",
+   "consolidaties": [],
+   "datum": "2021-12-17",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32022D0254",
+   "titel": "Commission Implementing Decision (EU) 2022/254 of 17 December 2021 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate protection of personal data by the Republic of Korea under the Personal Information Protection Act (notified under document C(2021) 9316) (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32022D0480_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32022D0480_nld.xhtml"
+   },
+   "celex": "32022D0480",
+   "consolidaties": [],
+   "datum": "2022-03-10",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32022D0480",
+   "titel": "Decision (EU) 2022/480 of the European Parliament of 10 March 2022 on setting up a committee of inquiry to investigate the use of the Pegasus and equivalent surveillance spyware, and defining the subject of the inquiry, as well as the responsibilities, numerical strength and term of office of the committee"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32023D0975_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32023D0975_nld.xhtml"
+   },
+   "celex": "32023D0975",
+   "consolidaties": [],
+   "datum": "2023-05-15",
+   "geldig": false,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32023D0975",
+   "titel": "Commission Implementing Decision (EU) 2023/975 of 15 May 2023 amending Commission Implementing Decision (EU) 2019/417 laying down guidelines for the management of the European Union Rapid Information System ‘RAPEX’ established under Article 12 of Directive 2001/95/EC of the European Parliament and of the Council on general product safety and its notification system (notified under document C(2023) 2817) (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32023D1795_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32023D1795_nld.xhtml"
+   },
+   "celex": "32023D1795",
+   "consolidaties": [
+    "02023D1795-20230920"
+   ],
+   "datum": "2023-07-10",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02023D1795-20230920 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32023D1795",
+   "titel": "Commission Implementing Decision EU 2023/1795 of 10 July 2023 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate level of protection of personal data under the EU-US Data Privacy Framework (notified under document C(2023)4745) (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32025D1226_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32025D1226_nld.xhtml"
+   },
+   "celex": "32025D1226",
+   "consolidaties": [],
+   "datum": "2025-06-24",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025D1226",
+   "titel": "Commission Implementing Decision (EU) 2025/1226 of 24 June 2025 amending Implementing Decision (EU) 2021/1772 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate protection of personal data by the United Kingdom (notified under document C(2025) 3928)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32025D1382_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32025D1382_nld.xhtml"
+   },
+   "celex": "32025D1382",
+   "consolidaties": [],
+   "datum": "2025-07-15",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025D1382",
+   "titel": "Commission Implementing Decision (EU) 2025/1382 of 15 July 2025 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate protection of personal data by the European Patent Organisation (notified under document C(2025) 4626)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32025D2574_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32025D2574_nld.xhtml"
+   },
+   "celex": "32025D2574",
+   "consolidaties": [],
+   "datum": "2025-12-19",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025D2574",
+   "titel": "Commission Implementing Decision (EU) 2025/2574 of 19 December 2025 amending Commission Implementing Decision (EU) 2021/1772 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate protection of personal data by the United Kingdom (notified under document C(2025) 8771)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32026D0179_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32026D0179_nld.xhtml"
+   },
+   "celex": "32026D0179",
+   "consolidaties": [],
+   "datum": "2026-01-26",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026D0179",
+   "titel": "Commission Implementing Decision (EU) 2026/179 of 26 January 2026 pursuant to Regulation (EU) 2016/679 of the European Parliament and of the Council on the adequate level of protection of personal data by Brazil (notified under document C(2026) 373)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32026D1942_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32026D1942_nld.xhtml"
+   },
+   "celex": "32026D1942",
+   "consolidaties": [],
+   "datum": "2026-07-30",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026D1942",
+   "titel": "Decision (EU) 2026/1942 of the European Central Bank of 30 July 2026 on the processing of personal data in the context of the prudential supervision of credit institutions (ECB/2026/18)"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/02016R0679-20160504_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/02016R0679-20160504_nld.xhtml"
+  },
+  "celex": "32016R0679",
+  "consolidaties": [
+   "02016R0679-20160504"
+  ],
+  "geldt_vanaf": null,
+  "ontbreekt": [],
+  "origineel": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32016R0679_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-gdpr/32016R0679_nld.xhtml"
+  },
+  "tekst": "02016R0679-20160504"
+ }
+}

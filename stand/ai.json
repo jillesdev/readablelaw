@@ -1,0 +1,87 @@
+{
+ "basis": {
+  "32024R1689": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ai/32024R1689_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ai/32024R1689_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32024R1689"
+  ],
+  "hoofdtekst": "32024R1689",
+  "kort": {
+   "32024R1689": "AI Act"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Artificial intelligence",
+   "nl": "Artificiële intelligentie"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ai/32025R0454_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ai/32025R0454_nld.xhtml"
+   },
+   "celex": "32025R0454",
+   "consolidaties": [],
+   "datum": "2025-03-07",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R0454",
+   "titel": "Commission Implementing Regulation (EU) 2025/454 of 7 March 2025 laying down the rules for the application of Regulation (EU) 2024/1689 of the European Parliament and of the Council as regards the establishment of a scientific panel of independent experts in the field of artificial intelligence"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ai/32026R1755_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ai/32026R1755_nld.xhtml"
+   },
+   "celex": "32026R1755",
+   "consolidaties": [],
+   "datum": "2026-07-20",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026R1755",
+   "titel": "Commission Implementing Regulation (EU) 2026/1755 of 20 July 2026 on detailed arrangements for the conduct of certain proceedings by the Commission pursuant to Regulation (EU) 2024/1689 of the European Parliament and of the Council"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ai/32026R2487_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ai/32026R2487_nld.xhtml"
+   },
+   "celex": "32026R2487",
+   "consolidaties": [],
+   "datum": "2026-11-10",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32026R2487",
+   "titel": "Commission Implementing Regulation (EU) 2026/2487 of 10 November 2026 laying down rules for the application of Regulation (EU) 2024/1689 of the European Parliament and of the Council as regards the establishment, development, implementation, operation and supervision of AI regulatory sandboxes"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ai/02024R1689-20260727_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ai/02024R1689-20260727_nld.xhtml"
+  },
+  "celex": "32024R1689",
+  "consolidaties": [
+   "02024R1689-20240712",
+   "02024R1689-20260727"
+  ],
+  "geldt_vanaf": null,
+  "ontbreekt": [],
+  "origineel": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ai/32024R1689_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-ai/32024R1689_nld.xhtml"
+  },
+  "tekst": "02024R1689-20260727"
+ }
+}

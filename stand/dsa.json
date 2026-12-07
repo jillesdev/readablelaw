@@ -1,0 +1,131 @@
+{
+ "basis": {
+  "32022R2065": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32022R2065_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32022R2065_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32022R2065"
+  ],
+  "hoofdtekst": "32022R2065",
+  "kort": {
+   "32022R2065": "DSA"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Digital Services Act",
+   "nl": "Digitaledienstenverordening (DSA)"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32023R1127_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32023R1127_nld.xhtml"
+   },
+   "celex": "32023R1127",
+   "consolidaties": [
+    "02023R1127-20230609"
+   ],
+   "datum": "2023-03-02",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02023R1127-20230609 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32023R1127",
+   "titel": "Commission Delegated Regulation (EU) 2023/1127 of 2 March 2023 supplementing Regulation (EU) 2022/2065 of the European Parliament and of the Council with the detailed methodologies and procedures regarding the supervisory fees charged by the Commission on providers of very large online platforms and very large online search engines (Text with EEA relevance)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32023R1201_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32023R1201_nld.xhtml"
+   },
+   "celex": "32023R1201",
+   "consolidaties": [],
+   "datum": "2023-06-21",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32023R1201",
+   "titel": "Commission Implementing Regulation (EU) 2023/1201 of 21 June 2023 on detailed arrangements for the conduct of certain proceedings by the Commission pursuant to Regulation (EU) 2022/2065 of the European Parliament and of the Council (‘Digital Services Act’)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32024R0436_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32024R0436_nld.xhtml"
+   },
+   "celex": "32024R0436",
+   "consolidaties": [
+    "02024R0436-20240202"
+   ],
+   "datum": "2023-10-20",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02024R0436-20240202 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32024R0436",
+   "titel": "Commission Delegated Regulation (EU) 2024/436 of 20 October 2023 supplementing Regulation (EU) 2022/2065 of the European Parliament and of the Council, by laying down rules on the performance of audits for very large online platforms and very large online search engines"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32024R0607_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32024R0607_nld.xhtml"
+   },
+   "celex": "32024R0607",
+   "consolidaties": [],
+   "datum": "2024-02-15",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32024R0607",
+   "titel": "Commission Implementing Regulation (EU) 2024/607 of 15 February 2024 on the practical and operational arrangements for the functioning of the information sharing system pursuant to Regulation (EU) 2022/2065 of the European Parliament and of the Council (Digital Services Act)"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32024R2835_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32024R2835_nld.xhtml"
+   },
+   "celex": "32024R2835",
+   "consolidaties": [],
+   "datum": "2024-11-04",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32024R2835",
+   "titel": "Commission Implementing Regulation (EU) 2024/2835 of 4 November 2024 laying down templates concerning the transparency reporting obligations of providers of intermediary services and of providers of online platforms under Regulation (EU) 2022/2065 of the European Parliament and of the Council"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32025R2050_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32025R2050_nld.xhtml"
+   },
+   "celex": "32025R2050",
+   "consolidaties": [],
+   "datum": "2025-07-01",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R2050",
+   "titel": "Commission Delegated Regulation (EU) 2025/2050 of 1 July 2025 supplementing Regulation (EU) 2022/2065 of the European Parliament and of the Council by laying down the technical conditions and procedures under which providers of very large online platforms and of very large online search engines are to share data with vetted researchers"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32022R2065_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-dsa/32022R2065_nld.xhtml"
+  },
+  "celex": "32022R2065",
+  "consolidaties": [
+   "02022R2065-20221027"
+  ],
+  "geldt_vanaf": null,
+  "melding": "02022R2065-20221027 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+  "ontbreekt": [],
+  "tekst": "32022R2065"
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "basis": {
+  "32024R2847": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cra/32024R2847_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cra/32024R2847_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32024R2847"
+  ],
+  "hoofdtekst": "32024R2847",
+  "kort": {
+   "32024R2847": "CRA"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Cyber Resilience Act",
+   "nl": "Verordening cyberweerbaarheid (CRA)"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cra/32025R1535_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cra/32025R1535_nld.xhtml"
+   },
+   "celex": "32025R1535",
+   "consolidaties": [],
+   "datum": "2025-07-29",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R1535",
+   "titel": "Commission Delegated Regulation (EU) 2025/1535 of 29 July 2025 supplementing Regulation (EU) 2024/2847 of the European Parliament and of the Council with regard to an exclusion from the application of that Regulation for certain products with digital elements falling within the scope of Regulation (EU) No 168/2013 of the European Parliament and of the Council"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cra/32025R2392_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cra/32025R2392_nld.xhtml"
+   },
+   "celex": "32025R2392",
+   "consolidaties": [],
+   "datum": "2025-11-28",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "ontbreekt": [],
+   "tekst": "32025R2392",
+   "titel": "Commission Implementing Regulation (EU) 2025/2392 of 28 November 2025 on the technical description of the categories of important and critical products with digital elements pursuant to Regulation (EU) 2024/2847 of the European Parliament and of the Council"
+  },
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cra/32026R0881_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cra/32026R0881_nld.xhtml"
+   },
+   "celex": "32026R0881",
+   "consolidaties": [
+    "02026R0881-20260420"
+   ],
+   "datum": "2025-12-11",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02026R0881-20260420 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32026R0881",
+   "titel": "Commission Delegated Regulation (EU) 2026/881 of 11 December 2025 supplementing Regulation (EU) 2024/2847 of the European Parliament and of the Council by specifying the terms and conditions for applying the cybersecurity-related grounds in relation to delaying the dissemination of notifications"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cra/02024R2847-20241120_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cra/02024R2847-20241120_nld.xhtml"
+  },
+  "celex": "32024R2847",
+  "consolidaties": [
+   "02024R2847-20241120"
+  ],
+  "geldt_vanaf": null,
+  "ontbreekt": [
+   "32025R0327"
+  ],
+  "origineel": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cra/32024R2847_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cra/32024R2847_nld.xhtml"
+  },
+  "tekst": "02024R2847-20241120",
+  "wijzigers": [
+   {
+    "bestanden": {
+     "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cra/32025R0327_eng.xhtml",
+     "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-cra/32025R0327_nld.xhtml"
+    },
+    "celex": "32025R0327",
+    "datum": "2025-02-11"
+   }
+  ]
+ }
+}

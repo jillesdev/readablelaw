@@ -1,0 +1,61 @@
+{
+ "basis": {
+  "32022L2555": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-nis2/32022L2555_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-nis2/32022L2555_nld.xhtml"
+  }
+ },
+ "config": {
+  "basis": [
+   "32022L2555"
+  ],
+  "hoofdtekst": "32022L2555",
+  "kort": {
+   "32022L2555": "NIS2"
+  },
+  "talen": [
+   "eng",
+   "nld"
+  ],
+  "titel": {
+   "en": "Cybersecurity (NIS2)",
+   "nl": "Cyberbeveiliging (NIS2)"
+  }
+ },
+ "handelingen": [
+  {
+   "bestanden": {
+    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-nis2/32024R2690_eng.xhtml",
+    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-nis2/32024R2690_nld.xhtml"
+   },
+   "celex": "32024R2690",
+   "consolidaties": [
+    "02024R2690-20241018"
+   ],
+   "datum": "2024-10-17",
+   "geldig": true,
+   "geldt_vanaf": null,
+   "melding": "02024R2690-20241018 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
+   "ontbreekt": [],
+   "tekst": "32024R2690",
+   "titel": "Commission Implementing Regulation (EU) 2024/2690 of 17 October 2024 laying down rules for the application of Directive (EU) 2022/2555 as regards technical and methodological requirements of cybersecurity risk-management measures and further specification of the cases in which an incident is considered to be significant with regard to DNS service providers, TLD name registries, cloud computing service providers, data centre service providers, content delivery network providers, managed service providers, managed security service providers, providers of online market places, of online search engines and of social networking services platforms, and trust service providers"
+  }
+ ],
+ "hoofdtekst": {
+  "bestanden": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-nis2/02022L2555-20221227_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-nis2/02022L2555-20221227_nld.xhtml"
+  },
+  "celex": "32022L2555",
+  "consolidaties": [
+   "02022L2555-20221227"
+  ],
+  "geldt_vanaf": null,
+  "ontbreekt": [],
+  "origineel": {
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-nis2/32022L2555_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-nis2/32022L2555_nld.xhtml"
+  },
+  "tekst": "02022L2555-20221227"
+ }
+}
