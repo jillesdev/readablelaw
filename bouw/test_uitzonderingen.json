@@ -1,6 +1,4 @@
 {
   "_uitleg": "Meldingen van test_leesversies.py die zijn nagekeken en kloppen. Sleutel: het begin van de melding (map, handeling, eenheid). Waarde: waarom het goed is, met datum. Een nieuwe uitzondering alleen na controle van de bron.",
-  "eidas-regulation 2016/650 annex": "De Nederlandse bron zet achter elke Engelse normtitel een Nederlandse vertaling; daardoor is het Nederlands twee keer zo lang (7 december 2026).",
-  "eidas-regulation 2024/2979 annex-VI": "Bijlage is alleen een afbeelding (het betrouwbaarheidskeurmerk in kleur); de lezer toont geen afbeeldingen (7 december 2026).",
-  "eidas-regulation 2024/2979 annex-VII": "Bijlage is alleen een afbeelding (het betrouwbaarheidskeurmerk in zwart-wit); de lezer toont geen afbeeldingen (7 december 2026)."
+  "eidas-regulation 2016/650 annex": "De Nederlandse bron zet achter elke Engelse normtitel een Nederlandse vertaling; daardoor is het Nederlands twee keer zo lang (7 december 2026)."
 }

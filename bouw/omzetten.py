@@ -9,7 +9,7 @@ Uitvoer per eenheid:
   {id, num, title, ch, cht, sec, sect, annex, paras: [{n, id, b: [[{t, d, l, cont?}]]}]}
   t = tekst, d = niveau (0 = lid, 1 = punt, 2 = subpunt ...), l = label zonder haakjes.
 """
-import json, re, sys, warnings
+import base64, hashlib, json, os, re, sys, warnings
 from bs4 import XMLParsedAsHTMLWarning
 warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 from bs4 import BeautifulSoup, NavigableString, Tag
@@ -370,8 +370,39 @@ def bijlagen_inpakken(s):
             div.append(knoop.extract())
             knoop = volgende
 
+# afbeeldingen (alleen de algemene lezer zet dit, via bouwen.py --afbeeldingen; eIDAS niet, die blijft gelijk):
+# map waarin de afbeeldingen uit de bron komen. In de tekst staat dan een teken AFB_BEGIN naam AFB_EIND.
+AFBEELDINGEN = None
+AFB_BEGIN, AFB_EIND = "\ue010", "\ue011"
+AFB_SRC = re.compile(r"^data:image/(jpe?g|png|gif);base64,(.+)$", re.S)
+
+def afbeeldingen(s):
+    """Afbeeldingen staan als base64 in de bron. Sla ze op als bestand (naam = hash van de inhoud) en zet een
+    teken in de tekst. Een afbeelding in een <figure> wordt een eigen alinea; een afbeelding in de tekst blijft daar."""
+    for img in s.find_all("img"):
+        m = AFB_SRC.match(img.get("src", ""))
+        if not m:
+            continue   # de Europese vlag in de kop (een gewone link) en dergelijke
+        data = base64.b64decode(m.group(2))
+        naam = hashlib.sha1(data).hexdigest()[:16] + "." + ("jpg" if m.group(1).startswith("jp") else m.group(1))
+        os.makedirs(AFBEELDINGEN, exist_ok=True)
+        doel = os.path.join(AFBEELDINGEN, naam)
+        if not os.path.exists(doel):
+            open(doel, "wb").write(data)
+        # breedte zoals in het Publicatieblad (attribuut width), zodat een afbeelding niet groter wordt dan bedoeld
+        b = re.match(r"\d+(?:\.\d+)?", img.get("width", ""))
+        teken = AFB_BEGIN + naam + (f"@{round(float(b.group()))}" if b else "") + AFB_EIND
+        fig = img.find_parent("figure")
+        if fig is not None and not fig.get_text(strip=True):
+            p = s.new_tag("p", attrs={"class": "oj-normal norm"}); p.string = teken
+            fig.replace_with(p)
+        else:
+            img.replace_with(NavigableString(" " + teken + " "))
+
 def omzetten(pad):
     s = BeautifulSoup(open(pad, encoding="utf-8"), "lxml")
+    if AFBEELDINGEN:
+        afbeeldingen(s)
     voetnoten(s)
     # voetnoten bij geciteerde tekst (*1, *2) horen bij die tekst, niet bij deze handeling: weg, net als de verwijzing {fn:*1}
     for v in s.find_all("p", class_="oj-note"):

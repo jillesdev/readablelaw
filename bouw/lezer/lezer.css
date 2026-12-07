@@ -240,3 +240,6 @@ footer.voet{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);fo
 .hmenu [hidden]{display:none}
 @media (max-width:720px){#hknop .hond{display:none}.hmenu{left:8px!important;right:8px;width:auto}}
 @media print{.hmenu{display:none}}
+/* afbeeldingen uit het Publicatieblad (omzetten.py, bouwen.py --afbeeldingen) */
+a.afb{display:block;margin:10px 0;max-width:100%;width:fit-content}
+a.afb img{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:4px}

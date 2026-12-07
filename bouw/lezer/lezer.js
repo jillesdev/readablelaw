@@ -147,9 +147,12 @@ function link(tekst, d, h) {
   return `<a class="xr ext" href="${d.url}" target="_blank" rel="noopener">${tekst}</a>`;
 }
 
+// afbeeldingen: in de tekst staat \uE010naam\uE011 (omzetten.py); het bestand staat in img/ naast de pagina
+const AFB = /\s*\uE010([0-9a-f]{16}\.(?:jpg|png|gif))(?:@(\d+))?\uE011\s*/g;
+const afb = (html, taal) => html.replace(AFB, (m, n, b) => `<a class="afb" href="img/${n}" target="_blank" rel="noopener"><img src="img/${n}" loading="lazy"${b ? ` style="width:${b}px"` : ''} alt="${taal === 'nl' ? 'Afbeelding uit het Publicatieblad' : 'Image from the Official Journal'}"></a>`);
 // tekst met <ins>, <del> en <b> uit de bouwstraat: alleen die tags blijven staan, de rest wordt ge-escaped
 function veilig(html) {
-  return String(html || '').replace(/\s*\{fn:[^}]*\}/g, '').split(/(<\/?(?:ins|del|b)>)/).map((x, i) => i % 2 ? x : esc(x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'))).join('').replace(/\s*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>');
+  return String(html || '').replace(/\s*\{fn:[^}]*\}/g, '').split(/(<\/?(?:ins|del|b)>)/).map((x, i) => i % 2 ? x : esc(x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'))).join('').replace(/\s*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>').replace(AFB, ' ');
 }
 function fmt(t, h, taal, opts) {
   let html = esc(String(t || '').replace(/\s*\{fn:[^}]*\}/g, '')).replace(/\s*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>');
@@ -158,6 +161,7 @@ function fmt(t, h, taal, opts) {
     const i = tm.per[term.toLowerCase()];
     return i === undefined ? m : `${voor}<span class="term" data-h="${h.id}" data-t="${taal}" data-i="${i}" tabindex="0">${term}</span>`;
   });
+  html = afb(html, taal);
   if (h.bwb) return html.replace(/([^]*)([^]*)/g, (m, doel, tekst) =>
     doel.startsWith('#') ? `<a class="xr" href="${doel}">${tekst}</a>` : `<a class="xr ext" href="${doel}" target="_blank" rel="noopener">${tekst}</a>`);
   return verwijzingen(html, h, taal);
@@ -598,7 +602,7 @@ function render(h) {
 
 // platte tekst van een segment, voor het fragment in het paneel
 function kaal(t) {
-  const z = String(t || '').replace(/\uE000[^\uE001]*\uE001([^\uE002]*)\uE002/g, '$1').replace(/\s*\{(fn|noot):[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
+  const z = String(t || '').replace(/\uE000[^\uE001]*\uE001([^\uE002]*)\uE002/g, '$1').replace(AFB, ' ').replace(/\s*\{(fn|noot):[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
   return z.length > 240 ? z.slice(0, 240).replace(/\s\S*$/, '') + '…' : z;
 }
 // ---------- verwezen vanuit: welke artikelen verwijzen naar dit artikel (ook vanuit de andere handelingen) ----------
@@ -869,7 +873,7 @@ const CW = {
 const RANG = ['', 'eerste', 'tweede', 'derde', 'vierde', 'vijfde', 'zesde', 'zevende', 'achtste', 'negende', 'tiende', 'elfde', 'twaalfde', 'dertiende',
   'veertiende', 'vijftiende', 'zestiende', 'zeventiende', 'achttiende', 'negentiende', 'twintigste'];
 const lidVoluit = n => /^\d+$/.test(n) && RANG[+n] ? RANG[+n] + ' lid' : 'lid ' + n;   // ingevoegd lid (2a): "lid 2a"
-const platCite = t => String(t || '').replace(/[^]*([^]*)/g, '$1').replace(/[-]/g, '').replace(/\s*\{fn:[^}]*\}/g, '').replace(/\s*\{noot:\d+\}/g, '');
+const platCite = t => String(t || '').replace(/[^]*([^]*)/g, '$1').replace(/[-]/g, '').replace(/\s*\{fn:[^}]*\}/g, '').replace(/\s*\{noot:\d+\}/g, '').replace(AFB, ' ');
 // tekst van een lid of van één onderdeel daarin; stijl van de letters: (a) Engels, a) EU in het Nederlands, a. Nederlandse wetgeving
 function citeTekst(P, pt, stijl) {
   if (!P || !P.b) return '';

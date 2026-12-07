@@ -10,6 +10,7 @@ FOUT (stopt de workflow, de site gaat dan niet online):
   - de werkset lekt: een openbare pagina linkt ernaar, de sitemap noemt hem, of noindex ontbreekt
   - resten van de bron in de tekst: tekens van de consolidatie (►, ◄, ▼), voetnootverwijzingen als tekst ("( *1 )"),
     losse opmaakcode
+  - een afbeelding in de tekst zonder bestand in site/<map>/img/
 LET OP (melden, de site gaat wel online):
   - een artikel zonder tekst, of met alleen een aanhef die eindigt op een dubbele punt
   - een artikel "Definitions" zonder begrippen, of met minder begrippen dan termen tussen aanhalingstekens
@@ -112,6 +113,10 @@ def lezer(l, cfg_site, werkset_mappen):
         fout(waar, "werksetpagina zonder noindex")
     if d is None:
         return
+    # afbeeldingen: elk teken in de tekst heeft een bestand in site/<map>/img/
+    for n in sorted(set(re.findall("\ue010([0-9a-f]{16}\\.(?:jpg|png|gif))(?:@\\d+)?\ue011", t))):
+        if not os.path.exists(os.path.join(SITE, l["map"], "img", n)):
+            fout(waar, f"afbeelding img/{n} ontbreekt")
     wetcfg_pad = os.path.join(HIER, "wetten", f"{l.get('bouw', l['map'])}.json")
     wetcfg = json.load(open(wetcfg_pad, encoding="utf-8")) if os.path.exists(wetcfg_pad) else {}
     alle = os.path.join(HIER, f"alle-{l.get('bouw', l['map'])}")

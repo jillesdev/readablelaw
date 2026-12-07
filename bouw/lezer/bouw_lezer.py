@@ -9,7 +9,7 @@ Stappen: ophalen.py (optioneel) naar bouw/alle-NAAM/, bouwen.py naar bouw/gegeve
 naar_lezer.py, de pagina samenstellen uit template.html, lezer.css en lezer.js, en controle.py.
 Schrijft site/<map>/index.html. Zie de README, "Twee soorten leesversies".
 """
-import html, json, os, subprocess, sys
+import html, json, os, re, subprocess, sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HIER), "gedeeld"))
@@ -92,7 +92,7 @@ def main():
         if json.load(open(cfg, encoding="utf-8")).get("toelichtingen"):
             stap(os.path.join(HIER, "toelichtingen.py"), cfg, alle, toel, *(["--online"] if opgehaald else []))
     else:
-        stap(os.path.join(BOUW, "bouwen.py"), alle, gegevens, "--eigen")
+        stap(os.path.join(BOUW, "bouwen.py"), alle, gegevens, "--eigen", "--afbeeldingen")
         stap(os.path.join(HIER, "naar_lezer.py"), cfg, alle, gegevens, blok)
 
     # verwijzingen naar wetten die in een andere leesversie op deze site staan
@@ -130,6 +130,15 @@ def main():
     doel = os.path.join(HOOFD, "site", lv["map"], "index.html")
     os.makedirs(os.path.dirname(doel), exist_ok=True)
     open(doel, "w", encoding="utf-8").write(pagina)
+    # afbeeldingen: alleen die de pagina noemt, naar site/<map>/img/
+    import shutil
+    img = os.path.join(os.path.dirname(doel), "img")
+    shutil.rmtree(img, ignore_errors=True)
+    namen = sorted(set(re.findall("\ue010([0-9a-f]{16}\\.(?:jpg|png|gif))(?:@\\d+)?\ue011", data)))
+    if namen:
+        os.makedirs(img)
+        for n in namen:
+            shutil.copy(os.path.join(gegevens, "img", n), img)
     if w.get("toel"):
         import shutil
         shutil.copy(toel, os.path.join(os.path.dirname(doel), w["toel"]))

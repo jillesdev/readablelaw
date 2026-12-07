@@ -52,6 +52,26 @@ def kader_in_bijlage():
     assert None not in plek, f"ontbreekt: {[v for v, p in zip(verwacht, plek) if p is None]}"
     assert plek == sorted(plek), f"volgorde klopt niet: {t}"
 
+@geval
+def afbeelding_in_bijlage():
+    """Uitvoeringsverordening 2015/806, bijlage I: het vertrouwensmerk is een afbeelding (base64 in de bron).
+    Werd weggelaten (7 december 2026); nu een bestand en een teken in de tekst, alleen als AFBEELDINGEN gezet is."""
+    import tempfile
+    oud = omzetten.AFBEELDINGEN
+    try:
+        omzetten.AFBEELDINGEN = None
+        zonder = json.dumps(bron("afbeelding_bijlage.xhtml"), ensure_ascii=False)
+        assert "\ue010" not in zonder, "zonder AFBEELDINGEN (eIDAS) mag er niets veranderen"
+        with tempfile.TemporaryDirectory() as d:
+            omzetten.AFBEELDINGEN = d
+            u = next(e for e in bron("afbeelding_bijlage.xhtml") if e["id"] == "annex-I")
+            t = [sg["t"] for p in u["paras"] for blok in p["b"] for sg in blok]
+            namen = [x for x in t if x.startswith("\ue010")]
+            assert len(namen) == 1 and ".png" in namen[0], t
+            assert os.listdir(d) == [namen[0][1:-1].split("@")[0]], os.listdir(d)
+    finally:
+        omzetten.AFBEELDINGEN = oud
+
 # ---------- definities in de lezer ----------
 
 def termen(e, titel, taal="en"):

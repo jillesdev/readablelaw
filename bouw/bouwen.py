@@ -13,6 +13,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from omzetten import omzetten, normaliseren, voetnootteksten, BeautifulSoup
 import wijzigen
 EIGEN = "--eigen" in sys.argv   # eigen consolidatie (alleen de algemene lezer; eIDAS niet)
+import omzetten as _omz
+if "--afbeeldingen" in sys.argv:  # afbeeldingen als bestand in GEGEVENSMAP/img (alleen de algemene lezer)
+    _omz.AFBEELDINGEN = os.path.join(sys.argv[2], "img")
 from koppelen import koppel
 from markeren import markeer
 
