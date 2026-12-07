@@ -304,8 +304,9 @@ def bijlage(div):
 
 def voetnoten(s):
     """Voetnootverwijzing '(<a href="#E0001">1</a>)' wordt '{fn:1}'. In het Publicatieblad staan de
-    haakjes binnen de link: '<a href="#ntr1-...">(<span class="oj-note-tag">1</span>)</a>'."""
-    for a in s.find_all("a", href=re.compile(r"^#(E\d+|ntr\d+-)")):
+    haakjes binnen de link: '<a href="#ntr1-...">(<span class="oj-note-tag">1</span>)</a>'. Een voetnoot
+    in geciteerde tekst van een wijzigingsbesluit heeft een sterretje: '#ntr*1-...', '{fn:*1}'."""
+    for a in s.find_all("a", href=re.compile(r"^#(E\d+|ntr\*?\d+-)")):
         n = a.get_text().strip().strip("()").strip()
         v, na = a.previous_sibling, a.next_sibling
         if isinstance(v, NavigableString) and v.rstrip().endswith("("):
@@ -372,6 +373,10 @@ def bijlagen_inpakken(s):
 def omzetten(pad):
     s = BeautifulSoup(open(pad, encoding="utf-8"), "lxml")
     voetnoten(s)
+    # voetnoten bij geciteerde tekst (*1, *2) horen bij die tekst, niet bij deze handeling: weg, net als de verwijzing {fn:*1}
+    for v in s.find_all("p", class_="oj-note"):
+        if v.find("a", id=re.compile(r"^ntr\*")):
+            v.decompose()
     for m in s.find_all(string=re.compile("[►◄▼]")):
         m.replace_with(re.sub(r"[►▼]\s*[A-Z]\d*\s*|◄", "", m))
     if s.find(class_="oj-ti-art"):

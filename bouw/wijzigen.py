@@ -579,6 +579,9 @@ def wijzig(eenheden, pad, celex, doel, taal):
     """Past de wijzigingen van één besluit toe op de eenheden van één taal. Geeft het verslag."""
     s = BeautifulSoup(open(pad, encoding="utf-8"), "lxml")
     O.voetnoten(s)
+    # voetnoottekst hoort niet bij de wettekst; in geciteerde tekst staat hij soms na een tabel, binnen de opdracht
+    for v in s.find_all("p", class_="oj-note"):
+        v.decompose()
     div, kop = wijzigingsartikel(s, doel, taal)
     if div is None:
         return {"totaal": 0, "toegepast": 0, "vangnet": [{"tekst": "wijzigingsartikel niet gevonden", "door": celex}], "koppen": []}
