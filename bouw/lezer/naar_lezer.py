@@ -148,7 +148,7 @@ def overwegingen(s):
         uit[d["id"][4:]] = t
     return uit
 
-TERM = {"en": re.compile(r"^‘([^’]+)’"), "nl": re.compile(r"^[“\"]([^”\"]+)[”\"]")}
+TERM = {"en": re.compile(r"^‘([^’]+)’"), "nl": re.compile(r"^[“„\"]([^”\"]+)[”\"]")}
 
 def kort_celex(c):
     m = re.match(r"3(\d{4})[A-Z](\d{4})", c or "")
@@ -228,7 +228,7 @@ def main():
         for t in ("en", "nl"):
             naam[t], datum[t], titel[t] = kop(so[t], t)
         jaar, nr = re.match(r"\d(\d{4})[A-Z](\d{4})", h["celex"]).groups()
-        sleutel = (kort.get(h["celex"]) or f"{jaar}/{int(nr)}").lower().replace("/", "-")
+        sleutel = (kort.get(h["celex"]) or f"{jaar}/{int(nr)}").lower().replace("/", "-").replace(" ", "-")
         en = {u["id"]: u for u in d["en"]["eenheden"]}
         nl = {u["id"]: u for u in d.get("nl", {}).get("eenheden", [])}
         eenheden, begrippen, mist = [], [], []

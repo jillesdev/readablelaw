@@ -68,7 +68,8 @@ def markeer(cons, orig, cons_nl=None, orig_nl=None):
     for u in cons:
         codes = {s.get("s") for p in u["paras"] for s in segmenten(p)} - {None}
         o = orig_map.get(u["id"])
-        if not o or codes == {"I"}:
+        # ingevoegd: nieuw artikel, of alles erin is ingevoegd; een ongemarkeerd stuk (eigen consolidatie) is oude tekst
+        if not o or (codes == {"I"} and all(s.get("s") == "I" for p in u["paras"] for s in segmenten(p))):
             u["st"] = "I"
         elif codes <= {"B"} and u.get("title_s", "B") == "B" and not any(s.get("del") for p in u["paras"] for b in p["b"] for s in b):
             u["st"] = "B"

@@ -28,7 +28,7 @@ def sleutel(celex, kort):
     """Zelfde tabbladsleutel als naar_lezer.py: korte naam of jaar-nummer, in kleine letters."""
     import re
     jaar, nr = re.match(r"\d(\d{4})[A-Z](\d{4})", celex).groups()
-    return (kort.get(celex) or f"{jaar}/{int(nr)}").lower().replace("/", "-")
+    return (kort.get(celex) or f"{jaar}/{int(nr)}").lower().replace("/", "-").replace(" ", "-")
 
 def andere_leesversies(site, huidig):
     """CELEX -> adres van die wet elders op de site, met een patroon voor artikelen ({n})."""
