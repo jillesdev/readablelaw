@@ -15,7 +15,7 @@ try { MARK = localStorage.getItem('markering') !== '0'; WIJZ = localStorage.getI
 const ALLEEN_NL = Array.isArray(W.talen) && W.talen.length === 1 && W.talen[0] === 'nl';
 if (ALLEEN_NL) { UI = 'nl'; TEKST = 'nl'; }
 const S = {
-  en: { art: 'Article', annex: 'Annex', recitals: 'Recitals', contents: 'Contents', goto: 'Article…', top: 'Title and recitals',
+  en: { art: 'Article', annex: 'Annex', tekst: 'Text', recitals: 'Recitals', contents: 'Contents', goto: 'Article…', top: 'Title and recitals',
         oj: 'Text: Official Journal of the European Union', cons: 'Consolidated version of', nocons: 'There is no consolidated version yet.',
         eurlex: 'Open on EUR-Lex', notnl: 'This part is not in the Dutch version of the Official Journal. The English text is shown.',
         notnl2: 'Not in the Dutch version of the Official Journal.', defin: 'Definition in', all: 'whole act', checked: 'Texts checked on',
@@ -35,7 +35,7 @@ const S = {
         toelGeen: 'No explanation per article found. The explanation is in the document as a whole.', toelLees: 'Read on officielebekendmakingen.nl', toelFout: 'The explanatory notes could not be loaded.',
         meer: 'Show all', minder: 'Show less',
         via: { nummer: 'on this article', onderdeel: 'on the part of the amending act', artikel: 'on the amending article', vermeld: 'mentions this article', regeling: 'on the amendment of this regulation', doc: 'document' } },
-  nl: { art: 'Artikel', annex: 'Bijlage', recitals: 'Overwegingen', contents: 'Inhoud', goto: 'Artikel…', top: 'Titel en overwegingen',
+  nl: { art: 'Artikel', annex: 'Bijlage', tekst: 'Tekst', recitals: 'Overwegingen', contents: 'Inhoud', goto: 'Artikel…', top: 'Titel en overwegingen',
         oj: 'Tekst: Publicatieblad van de Europese Unie', cons: 'Geconsolideerde versie van', nocons: 'Er is nog geen geconsolideerde versie.',
         eurlex: 'Openen op EUR-Lex', notnl: 'Dit deel staat niet in de Nederlandse versie van het Publicatieblad. De Engelse tekst staat hieronder.',
         notnl2: 'Staat niet in de Nederlandse versie van het Publicatieblad.', defin: 'Definitie in', all: 'hele handeling', checked: 'Teksten gecontroleerd op',
@@ -291,7 +291,7 @@ function eenheidHtml(u, h) {
   const ub = IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id);
   if (TEKST === 'both') return eenheidDuo(u, h, ub);
   const lt = TEKST === 'nl' ? 'nl' : 'en';   // label in de taal van de tekst
-  const lab = t => `${u.annex ? S[t].annex : S[t].art} ${esc(u.num)}`;
+  const lab = t => u.tekst ? S[t].tekst : `${u.annex ? S[t].annex : S[t].art} ${esc(u.num)}`;
   const label = lab(lt);
   const tTaal = TEKST === 'nl' && u.nl.length ? 'nl' : 'en';
   const titel = esc(zin(L(u.titel, tTaal)));
@@ -302,7 +302,7 @@ function eenheidHtml(u, h) {
 }
 // EN+NL: twee gelijke kolommen in rijen, zodat elk lid in beide talen op dezelfde hoogte begint (zoals op de eIDAS-pagina)
 function eenheidDuo(u, h, ub) {
-  const kop = t => `<div class="anum"><a class="self" href="#${h.id}/${u.id}" title="${esc(S[t].link)}">${u.annex ? S[t].annex : S[t].art} ${esc(u.num)}</a>${herkomst(u, t)}</div>`;
+  const kop = t => `<div class="anum"><a class="self" href="#${h.id}/${u.id}" title="${esc(S[t].link)}">${u.tekst ? S[t].tekst : (u.annex ? S[t].annex : S[t].art) + ' ' + esc(u.num)}</a>${herkomst(u, t)}</div>`;
   const tit = t => { const x = zin(t === 'en' ? L(u.titel, 'en') : (u.titel.nl || '')); return x ? `<h3 class="at">${esc(x)}</h3>` : '<div></div>'; };
   const zicht = ps => (ps || []).filter(p => p.k !== 'x' || WIJZ);
   const en = zicht(u.en), nl = zicht(u.nl);
@@ -579,7 +579,7 @@ function sbarHtml(h) {
   });
   if (reeks.length < 2) return '';
   const mark = MARK && h.gewijzigd, t = TEKST === 'nl' ? 'nl' : 'en';
-  const lab = u => `${u.annex ? S[t].annex : S[t].art} ${u.num}`;
+  const lab = u => u.tekst ? S[t].tekst : `${u.annex ? S[t].annex : S[t].art} ${u.num}`;
   let top = '', cells = '';
   reeks.forEach(r => {
     const n = r.us.length, k = typeof r.g === 'number' ? ks[r.g] : null;

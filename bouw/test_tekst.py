@@ -35,9 +35,13 @@ BIS = re.compile(r"\b(\d+|[IVXLC]+)\s+(" + "|".join(LATIJN) + r")\b")
 # slotregel van een document in het Publicatieblad: "ELI: http://data.europa.eu/eli/... ISSN 1977-0677 (electronic edition)"
 ELI_SLOT = re.compile(r"ELI\s*:\s*http\S+\s+ISSN\s+\d{4}-\d{3}[\dX]\s*\([^)]*\)")
 
+SUP_TERUG = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+
 def woorden(t):
     t = MERK.sub(" ", t).replace("Ĳ", "IJ").replace("ĳ", "ij")
+    t = re.sub("[⁰¹²³⁴⁵⁶⁷⁸⁹]+", lambda m: " " + m.group(0).translate(SUP_TERUG), t)   # 10²⁵: zoals de bron, 10 25
     t = BIS.sub(lambda m: m.group(1) + LATIJN[m.group(2)], ELI_SLOT.sub(" ", t))
+    t = re.sub(r"(\d)(st|nd|rd|th|e|ste|de)\b", r"\1 \2", t)                           # 1st, 1e: zoals de bron, 1 st
     return [w.lower() for w in WOORD.findall(t)]
 
 def weg(n):
@@ -86,7 +90,7 @@ def bron(pad):
             kl = set((el.get("class") or "").split())
             notitie = bool(kl & {"oj-note", "note"}) and (nu or "").startswith("annex")   # bijlagen: voetnoot als tekst
             sla = bool((kl - ({"oj-note", "note"} if notitie else set())) & OVERSLAAN) or (el.tag == "sup" or "oj-super" in kl or "superscript" in kl) and \
-                re.fullmatch(r"\s*\(?\s*\*?\d+\s*\)?\s*", "".join(el.itertext()) or "x") is not None
+                any(a.tag == "a" for a in el.iterancestors()) and re.fullmatch(r"\s*\(?\s*\*?\d+\s*\)?\s*", "".join(el.itertext()) or "x") is not None
             m = re.fullmatch(r"(art|anx)_([^.]*)", el.get("id") or "")
             if not m and not any(stapel) and ("title-annex-1" in kl or "oj-doc-ti" in kl and open_ is None):
                 # bijlagekop zonder anx-id (2021/915 NL)

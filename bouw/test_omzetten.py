@@ -236,6 +236,45 @@ def tekstverlies_gevonden_met_de_tekstvergelijking():
     assert tab.get("s") == "I" and tab["tabel"][0][0] == "Area", tab
 
 @geval
+def kleine_verliezen_gevonden_met_de_tekstvergelijking():
+    """De 24 kleine verliezen van test_tekst.py (8 december 2026): exponent "10 25" (AI-verordening art. 51), het
+    nummer van een leeg punt (2021/915 bijlage I) en van een punt dat met punten begint (2026/1731 bijlage XII), een
+    derde kopregel (2023/1795 bijlage VII), het kopje "Notes" (2025/1410), de inhoudsopgave als tabellen van drie
+    kolommen (2022/254), een noot met sterretje bij een bijlage (2020/1121), losse tekst in een tabelcel (2024/436),
+    punt (i) met alleen streepjes (2017/1132 art. 37), de titel van AI-bijlage XIV, en een besluit zonder artikelen
+    (2022/480)."""
+    oud = omzetten.TABELLEN
+    try:
+        omzetten.TABELLEN = True
+        oj = {e["id"]: e for e in bron("kleine_verliezen_oj.xhtml")}
+        zonder = bron("zonder_artikelen.xhtml")
+        cons = {e["id"]: e for e in bron("bijlage_cons_titel.xhtml")}
+    finally:
+        omzetten.TABELLEN = oud
+    segs = lambda e: [sg for p in e["paras"] for b in p["b"] for sg in b]
+    assert "greater than 10²⁵ for the 1st time." in segs(oj["art-1"])[0]["t"], segs(oj["art-1"])[0]
+    a = segs(oj["annex-I"])
+    t = [sg.get("t") for sg in a]
+    assert "WASHINGTON, DC 20511" in t and "Notes" in t, t
+    labels = [sg.get("l") for sg in a]
+    assert labels[labels.index("1"):labels.index("1") + 4] == ["1", "2", "7", "5.1"], labels
+    toc = next(sg for sg in a if sg.get("tabel") and sg["tabel"][0][0] == "I.")
+    assert [r[0] for r in toc["tabel"]] == ["I.", "II."] and "los_tabel" not in toc, toc
+    cel = next(sg for sg in a if sg.get("tabel") and "Type of service" in sg["tabel"][0][0])
+    assert cel["tabel"][0][0] == "Type of service *", cel["tabel"]
+    assert "For each member of the team, provide:" in cel["tabel"][0][1].split("\n"), cel["tabel"]
+    assert any(x.startswith("* If a page contains") for x in t), t
+    assert [e["id"] for e in zonder] == ["tekst"] and zonder[0].get("tekst"), zonder
+    z = [sg["t"] for sg in segs(zonder[0])]
+    assert z[0] == "The European Parliament," and z[-1] == "Decides to set up a committee of inquiry;", z
+    assert "The President" not in z and not any("OJ L 1" in x for x in z), z
+    assert ("i", "") in [(sg.get("l"), sg["t"]) for sg in segs(cons["art-1"])], segs(cons["art-1"])
+    assert cons["annex-XIV"]["title"] == "", cons["annex-XIV"]["title"]
+    assert "1. Introduction" in [sg["t"] for sg in segs(cons["annex-XIV"])]
+    from koppelen import koppel
+    assert koppel(zonder, zonder)[0][0]["id"] == "tekst"
+
+@geval
 def voetnoot_alleen_aan_het_begin_van_een_cel():
     """NIS2 bijlage I: de titel van de richtlijn uit voetnoot 1 staat ook midden in een cel; tabelnoten zette daar een
     tweede {noot:1} ("of¹ Directive (EU) 2019/944"). Gevonden met test_browser.py (8 december 2026)."""

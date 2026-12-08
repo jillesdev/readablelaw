@@ -46,7 +46,7 @@ def koppel(nl, en):
     uit, meldingen = [], []
     for i, u in enumerate(nl):
         num = nl_naar_en(u["num"])
-        uid = (("annex-" if u["annex"] else "art-") + num).rstrip("-")
+        uid = u["id"] if u.get("tekst") else (("annex-" if u["annex"] else "art-") + num).rstrip("-")   # 'tekst': besluit zonder artikelen
         if uid not in en_ids:
             meldingen.append(f"geen Engelse tegenhanger voor {u['id']} ({u['num']})")
         elif i < len(en) and en[i]["id"] != uid:

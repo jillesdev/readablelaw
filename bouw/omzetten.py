@@ -92,8 +92,8 @@ class Lid:
             for door in HERKOMST["del"]:
                 self.b[-1].append({"del": 1, "s": "D", "door": door})
             HERKOMST["del"] = []
-        if not t:
-            return
+        if not t and l is None:
+            return   # (een leeg punt met label blijft: vennootschapsrichtlijn art. 37, punt (i) met alleen streepjes)
         # een nieuwe alinea op lidniveau begint een nieuw blok
         if not self.b or (d == 0 and l is None and not cont and self.b[-1]):
             self.b.append([])
@@ -285,7 +285,12 @@ def inhoud_een(grid, lid):
 def bijlage(div):
     t1 = div.find(class_="title-annex-1")
     num = kaal(tekst(t1)).replace("Ĳ", "IJ").replace("ANNEX", "").replace("BIJLAGE", "").strip()
-    t2 = div.find(class_=re.compile("title-gr-seq-level-1|title-annex-2"))
+    t2 = div.find(class_="title-annex-2")
+    if t2 is None:
+        # een tussenkop is alleen de titel als hij direct na de kop staat (AI-verordening bijlage XIV: eerst een
+        # alinea, dan "1. Introduction"; die werd de titel en stond niet meer in de tekst)
+        na = t1.find_next_sibling(lambda x: isinstance(x, Tag) and x.get_text(strip=True)) if t1 is not None else None
+        t2 = na if na is not None and "title-gr-seq-level-1" in klassen(na) else None
     koppen = div.find_all(class_="title-annex-1")
     if len(koppen) > 1 and koppen[0] is t1 and koppen[1].find_previous_sibling(class_="title-gr-seq-level-1") is None:
         t2 = koppen[1]   # AI-verordening bijlage X: de titel staat in een tweede title-annex-1, vóór de eerste tussenkop
@@ -313,6 +318,24 @@ def bijlage(div):
             lid.seg(tekst(k), 0, None)
     u["paras"] = [l.json() for l in leden if l.b]
     return u
+
+def sternoten_bij_bijlage(s):
+    """Een noot met sterretje (*1) hoort meestal bij geciteerde tekst en gaat weg (zie omzetten). Staat de verwijzing
+    in een bijlage (2020/1121: onder de tabel, 2019/235, 2022/173), dan hoort de noot bij de bijlage: verwijzing en
+    noot worden een zichtbaar '*', zoals in de bron."""
+    for ref in s.find_all("a", id=re.compile(r"^ntc\*")):
+        if not ref.find_parent("div", id=re.compile(r"^anx_")):
+            continue
+        noot = s.find("a", id=ref["id"].replace("ntc", "ntr", 1))
+        for a in (ref, noot):
+            if a is None:
+                continue
+            v, na = a.previous_sibling, a.next_sibling
+            if isinstance(v, NavigableString) and v.rstrip().endswith("("):
+                v.replace_with(NavigableString(v.rstrip()[:-1]))
+            if isinstance(na, NavigableString) and na.lstrip().startswith(")"):
+                na.replace_with(NavigableString(na.lstrip()[1:]))
+            a.replace_with(NavigableString("*" if a is ref else "* "))
 
 def voetnoten(s):
     """Voetnootverwijzing '(<a href="#E0001">1</a>)' wordt '{fn:1}'. In het Publicatieblad staan de
@@ -445,11 +468,30 @@ def afbeeldingen(s):
         else:
             img.replace_with(NavigableString(" " + teken + " "))
 
+SUP_CIJFERS = str.maketrans("0123456789+-−", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻")
+
+def superscript(s):
+    """Superscript dat geen voetnootverwijzing is (die staan in een link): een exponent na een cijfer wordt
+    superscript-cijfers ("10²⁵", AI-verordening art. 51; was "10 25"), een rangtelwoord sluit aan ("1st", "16th")."""
+    for sp in s.find_all(["span", "sup"], class_=re.compile(r"(^|\s)(oj-)?super(script)?(\s|$)")):
+        if sp.find_parent("a") or sp.find("a"):
+            continue
+        inhoud = sp.get_text()
+        voor = sp.previous_sibling
+        if not isinstance(voor, NavigableString) or not voor:
+            continue
+        if re.fullmatch(r"[0-9+\-−]{1,4}", inhoud) and re.search(r"\d$", voor):
+            voor.replace_with(voor + inhoud.translate(SUP_CIJFERS)); sp.decompose()
+        elif re.fullmatch(r"(st|nd|rd|th|e|ste|de|o)", inhoud) and re.search(r"\d$", voor):
+            voor.replace_with(voor + inhoud); sp.decompose()
+
 def omzetten(pad):
     s = BeautifulSoup(open(pad, encoding="utf-8"), "lxml")
     if AFBEELDINGEN:
         afbeeldingen(s)
+    sternoten_bij_bijlage(s)
     voetnoten(s)
+    superscript(s)
     # voetnoten bij geciteerde tekst (*1, *2) horen bij die tekst, niet bij deze handeling: weg, net als de verwijzing {fn:*1}
     for v in s.find_all("p", class_="oj-note"):
         if v.find("a", id=re.compile(r"^ntr\*")):
@@ -458,6 +500,8 @@ def omzetten(pad):
         m.replace_with(re.sub(r"[►▼]\s*[A-Z]\d*\s*|◄", "", m))
     if s.find(class_="oj-ti-art"):
         e = omzetten_oj(s); slotformule(s, e); return e
+    if not s.find("div", id=re.compile(r"^(art|anx)_")) and not s.find(class_="title-article-norm") and s.find("p", class_="oj-normal"):
+        return zonder_artikelen(s)
     if not s.find("div", id=re.compile(r"^art_")) and s.find(class_="title-article-norm"):
         inpakken(s)
     herkomst_markeren(s)
@@ -524,6 +568,11 @@ def oj_punt(tr, lab, td2, lid, d):
                 lid.b[-1][-1]["t"] += MARK.sub("", k.strip())
             continue
         if k.name == "table":
+            if not gehad and lab:
+                # een punt dat met punten begint, houdt zijn nummer (2026/1731 bijlage XII: "(7)" voor "5.1 Introduction")
+                if not lid.b:
+                    lid.b.append([])
+                lid.b[-1].append({"t": "", "d": d, "l": lab}); gehad = True
             if meer_kolommen(k):
                 tabel_seg(lid, k, d + 1)   # gegevenstabel in een punt (2026/1731 bijlage I)
             else:
@@ -538,6 +587,11 @@ def oj_punt(tr, lab, td2, lid, d):
                 lid.b[-1][-1]["q"] = open_q
         else:
             lid.seg(t, d, None, cont=True)
+    if not gehad and lab:
+        # een punt zonder tekst houdt zijn nummer (2021/915 bijlage I: "2." voor een tweede partij, in te vullen)
+        if not lid.b:
+            lid.b.append([])
+        lid.b[-1].append({"t": "", "d": d, "l": lab})
 
 def meer_kolommen(tabel):
     """Een tabel zonder oj-table-klasse met drie of meer gevulde kolommen is een gegevenstabel, geen opsomming."""
@@ -557,8 +611,8 @@ def oj_inhoud(el, lid, d=0):
             continue
         c = klassen(k)
         if k.name == "table":
-            if "oj-table" in c:
-                tabel_seg(lid, k, d)  # gegevenstabel
+            if "oj-table" in c or meer_kolommen(k):
+                tabel_seg(lid, k, d)  # gegevenstabel (ook zonder oj-table: de inhoudsopgave van 2022/254 bijlage I)
             else:
                 oj_punten(k, lid, d + 1)
         elif k.name == "div" and "grid-container" in c:
@@ -668,8 +722,27 @@ def tabel_cellen(tabel):
     return rijen
 
 def cel_tekst(td):
-    ps = [p for p in td.find_all("p") if not p.find("p")]
-    regels = [tekst(p) for p in ps if tekst(p)]
+    # regels in volgorde: elke alinea, en losse tekst buiten een alinea (2024/436 bijlage I: een schuingedrukte
+    # aanwijzing als span tussen een alinea en een geneste tabel)
+    regels, los = [], []
+    def klaar():
+        t = WS.sub(" ", " ".join(los)).replace(" ,", ",").replace(" .", ".").replace(" ;", ";").replace(" :", ":").strip()
+        if t:
+            regels.append(t)
+        los.clear()
+    def loop(el):
+        for k in el.children:
+            if isinstance(k, NavigableString):
+                los.append(str(k))
+            elif k.name == "p" and not k.find("p"):
+                klaar()
+                if tekst(k):
+                    regels.append(tekst(k))
+            elif k.find(["p", "div", "table"]) is not None or k.name in ("div", "table", "tbody", "tr", "td", "th"):
+                klaar(); loop(k); klaar()
+            else:
+                los.append(k.get_text(" "))
+    loop(td); klaar()
     return "\n".join(regels) if len(regels) > 1 and len("".join(regels)) >= len(tekst(td)) - 5 * len(regels) else tekst(td)
 
 def bijlage_oj(div):
@@ -685,10 +758,10 @@ def bijlage_oj(div):
     def loop(el):
         nonlocal huidig
         for k in el.children:
-            if not isinstance(k, Tag) or k in tit:
+            if not isinstance(k, Tag) or k in tit[:2]:   # een derde kopregel (2023/1795 bijlage VII: het adres) blijft
                 continue
             c = klassen(k)
-            if k.name == "p" and ({"oj-ti-grseq-1", "oj-ti-tbl", "oj-doc-ti"} & set(c)):
+            if k.name == "p" and ({"oj-ti-grseq-1", "oj-ti-tbl", "oj-doc-ti", "oj-ti-annotation"} & set(c)):
                 huidig.b.append([{"t": MARK.sub("", tekst(k)), "d": 0, "l": None, "kop": 1}])
             elif k.name == "p" and ("oj-normal" in c or "oj-note" in c):
                 t = tekst(k)
@@ -698,8 +771,9 @@ def bijlage_oj(div):
                     huidig.seg(m.group(2).strip(), 0, None)
                 else:
                     huidig.seg(t, 0, None)
-            elif k.name == "table" and "oj-table" in c:
-                huidig.b.append([tabel_blok(k)])
+            elif k.name == "table" and ("oj-table" in c or meer_kolommen(k)):
+                # ook drie kolommen zonder oj-table: inhoudsopgave 2022/254 bijlage I (die worden samengevoegd)
+                huidig.b.append([dict(tabel_blok(k), **({} if "oj-table" in c else {"los_tabel": 1}))])
             elif k.name == "table":
                 oj_punten(k, huidig, 1)
             elif k.name == "div" and "oj-enumeration-spacing" in c:
@@ -727,8 +801,30 @@ def bijlage_oj(div):
             elif k.name == "p" and k.get("style", "").startswith("display: inline"):
                 continue
     loop(div)
+    for l in leden:
+        l.b = rijen_samen(l.b)
     u["paras"] = [l.json() for l in leden if l.b]
     return u
+
+def rijen_samen(blokken):
+    """Opeenvolgende tabellen van één rij met evenveel kolommen (de inhoudsopgave van 2022/254 bijlage I: één tabel
+    per regel) worden één tabel."""
+    uit = []
+    for b in blokken:
+        een = len(b) == 1 and b[0].get("los_tabel") and len(b[0]["tabel"]) == 1 and not b[0].get("spans")
+        vorig = uit[-1] if uit else None
+        if een and vorig and len(vorig) == 1 and vorig[0].get("tabel") and not vorig[0].get("spans") \
+                and vorig[0].get("rijen1") and len(vorig[0]["tabel"][0]) == len(b[0]["tabel"][0]) and vorig[0].get("s") == b[0].get("s"):
+            vorig[0]["tabel"].append(b[0]["tabel"][0])
+            vorig[0]["t"] += " " + b[0]["t"]
+            continue
+        if een:
+            b = [dict(b[0], rijen1=1)]
+        uit.append(b)
+    for b in uit:
+        for sg in b:
+            sg.pop("rijen1", None); sg.pop("los_tabel", None)
+    return uit
 
 def omzetten_oj(s):
     # een bijlage zonder anx-id (2021/915 NL: de kop "BĲLAGE" staat in een div zonder id) krijgt er alsnog een
@@ -755,6 +851,37 @@ def omzetten_oj(s):
     for div in s.find_all("div", id=re.compile(r"^anx_[^.]*$")):
         uit.append(bijlage_oj(div))
     return uit
+
+def zonder_artikelen(s):
+    """Een besluit zonder artikelen en bijlagen (2022/480 van het Europees Parlement: overwegingen en genummerde
+    besluitpunten) wordt één eenheid 'tekst' met alles na de titel, zonder voetnoten en ondertekening."""
+    deel = s.find("div", class_="eli-container")
+    if deel is None:
+        return []
+    lid = Lid(None, None)
+    for k in list(deel.children):
+        if not isinstance(k, Tag):
+            continue
+        c = set(klassen(k))
+        if k.get("id") == "tit_1" or c & {"oj-note", "oj-signatory", "oj-final", "oj-doc-end", "oj-separator"} or k.name == "hr":
+            continue
+        if k.name == "p" and re.match(r"(Done at|Gedaan te)\b", tekst(k)):
+            break
+        if k.name == "table" and not ("oj-table" in c or meer_kolommen(k)):
+            oj_punten(k, lid, 1)
+        elif k.name == "table":
+            tabel_seg(lid, k, 0)
+        elif k.name == "div":
+            oj_inhoud(k, lid, 0)
+        elif k.name == "p" and tekst(k):
+            lid.seg(tekst(k), 0, None)
+    # punten in geneste tabellen springen te ver in: de minst diepe punten op niveau 1
+    diep = [sg["d"] for b in lid.b for sg in b if sg.get("l")]
+    for b in lid.b:
+        for sg in b:
+            if diep and sg["d"] > 1:
+                sg["d"] = max(1, sg["d"] - (min(diep) - 1))
+    return [{"id": "tekst", "num": "", "title": "", "annex": False, "tekst": True, "paras": [lid.json()]}] if lid.b else []
 
 # ------------------------------------------------------------------ algemene correcties
 SUBALINEA = re.compile(r"\b(of the first subparagraph|van de eerste alinea)\b")
@@ -798,7 +925,8 @@ def normaliseren(eenheden):
                         huidig = {"k": "p", "n": s["l"], "id": f"{u['id']}-{s['l']}", "b": [[dict(s, d=0, l=None)]]}
                         nieuw.append(huidig)
                     elif huidig is None:
-                        huidig = {"k": "p", "n": None, "id": None, "b": [[s]]}; nieuw.append(huidig)
+                        # wat vóór het eerste punt staat, houdt het nummer van het lid (2024/2979 bijlage IV: "1.")
+                        huidig = {"k": "p", "n": ps[0].get("n"), "id": ps[0].get("id"), "b": [[s]]}; nieuw.append(huidig)
                     else:
                         huidig["b"][-1].append(dict(s, d=max(0, s.get("d", 0) - 1)) if not s.get("del") else s)
                 u["paras"] = ps = nieuw

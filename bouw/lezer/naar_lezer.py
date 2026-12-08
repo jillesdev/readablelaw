@@ -341,6 +341,8 @@ def main():
             e = {"id": u["id"], "num": u.get("num", ""), "annex": bool(u.get("annex")), "st": u.get("st") or "B",
                  "titel": {"en": u.get("title", ""), "nl": (v or {}).get("title", "")},
                  "en": paras(u), "nl": paras(v) if v else []}
+            if u.get("tekst"):
+                e["tekst"] = True   # een besluit zonder artikelen als één eenheid (2022/480)
             # alleen gerectificeerd (geen wijziging): eigen kleur, zoals op de eIDAS-pagina
             soorten = {sg.get("s") for taal in ("en", "nl") for p in e[taal] for blok in p.get("b", []) for sg in blok}
             if e["st"] == "R" and "C" in soorten and not soorten & {"I", "R", "D"}:
