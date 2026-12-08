@@ -162,11 +162,19 @@ function fmt(t, h, taal, opts) {
     return i === undefined ? m : `${voor}<span class="term" data-h="${h.id}" data-t="${taal}" data-i="${i}" tabindex="0">${term}</span>`;
   });
   html = afb(html, taal);
+  if (opts && opts.geenLinks) return html;
   if (h.bwb) return html.replace(/([^]*)([^]*)/g, (m, doel, tekst) =>
     doel.startsWith('#') ? `<a class="xr" href="${doel}">${tekst}</a>` : `<a class="xr ext" href="${doel}" target="_blank" rel="noopener">${tekst}</a>`);
   return verwijzingen(html, h, taal);
 }
 
+// gegevenstabel uit de bron (omzetten.py, veld "tabel"): de eerste rij als kop; lege cellen blijven leeg
+function tabelHtml(rijen, spans, d, m, h, taal) {
+  // geen links naar artikelen in een tabel: in een concordantietabel gaat de linkerkolom over een andere handeling
+  const cel = (c, tag, sp) => `<${tag}${sp && sp[0] > 1 ? ` colspan="${sp[0]}"` : ''}${sp && sp[1] > 1 ? ` rowspan="${sp[1]}"` : ''}>${fmt(c, h, taal, { geenTermen: true, geenLinks: true }).replace(/\n/g, '<br>')}</${tag}>`;
+  const rij = (r, i, tag) => `<tr>${r.map((c, j) => cel(c, tag, spans && spans[i] && spans[i][j])).join('')}</tr>`;
+  return `<div class="tbl d${d}${m}"><table>${rijen.length ? `<thead>${rij(rijen[0], 0, 'th')}</thead>` : ''}<tbody>${rijen.slice(1).map((r, i) => rij(r, i + 1, 'td')).join('')}</tbody></table></div>`;
+}
 // ---------- tekst van een eenheid ----------
 function parHtml(p, u, h, taal) {
   if (p.k === 'x') return WIJZ ? `<div class="par weg"><span class="pn">${esc(p.was || '')}</span><div><p class="gone">${veilig(String(p.gone || '').replace(/^\s*(?:<b>)?\s*\(?[0-9a-z]{1,4}[.)]\s*(?:<\/b>)?\s*/i, ''))}</p><p class="door">${esc(S[taal === 'nl' ? 'nl' : 'en'].weg)} ${esc(p.door)}</p></div></div>` : '';
@@ -177,8 +185,11 @@ function parHtml(p, u, h, taal) {
   p.b.forEach(blok => blok.forEach(sg => {
     const d = Math.min(sg.d || 0, 3);
     const m = MARK && sg.s ? ` m-${sg.s}` : '';
+    if (sg.tabel && !(WIJZ && sg.hd)) { binnen += tabelHtml(sg.tabel, sg.spans, d, m, h, taal); return; }
     const inhoud = WIJZ && sg.hd ? veilig(sg.hd) : fmt(sg.t, h, taal, { geenTermen: def });
-    binnen += `<p class="d${d}${m}"${m && sg.door ? ` title="${esc((sg.s === 'I' ? S[UI].ins : S[UI].gew) + ' ' + sg.door)}"` : ''}>${sg.l ? `<span class="lb">(${esc(sg.l)})</span>` : ''}${inhoud}</p>`;
+    // label: (a), (1), (iv); een meerdelig nummer (6.7.3) als 6.7.3. in een bredere kolom
+    const lb = !sg.l ? '' : /^\d+(\.\d+)+$/.test(sg.l) ? `<span class="lb lang">${esc(sg.l)}.</span>` : `<span class="lb">(${esc(sg.l)})</span>`;
+    binnen += `<p class="d${d}${m}${sg.kop ? ' kop' : ''}"${m && sg.door ? ` title="${esc((sg.s === 'I' ? S[UI].ins : S[UI].gew) + ' ' + sg.door)}"` : ''}>${lb}${inhoud}</p>`;
   }));
   const ci = (u[taal] || []).indexOf(p);
   const knop = ci < 0 ? '' : RL.citeKnop(`data-ch="${h.id}" data-cu="${u.id}" data-ct="${taal}" data-ci="${ci}"`, CW[UI].knop);

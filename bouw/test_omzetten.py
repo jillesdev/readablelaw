@@ -72,6 +72,29 @@ def afbeelding_in_bijlage():
     finally:
         omzetten.AFBEELDINGEN = oud
 
+@geval
+def gegevenstabel_in_bijlage():
+    """Uitvoeringsverordening 2023/138 (HVD), bijlage: tabellen met samengevoegde cellen en tussenkoppen werden in de
+    lezer één lap tekst (8 december 2026). Met TABELLEN: cellen, samengevoegde cellen, alinea's in een cel op een eigen
+    regel; zonder (eIDAS) zoals vroeger. naar_lezer.paras houdt tabel, spans en kop."""
+    from naar_lezer import paras
+    oud = omzetten.TABELLEN
+    try:
+        omzetten.TABELLEN = False
+        u = next(e for e in bron("tabel_bijlage.xhtml") if e["id"] == "annex")
+        sg = next(x for p in u["paras"] for b in p["b"] for x in b if x.get("tabel"))
+        assert "spans" not in sg and sg["tabel"][2][1] == "Unique identifier; geometry.", sg
+        omzetten.TABELLEN = True
+        u = next(e for e in bron("tabel_bijlage.xhtml") if e["id"] == "annex")
+        sg = next(x for p in paras(u) for b in p["b"] for x in b if x.get("tabel"))
+        assert sg["tabel"][1] == ["Geographical coverage", "Single or multiple datasets that shall cover the entire Member State when combined."], sg["tabel"]
+        assert sg["spans"][1] == [0, [2, 1]], sg.get("spans")
+        assert sg["tabel"][2][1] == "Unique identifier;\ngeometry.", sg["tabel"][2]
+        koppen = [x["t"] for p in paras(u) for b in p["b"] for x in b if x.get("kop")]
+        assert "1.1. Datasets in scope" in koppen, koppen
+    finally:
+        omzetten.TABELLEN = oud
+
 # ---------- definities in de lezer ----------
 
 def termen(e, titel, taal="en"):

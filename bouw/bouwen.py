@@ -16,6 +16,7 @@ EIGEN = "--eigen" in sys.argv   # eigen consolidatie (alleen de algemene lezer; 
 import omzetten as _omz
 if "--afbeeldingen" in sys.argv:  # afbeeldingen als bestand in GEGEVENSMAP/img (alleen de algemene lezer)
     _omz.AFBEELDINGEN = os.path.join(sys.argv[2], "img")
+    _omz.TABELLEN = True   # gegevenstabellen als tabel (ook alleen de algemene lezer)
 from koppelen import koppel
 from markeren import markeer
 

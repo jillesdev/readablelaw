@@ -138,7 +138,7 @@ def inhoud(el, lid, d):
             if is_lijst(k):
                 oj_punten(k, lid, d + 1)
             else:
-                lid.seg(tekst(k), d, None, cont=(d > 0))
+                tabel_seg(lid, k, d, cont=(d > 0))
             continue
         heeft_blok = k.find(["p", "div", "table"]) is not None
         if heeft_blok:
@@ -297,6 +297,8 @@ def bijlage(div):
             inhoud_een(k, lid)
         elif k.find(["p", "div", "table"]) is not None and k.name != "table":
             inhoud(k, lid, 0)
+        elif k.name == "table" and not is_lijst(k):
+            tabel_seg(lid, k, 0)
         else:
             lid.seg(tekst(k), 0, None)
     u["paras"] = [l.json() for l in leden if l.b]
@@ -373,6 +375,40 @@ def bijlagen_inpakken(s):
 # afbeeldingen (alleen de algemene lezer zet dit, via bouwen.py --afbeeldingen; eIDAS niet, die blijft gelijk):
 # map waarin de afbeeldingen uit de bron komen. In de tekst staat dan een teken AFB_BEGIN naam AFB_EIND.
 AFBEELDINGEN = None
+# gegevenstabellen als tabel (veld "tabel" bij het segment), niet alleen als tekst; ook alleen de algemene lezer
+TABELLEN = False
+
+def tabel_seg(lid, k, d, cont=False):
+    """Een gegevenstabel: de tekst als segment (voor zoeken) en, als TABELLEN aan staat, de cellen erbij."""
+    lid.seg(tekst(k), d, None, cont=cont)
+    if TABELLEN and lid.b and lid.b[-1] and lid.b[-1][-1].get("t"):
+        lid.b[-1][-1]["tabel"] = tabel_cellen(k)
+        sp = tabel_spans(k)
+        if sp:
+            lid.b[-1][-1]["spans"] = sp
+
+def tabel_blok(k):
+    """Gegevenstabel in een bijlage (Publicatieblad-opmaak) als eigen segment; samengevoegde cellen alleen met TABELLEN."""
+    seg = {"t": tekst(k), "d": 0, "l": None, "tabel": tabel_cellen(k)}
+    sp = tabel_spans(k) if TABELLEN else None
+    if sp:
+        seg["spans"] = sp
+    return seg
+
+def tabel_spans(tabel):
+    """Samengevoegde cellen (colspan, rowspan) per rij, in dezelfde vorm als tabel_cellen: [kolommen, rijen] of 0.
+    Geen samengevoegde cellen: None."""
+    uit, iets = [], False
+    for tr in tabel.find_all("tr"):
+        if tr.find_parent("table") is not tabel:
+            continue
+        rij = []
+        for td in tr.find_all(["td", "th"], recursive=False):
+            cs, rs = int(td.get("colspan") or 1), int(td.get("rowspan") or 1)
+            rij.append([cs, rs] if cs > 1 or rs > 1 else 0)
+            iets = iets or cs > 1 or rs > 1
+        uit.append(rij)
+    return uit if iets else None
 AFB_BEGIN, AFB_EIND = "\ue010", "\ue011"
 AFB_SRC = re.compile(r"^data:image/(jpe?g|png|gif);base64,(.+)$", re.S)
 
@@ -496,7 +532,7 @@ def oj_inhoud(el, lid, d=0):
         c = klassen(k)
         if k.name == "table":
             if "oj-table" in c:
-                lid.seg(tekst(k), d, None)  # gegevenstabel: voorlopig als tekst
+                tabel_seg(lid, k, d)  # gegevenstabel
             else:
                 oj_punten(k, lid, d + 1)
         elif k.name == "div" and "grid-container" in c:
@@ -585,7 +621,7 @@ def artikel_oj(div):
 def oj_inhoud_een(x, lid):
     if x.name == "table":
         if "oj-table" in klassen(x):
-            lid.seg(tekst(x), 0, None)
+            tabel_seg(lid, x, 0)
         else:
             oj_punten(x, lid, 1)
     elif x.name == "div":
@@ -594,13 +630,19 @@ def oj_inhoud_een(x, lid):
         lid.seg(tekst(x), 0, None)
 
 def tabel_cellen(tabel):
-    """Gegevenstabel als lijst van rijen met celteksten (rowspan/colspan genegeerd)."""
+    """Gegevenstabel als lijst van rijen met celteksten (rowspan/colspan genegeerd). Met TABELLEN (algemene lezer)
+    staan meerdere alinea's in een cel op een eigen regel (\\n); eIDAS krijgt de cel als één regel, zoals altijd."""
     rijen = []
     for tr in tabel.find_all("tr"):
         if tr.find_parent("table") is not tabel:
             continue
-        rijen.append([tekst(td) for td in tr.find_all(["td", "th"], recursive=False)])
+        rijen.append([cel_tekst(td) if TABELLEN else tekst(td) for td in tr.find_all(["td", "th"], recursive=False)])
     return rijen
+
+def cel_tekst(td):
+    ps = [p for p in td.find_all("p") if not p.find("p")]
+    regels = [tekst(p) for p in ps if tekst(p)]
+    return "\n".join(regels) if len(regels) > 1 and len("".join(regels)) >= len(tekst(td)) - 5 * len(regels) else tekst(td)
 
 def bijlage_oj(div):
     uid = "annex-" + (div["id"][4:].replace(" ", "") if div["id"] != "anx_1" else "")
@@ -629,7 +671,7 @@ def bijlage_oj(div):
                 else:
                     huidig.seg(t, 0, None)
             elif k.name == "table" and "oj-table" in c:
-                huidig.b.append([{"t": tekst(k), "d": 0, "l": None, "tabel": tabel_cellen(k)}])
+                huidig.b.append([tabel_blok(k)])
             elif k.name == "table":
                 oj_punten(k, huidig, 1)
             elif k.name == "div" and "oj-enumeration-spacing" in c:
@@ -644,7 +686,7 @@ def bijlage_oj(div):
                 eerste = True
                 for x in kids[1:]:
                     if x.name == "table" and "oj-table" in klassen(x):
-                        huidig.b.append([{"t": tekst(x), "d": 0, "l": None, "tabel": tabel_cellen(x)}])
+                        huidig.b.append([tabel_blok(x)])
                     elif x.name == "table":
                         oj_punten(x, huidig, diepte + 1)
                     else:

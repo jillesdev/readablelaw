@@ -190,6 +190,12 @@ def paras(eenheid):
             rij = []
             for s in blok:
                 seg = {k: v for k, v in (("t", s.get("t", "")), ("d", s.get("d", 0)), ("l", s.get("lnl") or s.get("l"))) if v not in (None, "", 0)}
+                if s.get("tabel"):
+                    seg["tabel"] = s["tabel"]   # gegevenstabel: rijen met celteksten
+                    if s.get("spans"):
+                        seg["spans"] = s["spans"]
+                if s.get("kop"):
+                    seg["kop"] = 1              # tussenkop in een bijlage
                 if s.get("s") in ("I", "R", "D"):
                     seg["s"] = s["s"]; seg["door"] = kort_celex(s.get("door"))
                     if s.get("hd"):
