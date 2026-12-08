@@ -205,6 +205,37 @@ def verwijzingen_herkennen():
     assert V.DEFINITIE.search(voor)
 
 @geval
+def tekstverlies_gevonden_met_de_tekstvergelijking():
+    """Gevonden met test_tekst.py (8 december 2026), elk geval naar een echte bron:
+    bijlage met leeg id anx_ (2023/1795 NL, 2024/607 NL) en bijlage zonder id (2021/915 NL) werden overgeslagen;
+    een los deel na een bijlage (2022/254: het Koreaanse rechtskader) viel weg; een tabel met drie kolommen in een punt
+    (2026/1731 bijlage I) verdween; de kop van een aangehaald artikel ("‘Article 4") viel weg; U+F106 voor een vast
+    koppelteken (Cyberbeveiligingsverordening NL); de titel in eli-title zonder stitle-article-norm (Gigabit-verordening);
+    een tweede title-annex-1 als titel (AI-verordening bijlage X); herkomsttekens ⟦…⟧ in tabelcellen (2018/1724)."""
+    oud = omzetten.TABELLEN
+    try:
+        omzetten.TABELLEN = True
+        oj = {e["id"]: e for e in bron("tekstverlies_oj.xhtml")}
+        cons = {e["id"]: e for e in bron("tekstverlies_cons.xhtml")}
+    finally:
+        omzetten.TABELLEN = oud
+    tekst = lambda e: [sg["t"] for p in e["paras"] for b in p["b"] for sg in b]
+    assert sorted(oj) == ["annex", "annex-I", "art-1"], sorted(oj)
+    assert "‘Article 4" in tekst(oj["art-1"]), tekst(oj["art-1"])
+    t = tekst(oj["annex-I"])
+    assert "Eisen voor het ICT\u2011product." in t, t
+    assert "Tekst van het losse deel na de bijlage." in t, t
+    tab = next(sg for p in oj["annex-I"]["paras"] for b in p["b"] for sg in b if sg.get("tabel"))
+    assert tab["tabel"][1] == ["family_name", "family_name", "tstr"], tab
+    assert tekst(oj["annex"]) == ["Standaardcontractbepalingen zonder anx-id."], tekst(oj["annex"])
+    assert cons["art-1"]["title"] == "Subject matter and scope", cons["art-1"]
+    assert cons["annex-X"]["title"] == "Union legislative acts on large-scale IT systems", cons["annex-X"]["title"]
+    assert "1. Schengen Information System" in tekst(cons["annex-X"]), tekst(cons["annex-X"])
+    assert "⟦" not in json.dumps(cons, ensure_ascii=False), "herkomstteken in de tekst"
+    tab = next(sg for p in cons["annex-X"]["paras"] for b in p["b"] for sg in b if sg.get("tabel"))
+    assert tab.get("s") == "I" and tab["tabel"][0][0] == "Area", tab
+
+@geval
 def meervoud_van_begrippen_in_de_lezer():
     """Lezer (8 december 2026): "consumers" en "bevoegde autoriteiten" horen bij hun begrip, "data" en "gegevens" krijgen
     geen vorm. De regels staan in lezer.js (termVormen); bouw/test_vormen.js test ze met node. Zonder node: overgeslagen."""

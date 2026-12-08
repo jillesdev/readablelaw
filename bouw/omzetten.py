@@ -16,8 +16,11 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 WS = re.compile(r"\s+")
 
+# U+F106 (privébereik) staat in sommige Nederlandse bronnen voor een vast koppelteken ("ICT\uf106product")
+PRIVE_TEKENS = str.maketrans({"\uf106": "\u2011"})
+
 def tekst(el):
-    return WS.sub(" ", el.get_text(" ")).replace(" ,", ",").replace(" .", ".").replace(" ;", ";").replace(" :", ":").strip()
+    return WS.sub(" ", el.get_text(" ").translate(PRIVE_TEKENS)).replace(" ,", ",").replace(" .", ".").replace(" ;", ";").replace(" :", ":").strip()
 
 def klassen(el):
     return el.get("class", []) if isinstance(el, Tag) else []
@@ -82,7 +85,7 @@ class Lid:
         self.n, self.id, self.b = n, uid, []
 
     def seg(self, t, d, l, cont=False):
-        t = kaal(t)
+        t = kaal(t).translate(PRIVE_TEKENS)
         if HERKOMST["del"]:
             if not self.b:
                 self.b.append([])
@@ -213,6 +216,10 @@ def tabelrijen(tabel):
 def artikel(div, ctx):
     num = kaal(tekst(div.find(class_="title-article-norm"))).replace("Article", "").replace("Artikel", "").strip()
     tit = div.find(class_="stitle-article-norm")
+    if tit is None:
+        # 2024/1309 (Gigabit): de titel staat als gewone alinea in het eli-title-blok, zonder stitle-article-norm
+        et = div.find(class_="eli-title", recursive=False)
+        tit = et if et is not None and et.find(class_="title-article-norm") is None else None
     uid = "art-" + num.replace(" ", "")
     u = {"id": uid, "num": num, "title": kaal(tekst(tit)) if tit else "", **ctx, "annex": False, "paras": []}
     et = div.find(class_="eli-title")
@@ -279,6 +286,9 @@ def bijlage(div):
     t1 = div.find(class_="title-annex-1")
     num = kaal(tekst(t1)).replace("Ĳ", "IJ").replace("ANNEX", "").replace("BIJLAGE", "").strip()
     t2 = div.find(class_=re.compile("title-gr-seq-level-1|title-annex-2"))
+    koppen = div.find_all(class_="title-annex-1")
+    if len(koppen) > 1 and koppen[0] is t1 and koppen[1].find_previous_sibling(class_="title-gr-seq-level-1") is None:
+        t2 = koppen[1]   # AI-verordening bijlage X: de titel staat in een tweede title-annex-1, vóór de eerste tussenkop
     u = {"id": ("annex-" + num).rstrip("-"), "num": num, "title": kaal(tekst(t2)) if t2 else "", "annex": True, "paras": []}
     lid = Lid(None, None); leden = [lid]
     for k in div.children:
@@ -351,7 +361,7 @@ def slotformule(s, eenheden):
     if p is not None and tekst(p) in laatste:
         p = None
     if p is not None and arts[-1]["paras"]:
-        arts[-1]["paras"][-1]["b"].append([dict({"t": tekst(p), "d": 0, "l": None, "slot": 1}, **({"s": "B"} if HERKOMST["code"] else {}))])
+        arts[-1]["paras"][-1]["b"].append([dict({"t": MARK.sub("", tekst(p)).strip(), "d": 0, "l": None, "slot": 1}, **({"s": "B"} if HERKOMST["code"] else {}))])
 
 def bijlagen_inpakken(s):
     """Een bijlage waarvan de kop niet in een div anx_... staat (bijlage IIA in de Engelse
@@ -389,7 +399,7 @@ def tabel_seg(lid, k, d, cont=False):
 
 def tabel_blok(k):
     """Gegevenstabel in een bijlage (Publicatieblad-opmaak) als eigen segment; samengevoegde cellen alleen met TABELLEN."""
-    seg = {"t": tekst(k), "d": 0, "l": None, "tabel": tabel_cellen(k)}
+    seg = {"t": MARK.sub("", tekst(k)), "d": 0, "l": None, "tabel": tabel_cellen(k)}
     sp = tabel_spans(k) if TABELLEN else None
     if sp:
         seg["spans"] = sp
@@ -466,7 +476,7 @@ def omzetten(pad):
             ctx["sect"] = MARK.sub("", tekst(t2)) if t2 else None
         eenheden.append(artikel(div, ctx))
     bijlagen_inpakken(s)
-    for div in s.find_all("div", id=re.compile(r"^anx_[^.]+$")):
+    for div in s.find_all("div", id=re.compile(r"^anx_[^.]*$")):
         eenheden.append(bijlage(div))
     slotformule(s, eenheden)
     return eenheden
@@ -511,10 +521,14 @@ def oj_punt(tr, lab, td2, lid, d):
     for k in tds[1].children:
         if isinstance(k, NavigableString):
             if k.strip() and lid.b and lid.b[-1]:
-                lid.b[-1][-1]["t"] += k.strip()
+                lid.b[-1][-1]["t"] += MARK.sub("", k.strip())
             continue
         if k.name == "table":
-            oj_punten(k, lid, d + 1); continue
+            if meer_kolommen(k):
+                tabel_seg(lid, k, d + 1)   # gegevenstabel in een punt (2026/1731 bijlage I)
+            else:
+                oj_punten(k, lid, d + 1)
+            continue
         t = tekst(k)
         if not t:
             continue
@@ -524,6 +538,18 @@ def oj_punt(tr, lab, td2, lid, d):
                 lid.b[-1][-1]["q"] = open_q
         else:
             lid.seg(t, d, None, cont=True)
+
+def meer_kolommen(tabel):
+    """Een tabel zonder oj-table-klasse met drie of meer gevulde kolommen is een gegevenstabel, geen opsomming."""
+    for tr in tabel.find_all("tr"):
+        if tr.find_parent("table") is not tabel:
+            continue
+        tds = tr.find_all(["td", "th"], recursive=False)
+        if len(tds) == 3 and not tekst(tds[0]):
+            tds = tds[1:]
+        if len(tds) >= 3:
+            return True
+    return False
 
 def oj_inhoud(el, lid, d=0):
     for k in el.children:
@@ -540,7 +566,8 @@ def oj_inhoud(el, lid, d=0):
             punt(k.find(class_="grid-list-column-2"), lid, d + 1, label(tekst(k1)) if k1 else None)
         elif k.name == "div":
             oj_inhoud(k, lid, d)
-        elif k.name == "p" and not ({"oj-ti-art", "oj-sti-art"} & set(c)):
+        elif k.name == "p" and not ({"oj-ti-art", "oj-sti-art"} & set(c) and str(k.parent.get("id", "")).startswith("art_")):
+            # de kop van het eigen artikel niet, wel die van een aangehaald artikel ("‘Article 4" in een vervanging)
             lid.seg(tekst(k), d, None)
 
 def artikel_oj(div):
@@ -636,7 +663,8 @@ def tabel_cellen(tabel):
     for tr in tabel.find_all("tr"):
         if tr.find_parent("table") is not tabel:
             continue
-        rijen.append([cel_tekst(td) if TABELLEN else tekst(td) for td in tr.find_all(["td", "th"], recursive=False)])
+        # herkomstmarkeringen in een cel gaan weg (de rij krijgt geen eigen markering)
+        rijen.append([MARK.sub("", cel_tekst(td) if TABELLEN else tekst(td)) for td in tr.find_all(["td", "th"], recursive=False)])
     return rijen
 
 def cel_tekst(td):
@@ -648,7 +676,7 @@ def bijlage_oj(div):
     uid = "annex-" + (div["id"][4:].replace(" ", "") if div["id"] != "anx_1" else "")
     uid = uid.rstrip("-")
     tit = div.find_all("p", class_="oj-doc-ti", recursive=False)
-    num = re.sub(r"^(ANNEX|BIJLAGE)\s*", "", tekst(tit[0]).strip(AANHALING + " ")) if tit else ""
+    num = re.sub(r"^(ANNEX|BIJLAGE|BĲLAGE)\s*", "", tekst(tit[0]).strip(AANHALING + " ")) if tit else ""
     if re.fullmatch(r"[IVXLC]+", num):   # het nummer uit de kop; het id in de bron is niet altijd betrouwbaar
         uid = "annex-" + num
     u = {"id": uid, "num": num, "title": tekst(tit[1]) if len(tit) > 1 else "", "annex": True, "paras": []}
@@ -661,7 +689,7 @@ def bijlage_oj(div):
                 continue
             c = klassen(k)
             if k.name == "p" and ({"oj-ti-grseq-1", "oj-ti-tbl", "oj-doc-ti"} & set(c)):
-                huidig.b.append([{"t": tekst(k), "d": 0, "l": None, "kop": 1}])
+                huidig.b.append([{"t": MARK.sub("", tekst(k)), "d": 0, "l": None, "kop": 1}])
             elif k.name == "p" and ("oj-normal" in c or "oj-note" in c):
                 t = tekst(k)
                 m = NUMLID.match(t)
@@ -703,10 +731,28 @@ def bijlage_oj(div):
     return u
 
 def omzetten_oj(s):
+    # een bijlage zonder anx-id (2021/915 NL: de kop "BĲLAGE" staat in een div zonder id) krijgt er alsnog een
+    for kop in s.find_all("p", class_="oj-doc-ti"):
+        d = kop.parent
+        if (d.name == "div" and not d.get("id") and kop is d.find("p") and not d.find_parent("div", id=re.compile(r"^anx_"))
+                and re.fullmatch(r"(ANNEX|BIJLAGE|BĲLAGE)(\s+[IVXLC]+)?", tekst(kop).replace("\xa0", " "))
+                and not s.find("div", id="anx_1")):
+            d["id"] = "anx_1"
+    # een los deel na een bijlage, zonder artikel of bijlage erin, hoort bij die bijlage (2022/254: het Koreaanse
+    # rechtskader na de brief in bijlage II staat in een eigen deel van het Publicatieblad, zonder anx-id)
+    if s.body is not None:
+        vorige = None
+        for deel in s.body.find_all("div", recursive=False):
+            bijl = deel.find_all("div", id=re.compile(r"^anx_[^.]*$"))
+            if bijl:
+                vorige = bijl[-1]
+            elif vorige is not None and not deel.find("div", id=re.compile(r"^art_")) and deel.get_text(strip=True):
+                for k in list(deel.children):
+                    vorige.append(k.extract())
     uit = []
     for div in s.find_all("div", id=re.compile(r"^art_[^.]+$")):
         uit.append(artikel_oj(div))
-    for div in s.find_all("div", id=re.compile(r"^anx_[^.]+$")):
+    for div in s.find_all("div", id=re.compile(r"^anx_[^.]*$")):
         uit.append(bijlage_oj(div))
     return uit
 

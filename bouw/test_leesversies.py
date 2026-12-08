@@ -38,6 +38,8 @@ def let_op(waar, wat):
 TERM_EN = re.compile(r"^\s*(?:\(?[0-9a-z]{1,4}[.)]\s*)?‘([^’]+)’")
 DEFTITEL = re.compile(r"^(Definitions?|Definities)$")
 REST = [(re.compile(r"[►◄▼]"), "teken van de consolidatie"),
+        (re.compile(r"⟦[BIRCD]\|"), "herkomstteken van de bouw"),
+        (re.compile("[\uf000-\uf8ff]"), "symboolteken uit het privébereik (zoals U+F106 voor een koppelteken)"),
         (re.compile(r"\(\s*\*\d+\s*\)"), "voetnootverwijzing als tekst"),
         (re.compile(r"</?(p|div|span|table|td|tr|a)\b[^>]*>|&(lt|gt|amp|nbsp);"), "opmaakcode")]
 FN = re.compile(r"\s*\{(fn|noot):[^}]*\}")

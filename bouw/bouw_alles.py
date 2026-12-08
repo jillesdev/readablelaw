@@ -7,7 +7,8 @@ Gebruik: python3 bouw/bouw_alles.py [--ophalen] [DOEL.html]   (standaard site/ei
 Stappen: ophalen.py (optioneel), bouwen.py, naar_interface.py (verordening),
 handelingen_naar_interface.py (uitvoeringshandelingen), zonder_etsi.py, interface/bouw_pagina.py,
 controle.py (stopt als er iets in staat dat niet online mag). Vooraf: test_omzetten.py (bekende lastige gevallen).
-Na site.py: test_leesversies.py (controle van de gebouwde site; de workflow draait het).
+Na site.py: test_leesversies.py (controle van de gebouwde site) en test_tekst.py (tekst woord voor woord tegen de bron);
+de workflow draait beide.
 Daarna elke leesversie uit site.json met "lezer": "algemeen" via lezer/bouw_lezer.py
 (zie de README, "Twee soorten leesversies"). Met een DOEL wordt alleen eIDAS gebouwd.
 """

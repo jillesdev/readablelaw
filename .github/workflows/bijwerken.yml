@@ -63,6 +63,8 @@ jobs:
           python3 bouw/site.py
           # controle van de gebouwde site: een FOUT houdt de site offline, LET OP komt in het verslag
           python3 bouw/test_leesversies.py 2>&1 | tee -a bouwlog.txt
+          # tekstvergelijking: elk artikel en elke bijlage woord voor woord tegen de bron; een FOUT houdt de site offline
+          python3 bouw/test_tekst.py 2>&1 | tee -a bouwlog.txt
 
       - name: Verslag
         if: always()

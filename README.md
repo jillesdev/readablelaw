@@ -108,7 +108,7 @@ Wat niet gedeeld is: de kopbalk zelf en alle overige opmaak.
 
 ## Controle en tests
 
-Sinds 7 december 2026. Twee scripts vangen fouten die je bij het bouwen niet ziet, zoals tekst die bij het omzetten stilletjes wegvalt.
+Sinds 7 december 2026. Drie scripts vangen fouten die je bij het bouwen niet ziet, zoals tekst die bij het omzetten stilletjes wegvalt.
 
 - **`bouw/test_omzetten.py`**: lastige gevallen die eerder fout gingen, met een stukje bron in `bouw/testgevallen/`. Definities met letters (DSA), voetnoten bij geciteerde tekst, kaders in een bijlage (tabel met één kolom), en de herkenning van definities (`begrippen_van` in `naar_lezer.py`). `bouw_alles.py` draait het vooraf; een fout stopt de bouw. Een nieuw lastig geval: stukje bron erbij en een functie met `@geval`.
 - **`bouw/test_leesversies.py`**: controleert de gebouwde site, na `site.py` (de workflow draait het, het verslag toont de uitkomst).
@@ -117,7 +117,10 @@ Sinds 7 december 2026. Twee scripts vangen fouten die je bij het bouwen niet zie
   - Nagekeken meldingen die kloppen, staan met reden in `bouw/test_uitzonderingen.json`.
   - `--eidas OUD.html` vergelijkt `site/eidas/index.html` byte voor byte met een eerdere versie (harde regel 4).
 
-Het script vond bij de eerste keer bijna de helft van bijlage I bij het Korea-besluit (2022/254) terug, en ook tekst in 2019/419, 2023/1795 en 2026/1731: kaders werden overgeslagen.
+- **`bouw/test_tekst.py`** (8 december 2026): tekstvergelijking. Per artikel en bijlage, in het Engels en het Nederlands, de woorden op de pagina (het gegevensblok in `site/<map>/index.html`, tabellen per cel) tegen de woorden in het bronbestand van het Publicatiebureau waaruit de pagina is gebouwd. De bron wordt los gelezen met lxml, zonder `omzetten.py`, zodat een fout in de omzetting niet aan beide kanten zit; tekst hoort bij een eenheid van het begin van `art_`/`anx_` tot de volgende. Vergeleken worden woorden zonder hoofdletters en leestekens. Niet meegeteld: labels en nummers van punten en leden (de pagina toont ze los), voetnoten in artikelen, voetnootnummers, de ondertekening ("Done at" en verder), de ELI-slotregel, de Ĳ-ligatuur, Latijnse nummers ("5 bis" toont de lezer als "5a"), een titel die de lezer zelf afleidt, eenheden uit de eigen consolidatie. Elk verschil is een **FOUT**: de site gaat niet online. Nagekeken verschillen staan in `bouw/test_tekst_uitzonderingen.json` met reden en precies de woorden die afwijken; wijkt het daarna anders af, dan is het weer een fout. "(open)" in de reden: een echt klein verlies dat nog gerepareerd moet worden. Draait in de workflow na `test_leesversies.py`; ongeveer 20 seconden.
+  - Bij de eerste keer (8 december 2026) vond het, en zijn gerepareerd in `omzetten.py`: bijlagen met het lege id `anx_` (14 bronnen, waaronder 2023/1795, 2024/607 en 2026/1730 NL; ze stonden als "geen Nederlandse tekst"); een bijlage zonder id (2021/915 NL); het Koreaanse rechtskader in bijlage II bij 2022/254 (een los deel na de bijlage, 111.000 tekens); een tabel met drie kolommen in een punt (2026/1731 bijlage I); de kop van een aangehaald artikel ("‘Article 4"); herkomsttekens ⟦…⟧ zichtbaar in tabellen en slotzinnen; U+F106 in plaats van een koppelteken (Cyberbeveiligingsverordening NL); alle artikeltitels van de Gigabit-verordening; de titel van bijlage X bij de AI-verordening. Elk geval staat in `test_omzetten.py`. `test_leesversies.py` meldt nu ook ⟦…⟧ en symbooltekens uit het privébereik.
+
+Het script test_leesversies vond bij de eerste keer bijna de helft van bijlage I bij het Korea-besluit (2022/254) terug, en ook tekst in 2019/419, 2023/1795 en 2026/1731: kaders werden overgeslagen.
 
 ## Eigen consolidatie (EU-wetgeving)
 
