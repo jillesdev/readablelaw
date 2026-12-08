@@ -22,7 +22,7 @@ const S = {
         foot: 'Texts: Publications Office of the European Union (Cellar), © European Union, reused under Decision 2011/833/EU.',
         part: 'Part of', link: 'Link to this article', notfound: 'Not found:',
         ontbreekt: 'The Publications Office has not yet included these amendments in a consolidated text. Read them separately:',
-        mark: 'Mark amendments', wijz: 'Show changes (old text struck through)', ins: 'Inserted by', gew: 'Amended by', weg: 'Deleted by',
+        mark: 'Mark amendments', wijz: 'Show changes (old text struck through)', ins: 'Inserted by', gew: 'Amended by', weg: 'Deleted by', cor: 'Corrected by corrigendum', corKort: 'corrected',
         eigen: 'Own consolidation. This text also incorporates {w}, which the Publications Office has not yet included in the consolidated version. This is not an official text; check the amending act on EUR-Lex.',
         eigenOff: 'Official consolidated version only (without {w})', vanaf: 'applies from', deels: 'partly from', eigenTip: 'Incorporated by Readable Law; not yet in the official consolidated text',
         opdr: 'Amendment not incorporated automatically', en_: 'and',
@@ -42,7 +42,7 @@ const S = {
         foot: 'Teksten: Publicatiebureau van de Europese Unie (Cellar), © Europese Unie, hergebruikt volgens Besluit 2011/833/EU.',
         part: 'Onderdeel van', link: 'Link naar dit artikel', notfound: 'Niet gevonden:',
         ontbreekt: 'Het Publicatiebureau heeft deze wijzigingen nog niet in een geconsolideerde tekst verwerkt. Lees ze apart:',
-        mark: 'Wijzigingen markeren', wijz: 'Wijzigingen tonen (oude tekst doorgestreept)', ins: 'Ingevoegd bij', gew: 'Gewijzigd bij', weg: 'Geschrapt bij',
+        mark: 'Wijzigingen markeren', wijz: 'Wijzigingen tonen (oude tekst doorgestreept)', ins: 'Ingevoegd bij', gew: 'Gewijzigd bij', weg: 'Geschrapt bij', cor: 'Gerectificeerd', corKort: 'gerectificeerd',
         eigen: 'Eigen consolidatie. Deze tekst verwerkt ook {w}, die het Publicatiebureau nog niet in de geconsolideerde versie heeft opgenomen. Dit is geen officiële tekst; controleer bij twijfel het wijzigingsbesluit op EUR-Lex.',
         eigenOff: 'Alleen de officiële geconsolideerde versie (zonder {w})', vanaf: 'toe te passen vanaf', deels: 'deels vanaf', eigenTip: 'Verwerkt door Readable Law; nog niet in de officiële geconsolideerde tekst',
         opdr: 'Wijziging niet automatisch verwerkt', en_: 'en',
@@ -191,7 +191,7 @@ function parHtml(p, u, h, taal) {
     const inhoud = WIJZ && sg.hd ? veilig(sg.hd) : fmt(sg.t, h, taal, { geenTermen: def });
     // label: (a), (1), (iv); een meerdelig nummer (6.7.3) als 6.7.3. in een bredere kolom
     const lb = !sg.l ? '' : /^\d+(\.\d+)+$/.test(sg.l) ? `<span class="lb lang">${esc(sg.l)}.</span>` : `<span class="lb">(${esc(sg.l)})</span>`;
-    binnen += `<p class="d${d}${m}${sg.kop ? ' kop' : ''}"${m && sg.door ? ` title="${esc((sg.s === 'I' ? S[UI].ins : S[UI].gew) + ' ' + sg.door)}"` : ''}>${lb}${inhoud}</p>`;
+    binnen += `<p class="d${d}${m}${sg.kop ? ' kop' : ''}"${m && sg.door ? ` title="${esc((sg.s === 'I' ? S[UI].ins : S[UI].gew) + ' ' + sg.door)}"` : m && sg.s === 'C' ? ` title="${esc(S[UI].cor)}"` : ''}>${lb}${inhoud}</p>`;
   }));
   const ci = (u[taal] || []).indexOf(p);
   const knop = ci < 0 ? '' : RL.citeKnop(`data-ch="${h.id}" data-cu="${u.id}" data-ct="${taal}" data-ci="${ci}"`, CW[UI].knop);
@@ -209,11 +209,13 @@ function herkomst(u, t) {
   if (!MARK || !u.st || u.st === 'B') return '';
   const door = new Set();
   [...(u.en || []), ...(u.nl || [])].forEach(p => (p.b || []).forEach(bl => bl.forEach(sg => { if (sg.door) door.add(sg.door); })));
-  if (!door.size) return '';
+  const cor = [...(u.en || []), ...(u.nl || [])].some(p => (p.b || []).some(bl => bl.some(sg => sg.s === 'C')));
+  const corPill = cor ? `<span class="pill C">${esc(S[t].cor)}</span>` : '';
+  if (!door.size) return corPill;
   const lijst = [...door].sort().map(d => { const doel = W.handelingen.find(x => x.kort === d); return doel ? `<a href="#${doel.id}">${esc(d)}</a>` : esc(d); }).join(', ');
   const h = HUIDIG || {}, eig = [...door].filter(d => (h.eigen || []).some(e => e.kort === d));
   const datum_ = eig.length ? eig.map(d => eigenDatum(h, d, u)).filter(Boolean)[0] : '';
-  return `<span class="pill ${u.st === 'I' ? 'I' : 'R'}${eig.length ? ' eigen' : ''}"${eig.length ? ` title="${esc(S[UI].eigenTip)}"` : ''}>${esc(u.st === 'I' ? S[t].ins : S[t].gew)} ${lijst}${datum_ ? ' · ' + esc(datum_) : ''}</span>`;
+  return `<span class="pill ${u.st === 'I' ? 'I' : 'R'}${eig.length ? ' eigen' : ''}"${eig.length ? ` title="${esc(S[UI].eigenTip)}"` : ''}>${esc(u.st === 'I' ? S[t].ins : S[t].gew)} ${lijst}${datum_ ? ' · ' + esc(datum_) : ''}</span>${corPill ? ' ' + corPill : ''}`;
 }
 function opdrHtml(u, t) {
   const l = u.opdr && !OFF ? (u.opdr[t] || u.opdr.en || []) : [];
@@ -347,14 +349,14 @@ function toc(h) {
   const ind = indeling(h), t = TEKST === 'nl' ? 'nl' : 'en', top = topNiveau(ind);
   const per = {}; h.eenheden.forEach(u => { const z = zichtbaar(u); if (z) per[u.id] = z; });
   const mark = MARK && h.gewijzigd;
-  const lnk = u => `<a class="ua${u.annex ? ' bijl' : ''}${IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id) ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" href="#${h.id}/${u.id}"><span class="dot${mark && (u.st === 'I' || u.st === 'R') ? ' ' + u.st : ''}"></span><span class="n">${u.annex ? esc(s('annex').slice(0, 3) + '. ' + u.num) : esc(u.num)}</span><span class="t${L(u.titel, t) ? '' : ' voorproef'}">${esc(zin(L(u.titel, t)) || voorproef(u, t))}</span></a>`;
+  const lnk = u => `<a class="ua${u.annex ? ' bijl' : ''}${IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id) ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" href="#${h.id}/${u.id}"><span class="dot${mark && /^[IRC]$/.test(u.st || '') ? ' ' + u.st : ''}"></span><span class="n">${u.annex ? esc(s('annex').slice(0, 3) + '. ' + u.num) : esc(u.num)}</span><span class="t${L(u.titel, t) ? '' : ' voorproef'}">${esc(zin(L(u.titel, t)) || voorproef(u, t))}</span></a>`;
   const kop = (cls, tgt, ids) => {
     const us = ids.map(id => per[id]).filter(u => u && !u.weg);
-    const nI = us.filter(u => u.st === 'I').length, nR = us.filter(u => u.st === 'R').length;
-    const tgm = mark && (nI || nR) ? `<span class="tgm">${nI ? `<i class="I">${nI}</i>` : ''}${nR ? `<i class="R">${nR}</i>` : ''}</span>` : '';
+    const nI = us.filter(u => u.st === 'I').length, nR = us.filter(u => u.st === 'R').length, nC = us.filter(u => u.st === 'C').length;
+    const tgm = mark && (nI || nR || nC) ? `<span class="tgm">${nI ? `<i class="I">${nI}</i>` : ''}${nR ? `<i class="R">${nR}</i>` : ''}${nC ? `<i class="C">${nC}</i>` : ''}</span>` : '';
     return `<div class="tg ${cls} closed"><button type="button" class="tgh">${CHEV}<span class="tgt">${tgt}</span>${tgm}<span class="tgc">${us.length}</span></button><div class="tgb">`;
   };
-  let out = `<div class="toctools">${mark ? `<span class="tleg"><i class="I"></i>${esc(UI === 'nl' ? 'ingevoegd' : 'inserted')}<i class="R"></i>${esc(UI === 'nl' ? 'gewijzigd' : 'amended')}</span>` : ''}<button type="button" data-tt="dicht">${esc(UI === 'nl' ? 'Alles dicht' : 'Collapse all')}</button><button type="button" data-tt="open">${esc(UI === 'nl' ? 'Alles open' : 'Expand all')}</button></div>`;
+  let out = `<div class="toctools">${mark ? `<span class="tleg"><i class="I"></i>${esc(UI === 'nl' ? 'ingevoegd' : 'inserted')}<i class="R"></i>${esc(UI === 'nl' ? 'gewijzigd' : 'amended')}${h.eenheden.some(u => u.st === 'C') ? `<i class="C"></i>${esc(S[UI].corKort)}` : ''}</span>` : ''}<button type="button" data-tt="dicht">${esc(UI === 'nl' ? 'Alles dicht' : 'Collapse all')}</button><button type="button" data-tt="open">${esc(UI === 'nl' ? 'Alles open' : 'Expand all')}</button></div>`;
   out += `<a class="top" href="#${h.id}">${esc(h.overwegingen.length ? s('top') : L(h.naam, t))}</a>`;
   const stapel = [], gehad = new Set();
   ind.forEach(k => {
@@ -370,18 +372,40 @@ function toc(h) {
   const rest = h.eenheden.filter(u => !gehad.has(u.id) && !u.weg && per[u.id]).map(u => per[u.id]);
   if (rest.length) out += ind.length ? kop('ch', esc(t === 'nl' ? 'Bijlagen en overig' : 'Annexes and other'), rest.map(u => u.id)) + rest.map(lnk).join('') + '</div></div>' : rest.map(lnk).join('');
   const nav = $('#toc'); nav.innerHTML = out;
+  TOC_AUTO = new Set(); TOC_DICHT = new Set();
   // nummerkolom op maat van het langste artikelnummer (monoletter: 0,6 em per teken); bijlagen schuiven zelf op
   const lang = Math.max(2, ...h.eenheden.filter(u => !u.annex).map(u => String(u.num).length));
   nav.style.setProperty('--tocn', `${Math.ceil(lang * 0.6 * 11.5) + 4}px`);
 }
+// het artikel in beeld in de inhoudsopgave, zoals op de eIDAS-pagina (tocnav.js): de groepen eromheen gaan open, groepen
+// die eerder vanzelf opengingen weer dicht; wat de lezer zelf openklikt blijft open, en een groep rond het artikel die de
+// lezer dichtklikt blijft dicht tot hij een ander deel leest
+let TOC_AUTO = new Set(), TOC_DICHT = new Set(), TOC_ID = null;
 function tocActief(id) {
   const nav = $('#toc'); if (!nav) return;
-  nav.querySelectorAll('a.ua.on').forEach(a => a.classList.remove('on'));
-  nav.querySelectorAll('.tg.has-on').forEach(g => g.classList.remove('has-on'));
   const a = nav.querySelector(`a.ua[href="#${CSS.escape(id)}"]`); if (!a) return;
+  TOC_ID = id;
+  nav.querySelectorAll('a.ua.on').forEach(x => x.classList.remove('on'));
+  nav.querySelectorAll('.tg.has-on').forEach(g => g.classList.remove('has-on'));
   a.classList.add('on');
-  for (let g = a.closest('.tg'); g; g = g.parentElement.closest('.tg')) { g.classList.remove('closed'); g.classList.add('has-on'); }
+  const rond = new Set(); for (let g = a.closest('.tg'); g; g = g.parentElement.closest('.tg')) rond.add(g);
+  TOC_AUTO.forEach(g => { if (!rond.has(g)) { g.classList.add('closed'); TOC_AUTO.delete(g); } });
+  TOC_DICHT.forEach(g => { if (!rond.has(g)) TOC_DICHT.delete(g); });
+  rond.forEach(g => { g.classList.add('has-on'); if (g.classList.contains('closed') && !TOC_DICHT.has(g)) { g.classList.remove('closed'); TOC_AUTO.add(g); } });
+  if (!nav.offsetParent && getComputedStyle(nav).visibility === 'hidden') return;
   if (a.offsetTop < nav.scrollTop + 40 || a.offsetTop > nav.scrollTop + nav.clientHeight - 40) nav.scrollTop = a.offsetTop - nav.clientHeight / 3;
+}
+// meelopen: het artikel dat bovenin het beeld staat (onder de vaste balken) wordt het actieve
+let TOC_SPY = null;
+function tocVolgen() {
+  if (TOC_SPY) TOC_SPY.disconnect();
+  if (!('IntersectionObserver' in window)) return;
+  const f = $('#filterbar'), boven = Math.round(f && f.offsetParent ? Math.max(RL.barOnder(), f.getBoundingClientRect().bottom) : RL.barOnder());
+  TOC_SPY = new IntersectionObserver(ents => {
+    const in_ = ents.filter(e => e.isIntersecting);
+    if (in_.length) tocActief(in_[in_.length - 1].target.id);
+  }, { rootMargin: `-${boven + 8}px 0px -70% 0px` });
+  document.querySelectorAll('#main article.u').forEach(x => TOC_SPY.observe(x));
 }
 function ingangHtml(h) {
   if (!W.ingangen.length) return '';
@@ -504,7 +528,7 @@ function sbarHtml(h) {
     const meta = `${n} ${n === 1 ? s('artikel1') : s('artikelen')}`;
     const tip = `${k ? kopLabel(k.label) + (naam ? ' · ' + naam : '') : naam} · ${lab(r.us[0])}${n > 1 ? ' – ' + r.us[n - 1].num : ''} · ${meta}`;
     top += `<a class="sbseg${n < 3 ? ' xs' : n < 10 ? ' sm' : ''}" style="flex:${n}" href="#${h.id}/${r.us[0].id}" title="${esc(tip)}"><b>${esc(nr)}</b><span>${esc(naam)}</span><small>${esc(meta)}</small></a>`;
-    cells += `<span class="sbg" style="flex:${n}">${r.us.map(u => `<a class="sbc${mark && (u.st === 'I' || u.st === 'R') ? ' ' + u.st : ''}" href="#${h.id}/${u.id}" title="${esc(lab(u) + (L(u.titel, t) ? ' · ' + zin(L(u.titel, t)) : ''))}"></a>`).join('')}</span>`;
+    cells += `<span class="sbg" style="flex:${n}">${r.us.map(u => `<a class="sbc${mark && /^[IRC]$/.test(u.st || '') ? ' ' + u.st : ''}" href="#${h.id}/${u.id}" title="${esc(lab(u) + (L(u.titel, t) ? ' · ' + zin(L(u.titel, t)) : ''))}"></a>`).join('')}</span>`;
   });
   return `<div class="sbar" aria-label="${esc(s('sbar'))}"><div class="sbtop">${top}</div><div class="sbcells">${cells}</div></div>`;
 }
@@ -522,7 +546,7 @@ function pasFilters() {
   arts.forEach(a => {
     const hit = !!(q && a.querySelector('mark.zk'));
     let ok = true;
-    if (alleen && !/^[IR]$/.test(a.dataset.st || '')) ok = false;
+    if (alleen && !/^[IRC]$/.test(a.dataset.st || '')) ok = false;
     if (opHits && !hit) ok = false;
     a.classList.toggle('verborgen', !ok);
     if (ok) { zicht++; if (hit) nArt++; }
@@ -661,6 +685,7 @@ function render(h) {
   const oa = $('#optAlleen'); if (oa) oa.addEventListener('change', () => { ALLEEN = oa.checked; pasFilters(); });
   const oh = $('#optHits'); if (oh) oh.addEventListener('change', () => { HITS = oh.checked; if (ZK.q) zoek(ZK.q, false); else pasFilters(); });
   { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); const art = el && el.closest('article.u'); if (art) tocActief(art.id); }
+  tocVolgen();
   zetPad();
   markeerPanelKnop();
   (window.requestIdleCallback || (f => setTimeout(f, 50)))(() => verwijsKnoppen(h));
@@ -851,9 +876,9 @@ document.addEventListener('click', e => {
   const vk = e.target.closest('button.verw');
   if (vk) { toonVerw(vk); return; }
   const tgh = e.target.closest('#toc .tgh');
-  if (tgh) { tgh.parentElement.classList.toggle('closed'); return; }
+  if (tgh) { const g = tgh.parentElement; g.classList.toggle('closed'); TOC_AUTO.delete(g); if (g.classList.contains('closed') && g.classList.contains('has-on')) TOC_DICHT.add(g); else TOC_DICHT.delete(g); return; }
   const tt = e.target.closest('#toc .toctools button');
-  if (tt) { document.querySelectorAll('#toc .tg').forEach(g => g.classList.toggle('closed', tt.dataset.tt === 'dicht')); return; }
+  if (tt) { document.querySelectorAll('#toc .tg').forEach(g => g.classList.toggle('closed', tt.dataset.tt === 'dicht')); TOC_AUTO = new Set(); TOC_DICHT = new Set(); return; }
   if (e.target.closest('#helpBtn')) { if (RL.paneel.sleutel === 'hulp') closePanel(); else { closePanel(); openPanel(S[UI].hulpKop, S[UI].hulpTitel, hulpHtml(), 'hulp'); } return; }
   if (e.target.closest('#tocBtn')) { const open = document.body.classList.toggle('toc-open'); $('#tocBtn').setAttribute('aria-expanded', open); }
 });

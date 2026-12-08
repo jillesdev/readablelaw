@@ -234,6 +234,10 @@ def paras(eenheid):
                     seg["s"] = s["s"]; seg["door"] = kort_celex(s.get("door"))
                     if s.get("hd"):
                         seg["hd"] = s["hd"]
+                elif s.get("s") == "C":                 # rectificatie (►C1 in de geconsolideerde tekst), zoals op de eIDAS-pagina
+                    seg["s"] = "C"
+                    if s.get("hd"):
+                        seg["hd"] = s["hd"]
                 rij.append(seg)
             b.append(rij)
         if not any(b):
@@ -335,6 +339,10 @@ def main():
             e = {"id": u["id"], "num": u.get("num", ""), "annex": bool(u.get("annex")), "st": u.get("st") or "B",
                  "titel": {"en": u.get("title", ""), "nl": (v or {}).get("title", "")},
                  "en": paras(u), "nl": paras(v) if v else []}
+            # alleen gerectificeerd (geen wijziging): eigen kleur, zoals op de eIDAS-pagina
+            soorten = {sg.get("s") for taal in ("en", "nl") for p in e[taal] for blok in p.get("b", []) for sg in blok}
+            if e["st"] == "R" and "C" in soorten and not soorten & {"I", "R", "D"}:
+                e["st"] = "C"
             # eigen consolidatie: officiële tekst van een gewijzigd artikel, nieuw artikel, niet verwerkte opdrachten
             if u.get("off") or (v or {}).get("off"):
                 uo, vo = u.get("off") or u, (v or {}).get("off") or (v or {})
@@ -374,7 +382,7 @@ def main():
                        "totaal": {t: x[t]["totaal"] for t in ("en", "nl") if t in x}} for x in d.get("eigen", [])],
             "indeling": {t: bij_indeling(indeling(s[t]), eenheden, d.get("koppen", {}).get(t, [])) for t in ("en", "nl")},
             "eenheden": eenheden, "begrippen": begrippen, "mist_nl": mist,
-            "gewijzigd": any(x.get("st") in ("I", "R", "D") for x in eenheden),
+            "gewijzigd": any(x.get("st") in ("I", "R", "D", "C") for x in eenheden),
             "overwegingen": [{"n": n, "en": ow["en"].get(n, ""), "nl": ow["nl"].get(n, "")} for n in ow["en"]],
         })
         if mist:

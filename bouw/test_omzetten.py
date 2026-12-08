@@ -120,6 +120,16 @@ def overgenomen_begrip_herkennen():
     assert overname("‘provider’ means a provider as defined in Article 3 of this Regulation, other than Regulation (EU) 2016/679;") is None
     assert overname("‘user’ means a natural or legal person;") is None
 
+@geval
+def rectificatie_in_de_lezer():
+    """AVG (8 december 2026): de geconsolideerde tekst heeft alleen rectificaties (►C1, s "C"); naar_lezer gaf alleen
+    I, R en D door, dus de lezer toonde geen markering en geen wijziging. Nu gaat "C" mee, met de oude en nieuwe tekst."""
+    from naar_lezer import paras
+    u = {"paras": [{"k": "p", "n": "1", "b": [[{"t": "special categories or data", "d": 1, "l": "c", "s": "C", "door": "32016R0679R(02)",
+                                                "hd": "special categories <del>and</del><ins>or</ins> data"}]]}]}
+    sg = paras(u)[0]["b"][0][0]
+    assert sg.get("s") == "C" and "<del>and</del>" in sg.get("hd", ""), sg
+
 # ---------- definities in de lezer ----------
 
 def termen(e, titel, taal="en"):

@@ -93,7 +93,7 @@ label.chip .lgi i{display:block;width:3px;height:11px;border-radius:2px}
 .sbcells{margin-top:3px}
 .sbg{display:flex;gap:1px;min-width:0}
 .sbc{flex:1;height:9px;min-width:0;background:var(--rule);border-radius:1px}
-.sbc.I{background:var(--ins)}.sbc.R{background:var(--rep)}
+.sbc.I{background:var(--ins)}.sbc.R{background:var(--rep)}.sbc.C{background:var(--cor)}
 .sbc:hover{outline:2px solid var(--ink);outline-offset:1px;position:relative;z-index:1}
 
 @media (max-width:1000px){#tocBtn,.homebtn{display:inline-flex}.brand{display:none}}
