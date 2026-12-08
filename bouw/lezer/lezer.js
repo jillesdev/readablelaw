@@ -403,7 +403,58 @@ function kopHtml(h) {
   return `<header class="hkop" id="${h.id}/top"><div class="soort"><span class="tag">${esc(h.label || 'EU')}</span><span>${esc(h.kort)}</span></div>
 <h1>${esc(L(h.naam, t))} <span style="font-weight:400;color:var(--muted)">${esc(L(h.datum, t))}</span></h1>
 <p class="ond">${esc(L(h.titel, t))}</p>
-<div class="bron">${bronTekst}</div>${eigenHtml(h)}${ontbreektHtml(h)}${sbarHtml(h)}</header>${balkHtml(h)}`;
+<div class="bron">${bronTekst}</div>${h.hoofd && openbaar() ? `<button type="button" class="vwknop" data-h="${h.id}">${esc(VW[UI].knop)}</button>` : ''}${eigenHtml(h)}${ontbreektHtml(h)}${sbarHtml(h)}</header>${balkHtml(h)}`;
+}
+// ---------- verbonden wetten: verwijzingen van en naar deze wet (site/verbanden.json, bouw/verwijzingen.py) ----------
+const VW = {
+  en: { knop: 'Connected laws', titel: 'Connected laws', uit: 'refers to', in: 'cited by', geen: 'No references to or from other laws on this site.',
+        uitleg: 'References between the main text of this law and the main texts of the other laws on this site. Click a law for the articles.',
+        wet: '(whole act)', fout: 'Could not load the references.', alle: 'All references between the laws' },
+  nl: { knop: 'Verbonden wetten', titel: 'Verbonden wetten', uit: 'verwijst naar', in: 'genoemd door', geen: 'Geen verwijzingen van of naar andere wetten op deze site.',
+        uitleg: 'Verwijzingen tussen de hoofdtekst van deze wet en de hoofdteksten van de andere wetten op deze site. Klik op een wet voor de artikelen.',
+        wet: '(hele wet)', fout: 'De verwijzingen konden niet worden geladen.', alle: 'Alle verwijzingen tussen de wetten' },
+};
+const openbaar = () => !(RL.SITE.alle && RL.SITE.alle.href !== '../');   // niet in de werkset
+const hierMap = () => ((RL.SITE.leesversies || []).find(l => l.hier) || {}).map;
+let VBD = null;
+function laadVerbanden() { return VBD || (VBD = fetch('../verbanden.json').then(r => { if (!r.ok) throw 0; return r.json(); })); }
+const KLV = { groen: '--ins', paars: '--cor', rood: '--red', oranje: '--rep', blauw: '--act', geel: '--rec' };
+function vwLijst(rs, kant, wetten, v) {
+  // kant 'uit': deze wet verwijst; 'in': deze wet wordt genoemd. Per andere wet, dan per verwijzend artikel.
+  const per = new Map();
+  rs.forEach(r => { const m = kant === 'uit' ? r.naar : r.van; if (!per.has(m)) per.set(m, []); per.get(m).push(r); });
+  const lb = id => id.replace(/^art-/, UI === 'nl' ? 'art. ' : 'Art. ').replace(/^annex-?/, UI === 'nl' ? 'bijlage ' : 'Annex ').trim();
+  const pad = (m, sl) => m === hierMap() ? `#${sl}` : `../${m}/#${sl}`;
+  return [...per].sort((a, b) => b[1].length - a[1].length).map(([m, x]) => {
+    const w = wetten[m] || { afk: { en: m, nl: m } }, naam = (w.afk && w.afk[UI]) || w.titel;
+    const art = new Map();
+    x.forEach(r => {
+      const k = r.vid + '/' + r.va; if (!art.has(k)) art.set(k, { r, doel: new Map(), def: false });
+      const a = art.get(k); a.doel.set(r.na ? `${r.nid}/art-${r.na}` : r.nid, r.na); if (r.soort === 'definitie') a.def = true;
+    });
+    const regels = [...art.values()].map(({ r, doel, def }) => {
+      const ds = [...doel].filter(([, na]) => na).length ? [...doel].filter(([, na]) => na) : [...doel];   // "hele wet" alleen zonder artikel
+      const naar = ds.map(([sl, na]) => `<a href="${pad(r.naar, sl)}">${na ? (UI === 'nl' ? 'art. ' : 'Art. ') + esc(na) : esc(v.wet)}</a>`).join(', ');
+      const van = `<a href="${pad(r.van, r.vid + '/' + r.va)}">${kant === 'in' ? esc(naam) + ' ' : ''}${esc(lb(r.va))}</a>`;
+      return `<div class="vwr">${van}<span aria-hidden="true">→</span><span>${kant === 'uit' ? esc(naam) + ' ' : ''}${naar}${def ? `<b class="vwdef">${UI === 'nl' ? 'begrip' : 'term'}</b>` : ''}</span></div>`;
+    }).join('');
+    return `<details style="--k:var(${KLV[w.kleur] || '--act'})"><summary><i></i><b>${esc(naam)}</b><small>${x.length}×</small></summary>${regels}</details>`;
+  }).join('');
+}
+function toonVerbonden(knop) {
+  const k = 'verbonden', v = VW[UI];
+  if (RL.paneel.sleutel === k) { closePanel(); return; }
+  const h = W.handelingen.find(x => x.id === knop.dataset.h);
+  openPanel(v.titel, h ? h.kort : '', `<p class="tln">…</p>`, k);
+  laadVerbanden().then(d => {
+    if (RL.paneel.sleutel !== k) return;
+    const m = hierMap(), wetten = Object.fromEntries(d.wetten.map(w => [w.map, w]));
+    const uit = d.verwijzingen.filter(r => r.hoofd && r.van === m), inn = d.verwijzingen.filter(r => r.hoofd && r.naar === m && r.van !== m);
+    $('#pbody').innerHTML = !uit.length && !inn.length ? `<p class="tln">${esc(v.geen)}</p>` : `<div class="vw"><p class="tln">${esc(v.uitleg)}</p>`
+      + (uit.length ? `<h4>${esc(h ? h.kort : '')} ${esc(v.uit)} · ${uit.length}</h4>${vwLijst(uit, 'uit', wetten, v)}` : '')
+      + (inn.length ? `<h4>${esc(v.in)} · ${inn.length}</h4>${vwLijst(inn, 'in', wetten, v)}` : '')
+      + `<p class="vwalle"><a href="../verbanden/">${esc(v.alle)} →</a></p></div>`;
+  }).catch(() => { VBD = null; if (RL.paneel.sleutel === k) $('#pbody').innerHTML = `<p class="tln">${esc(v.fout)}</p>`; });
 }
 // ---------- vaste balk met knoppen onder de kop, zoals op de eIDAS-pagina (bouw/gedeeld/gedeeld.css) ----------
 function balkHtml(h) {
@@ -777,6 +828,8 @@ function ga(hash, schuif) {
 }
 window.addEventListener('hashchange', () => ga(location.hash));
 document.addEventListener('click', e => {
+  const vk0 = e.target.closest('button.vwknop');
+  if (vk0) { toonVerbonden(vk0); return; }
   const hk = e.target.closest('#hknop');
   if (hk) { if (HMENU) sluitHmenu(); else toonHmenu(hk); return; }
   if (HMENU) { const a = e.target.closest('.hmenu a'); if (a || !e.target.closest('.hmenu')) sluitHmenu(); if (a) return; if (e.target.closest('.hmenu')) return; }

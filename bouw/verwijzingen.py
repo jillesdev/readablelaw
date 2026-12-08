@@ -4,10 +4,11 @@
 Gebruik: python3 bouw/verwijzingen.py   (na de leesversies, vóór site.py; bouw_alles.py doet dat)
 Leest de gegevens uit site/<map>/index.html van de openbare leesversies van de algemene lezer en schrijft
 site/verbanden.json:
-  {"wetten": [{map, titel, titel_nl, thema, kleur}],
-   "verwijzingen": [{van, vh, hoofd, va, naar, nc, na, soort}],  van/naar = map, vh = handeling (kort), hoofd = vanuit
+  {"wetten": [{map, titel, titel_nl, afk, thema, kleur}],
+   "verwijzingen": [{van, vh, vid, hoofd, va, naar, nc, nid, na, soort}],
+                                                           van/naar = map, vh/vid = verwijzende handeling (kort, id), hoofd = vanuit
                                                            de hoofdtekst (niet een uitvoeringshandeling), va = eenheid,
-                                                           nc = genoemde CELEX, na = genoemd artikel of null,
+                                                           nc/nid = genoemde handeling (CELEX, id op de pagina), na = genoemd artikel of null,
                                                            soort = "definitie" (begrip van elders) of "verwijzing"
    "paren": [{van, naar, n, hoofd, definities}]}            opgeteld per paar wetten; hoofd = alleen vanuit de hoofdtekst
 Alleen de Engelse tekst, alleen artikelen en bijlagen (geen overwegingen), geen geschrapte tekst. Een verwijzing
@@ -37,7 +38,7 @@ def gegevens(pad):
 
 def main():
     cfg = json.load(open(os.path.join(HOOFD, "site.json"), encoding="utf-8"))
-    wetten, pages, eigenaar = [], {}, {}
+    wetten, pages, eigenaar, hid = [], {}, {}, {}
     for l in cfg["leesversies"]:
         if l.get("onderdeel", "digitaal") != "digitaal" or l.get("lezer") != "algemeen":
             continue
@@ -46,8 +47,9 @@ def main():
             continue
         d = gegevens(pad)
         pages[l["map"]] = d
-        wetten.append({k: l.get(k) for k in ("map", "titel", "titel_nl", "thema", "kleur")})
+        wetten.append({k: l.get(k) for k in ("map", "titel", "titel_nl", "afk", "thema", "kleur")})
         for h in d["handelingen"]:
+            hid.setdefault((l["map"], h["celex"]), h["id"])
             if h.get("hoofd"):
                 eigenaar[h["celex"]] = l["map"]          # hoofdtekst wint
             else:
@@ -74,7 +76,8 @@ def main():
                                     continue
                                 voor = t[max(0, m.start() - 200):m.start()]
                                 art = ARTIKEL_VOOR.search(voor)
-                                rijen.append({"van": van, "vh": h["kort"], "hoofd": bool(h.get("hoofd")), "va": u["id"], "naar": naar, "nc": nc,
+                                rijen.append({"van": van, "vh": h["kort"], "vid": h["id"], "hoofd": bool(h.get("hoofd")), "va": u["id"],
+                                              "naar": naar, "nc": nc, "nid": hid.get((naar, nc)),
                                               "na": art.group(1) if art else None,
                                               "soort": "definitie" if DEFINITIE.search(voor) else "verwijzing"})
     paren = Counter((r["van"], r["naar"]) for r in rijen)

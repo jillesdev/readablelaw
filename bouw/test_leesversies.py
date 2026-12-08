@@ -11,7 +11,7 @@ FOUT (stopt de workflow, de site gaat dan niet online):
   - resten van de bron in de tekst: tekens van de consolidatie (►, ◄, ▼), voetnootverwijzingen als tekst ("( *1 )"),
     losse opmaakcode
   - een afbeelding in de tekst zonder bestand in site/<map>/img/
-  - site/verbanden.json ontbreekt of noemt een wet uit de werkset
+  - site/verbanden.json of de matrixpagina site/verbanden/ ontbreekt, of verbanden.json noemt een wet uit de werkset
 LET OP (melden, de site gaat wel online):
   - een artikel zonder tekst, of met alleen een aanhef die eindigt op een dubbele punt
   - een artikel "Definitions" zonder begrippen, of met minder begrippen dan termen tussen aanhalingstekens
@@ -198,6 +198,8 @@ def site_controle(cfg):
         n = sum(p.get("hoofd", 0) for p in v["paren"])
         if n < MIN_VERWIJZINGEN:
             let_op("verbanden.json", f"maar {n} verwijzingen tussen de wetten (verwacht minstens {MIN_VERWIJZINGEN}): herkenning stuk?")
+    if not os.path.exists(os.path.join(SITE, "verbanden", "index.html")):
+        fout("verbanden", "matrixpagina ontbreekt (site.py)")
     start = os.path.join(SITE, "index.html")
     if os.path.exists(start):
         t = open(start, encoding="utf-8").read()

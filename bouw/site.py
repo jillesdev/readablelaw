@@ -173,7 +173,7 @@ a.proef:hover{border-color:var(--act)}
 .vb .band{opacity:.5;transition:opacity .15s}.vb .wet{cursor:pointer;transition:opacity .15s}.vb .wet:focus{outline:none}.vb .wet:focus path{stroke:var(--ink);stroke-width:2px}
 .vb .wet text{font:600 12.5px var(--sans);fill:var(--ink)}
 .vb.dim .band{opacity:.05}.vb.dim .wet{opacity:.3}.vb.dim .band.aan{opacity:.75}.vb.dim .wet.aan{opacity:1}
-.vb .vb-lijst,.vb .vb-smal{display:none}
+.vb .vb-lijst,.vb .vb-smal{display:none}.vb .vb-meer{margin:18px 0 0;font-size:15px}
 @media (max-width:640px){.vb svg,.vb .info,.vb .leg,.vb .vb-wijs{display:none}.vb .vb-smal{display:block;margin-top:14px}.vb .vb-lijst{display:grid;gap:8px;margin-top:8px}
 .vb .vb-lijst a{display:grid;grid-template-columns:minmax(0,9em) 1fr 2.5em;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:14px}
 .vb .vb-lijst a>span{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vb .vb-lijst i{display:block;height:10px;border-radius:5px}.vb .vb-lijst small{font:12px var(--mono);color:var(--muted);text-align:right}}
@@ -285,17 +285,22 @@ def kader(cfg, bijgewerkt, *, titel, omschrijving, canonical, wortel, held, inho
 
 KLEUR_VAR = {"groen": "--ins", "paars": "--cor", "rood": "--red", "oranje": "--rep", "blauw": "--act", "geel": "--rec"}
 
+def verbanden_gegevens(ls, themas):
+    """site/verbanden.json en de openbare wetten van de algemene lezer op volgorde van thema, met korte namen."""
+    v = json.load(open(os.path.join(SITE, "verbanden.json"), encoding="utf-8"))
+    volg = [l for t in themas for l in ls if l.get("thema") == t["id"] and l.get("lezer") == "algemeen"]
+    wetten = [{"m": l["map"], "en": l.get("afk", {}).get("en", l["titel"]), "nl": l.get("afk", {}).get("nl", l.get("titel_nl", l["titel"])),
+               "t": l["thema"], "k": l.get("kleur", "blauw")} for l in volg]
+    return v, wetten
+
 def verbanden(cfg, ls, themas):
     """Het chorddiagram: verwijzingen tussen de wetten uit site/verbanden.json (bouw/verwijzingen.py), alleen vanuit
     de hoofdteksten. Geen gegevens: geen diagram."""
     pad = os.path.join(SITE, "verbanden.json")
     if not os.path.exists(pad):
         return ""
-    v = json.load(open(pad, encoding="utf-8"))
-    volg = [l for t in themas for l in ls if l.get("thema") == t["id"] and l.get("lezer") == "algemeen"]
-    I = {l["map"]: i for i, l in enumerate(volg)}
-    wetten = [{"m": l["map"], "en": l.get("afk", {}).get("en", l["titel"]), "nl": l.get("afk", {}).get("nl", l.get("titel_nl", l["titel"])),
-               "t": l["thema"], "k": l.get("kleur", "blauw")} for l in volg]
+    v, wetten = verbanden_gegevens(ls, themas)
+    I = {w["m"]: i for i, w in enumerate(wetten)}
     paren = [[I[p["van"]], I[p["naar"]], p["hoofd"]] for p in v["paren"] if p.get("hoofd") and p["van"] in I and p["naar"] in I]
     if not paren:
         return ""
@@ -308,6 +313,7 @@ def verbanden(cfg, ls, themas):
 <p class="uitleg vb-smal"><span class="en">Most cited:</span><span class="nl">Meest genoemd:</span></p></div>
 <div class="leg">{leg}</div></div><div class="info" aria-live="polite"></div>
 <svg role="img" aria-label="Verwijzingen tussen de wetten / References between the laws"></svg><div class="vb-lijst"></div>
+<p class="vb-meer"><a href="verbanden/"><span class="en">All references in a table, down to the article</span><span class="nl">Alle verwijzingen in een tabel, tot op het artikel</span> →</a></p>
 <script type="application/json" id="verbanden-data">{data}</script><script>{js}</script></section>"""
 
 def startpagina(cfg, bijgewerkt):
@@ -328,6 +334,50 @@ def startpagina(cfg, bijgewerkt):
                  omschrijving="Readable versions of EU digital legislation (GDPR, AI Act, NIS2, DSA, DMA, Data Act, eIDAS and more): the current text with every amendment marked, implementing acts next to the article, English and Dutch side by side. Updated weekly from the official sources.",
                  canonical="", wortel="", held=held,
                  inhoud=f'{verbanden(cfg, ls, themas)}\n<section class="wrap"><div class="themas">{blokken}</div></section>\n{kenmerken}')
+
+MATRIX_STIJL = """<style>
+.mx{margin-bottom:56px}.mxw{overflow-x:auto;padding-bottom:6px}
+#mx{border-collapse:separate;border-spacing:2px;font-size:12.5px;margin:0 auto}
+#mx th{font:600 12px var(--sans);color:var(--ink);white-space:nowrap;background:none}
+#mx th a{color:inherit;text-decoration:none}#mx th a:hover{text-decoration:underline}
+#mx thead th.kol{height:150px;vertical-align:bottom;padding:0 0 4px}#mx thead th div{writing-mode:vertical-rl;transform:rotate(180deg);text-align:left}
+#mx tbody th{text-align:right;padding-right:6px}
+#mx th i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--k);margin:0 6px;vertical-align:1px}
+#mx td{width:28px;min-width:28px;height:28px;text-align:center;border-radius:4px;font:11px var(--mono);color:var(--ink);padding:0}
+#mx td.vol{background:var(--bg);cursor:pointer}#mx td.leeg{background:var(--panel);opacity:.45}
+#mx td.zelf{background:repeating-linear-gradient(45deg,var(--rule) 0 1px,transparent 1px 5px)}
+#mx td.vol:hover,#mx td.vol:focus,#mx td.kies{outline:2px solid var(--ink);outline-offset:-1px}
+#mx tr.nt>*{border-top:0}#mx tr.nt>td,#mx tr.nt>th{box-shadow:0 -6px 0 -4px var(--rule)}
+#mx tr.hl>th,#mx th.hl{color:var(--act)}
+#mxd{margin-top:32px;max-width:860px}#mxd h2{font:400 28px var(--serif);margin:0 0 4px}#mxd>p{color:var(--muted);margin:0 0 12px}
+#mxd .r{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.3fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+#mxd .r>span[aria-hidden]{color:var(--faint);text-align:center}
+#mxd .def{font:500 11px var(--mono);background:var(--ins-bg);color:var(--ins);border-radius:4px;padding:1px 5px;margin-left:6px}
+#mxl,.mx-klein{display:none}
+@media (max-width:700px){.mxw,.mx-groot{display:none}#mxl{display:block}.mx-klein{display:inline}
+#mxl details{border-bottom:1px solid var(--rule)}#mxl summary{display:flex;align-items:center;gap:8px;padding:10px 0;font-weight:600;cursor:pointer}
+#mxl summary i{width:9px;height:9px;border-radius:50%;background:var(--k)}#mxl summary small,#mxl button small{margin-left:auto;font:12px var(--mono);color:var(--muted)}
+#mxl button{display:flex;width:100%;border:0;background:none;color:var(--act);font:14px var(--sans);padding:6px 0 6px 17px;cursor:pointer;text-align:left}}
+</style>"""
+
+def verbandenpagina(cfg, bijgewerkt):
+    """Overzicht van alle verwijzingen tussen de wetten: een matrix (bouw/matrix.js) met de artikelen per cel."""
+    ls = openbaar(cfg)
+    themas = [t for t in cfg.get("themas", []) if any(l.get("thema") == t["id"] for l in ls)]
+    v, wetten = verbanden_gegevens(ls, themas)
+    rijen = [{k: r[k] for k in ("van", "vh", "vid", "va", "naar", "nid", "na", "soort")} for r in v["verwijzingen"] if r.get("hoofd")]
+    data = json.dumps({"wetten": wetten, "rijen": rijen}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    js = open(os.path.join(HOOFD, "bouw", "matrix.js"), encoding="utf-8").read()
+    held = f"""<p class="boven en"><a href="../">All legislation</a> · references between the laws</p><p class="boven nl"><a href="../">Alle wetgeving</a> · verwijzingen tussen de wetten</p>
+<h1 class="en">Which law cites <em>which</em>.</h1>
+<h1 class="nl">Welke wet noemt <em>welke</em>.</h1>
+<p class="sub en">{len(rijen)} references from the main text of one law to another law on this site.<span class="mx-groot"> Rows: the law that refers; columns: the law it cites. The darker the cell, the more references. Click a cell for the articles.</span><span class="mx-klein"> Open a law to see which laws it cites; tap one for the articles.</span></p>
+<p class="sub nl">{len(rijen)} verwijzingen vanuit de hoofdtekst van de ene wet naar een andere wet op deze site.<span class="mx-groot"> Rijen: de wet die verwijst; kolommen: de wet die genoemd wordt. Hoe donkerder de cel, hoe meer verwijzingen. Klik op een cel voor de artikelen.</span><span class="mx-klein"> Open een wet om te zien welke wetten hij noemt; tik er een aan voor de artikelen.</span></p>"""
+    inhoud = (f'<section class="wrap mx"><div class="mxw"><table id="mx"></table></div><div id="mxl"></div><div id="mxd" aria-live="polite"></div></section>'
+              f'<script type="application/json" id="matrix-data">{data}</script><script>{js}</script>')
+    return kader(cfg, bijgewerkt, titel=f"{E(cfg['naam'])}: references between the EU digital laws",
+                 omschrijving="Which EU digital law refers to which: a table of all references between the GDPR, NIS2, DSA, AI Act, eIDAS and the other laws on Readable Law, down to the article.",
+                 canonical="verbanden/", wortel="../", held=held, inhoud=inhoud, extra_kop=MATRIX_STIJL + "\n")
 
 def werksetpagina(cfg, bijgewerkt):
     """Het verborgen overzicht: alleen via de link, niet op de startpagina of in de sitemap, met noindex."""
@@ -373,7 +423,9 @@ def main():
     verwijzingen.main()   # site/verbanden.json: verwijzingen tussen de wetten, voor het chorddiagram
     ws = os.path.join(SITE, cfg.get("werkset", {}).get("map", "werkset"))
     os.makedirs(ws, exist_ok=True)
+    os.makedirs(os.path.join(SITE, "verbanden"), exist_ok=True)
     for pad, inh in ((os.path.join(SITE, "index.html"), startpagina(cfg, bijgewerkt)),
+                     (os.path.join(SITE, "verbanden", "index.html"), verbandenpagina(cfg, bijgewerkt)),
                      (os.path.join(ws, "index.html"), werksetpagina(cfg, bijgewerkt))):
         open(pad, "w", encoding="utf-8").write(inh)
         fouten = controle.controleer(pad)
@@ -381,7 +433,7 @@ def main():
             sys.exit("\n".join("FOUT " + f for f in fouten))
     d = cfg["domein"]
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: https://{d}/sitemap.xml\n")
-    urls = [f"https://{d}/"] + [f"https://{d}/{l['map']}/" for l in openbaar(cfg)]   # de werkset niet
+    urls = [f"https://{d}/", f"https://{d}/verbanden/"] + [f"https://{d}/{l['map']}/" for l in openbaar(cfg)]   # de werkset niet
     open(os.path.join(SITE, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{bijgewerkt}</lastmod></url>\n" for u in urls) + "</urlset>\n")
