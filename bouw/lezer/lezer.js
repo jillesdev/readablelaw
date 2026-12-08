@@ -75,15 +75,75 @@ W.ingangen.forEach(ing => ing.delen.forEach(d => {
 }));
 
 // ---------- begrippen ----------
-const TERMEN = {};   // act|taal -> {re, defs}
+// Ook enkelvoud en meervoud van een begrip ("consumers" bij "consumer", "bevoegde autoriteiten" bij "bevoegde autoriteit"),
+// zoals de eIDAS-pagina. Het hoofdwoord is het laatste woord vóór het eerste voorzetsel ("providers of trust services"),
+// anders het laatste woord. Te veel vormen kan geen kwaad: een vorm die niet in de tekst staat, wordt nooit gevonden.
+// Een vorm die zelf een gedefinieerd begrip is, blijft bij dat begrip.
+const VZ = { en: /^(of|for|to|with|in|on|by|under|from|at|that|which|who)$/, nl: /^(van|voor|met|in|op|bij|tot|onder|uit|aan|om|over|die|dat|waarin)$/ };
+const ONTELBAAR = /^(data|information|equipment|software|hardware|means|series|species|personnel|evidence|content|advice|news|goods|premises|gegevens|persoonsgegevens)$/i;
+function woordVormen(w, t) {
+  const l = w.toLowerCase(), uit = new Set();
+  if (ONTELBAAR.test(l) || /gegevens$/.test(l) || w.length < 3 || /[^\p{L}'-]/u.test(w)) return [];
+  if (t === 'en') {
+    // meervoud
+    if (/[^aeiou]y$/.test(l)) uit.add(w.slice(0, -1) + 'ies');
+    else if (/(s|x|z|ch|sh)$/.test(l)) uit.add(w + 'es');
+    else uit.add(w + 's');
+    // enkelvoud
+    if (/ies$/.test(l)) uit.add(w.slice(0, -3) + 'y');
+    else if (/(ss|x|z|ch|sh)es$/.test(l)) uit.add(w.slice(0, -2));
+    else if (/[^su]s$/.test(l) && !/(is|ics)$/.test(l)) uit.add(w.slice(0, -1));
+  } else {
+    const kl = 'aeiouy';
+    // meervoud
+    if (/(er|el|em|en|ie|je|é|e)$/.test(l)) { uit.add(w + 's'); if (/e$/.test(l)) uit.add(w + 'n'); if (/(el|em)$/.test(l)) uit.add(w + 'en'); }
+    if (/[aiouy]$/.test(l)) uit.add(w + "'s");
+    if (!/(e|en|er|el|em)$/.test(l)) {
+      uit.add(w + 'en');
+      if (!/[sxz]$/.test(l)) uit.add(w + 's');                                             // platform -> platforms
+      let stam = w;
+      if (/f$/.test(l)) stam = w.slice(0, -1) + 'v'; else if (/[^s]s$/.test(l) && /[aeiou]{2}s$/.test(l)) stam = w.slice(0, -1) + 'z';
+      const m = /^(.*[^aeiou])([aeiou])\2([^aeiou])$/i.exec(stam);            // lidstaat -> lidstaten, persoon -> personen
+      if (m) uit.add(m[1] + m[2] + m[3] + 'en'); else uit.add(stam + 'en');
+      if (/[^aeiou][aeiou][bdfgklmnprst]$/i.test(stam) && !/(ig|ing|isch)$/i.test(l)) uit.add(stam + stam.slice(-1) + 'en');   // net -> netten
+    }
+    // enkelvoud
+    if (/'s$/.test(l)) uit.add(w.slice(0, -2));
+    if (/[^s]s$/.test(l) && !/ens$/.test(l)) uit.add(w.slice(0, -1));                           // verwerkers -> verwerker, platforms -> platform
+    if (/[^ei]en$/.test(l) && w.length > 5) {
+      const stam = w.slice(0, -2); uit.add(stam);
+      const d = /^(.*)([^aeiou])\2$/i.exec(stam); if (d) uit.add(d[1] + d[2]);                        // netten -> net
+      const v = /^(.*[^aeiou])([aeiou])([^aeiou])$/i.exec(stam); if (v && !kl.includes(stam.slice(-4, -3).toLowerCase())) uit.add(v[1] + v[2] + v[2] + v[3]);   // lidstaten -> lidstaat
+      if (/v$/.test(stam)) uit.add(stam.slice(0, -1) + 'f'); if (/z$/.test(stam)) uit.add(stam.slice(0, -1) + 's');
+    }
+  }
+  uit.delete(w);
+  return [...uit];
+}
+function termVormen(term, t) {
+  const ws = term.split(' ');
+  let k = ws.findIndex((w, i) => i > 0 && VZ[t].test(w.toLowerCase()));
+  const hoofd = k > 0 ? k - 1 : ws.length - 1;
+  const uit = new Set(woordVormen(ws[hoofd], t).map(v => [...ws.slice(0, hoofd), v, ...ws.slice(hoofd + 1)].join(' ')));
+  // Nederlands: het bijvoeglijk naamwoord vlak voor het hoofdwoord met en zonder -e ("elektronisch identificatiemiddel", "elektronische identificatiemiddelen")
+  if (t === 'nl' && hoofd > 0 && /^\p{Ll}+$/u.test(ws[hoofd - 1]) && !VZ.nl.test(ws[hoofd - 1]) && !/^(de|het|een|en|of)$/.test(ws[hoofd - 1])) {
+    const bn = ws[hoofd - 1], ander = /[^e]e$/.test(bn) ? bn.slice(0, -1) : /(isch|ief|eel|aal)$/.test(bn) ? bn + 'e' : null;
+    if (ander) [term, ...uit].forEach(v => { const x = v.split(' '); x[hoofd - 1] = ander; uit.add(x.join(' ')); });
+  }
+  uit.delete(term);
+  return [...uit];
+}
+const TERMEN = {};   // act|taal -> {re, defs, per}
 function termen(h, t) {
   const k = h.id + '|' + t;
   if (TERMEN[k] !== undefined) return TERMEN[k];
   const defs = h.begrippen.filter(b => b.taal === t && b.term.length > 3);
   if (!defs.length) return (TERMEN[k] = null);
-  const lijst = [...new Set(defs.map(d => d.term))].sort((a, b) => b.length - a.length);
-  const re = new RegExp('(^|[^\\p{L}\\p{N}])(' + lijst.map(x => esc(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?=[^\\p{L}\\p{N}]|$)', 'giu');
   const per = {}; defs.forEach((d, i) => { const lk = d.term.toLowerCase(); if (!(lk in per)) per[lk] = i; });
+  // de vormen pas na alle echte begrippen, zodat een begrip dat zelf gedefinieerd is altijd wint
+  defs.forEach((d, i) => termVormen(d.term, t).forEach(v => { const lk = v.toLowerCase(); if (!(lk in per)) per[lk] = i; }));
+  const lijst = Object.keys(per).sort((a, b) => b.length - a.length);
+  const re = new RegExp('(^|[^\\p{L}\\p{N}])(' + lijst.map(x => esc(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?=[^\\p{L}\\p{N}]|$)', 'giu');
   return (TERMEN[k] = { re, defs, per });
 }
 

@@ -204,6 +204,16 @@ def verwijzingen_herkennen():
     assert V.ARTIKEL_VOOR.search(voor).group(1) == "4"
     assert V.DEFINITIE.search(voor)
 
+@geval
+def meervoud_van_begrippen_in_de_lezer():
+    """Lezer (8 december 2026): "consumers" en "bevoegde autoriteiten" horen bij hun begrip, "data" en "gegevens" krijgen
+    geen vorm. De regels staan in lezer.js (termVormen); bouw/test_vormen.js test ze met node. Zonder node: overgeslagen."""
+    import shutil, subprocess
+    if not shutil.which("node"):
+        return
+    r = subprocess.run(["node", os.path.join(HIER, "test_vormen.js")], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
 def main():
     fout = 0
     for f in GEVALLEN:
