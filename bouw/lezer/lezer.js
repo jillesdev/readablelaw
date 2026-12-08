@@ -403,7 +403,7 @@ function kopHtml(h) {
   return `<header class="hkop" id="${h.id}/top"><div class="soort"><span class="tag">${esc(h.label || 'EU')}</span><span>${esc(h.kort)}</span></div>
 <h1>${esc(L(h.naam, t))} <span style="font-weight:400;color:var(--muted)">${esc(L(h.datum, t))}</span></h1>
 <p class="ond">${esc(L(h.titel, t))}</p>
-<div class="bron">${bronTekst}</div>${h.hoofd && openbaar() ? `<button type="button" class="vwknop" data-h="${h.id}">${esc(VW[UI].knop)}</button>` : ''}${eigenHtml(h)}${ontbreektHtml(h)}${sbarHtml(h)}</header>${balkHtml(h)}`;
+<div class="bron">${bronTekst}</div>${eigenHtml(h)}${ontbreektHtml(h)}${sbarHtml(h)}</header>${balkHtml(h)}`;
 }
 // ---------- verbonden wetten: verwijzingen van en naar deze wet (site/verbanden.json, bouw/verwijzingen.py) ----------
 const VW = {
@@ -446,6 +446,7 @@ function toonVerbonden(knop) {
   if (RL.paneel.sleutel === k) { closePanel(); return; }
   const h = W.handelingen.find(x => x.id === knop.dataset.h);
   openPanel(v.titel, h ? h.kort : '', `<p class="tln">…</p>`, k);
+  knop.classList.add('aan'); knop.setAttribute('aria-expanded', 'true');
   laadVerbanden().then(d => {
     if (RL.paneel.sleutel !== k) return;
     const m = hierMap(), wetten = Object.fromEntries(d.wetten.map(w => [w.map, w]));
@@ -469,7 +470,10 @@ function balkHtml(h) {
   if (h.gewijzigd) rechts.push(chip('optAlleen', ALLEEN, esc(s('kAlleen')), s('tAlleen')));
   if (eigen) rechts.push(chip('optOff', OFF, esc(s('kOff')), s('eigenOff').replace('{w}', eigenNamen(h).replace(/<[^>]+>/g, ''))));
   rechts.push(chip('optHits', HITS, esc(s('kHits')), s('tHits'), ' id="hitsChip" hidden'));
-  return `<div class="filterbar" id="filterbar" role="toolbar" aria-label="${esc(s('balk'))}">${links.join('')}${links.length && rechts.length > 1 ? '<span class="fsep" aria-hidden="true"></span>' : ''}${rechts.join('')}<span class="count" id="count" aria-live="polite"></span></div>`;
+  // verbonden wetten: opent het zijpaneel voor de hele leesversie (niet in de werkset)
+  const hoofd = W.handelingen.find(x => x.hoofd) || h;
+  const vw = openbaar() ? `<span class="fsep" aria-hidden="true"></span><button type="button" class="vwknop" data-h="${hoofd.id}" title="${esc(VW[UI].uitleg)}"><span aria-hidden="true">⇄</span>${esc(VW[UI].knop)}</button>` : '';
+  return `<div class="filterbar" id="filterbar" role="toolbar" aria-label="${esc(s('balk'))}">${links.join('')}${links.length && rechts.length > 1 ? '<span class="fsep" aria-hidden="true"></span>' : ''}${rechts.join('')}${vw}<span class="count" id="count" aria-live="polite"></span></div>`;
 }
 // opbouwbalk: een vak per hoofdstuk (of titel, als er genoeg zijn), een streepje per artikel; een klik gaat erheen
 function sbarHtml(h) {
@@ -729,7 +733,7 @@ function toelHtml(T, lijst) {
 // zijpaneel rechts: RL.paneel in bouw/gedeeld/gedeeld.js (openen, sluiten, kruisje, Escape)
 const openPanel = (kop, titel, body, k) => RL.paneel.open(kop, titel, body, k);
 const closePanel = () => RL.paneel.sluit();
-RL.paneel.naSluiten(() => document.querySelectorAll('.abtns button.aan').forEach(b => { b.classList.remove('aan'); b.setAttribute('aria-expanded', 'false'); }));
+RL.paneel.naSluiten(() => document.querySelectorAll('.abtns button.aan, button.vwknop.aan').forEach(b => { b.classList.remove('aan'); b.setAttribute('aria-expanded', 'false'); }));
 function markeerPanelKnop() {
   const PANK = RL.paneel.sleutel; if (!PANK || PANK === 'hulp') return;
   const v = PANK.startsWith('v:'), b = document.querySelector(`button.${v ? 'verw' : 'tlk'}[data-k="${CSS.escape(v ? PANK.slice(2) : PANK)}"]`);

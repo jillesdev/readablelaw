@@ -253,8 +253,9 @@ a.afb img{display:block;max-width:100%;height:auto;background:#fff;border:1px so
 .tbl th{background:var(--panel);font-weight:600}
 @media (max-width:720px){.tbl.d1,.tbl.d2{margin-left:0}}
 /* verbonden wetten: knop in de kop en paneel (lezer.js, toonVerbonden) */
-.vwknop{margin-top:12px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:500 13px var(--sans);cursor:pointer}
-.vwknop:hover{border-color:var(--act);color:var(--act)}
+.vwknop{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--rule);background:var(--card);color:var(--muted);border-radius:99px;padding:3px 11px;font:12.5px/1.5 var(--sans);white-space:nowrap;cursor:pointer}
+.vwknop:hover{color:var(--ink);border-color:var(--faint)}
+.vwknop span{font-size:13px}
 .vw h4{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:20px 0 6px}
 .vw details{border-bottom:1px solid var(--rule)}
 .vw summary{display:flex;align-items:center;gap:8px;padding:8px 0;cursor:pointer;list-style:none;font:600 14px var(--sans)}
@@ -264,3 +265,4 @@ a.afb img{display:block;max-width:100%;height:auto;background:#fff;border:1px so
 .vwr>span[aria-hidden]{color:var(--faint);text-align:center}
 .vwdef{font:500 10.5px var(--mono);background:var(--ins-bg);color:var(--ins);border-radius:4px;padding:0 4px;margin-left:4px}
 .vwalle{margin:18px 0 4px;font-size:14px}
+.vwknop.aan{background:var(--act-bg);border-color:color-mix(in srgb,var(--act) 45%,transparent);color:var(--act);font-weight:600}
