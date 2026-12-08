@@ -5,7 +5,7 @@ Gebruik: python3 bouw/begrippen.py   (na de leesversies, vóór site.py; site.py
 Leest de begrippen uit site/<map>/index.html van de openbare leesversies van de algemene lezer (alleen de hoofdtekst,
 de lijst "begrippen" die naar_lezer.begrippen_van maakt) en schrijft site/begrippen.json:
   {"wetten": [{m, afk, kleur}] (voor de definitiepopup in de lezer),
-   "begrippen": [{"en", "nl", "defs": [{m, a, w, wn, t, tn, van}]}],   m = map van de wet, a = anker op die pagina,
+   "begrippen": [{"en", "nl", "ook", "defs": [{m, a, w, wn, t, tn, van}]}],   ook = andere vormen (enkelvoud of meervoud)   m = map van de wet, a = anker op die pagina,
                                                                        w/wn = vindplaats (en/nl), t/tn = definitie (ingekort),
                                                                        van = overgenomen uit: {h (handeling zoals in de tekst),
                                                                        c (CELEX), m (map, als de wet op de site staat), na, p, a,
@@ -68,8 +68,28 @@ def waar(u, b, nl):
         return art + (f"({b['n']})" if b.get("n") else "") + (f", point ({b['p']})" if b.get("p") else "")
     return art + ((f", punt {b['n']}" if nl else f", point ({b['n']})") if b.get("n") else "")
 
+# enkelvoud en meervoud samen: elk woord terug naar het enkelvoud ("bodies" -> "body", "services" -> "service").
+# Woorden die op -ss, -us, -is of -ics eindigen en een paar vaste woorden blijven staan.
+BLIJFT = {"means", "series", "species", "data", "goods", "news", "premises", "is", "has", "was", "as", "its", "this"}
+def enkelvoud(w):
+    if w in BLIJFT or len(w) < 4 or re.search(r"(ss|us|is|ics)$", w):
+        return w
+    if w.endswith("ies") and len(w) > 4:
+        return w[:-3] + "y"
+    if re.search(r"(ches|shes|xes|sses)$", w):
+        return w[:-2]
+    if w.endswith("s"):
+        return w[:-1]
+    return w
+
 def sleutel(term):
-    return re.sub(r"\s+", " ", term.replace("’", "'").strip(" '‘’\"“”„")).lower()
+    t = re.sub(r"\s+", " ", term.replace("’", "'").strip(" '‘’\"“”„")).lower()
+    return " ".join(enkelvoud(w) for w in t.split(" "))
+
+def weergave(xs):
+    """De term die de kaart toont: de vorm die de meeste wetten gebruiken; bij gelijkspel het enkelvoud (de kortste)."""
+    n = Counter(x["en"] for x in xs)
+    return sorted(n, key=lambda t: (-n[t], len(t), t))[0]
 
 def overname(t):
     """De handeling waaruit de definitie het begrip overneemt, of None. Alleen als de naam van de handeling kort na
@@ -141,8 +161,10 @@ def main():
         if len(wetten) < 2 and not any(x.get("van") for x in xs):
             continue
         xs.sort(key=lambda x: (bool(x.get("van")), x["m"]))
-        nlt = Counter(x["nl"] for x in xs if x["nl"]).most_common(1)
-        uit.append({"en": xs[0]["en"], "nl": nlt[0][0] if nlt else "",
+        nlt = (Counter(x["nl"] for x in xs if x["nl"] and x["en"] == weergave(xs)).most_common(1)
+               or Counter(x["nl"] for x in xs if x["nl"]).most_common(1))
+        vormen = sorted({x["en"] for x in xs} - {weergave(xs)})
+        uit.append({"en": weergave(xs), "nl": nlt[0][0] if nlt else "", **({"ook": vormen} if vormen else {}),
                     "defs": [{kk: vv for kk, vv in x.items() if not kk.startswith("_") and kk not in ("en", "nl")} for x in xs]})
     uit.sort(key=lambda g: g["en"].lower())
     bronnen = Counter()

@@ -15,7 +15,7 @@
   const plek = v => v.na ? twee(`Art. ${esc(v.na)}${v.p ? `, point (${esc(v.p)})` : ''}`, `art. ${esc(v.na)}${v.p ? `, punt ${esc(v.p)}` : ''}`) : '';
   const G = D.begrippen.map((g, i) => {
     const eigen = g.defs.filter(x => !x.van), over = g.defs.filter(x => x.van);
-    return { ...g, i, eigen, over, wetten: [...new Set(g.defs.map(x => x.m))], zoek: (g.en + ' ' + g.nl).toLowerCase() };
+    return { ...g, i, eigen, over, wetten: [...new Set(g.defs.map(x => x.m))], zoek: [g.en, g.nl, ...(g.ook || [])].join(' ').toLowerCase() };
   });
   const st = { q: '', soort: 'alle', bron: '' };
 
@@ -42,7 +42,8 @@
     const stip = g.wetten.map(m => `<i style="--k:${kl(m)}" title="${esc(W[m].en)}"></i>`).join('');
     const n = g.wetten.length, wn = twee(n === 1 ? '1 law' : `${n} laws`, n === 1 ? '1 wet' : `${n} wetten`);
     const tel = g.over.length ? `${wn} · ${twee(`${g.over.length} taken over`, `${g.over.length} overgenomen`)}` : `${wn} · ${twee('each its own', 'elk een eigen')}`;
-    return `<details class="kg"><summary><span class="kn">${twee(esc(g.en), esc(g.nl || g.en))}</span><span class="kd">${stip}</span><small>${tel}</small></summary><div class="kin" data-i="${g.i}"></div></details>`;
+    const ook = g.ook ? `<span class="kook en">also: ${g.ook.map(esc).join(', ')}</span>` : '';   // andere vorm (enkelvoud of meervoud), alleen in het Engels
+    return `<details class="kg"><summary><span class="kn">${twee(esc(g.en), esc(g.nl || g.en))}${ook}</span><span class="kd">${stip}</span><small>${tel}</small></summary><div class="kin" data-i="${g.i}"></div></details>`;
   }
 
   // ---- lijst ----
@@ -83,5 +84,5 @@
   const slug = x => x.toLowerCase().replace(/\s+/g, '-');
   const h = slug(decodeURIComponent(location.hash.slice(1)));
   toon();
-  if (h) { const d = [...L.querySelectorAll('details.kg')].find(x => slug(x.querySelector('.kn .en').textContent) === h); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }
+  if (h) { const d = [...L.querySelectorAll('details.kg')].find(x => { const g = G[+x.querySelector('.kin').dataset.i]; return [g.en, ...(g.ook || [])].some(t => slug(t) === h); }); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }
 })();

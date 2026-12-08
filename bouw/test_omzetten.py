@@ -130,6 +130,16 @@ def rectificatie_in_de_lezer():
     sg = paras(u)[0]["b"][0][0]
     assert sg.get("s") == "C" and "<del>and</del>" in sg.get("hd", ""), sg
 
+@geval
+def enkelvoud_en_meervoud_samen():
+    """Begrippenkaart (8 december 2026): enkelvoud en meervoud van een begrip horen bij elkaar, andere woorden niet."""
+    from begrippen import sleutel
+    assert sleutel("‘audiovisual media services’") == sleutel("audiovisual media service")
+    assert sleutel("bodies governed by public law") == sleutel("body governed by public law")
+    assert sleutel("microenterprises") == sleutel("microenterprise")
+    assert sleutel("access") == "access" and sleutel("data") == "data" and sleutel("process") == "process"
+    assert sleutel("personal data") != sleutel("personal data breach")
+
 # ---------- definities in de lezer ----------
 
 def termen(e, titel, taal="en"):

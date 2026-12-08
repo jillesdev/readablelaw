@@ -402,7 +402,7 @@ details.kg{border-bottom:1px solid var(--rule)}
 details.kg summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 2px;cursor:pointer;list-style:none}
 details.kg summary::-webkit-details-marker{display:none}
 details.kg summary:hover .kn{color:var(--act)}
-.kn{font:600 17px var(--sans);overflow-wrap:break-word}
+.kn{font:600 17px var(--sans);overflow-wrap:break-word}html[lang=en] .kn .kook{display:block}.kn .kook{font:400 12.5px var(--sans);color:var(--muted);margin-top:1px}
 .kd{display:flex;gap:3px}.kd i{width:9px;height:9px;border-radius:50%;background:var(--k)}
 details.kg summary small{font:12px var(--mono);color:var(--muted);min-width:15em;text-align:right}
 .kin{padding:0 0 14px 14px;border-left:2px solid var(--rule);margin:0 0 12px 3px}
