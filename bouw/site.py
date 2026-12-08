@@ -177,7 +177,10 @@ a.proef:hover{border-color:var(--act)}
 @media (max-width:640px){.vb svg,.vb .info,.vb .leg,.vb .vb-wijs{display:none}.vb .vb-smal{display:block;margin-top:14px}.vb .vb-lijst{display:grid;gap:8px;margin-top:8px}
 .vb .vb-lijst a{display:grid;grid-template-columns:minmax(0,9em) 1fr 2.5em;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:14px}
 .vb .vb-lijst a>span{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vb .vb-lijst i{display:block;height:10px;border-radius:5px}.vb .vb-lijst small{font:12px var(--mono);color:var(--muted);text-align:right}}
-footer{padding-top:28px;padding-bottom:48px;font-size:14px;color:var(--muted)}
+.meer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 40px;font-size:15px;line-height:1.5;color:var(--muted)}
+.meer b{color:var(--ink);font-weight:600}.meer a{color:inherit;text-decoration:none}.meer a b{border-bottom:1px solid var(--rule)}.meer a:hover b{border-color:var(--act)}
+.meer h3{grid-column:1/-1;margin:0;font:400 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+footer.wrap{padding-top:44px;padding-bottom:56px;font-size:14px;color:var(--muted)}
 footer p{margin:0}
 [lang=nl] .en,[lang=en] .nl{display:none}
 """
@@ -210,6 +213,14 @@ KENMERKEN = """<section class="kenmerken"><div class="wrap">
 <div class="proef chips"><span class="en">Article 5a: implementing acts</span><span class="nl">Artikel 5 bis: uitvoeringshandelingen</span>
 <a href="eidas-regulation/#2024-2977">2024/2977</a><a href="eidas-regulation/#2024-2979">2024/2979</a><a href="eidas-regulation/#2024-2980">2024/2980</a><a href="eidas-regulation/#2024-2982">2024/2982</a><a href="eidas-regulation/#2026-798">2026/798</a></div>
 <p class="en">Open the detailed rules right next to the article.</p><p class="nl">Open de uitgewerkte regels direct naast het artikel.</p>
+</div>
+<div class="meer"><h3 class="en">And also</h3><h3 class="nl">En verder</h3>
+<div><b class="en">Recitals with the article</b><b class="nl">Overwegingen bij het artikel</b>: <span class="en">the recitals that explain it</span><span class="nl">de overwegingen die het toelichten</span></div>
+<div><a href="begrippen/"><b class="en">Defined terms</b><b class="nl">Begrippen</b></a>: <span class="en">point at a term to see its definition</span><span class="nl">wijs een begrip aan en zie de definitie</span></div>
+<div><a href="verbanden/"><b class="en">Links between laws</b><b class="nl">Verbanden tussen wetten</b></a>: <span class="en">references are links, both ways</span><span class="nl">verwijzingen zijn links, in twee richtingen</span></div>
+<div><b class="en">Search and cite</b><b class="nl">Zoeken en citeren</b>: <span class="en">find a word, copy a ready citation</span><span class="nl">zoek een woord, kopieer een kant-en-klare verwijzing</span></div>
+<div><b class="en">Explanatory memoranda</b><b class="nl">Toelichtingen</b>: <span class="en">for Dutch law, with the article</span><span class="nl">bij Nederlandse wetten, bij het artikel</span></div>
+<div><b class="en">Light and dark, on any screen</b><b class="nl">Licht en donker, op elk scherm</b>: <span class="en">also on your phone</span><span class="nl">ook op je telefoon</span></div>
 </div>
 </div></section>"""
 
