@@ -325,8 +325,8 @@ def startpagina(cfg, bijgewerkt):
         sys.exit("Fout: leesversie zonder bekend thema: " + ", ".join(l["map"] for l in zonder))
     blokken = "\n".join(thema_blok(t, i, [l for l in ls if l.get("thema") == t["id"]]) for i, t in enumerate(themas, 1))
     held = """<p class="boven en">EU digital legislation · updated weekly</p><p class="boven nl">Europese digitale wetgeving · wekelijks bijgewerkt</p>
-<h1 class="en">Digital legislation you can actually <em>read</em>.</h1>
-<h1 class="nl">Digitale wetgeving die je echt kunt <em>lezen</em>.</h1>
+<h1 class="en">Legislation you can actually <em>read</em>.</h1>
+<h1 class="nl">Wetgeving die je echt kunt <em>lezen</em>.</h1>
 <p class="sub en">The current text of the EU digital laws, every amendment marked, implementing acts one click away and references between the laws as links. English and Dutch side by side, straight from the official sources.</p>
 <p class="sub nl">De actuele tekst van de Europese digitale wetten, elke wijziging gemarkeerd, uitvoeringshandelingen op één klik en verwijzingen tussen de wetten als link. Engels en Nederlands naast elkaar, rechtstreeks uit de officiële bronnen.</p>"""
     kenmerken = KENMERKEN if any(l["map"] == "eidas-regulation" for l in ls) else ""
