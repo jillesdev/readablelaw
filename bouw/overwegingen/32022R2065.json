@@ -1,0 +1,1006 @@
+{
+ "celex": "32022R2065",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on the growth of intermediary services and new risks, underpinning the Regulation's aim and subject matter."
+  },
+  "2": {
+   "a": [
+    "art-1",
+    "art-3"
+   ],
+   "r": "Explains the need for harmonised internal-market rules and the notion of 'recipient of the service'."
+  },
+  "3": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Links diligent provider behaviour to a safe online environment protecting Charter rights, the stated aim of the Regulation."
+  },
+  "4": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Justifies uniform, proportionate, technology-neutral Union rules as the Regulation's objective."
+  },
+  "5": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Defines the personal scope by reference to information society and intermediary (mere conduit, caching, hosting) services."
+  },
+  "6": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Clarifies that only intermediary services are covered, not the underlying intermediated services (Art. 2(2))."
+  },
+  "7": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Explains territorial scope covering providers offering services in the Union irrespective of establishment."
+  },
+  "8": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Elaborates the 'substantial connection to the Union' criterion defined in Art. 3(e)."
+  },
+  "9": {
+   "a": [
+    "art-1",
+    "art-2"
+   ],
+   "r": "States full harmonisation and the relationship with other national law and Directive 2000/31/EC."
+  },
+  "10": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Lists Union acts left unaffected, mirroring the without-prejudice clause of Art. 2(4)."
+  },
+  "11": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Confirms that Union copyright law is unaffected, as in Art. 2(4)(b)."
+  },
+  "12": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the broad concept of 'illegal content' defined in Art. 3(h)."
+  },
+  "13": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the definition of 'online platform' and its ancillary-feature exception in Art. 3(i)."
+  },
+  "14": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains 'dissemination to the public' (Art. 3(k)) and exclusion of interpersonal communication from online platforms."
+  },
+  "15": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Clarifies that provisions apply only to the services of a provider falling within their scope."
+  },
+  "16": {
+   "a": [
+    "art-4",
+    "art-5",
+    "art-6",
+    "art-89"
+   ],
+   "r": "Explains incorporating the e-Commerce Directive's liability exemptions into the Regulation."
+  },
+  "17": {
+   "a": [
+    "art-4",
+    "art-5",
+    "art-6"
+   ],
+   "r": "Clarifies that the liability exemptions only determine when providers cannot be held liable."
+  },
+  "18": {
+   "a": [
+    "art-6",
+    "art-4",
+    "art-5"
+   ],
+   "r": "Explains that the exemptions do not apply where the provider plays an active role or provides its own content."
+  },
+  "19": {
+   "a": [
+    "art-4",
+    "art-5",
+    "art-6"
+   ],
+   "r": "Justifies separate exemption rules for mere conduit, caching and hosting."
+  },
+  "20": {
+   "a": [
+    "art-6",
+    "art-4",
+    "art-5"
+   ],
+   "r": "Excludes providers deliberately collaborating in illegal activities from the liability exemptions."
+  },
+  "21": {
+   "a": [
+    "art-4",
+    "art-5"
+   ],
+   "r": "Explains the non-involvement/no-modification condition for the mere conduit and caching exemptions."
+  },
+  "22": {
+   "a": [
+    "art-6",
+    "art-16"
+   ],
+   "r": "Explains actual knowledge and expeditious removal under the hosting exemption, including knowledge via notices."
+  },
+  "23": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Illustrates Art. 6(2): no exemption where the recipient acts under the provider's authority or control."
+  },
+  "24": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains the consumer-protection exception to the hosting exemption for marketplaces in Art. 6(3)."
+  },
+  "25": {
+   "a": [
+    "art-4",
+    "art-5",
+    "art-6"
+   ],
+   "r": "Explains that the exemptions leave injunctions by courts or authorities unaffected (Arts 4(3), 5(2), 6(4))."
+  },
+  "26": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Justifies the 'Good Samaritan' clause preserving exemptions for voluntary own-initiative investigations."
+  },
+  "27": {
+   "a": [
+    "art-9",
+    "art-6"
+   ],
+   "r": "Places provider liability in context and requires orders to target the provider able to act on specific content."
+  },
+  "28": {
+   "a": [
+    "art-4",
+    "art-5",
+    "art-6"
+   ],
+   "r": "Clarifies that internet infrastructure and communication services may benefit from the exemptions."
+  },
+  "29": {
+   "a": [
+    "art-3",
+    "art-4",
+    "art-5",
+    "art-6"
+   ],
+   "r": "Gives examples of mere conduit, caching and hosting services as defined in Art. 3(g)."
+  },
+  "30": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Explains the prohibition of general monitoring or active fact-finding obligations."
+  },
+  "31": {
+   "a": [
+    "art-9",
+    "art-10"
+   ],
+   "r": "Justifies harmonised minimum conditions for national orders to act against content or provide information."
+  },
+  "32": {
+   "a": [
+    "art-9",
+    "art-10"
+   ],
+   "r": "Explains that the orders are enforced under national law while the duty to inform follows this Regulation."
+  },
+  "33": {
+   "a": [
+    "art-9",
+    "art-10"
+   ],
+   "r": "Explains the duty to inform the issuing authority of the effect given to orders."
+  },
+  "34": {
+   "a": [
+    "art-9",
+    "art-10"
+   ],
+   "r": "Explains the relationship of the order conditions with criminal and civil procedural law (Arts 9(6), 10(6))."
+  },
+  "35": {
+   "a": [
+    "art-9",
+    "art-10",
+    "art-11"
+   ],
+   "r": "Explains the language and translation requirements for transmitting orders."
+  },
+  "36": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Explains the limitation of the territorial scope of orders to act against illegal content."
+  },
+  "37": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Clarifies that information orders concern specific identified individual recipients."
+  },
+  "38": {
+   "a": [
+    "art-9",
+    "art-10"
+   ],
+   "r": "Explains that Article 3 of Directive 2000/31/EC does not apply to such orders."
+  },
+  "39": {
+   "a": [
+    "art-9",
+    "art-10"
+   ],
+   "r": "Explains the information on redress mechanisms to be included in orders."
+  },
+  "40": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Justifies the harmonised set of due diligence obligations, a core element of the Regulation's subject matter."
+  },
+  "41": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the tiered structure of due diligence obligations by type and size of provider, separate from liability."
+  },
+  "42": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Explains the single electronic point of contact for authorities, including communication languages."
+  },
+  "43": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains the single point of contact for recipients, not solely reliant on automated tools."
+  },
+  "44": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the obligation of third-country providers to designate a mandated legal representative."
+  },
+  "45": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains content of terms and conditions, including content moderation policies, and notice of significant changes."
+  },
+  "46": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains Art. 14(3): terms understandable to minors for services directed at or used by minors."
+  },
+  "47": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains Art. 14(4): diligent, non-arbitrary enforcement of restrictions with regard to fundamental rights."
+  },
+  "48": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains Art. 14(5)-(6): summary and all-language terms and conditions for VLOPs and VLOSEs."
+  },
+  "49": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Explains annual content moderation transparency reports and the micro/small enterprise exemption in Art. 15(2)."
+  },
+  "50": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Explains the notice and action mechanisms all hosting providers must provide."
+  },
+  "51": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Explains that action on notices must be strictly targeted and notices directed to the provider able to act."
+  },
+  "52": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Explains timely, diligent, non-arbitrary processing of notices and informing the notifier (Art. 16(5)-(6))."
+  },
+  "53": {
+   "a": [
+    "art-16",
+    "art-6"
+   ],
+   "r": "Explains required notice elements and that sufficiently precise notices give rise to actual knowledge (Art. 16(2)-(3))."
+  },
+  "54": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains the statement of reasons for content moderation restrictions imposed on recipients."
+  },
+  "55": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains restrictions of visibility and monetisation and the deceptive high-volume commercial content exception in Art. 17(2)."
+  },
+  "56": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains the duty to notify law enforcement of suspected criminal offences threatening life or safety."
+  },
+  "57": {
+   "a": [
+    "art-19",
+    "art-29",
+    "art-24"
+   ],
+   "r": "Justifies exclusion of micro and small enterprises from online platform obligations, except Art. 24(3) and for VLOPs."
+  },
+  "58": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Explains the internal complaint-handling system and its six-month availability."
+  },
+  "59": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Explains certified out-of-court dispute settlement, its fees, independence and non-binding character."
+  },
+  "60": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Clarifies that out-of-court dispute settlement is without prejudice to Directive 2013/11/EU (Art. 21(9))."
+  },
+  "61": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains priority treatment of trusted flagger notices and conditions for awarding the status."
+  },
+  "62": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains trusted flagger reporting, suspension of the status and room for similar voluntary arrangements."
+  },
+  "63": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Justifies safeguards against misuse and defines manifestly illegal content and manifestly unfounded notices."
+  },
+  "64": {
+   "a": [
+    "art-23",
+    "art-17"
+   ],
+   "r": "Explains temporary suspension after prior warning, its disclosure in terms and the statement of reasons."
+  },
+  "65": {
+   "a": [
+    "art-24"
+   ],
+   "r": "Explains additional platform transparency reporting and publication of average monthly active recipients."
+  },
+  "66": {
+   "a": [
+    "art-24"
+   ],
+   "r": "Explains the Commission database of statements of reasons fed by platforms under Art. 24(5)."
+  },
+  "67": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains the prohibition of dark patterns in online interface design and its relation to Directive 2005/29/EC and the GDPR."
+  },
+  "68": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Explains advertising transparency for recipients, including main targeting parameters and declared commercial communications."
+  },
+  "69": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Justifies the ban on advertising based on profiling with special categories of personal data (Art. 26(3))."
+  },
+  "70": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Explains recommender system transparency and disclosure of main parameters."
+  },
+  "71": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Explains online protection of minors, the profiling-based advertising ban for minors and no extra data processing."
+  },
+  "72": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Explains traceability of traders on marketplaces and the six-month storage of trader information."
+  },
+  "73": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Explains the best-efforts verification of trader information under Art. 30(2)."
+  },
+  "74": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Explains compliance by design of marketplace interfaces and random checks for illegal products."
+  },
+  "75": {
+   "a": [
+    "art-33"
+   ],
+   "r": "Justifies additional obligations for very large online platforms and search engines."
+  },
+  "76": {
+   "a": [
+    "art-33"
+   ],
+   "r": "Explains the 45 million (10%) threshold for VLOP/VLOSE designation and its adjustment by delegated act."
+  },
+  "77": {
+   "a": [
+    "art-33",
+    "art-3",
+    "art-24"
+   ],
+   "r": "Explains how average monthly active recipients are counted and the delegated methodology (Art. 33(3))."
+  },
+  "78": {
+   "a": [
+    "art-24",
+    "art-33"
+   ],
+   "r": "Justifies authorities requesting updated user numbers to identify timely designation (Art. 24(3))."
+  },
+  "79": {
+   "a": [
+    "art-34",
+    "art-35"
+   ],
+   "r": "Justifies VLOP/VLOSE assessment of systemic risks by severity and probability and their mitigation."
+  },
+  "80": {
+   "a": [
+    "art-34"
+   ],
+   "r": "Explains the first systemic risk category, dissemination of illegal content (Art. 34(1)(a))."
+  },
+  "81": {
+   "a": [
+    "art-34"
+   ],
+   "r": "Explains the second systemic risk category, negative effects on fundamental rights including rights of the child."
+  },
+  "82": {
+   "a": [
+    "art-34"
+   ],
+   "r": "Names the third systemic risk category: civic discourse, electoral processes and public security."
+  },
+  "83": {
+   "a": [
+    "art-34"
+   ],
+   "r": "Explains the fourth systemic risk category: public health, minors, well-being and gender-based violence."
+  },
+  "84": {
+   "a": [
+    "art-34"
+   ],
+   "r": "Explains the factors to consider in risk assessment (Art. 34(2)), including manipulation and regional aspects."
+  },
+  "85": {
+   "a": [
+    "art-34"
+   ],
+   "r": "Justifies preservation of supporting documents of risk assessments (Art. 34(3))."
+  },
+  "86": {
+   "a": [
+    "art-35"
+   ],
+   "r": "Requires reasonable, proportionate and effective risk mitigation measures respecting fundamental rights."
+  },
+  "87": {
+   "a": [
+    "art-35"
+   ],
+   "r": "Gives examples of mitigation measures: interface design, terms, content moderation and trusted flagger cooperation."
+  },
+  "88": {
+   "a": [
+    "art-35"
+   ],
+   "r": "Gives further mitigation examples: algorithmic and advertising systems, internal processes, codes of conduct, awareness-raising."
+  },
+  "89": {
+   "a": [
+    "art-35"
+   ],
+   "r": "Explains mitigation measures in the best interests of minors (Art. 35(1)(j))."
+  },
+  "90": {
+   "a": [
+    "art-34",
+    "art-35",
+    "art-42"
+   ],
+   "r": "Calls for evidence-based risk assessment and mitigation with stakeholder consultation, reported under Art. 42(4)(e)."
+  },
+  "91": {
+   "a": [
+    "art-36"
+   ],
+   "r": "Explains the crisis response mechanism and the definition of a crisis."
+  },
+  "92": {
+   "a": [
+    "art-37"
+   ],
+   "r": "Explains independent annual audits, provider cooperation and auditor independence requirements."
+  },
+  "93": {
+   "a": [
+    "art-37",
+    "art-42"
+   ],
+   "r": "Explains the audit report, audit opinions and transmission of audit and implementation reports."
+  },
+  "94": {
+   "a": [
+    "art-38",
+    "art-35"
+   ],
+   "r": "Explains the non-profiling recommender option for VLOPs/VLOSEs and adjustment of recommender systems as mitigation."
+  },
+  "95": {
+   "a": [
+    "art-39"
+   ],
+   "r": "Justifies the public advertisement repositories of VLOPs/VLOSEs and their content."
+  },
+  "96": {
+   "a": [
+    "art-40"
+   ],
+   "r": "Explains data access for the Digital Services Coordinator and Commission to monitor compliance (Art. 40(1)-(3))."
+  },
+  "97": {
+   "a": [
+    "art-40"
+   ],
+   "r": "Explains the framework for vetted researchers' access to data and protection of confidential information."
+  },
+  "98": {
+   "a": [
+    "art-40"
+   ],
+   "r": "Explains researcher access to publicly accessible data under Art. 40(12)."
+  },
+  "99": {
+   "a": [
+    "art-41"
+   ],
+   "r": "Explains the independent compliance function and the role of compliance officers."
+  },
+  "100": {
+   "a": [
+    "art-42"
+   ],
+   "r": "Justifies additional transparency reporting by VLOPs/VLOSEs on risk assessments and measures."
+  },
+  "101": {
+   "a": [
+    "art-43"
+   ],
+   "r": "Explains the annual supervisory fee on VLOPs/VLOSEs, its cost basis, proportionality and ceiling."
+  },
+  "102": {
+   "a": [
+    "art-44"
+   ],
+   "r": "Explains the promotion of voluntary standards supporting compliance."
+  },
+  "103": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Explains the encouragement and design of voluntary codes of conduct."
+  },
+  "104": {
+   "a": [
+    "art-45",
+    "art-35"
+   ],
+   "r": "Identifies areas for codes of conduct and treats adherence as a possible risk mitigation measure."
+  },
+  "105": {
+   "a": [
+    "art-47"
+   ],
+   "r": "Explains codes of conduct for accessibility for persons with disabilities."
+  },
+  "106": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Notes that existing self-regulatory codes may build on the codes of conduct rules."
+  },
+  "107": {
+   "a": [
+    "art-46"
+   ],
+   "r": "Explains codes of conduct for online advertising transparency across the value chain."
+  },
+  "108": {
+   "a": [
+    "art-48"
+   ],
+   "r": "Explains voluntary crisis protocols, their limited duration and no general monitoring."
+  },
+  "109": {
+   "a": [
+    "art-49"
+   ],
+   "r": "Explains designation of one or more competent authorities to supervise and enforce the Regulation."
+  },
+  "110": {
+   "a": [
+    "art-49"
+   ],
+   "r": "Explains the role of the Digital Services Coordinator as single contact point and coordinator."
+  },
+  "111": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Requires adequate resources and budgetary autonomy for Digital Services Coordinators (Art. 50(1))."
+  },
+  "112": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Explains the complete independence of competent authorities and its limits (Art. 50(2)-(3))."
+  },
+  "113": {
+   "a": [
+    "art-49",
+    "art-50"
+   ],
+   "r": "Allows designation of existing authorities provided independence requirements are met."
+  },
+  "114": {
+   "a": [
+    "art-51"
+   ],
+   "r": "Explains investigation and enforcement powers, including interim measures, of Digital Services Coordinators."
+  },
+  "115": {
+   "a": [
+    "art-51"
+   ],
+   "r": "Requires national rules on the conditions and limits for exercising powers (Art. 51(6))."
+  },
+  "116": {
+   "a": [
+    "art-51"
+   ],
+   "r": "Explains procedural safeguards and proportionality when exercising powers (Art. 51(5)-(6))."
+  },
+  "117": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Explains effective, proportionate and dissuasive penalties and the maximum fines."
+  },
+  "118": {
+   "a": [
+    "art-53"
+   ],
+   "r": "Explains the right to lodge a complaint with the Digital Services Coordinator where the service was received."
+  },
+  "119": {
+   "a": [
+    "art-51"
+   ],
+   "r": "Explains the exceptional power to seek temporary access restrictions for serious persistent infringements, with third-party hearing (Art. 51(3))."
+  },
+  "120": {
+   "a": [
+    "art-51"
+   ],
+   "r": "Requires access restriction orders under Art. 51(3) to be temporary, necessary and suitably addressed."
+  },
+  "121": {
+   "a": [
+    "art-54"
+   ],
+   "r": "Explains the right of recipients to compensation for damage caused by infringements of the Regulation."
+  },
+  "122": {
+   "a": [
+    "art-55"
+   ],
+   "r": "Explains the Digital Services Coordinators' annual activity reports, including complaints and orders."
+  },
+  "123": {
+   "a": [
+    "art-56"
+   ],
+   "r": "Explains competence of the Member State of main establishment or legal representative, and of all for unrepresented providers."
+  },
+  "124": {
+   "a": [
+    "art-56"
+   ],
+   "r": "Justifies the Commission's exclusive powers over VLOP/VLOSE systemic risk obligations (Art. 56(2))."
+  },
+  "125": {
+   "a": [
+    "art-56",
+    "art-66"
+   ],
+   "r": "Explains shared Commission/Member State competence over other VLOP obligations and pre-emption once the Commission initiates proceedings."
+  },
+  "126": {
+   "a": [
+    "art-56",
+    "art-9",
+    "art-10"
+   ],
+   "r": "Clarifies that competence rules leave private international law and the issuing of orders unaffected."
+  },
+  "127": {
+   "a": [
+    "art-57"
+   ],
+   "r": "Explains cooperation and mutual assistance between Digital Services Coordinators."
+  },
+  "128": {
+   "a": [
+    "art-58",
+    "art-65"
+   ],
+   "r": "Explains requests by destination coordinators or the Board to the coordinator of establishment to act."
+  },
+  "129": {
+   "a": [
+    "art-59"
+   ],
+   "r": "Explains referral by the Board to the Commission and the Commission's request to review."
+  },
+  "130": {
+   "a": [
+    "art-60"
+   ],
+   "r": "Explains joint investigations led by the Digital Services Coordinator of establishment."
+  },
+  "131": {
+   "a": [
+    "art-61",
+    "art-62"
+   ],
+   "r": "Explains the establishment and composition of the European Board for Digital Services with one vote per Member State."
+  },
+  "132": {
+   "a": [
+    "art-63",
+    "art-61"
+   ],
+   "r": "Explains the Board's advisory objectives and tasks, including templates, codes and standards."
+  },
+  "133": {
+   "a": [
+    "art-63"
+   ],
+   "r": "Explains Board opinions and recommendations and the duty to justify deviation (Art. 63(2))."
+  },
+  "134": {
+   "a": [
+    "art-62"
+   ],
+   "r": "Explains Board composition under Commission chairmanship and cooperation with other Union bodies (Art. 62(5))."
+  },
+  "135": {
+   "a": [
+    "art-62"
+   ],
+   "r": "Explains the Commission chairing the Board without voting rights and setting the agenda."
+  },
+  "136": {
+   "a": [
+    "art-62"
+   ],
+   "r": "Explains Commission support for the Board and its rules of procedure (Art. 62(4), (7))."
+  },
+  "137": {
+   "a": [
+    "art-64"
+   ],
+   "r": "Explains development of Union expertise and capabilities for VLOP/VLOSE supervision."
+  },
+  "138": {
+   "a": [
+    "art-65",
+    "art-66"
+   ],
+   "r": "Explains Commission investigations on its own initiative and referral of systemic issues by coordinators."
+  },
+  "139": {
+   "a": [
+    "art-66"
+   ],
+   "r": "Explains Commission initiation of proceedings, pre-emption of coordinators and cooperation with the Board."
+  },
+  "140": {
+   "a": [
+    "art-67",
+    "art-69",
+    "art-79"
+   ],
+   "r": "Justifies strong Commission investigative and enforcement powers subject to the right to be heard and access to the file."
+  },
+  "141": {
+   "a": [
+    "art-67",
+    "art-68",
+    "art-69"
+   ],
+   "r": "Explains Commission requests for information, interviews and inspections."
+  },
+  "142": {
+   "a": [
+    "art-70"
+   ],
+   "r": "Explains Commission interim measures on a prima facie finding of infringement."
+  },
+  "143": {
+   "a": [
+    "art-72"
+   ],
+   "r": "Explains Commission monitoring actions including appointment of external experts and auditors."
+  },
+  "144": {
+   "a": [
+    "art-74",
+    "art-76",
+    "art-77",
+    "art-81"
+   ],
+   "r": "Explains Commission fines, periodic penalties, limitation periods and unlimited CJEU jurisdiction."
+  },
+  "145": {
+   "a": [
+    "art-75"
+   ],
+   "r": "Explains enhanced supervision via action plans after infringements of VLOP/VLOSE-specific obligations."
+  },
+  "146": {
+   "a": [
+    "art-79",
+    "art-80"
+   ],
+   "r": "Explains the right to be heard, access to the file with confidentiality and publication of decisions."
+  },
+  "147": {
+   "a": [
+    "art-82"
+   ],
+   "r": "Explains that national courts should not take decisions running counter to Commission decisions (Art. 82(3))."
+  },
+  "148": {
+   "a": [
+    "art-85"
+   ],
+   "r": "Explains the secure information sharing system for authorities."
+  },
+  "149": {
+   "a": [
+    "art-86"
+   ],
+   "r": "Explains recipients' right to mandate representative bodies and priority handling of their complaints."
+  },
+  "150": {
+   "a": [
+    "art-91"
+   ],
+   "r": "Explains the Commission's evaluation and review obligations."
+  },
+  "151": {
+   "a": [
+    "art-88",
+    "art-83",
+    "art-43"
+   ],
+   "r": "Explains the implementing powers (reporting templates, supervisory fee, proceedings, information sharing) under the committee procedure."
+  },
+  "152": {
+   "a": [
+    "art-87",
+    "art-33",
+    "art-37",
+    "art-40",
+    "art-43"
+   ],
+   "r": "Explains delegated powers on VLOP designation, audits, data access and the supervisory fee."
+  },
+  "153": {
+   "a": [],
+   "r": "General statement on respect for Charter fundamental rights in interpreting and applying the Regulation."
+  },
+  "154": {
+   "a": [
+    "art-92",
+    "art-93"
+   ],
+   "r": "Justifies earlier application of the Regulation to VLOPs and VLOSEs."
+  },
+  "155": {
+   "a": [],
+   "r": "Subsidiarity and proportionality statement."
+  },
+  "156": {
+   "a": [],
+   "r": "Records the consultation of the European Data Protection Supervisor."
+  }
+ }
+}

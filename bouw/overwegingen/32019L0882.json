@@ -1,0 +1,673 @@
+{
+ "celex": "32019L0882",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Restates the internal-market purpose of the Directive set out in Article 1."
+  },
+  "2": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on demand for accessible products and services underpinning the Directive's purpose."
+  },
+  "3": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the definition of persons with disabilities taken from the UN CRPD (Article 3(1))."
+  },
+  "4": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Introduces persons with functional limitations, referred to in Article 14(7) on criteria for disproportionate burden."
+  },
+  "5": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Describes the barriers from divergent national requirements that Article 1 aims to remove."
+  },
+  "6": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains how differing national requirements hamper cross-border business, justifying approximation under Article 1."
+  },
+  "7": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on market fragmentation and high prices that the harmonisation in Article 1 addresses."
+  },
+  "8": {
+   "a": [
+    "art-1",
+    "art-6"
+   ],
+   "r": "Justifies approximation of national measures to end fragmentation and secure free movement."
+  },
+  "9": {
+   "a": [],
+   "r": "General reference to the proven benefits of earlier harmonisation in lifts and transport."
+  },
+  "10": {
+   "a": [],
+   "r": "General background on Declaration No 22 and Article 114 TFEU (Treaty basis)."
+  },
+  "11": {
+   "a": [
+    "art-1",
+    "art-2"
+   ],
+   "r": "Links the Digital Single Market strategy to harmonised accessibility of e-commerce, communications and audiovisual services."
+  },
+  "12": {
+   "a": [],
+   "r": "General statement that the UN CRPD is binding in the Union legal order."
+  },
+  "13": {
+   "a": [],
+   "r": "General background on UN CRPD accessibility obligations."
+  },
+  "14": {
+   "a": [],
+   "r": "General background on UN CRPD calls for research and affordable technologies."
+  },
+  "15": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains that national CRPD implementation risks more disparities, justifying Union harmonisation."
+  },
+  "16": {
+   "a": [
+    "art-1"
+   ],
+   "r": "States that common Union rules facilitate CRPD implementation in a harmonised manner."
+  },
+  "17": {
+   "a": [],
+   "r": "General policy background on the European Disability Strategy."
+  },
+  "18": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains how the products and services in scope were selected."
+  },
+  "19": {
+   "a": [
+    "art-4",
+    "art-2"
+   ],
+   "r": "Explains that products with which consumers interact in providing covered services must also meet the accessibility requirements."
+  },
+  "20": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Clarifies service providers' obligations remain when subcontracting and include staff training."
+  },
+  "21": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Requires accessibility requirements to be introduced in the least burdensome manner."
+  },
+  "22": {
+   "a": [
+    "art-4",
+    "art-6"
+   ],
+   "r": "Justifies specifying accessibility requirements for products and services to ensure free movement."
+  },
+  "23": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains the functional, objective-based nature of the accessibility requirements in Article 4 and Annex I."
+  },
+  "24": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains the role of functional performance criteria within the accessibility requirements of Annex I."
+  },
+  "25": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Explains inclusion of consumer general purpose computer hardware and operating systems and their definitions."
+  },
+  "26": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the coverage of payment terminals and self-service terminals in Article 2(1)."
+  },
+  "27": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Justifies excluding self-service terminals integrated in vehicles, aircraft, ships or rolling stock from Article 2."
+  },
+  "28": {
+   "a": [
+    "art-2",
+    "art-4"
+   ],
+   "r": "Explains coverage of electronic communications services and the real time text and total conversation requirements."
+  },
+  "29": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the relationship between this Directive's coverage of electronic communications and Directive (EU) 2018/1972."
+  },
+  "30": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Explains coverage of consumer terminal equipment for electronic communications, including routers and modems."
+  },
+  "31": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Explains the meaning of services providing access to audiovisual media services, including EPGs (Article 3(6), Article 2(2))."
+  },
+  "32": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the transport service information element covered in Article 2(2)(c)."
+  },
+  "33": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Lists the transport-service elements (websites, apps, e-tickets, terminals) covered in Article 2(2)(c)."
+  },
+  "34": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Explains that the transport scope follows the passenger rights regulations referenced in the Article 3 definitions."
+  },
+  "35": {
+   "a": [
+    "art-2",
+    "art-4"
+   ],
+   "r": "Justifies limiting urban, suburban and regional transport to self-service terminals and notes the microenterprise exemption."
+  },
+  "36": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the relationship with existing passenger transport law, codified in Article 5."
+  },
+  "37": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Explains territorial reach of transport obligations, reflected in the air passenger transport definition (Article 3(31))."
+  },
+  "38": {
+   "a": [],
+   "r": "Non-binding encouragement for urban mobility plans without a corresponding article."
+  },
+  "39": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Justifies including consumer banking services in scope (Article 2(2)(d), Article 3(28))."
+  },
+  "40": {
+   "a": [
+    "art-4",
+    "art-2"
+   ],
+   "r": "Extends accessibility requirements to identification, e-signature and payment methods in consumer banking."
+  },
+  "41": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Explains inclusion of e-books, their definition, and the without-prejudice clause for copyright acts (Article 2(5))."
+  },
+  "42": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Explains the definition of e-commerce services (Article 3(30)) and their inclusion in scope."
+  },
+  "43": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Clarifies that e-commerce obligations apply to online sales of any product or service."
+  },
+  "44": {
+   "a": [
+    "art-4",
+    "art-2"
+   ],
+   "r": "Clarifies that the 112 answering requirements in Article 4(8) leave the organisation of emergency services to Member States."
+  },
+  "45": {
+   "a": [
+    "art-4",
+    "art-2",
+    "art-31"
+   ],
+   "r": "Explains the 112 emergency communications accessibility obligation, relay alternatives and its later application date."
+  },
+  "46": {
+   "a": [
+    "art-2",
+    "art-4"
+   ],
+   "r": "Explains the website and app content exceptions in Article 2(4) aligned with Directive 2016/2102."
+  },
+  "47": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains the four accessibility principles relevant to the requirements in Article 4 and Annex I."
+  },
+  "48": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Restates the free movement clause of Article 6."
+  },
+  "49": {
+   "a": [
+    "art-4",
+    "art-31",
+    "art-33"
+   ],
+   "r": "Explains the optional built-environment requirements of Article 4(4) and Annex III."
+  },
+  "50": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains universal design as the approach for meeting the accessibility requirements."
+  },
+  "51": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Clarifies the relationship of the scope with the medical devices Directive."
+  },
+  "52": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on facilitating SMEs and microenterprises through harmonisation."
+  },
+  "53": {
+   "a": [
+    "art-3",
+    "art-4",
+    "art-14"
+   ],
+   "r": "Explains that the SME and microenterprise definitions and related exemptions require genuine fulfilment of Recommendation 2003/361/EC."
+  },
+  "54": {
+   "a": [
+    "art-16",
+    "art-7"
+   ],
+   "r": "Explains basing the product rules on Decision No 768/2008/EC (new legislative framework)."
+  },
+  "55": {
+   "a": [
+    "art-7",
+    "art-9",
+    "art-10",
+    "art-13"
+   ],
+   "r": "Introduces the distribution of obligations among economic operators in the supply chain and service providers."
+  },
+  "56": {
+   "a": [
+    "art-7",
+    "art-9",
+    "art-10",
+    "art-13"
+   ],
+   "r": "States that economic operators are responsible for compliance according to their role in the supply chain."
+  },
+  "57": {
+   "a": [
+    "art-3",
+    "art-13"
+   ],
+   "r": "Clarifies that obligations apply to public and private economic operators alike (definition of economic operator)."
+  },
+  "58": {
+   "a": [
+    "art-7",
+    "art-19"
+   ],
+   "r": "Explains why the manufacturer carries out the conformity assessment and the role of market surveillance."
+  },
+  "59": {
+   "a": [
+    "art-9",
+    "art-10",
+    "art-12"
+   ],
+   "r": "Explains importers' and distributors' duty to cooperate with and inform market surveillance authorities."
+  },
+  "60": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Explains importers' duty to ensure third-country products comply and have undergone conformity assessment (Article 9(1)-(2))."
+  },
+  "61": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Reflects importers' obligation to indicate their name and contact address on the product (Article 9(4))."
+  },
+  "62": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Reflects distributors' duty that handling and storage do not affect compliance (Article 10(4))."
+  },
+  "63": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Restates that importers or distributors branding or modifying products are treated as manufacturers."
+  },
+  "64": {
+   "a": [
+    "art-14",
+    "art-19",
+    "art-23"
+   ],
+   "r": "Justifies the fundamental alteration and disproportionate burden exceptions and their control mechanisms."
+  },
+  "65": {
+   "a": [
+    "art-14",
+    "art-16",
+    "art-7"
+   ],
+   "r": "Applies the think-small-first principle to conformity assessment and proportionate treatment of SMEs."
+  },
+  "66": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains the scope and limits of the disproportionate burden exception in Article 14(1)."
+  },
+  "67": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Reflects the Annex VI criteria, documentation duty and five-yearly renewal for service providers in Article 14(2)-(5)."
+  },
+  "68": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Reflects the duty to notify authorities and provide the assessment on request (Article 14(3) and (8))."
+  },
+  "69": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Applies the disproportionate burden assessment to self-service terminals used by service providers."
+  },
+  "70": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Justifies the exemption of microenterprises providing services in Article 4(5)."
+  },
+  "71": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Justifies lighter obligations for microenterprises dealing with products, such as the documentation exemption in Article 14(4)."
+  },
+  "72": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Reflects the duty to provide guidelines and tools to microenterprises in Article 4(6)."
+  },
+  "73": {
+   "a": [
+    "art-7",
+    "art-9",
+    "art-10",
+    "art-13"
+   ],
+   "r": "General call for responsible conduct by all economic operators when placing products or providing services."
+  },
+  "74": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Explains the presumption of conformity based on harmonised standards in Article 15(1)-(2)."
+  },
+  "75": {
+   "a": [
+    "art-21",
+    "art-15"
+   ],
+   "r": "Refers to the formal objection procedure for harmonised standards under Regulation 1025/2012 applied in Article 21(3)."
+  },
+  "76": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Explains the conditions for the Commission adopting technical specifications in Article 15(3)."
+  },
+  "77": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Calls for stakeholder involvement in drafting harmonised standards and technical specifications."
+  },
+  "78": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Explains the single EU declaration of conformity in Article 16(3)."
+  },
+  "79": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains the choice of Module A internal production control as the conformity assessment procedure (Article 7(2), Annex IV)."
+  },
+  "80": {
+   "a": [
+    "art-19",
+    "art-23"
+   ],
+   "r": "Explains that authorities check the Article 14 assessment during market surveillance and service compliance checks."
+  },
+  "81": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains where service providers provide the conformity information required by Article 13(2) and Annex V."
+  },
+  "82": {
+   "a": [
+    "art-17",
+    "art-16",
+    "art-18"
+   ],
+   "r": "Explains that the CE marking follows the general principles of Regulation 765/2008 as stated in Article 17."
+  },
+  "83": {
+   "a": [
+    "art-16",
+    "art-17"
+   ],
+   "r": "Explains that affixing the CE marking means the manufacturer assumes responsibility for conformity."
+  },
+  "84": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Explains Member States' responsibility for effective market surveillance of products."
+  },
+  "85": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Reflects Member States' procedures to check service compliance and follow up complaints in Article 23(1)."
+  },
+  "86": {
+   "a": [
+    "art-28",
+    "art-19",
+    "art-23"
+   ],
+   "r": "Concerns coordination and sharing of expertise among market surveillance and service compliance authorities."
+  },
+  "87": {
+   "a": [
+    "art-19",
+    "art-23"
+   ],
+   "r": "Explains checks of the Annex VI criteria by surveillance and service compliance authorities and designation of specialised bodies."
+  },
+  "88": {
+   "a": [
+    "art-21",
+    "art-20"
+   ],
+   "r": "Explains the Union safeguard procedure for disputed national measures against non-compliant products."
+  },
+  "89": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Explains when the Commission must act after a justified national measure, including shortcomings in standards or technical specifications."
+  },
+  "90": {
+   "a": [
+    "art-24"
+   ],
+   "r": "Explains that Annex I requirements are mandatory accessibility requirements for public procurement and can be used for other Union acts."
+  },
+  "91": {
+   "a": [
+    "art-24"
+   ],
+   "r": "Clarifies that the Directive does not alter the nature of accessibility provisions in other Union acts."
+  },
+  "92": {
+   "a": [
+    "art-24",
+    "art-31"
+   ],
+   "r": "Sets the temporal application of the Directive's requirements to procurement procedures."
+  },
+  "93": {
+   "a": [
+    "art-26",
+    "art-4",
+    "art-12",
+    "art-14"
+   ],
+   "r": "Justifies the delegated powers in Articles 4(9), 12(3) and 14(7) exercised under Article 26."
+  },
+  "94": {
+   "a": [
+    "art-27",
+    "art-15",
+    "art-21"
+   ],
+   "r": "Justifies implementing powers for technical specifications under the committee procedure."
+  },
+  "95": {
+   "a": [
+    "art-29",
+    "art-19",
+    "art-23"
+   ],
+   "r": "Explains the adequate and effective enforcement means and control of exemptions."
+  },
+  "96": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Explains the establishment and tasks of the working group in Article 28."
+  },
+  "97": {
+   "a": [
+    "art-29",
+    "art-30"
+   ],
+   "r": "Justifies excluding procurement procedures from the enforcement and penalties provisions (Articles 29(3) and 30(5))."
+  },
+  "98": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Explains that penalties must be adequate and not replace compliance (Article 30)."
+  },
+  "99": {
+   "a": [
+    "art-29"
+   ],
+   "r": "Calls for alternative dispute resolution as part of enforcement means."
+  },
+  "100": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Justifies explanatory documents accompanying notification of transposition measures."
+  },
+  "101": {
+   "a": [
+    "art-32"
+   ],
+   "r": "Justifies the transitional periods for products used in services and for self-service terminals."
+  },
+  "102": {
+   "a": [
+    "art-2",
+    "art-31"
+   ],
+   "r": "Clarifies that requirements apply to products placed on the market and services provided after the date of application."
+  },
+  "103": {
+   "a": [],
+   "r": "General statement on respect for the Charter of Fundamental Rights."
+  },
+  "104": {
+   "a": [],
+   "r": "General statement on subsidiarity and proportionality."
+  }
+ }
+}

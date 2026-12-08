@@ -1,0 +1,718 @@
+{
+ "celex": "32022R2554",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on growing ICT dependence and cyber vulnerability of the financial system, motivating the uniform digital operational resilience requirements set out in the subject matter."
+  },
+  "2": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Describes the digitalisation of all financial services and dependencies on third-party providers, giving background to the Regulation's subject matter."
+  },
+  "3": {
+   "a": [
+    "art-1"
+   ],
+   "r": "ESRB finding on systemic cyber risk from interconnectedness provides the rationale for the Regulation's overall objectives."
+  },
+  "4": {
+   "a": [
+    "art-1"
+   ],
+   "r": "International policy work on ICT risk is background for the Union-level digital operational resilience framework."
+  },
+  "5": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains that ICT risk was neglected in post-crisis reforms, justifying the Regulation's subject matter."
+  },
+  "6": {
+   "a": [
+    "art-1"
+   ],
+   "r": "FinTech Action Plan call for operational resilience is policy background to the Regulation."
+  },
+  "7": {
+   "a": [
+    "art-1"
+   ],
+   "r": "ESAs' 2019 technical advice recommending a sector-specific initiative is background to the Regulation."
+  },
+  "8": {
+   "a": [
+    "art-1",
+    "art-46",
+    "art-50"
+   ],
+   "r": "Extends the Single Rulebook to digital operational resilience and strengthens competent authorities' supervisory mandates."
+  },
+  "9": {
+   "a": [
+    "art-1",
+    "art-24",
+    "art-28"
+   ],
+   "r": "Internal-market disparities, notably in resilience testing and ICT third-party risk monitoring, justify harmonised rules in those areas."
+  },
+  "10": {
+   "a": [
+    "art-1",
+    "art-19",
+    "art-24"
+   ],
+   "r": "Gaps and overlaps in incident reporting and resilience testing justify harmonised rules on those topics."
+  },
+  "11": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Justifies further harmonisation of key digital operational resilience requirements (and Article 114 TFEU as legal basis)."
+  },
+  "12": {
+   "a": [
+    "art-1",
+    "art-6"
+   ],
+   "r": "Explains the consolidation of ICT risk rules into one act covering risk management, incident reporting, testing and third-party risk."
+  },
+  "13": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Same principle-based rules applied according to size, risk profile and nature, scale and complexity reflects the proportionality principle."
+  },
+  "14": {
+   "a": [],
+   "r": "General justification of the choice of a Regulation as legal instrument."
+  },
+  "15": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on Directive 2016/1148 and NIS2 coverage of financial entities, leading to the relationship set in Article 1(2)."
+  },
+  "16": {
+   "a": [
+    "art-1",
+    "art-47"
+   ],
+   "r": "Explains that the Regulation is lex specialis to NIS2 (Article 1(2)) while keeping links with the horizontal cybersecurity framework."
+  },
+  "17": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Reflects the safeguard for Member States' responsibility for national security in Article 1(3)."
+  },
+  "18": {
+   "a": [
+    "art-47",
+    "art-19"
+   ],
+   "r": "Participation in the NIS2 Cooperation Group and cooperation with single points of contact, CSIRTs and NIS2 authorities is laid down in Article 47, with CSIRT reporting links in Article 19."
+  },
+  "19": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Physical resilience of financial entities is covered by the ICT risk management framework, which protects physical components and infrastructures."
+  },
+  "20": {
+   "a": [
+    "art-32",
+    "art-31"
+   ],
+   "r": "The Oversight Framework covers critical cloud providers and is complementary to NIS2 supervision (Article 32(8))."
+  },
+  "21": {
+   "a": [
+    "art-4",
+    "art-16",
+    "art-6"
+   ],
+   "r": "Raises the resilience baseline across risk management, incidents, testing and third-party risk while allowing proportionate application for microenterprises and entities under the simplified framework."
+  },
+  "22": {
+   "a": [
+    "art-18",
+    "art-20",
+    "art-21"
+   ],
+   "r": "Divergent national incident thresholds and taxonomies justify harmonised classification criteria, reporting templates and study of a centralised EU Hub."
+  },
+  "23": {
+   "a": [
+    "art-23",
+    "art-19"
+   ],
+   "r": "Payment service providers report all operational or security payment-related incidents under this Regulation instead of PSD2."
+  },
+  "24": {
+   "a": [
+    "art-19",
+    "art-20",
+    "art-18"
+   ],
+   "r": "Single streamlined incident reporting regime, ESA mandates on taxonomy, timeframes, templates and thresholds, and voluntary notification of significant cyber threats."
+  },
+  "25": {
+   "a": [
+    "art-24",
+    "art-26"
+   ],
+   "r": "Misaligned sectoral testing frameworks and difficult mutual recognition justify harmonised resilience testing rules."
+  },
+  "26": {
+   "a": [
+    "art-26",
+    "art-24"
+   ],
+   "r": "Justifies a coordinated testing regime and mutual recognition of advanced (TLPT) testing for entities meeting the criteria."
+  },
+  "27": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Background on financial entities' growing reliance on ICT services, underpinning the ICT third-party risk principles."
+  },
+  "28": {
+   "a": [
+    "art-30",
+    "art-28"
+   ],
+   "r": "Difficulties negotiating tailored terms, access/audit rights and subcontracting monitoring justify mandatory contractual provisions."
+  },
+  "29": {
+   "a": [
+    "art-28",
+    "art-30"
+   ],
+   "r": "Sets out the need for key principles on ICT third-party risk management and core contractual rights on performance and termination."
+  },
+  "30": {
+   "a": [
+    "art-31",
+    "art-29",
+    "art-28"
+   ],
+   "r": "Unaddressed systemic concentration risk from critical ICT providers and lack of supervisory tools to understand dependencies."
+  },
+  "31": {
+   "a": [
+    "art-31",
+    "art-33",
+    "art-28"
+   ],
+   "r": "Justifies the Oversight Framework for critical ICT third-party providers, protection of non-financial customers, and treating intra-group ICT provision under the same framework."
+  },
+  "32": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Explains the value of threat intelligence sharing and the legal uncertainties that inhibited it."
+  },
+  "33": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Limited and fragmented information sharing justifies strengthening information-sharing channels."
+  },
+  "34": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Voluntary information-sharing arrangements in trusted communities complying with competition and data protection law."
+  },
+  "35": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the broad definition of 'ICT services' (Article 3, point 21) excluding only traditional analogue telephone services."
+  },
+  "36": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Proportionate allocation of resources to the ICT risk management framework according to size and risk profile."
+  },
+  "37": {
+   "a": [
+    "art-2",
+    "art-46"
+   ],
+   "r": "Inclusion of AISPs and exempted payment and e-money institutions, exclusion of post office giro institutions, and their competent authority."
+  },
+  "38": {
+   "a": [
+    "art-6",
+    "art-5",
+    "art-11"
+   ],
+   "r": "Only non-microenterprises must set up complex governance: control function and internal audit (Art. 6), third-party monitoring role (Art. 5(3)) and crisis management function (Art. 11(7))."
+  },
+  "39": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Justifies the scope exclusions in Article 2(3) for certain AIFMs, insurers, small IORPs and SME insurance intermediaries."
+  },
+  "40": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Member State option to exclude CRD-exempted entities, laid down in Article 2(4)."
+  },
+  "41": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Exclusion of persons exempted under Articles 2 and 3 MiFID II, in Article 2(3)."
+  },
+  "42": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Justifies the simplified ICT risk management framework for small entities and exempted payment and e-money institutions."
+  },
+  "43": {
+   "a": [
+    "art-16",
+    "art-25",
+    "art-26",
+    "art-30",
+    "art-12"
+   ],
+   "r": "Lists the carve-outs for microenterprises and simplified-framework entities, the flexible testing regime, the TLPT exemption, delegated audit rights and the assessment of redundant capacity."
+  },
+  "44": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Only financial entities identified by competent authorities must carry out TLPT."
+  },
+  "45": {
+   "a": [
+    "art-5",
+    "art-6",
+    "art-13"
+   ],
+   "r": "Management body's pivotal role and ultimate responsibility for the ICT risk management framework and resilience strategy, plus staff cyber awareness."
+  },
+  "46": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Management body's responsibility includes allocating an adequate ICT budget (Article 5(2))."
+  },
+  "47": {
+   "a": [
+    "art-6",
+    "art-8",
+    "art-9",
+    "art-10",
+    "art-11",
+    "art-13",
+    "art-14"
+   ],
+   "r": "Explains the principles-based structure of ICT risk management functions (identification, protection, detection, response, learning, communication)."
+  },
+  "48": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Requirement for updated, reliable and technologically resilient ICT systems able to handle stressed conditions."
+  },
+  "49": {
+   "a": [
+    "art-11",
+    "art-12"
+   ],
+   "r": "Business continuity and recovery plans prioritising resumption, with backup activation not jeopardising security and data (Article 12(2))."
+  },
+  "50": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Flexible recovery time and recovery point objectives taking into account impact on market efficiency (Article 12(6))."
+  },
+  "51": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Direct reporting of major incidents to a single competent authority, with significant credit institutions reporting via NCAs to the ECB."
+  },
+  "52": {
+   "a": [
+    "art-19",
+    "art-22"
+   ],
+   "r": "Onward transmission of incident details to other authorities, Member State option for parallel reporting, and supervisory feedback and anonymised ESA data."
+  },
+  "53": {
+   "a": [
+    "art-20",
+    "art-18"
+   ],
+   "r": "Reporting timelines and materiality thresholds for major incidents are to be calibrated in ESA technical standards, taking sector specificities into account."
+  },
+  "54": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Payment service providers must report all operational or security payment-related incidents irrespective of their ICT nature."
+  },
+  "55": {
+   "a": [
+    "art-21"
+   ],
+   "r": "ESAs' joint report on the feasibility of a single EU Hub for major incident reporting."
+  },
+  "56": {
+   "a": [
+    "art-25",
+    "art-26",
+    "art-24"
+   ],
+   "r": "Range of basic tests and advanced TLPT required only of ICT-mature, systemic entities meeting the criteria."
+  },
+  "57": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Cross-border groups perform a single TLPT recognised across Member States, supported by attestation and mutual recognition."
+  },
+  "58": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Member States may designate a single TLPT authority or competent authorities may delegate TLPT tasks (Article 26(9)-(10))."
+  },
+  "59": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Financial entities determine which critical or important functions are in the scope of a TLPT (Article 26(2))."
+  },
+  "60": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Conditions and safeguards for pooled testing in Article 26(4)."
+  },
+  "61": {
+   "a": [
+    "art-26",
+    "art-27"
+   ],
+   "r": "Use of internal testers with supervisory approval, alternation every three tests and external threat intelligence, responsibility and attestation for mutual recognition."
+  },
+  "62": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Need for principle-based rules on monitoring ICT third-party risk, especially for critical or important functions."
+  },
+  "63": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Clarifies the broad notion of ICT third-party service provider, including intra-group providers, financial entities providing ICT services and payment-ecosystem participants."
+  },
+  "64": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Full responsibility of the financial entity and proportionate monitoring of ICT third-party risk (Article 28(1))."
+  },
+  "65": {
+   "a": [
+    "art-28",
+    "art-31"
+   ],
+   "r": "ICT third-party risk strategy and the register of information available to supervisors and feeding the Oversight Framework."
+  },
+  "66": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Pre-contracting assessment, information security standards and termination circumstances in Article 28(4), (5) and (7)."
+  },
+  "67": {
+   "a": [
+    "art-29",
+    "art-35"
+   ],
+   "r": "Flexible approach to concentration risk via entity-level assessment of contracts and subcontracting, with Lead Overseer attention to concentration."
+  },
+  "68": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Justifies harmonisation of key contractual elements with ICT third-party service providers."
+  },
+  "69": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Renegotiated contracts must cover the key contractual provisions."
+  },
+  "70": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Definition of 'critical or important function' (Article 3, point 22) encompasses BRRD critical functions."
+  },
+  "71": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Minimum contractual content for all ICT services in Article 30(2)."
+  },
+  "72": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Additional contractual requirements for services supporting critical or important functions in Article 30(3)."
+  },
+  "73": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Access, inspection and audit rights for the financial entity and competent authority in Article 30(3), point (e)."
+  },
+  "74": {
+   "a": [
+    "art-30",
+    "art-28"
+   ],
+   "r": "Contractual exit strategies with mandatory transition periods and resolution-resilient contracts, linked to exit strategies in Article 28(8)."
+  },
+  "75": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Voluntary use of standard contractual clauses developed by public authorities (Article 30(4))."
+  },
+  "76": {
+   "a": [
+    "art-31",
+    "art-33"
+   ],
+   "r": "Justifies subjecting critical ICT third-party service providers to a Union Oversight Framework."
+  },
+  "77": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Designation mechanism with criteria, group-level assessment, voluntary opt-in and exemption of ESCB-overseen providers."
+  },
+  "78": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Exemptions from designation for financial entities, intra-group providers and single-Member-State providers (Article 31(8))."
+  },
+  "79": {
+   "a": [
+    "art-31",
+    "art-33"
+   ],
+   "r": "Systemic risk from reliance on critical ICT providers justifies Union oversight of those providers."
+  },
+  "80": {
+   "a": [
+    "art-35",
+    "art-39",
+    "art-38"
+   ],
+   "r": "Effective oversight relies on monitoring missions, inspections and recommendations, backed by a sanctioning regime of periodic penalty payments."
+  },
+  "81": {
+   "a": [
+    "art-31",
+    "art-35"
+   ],
+   "r": "To make penalty payments enforceable, third-country critical providers must set up a Union subsidiary within 12 months (Article 31(12))."
+  },
+  "82": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Clarifies that the subsidiary requirement of Article 31(12) does not prevent servicing from outside the Union nor impose data localisation."
+  },
+  "83": {
+   "a": [
+    "art-36"
+   ],
+   "r": "Conditions for exercising Lead Overseer powers on third-country premises and ESA administrative cooperation arrangements with third-country authorities."
+  },
+  "84": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Critical providers in a group designate one legal person as coordination point (Article 31(4))."
+  },
+  "85": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Oversight Framework applies only to designated critical providers, leaving national oversight of nationally important providers unaffected."
+  },
+  "86": {
+   "a": [
+    "art-32"
+   ],
+   "r": "Role of the Joint Committee supported by the Oversight Forum preparing decisions, benchmarks and best practices on concentration risk."
+  },
+  "87": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Allocation of the Lead Overseer role among the ESAs according to the preponderance of financial entities (Article 31(1)(b))."
+  },
+  "88": {
+   "a": [
+    "art-35",
+    "art-38",
+    "art-39",
+    "art-37"
+   ],
+   "r": "Lead Overseer powers to request information, conduct investigations and on-site/off-site inspections in a coordinated Union approach."
+  },
+  "89": {
+   "a": [
+    "art-31",
+    "art-35",
+    "art-42"
+   ],
+   "r": "Rights of critical providers: reasoned statement before designation, comment on recommendations' impact on non-financial customers, and reasoned explanation or public notice on non-endorsement."
+  },
+  "90": {
+   "a": [
+    "art-42"
+   ],
+   "r": "Competent authorities' follow-up of Lead Overseer recommendations, additional measures and voluntary consultation of NIS2 authorities."
+  },
+  "91": {
+   "a": [
+    "art-35",
+    "art-34"
+   ],
+   "r": "Operational principles for exercising oversight powers: JON coordination, consistency with NIS2 and minimising disruption to other customers (Article 35(2))."
+  },
+  "92": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Oversight does not replace the financial entity's own ICT third-party risk management and full responsibility (Article 28(1))."
+  },
+  "93": {
+   "a": [
+    "art-33",
+    "art-48"
+   ],
+   "r": "Competent authorities may take measures concerning critical providers only in agreement with the Lead Overseer (Article 33(5))."
+  },
+  "94": {
+   "a": [
+    "art-44"
+   ],
+   "r": "ESAs may conclude cooperation arrangements with third-country authorities on ICT third-party risk."
+  },
+  "95": {
+   "a": [
+    "art-40"
+   ],
+   "r": "Joint examination teams drawing on national and ESA expertise to assist the Lead Overseer."
+  },
+  "96": {
+   "a": [
+    "art-43"
+   ],
+   "r": "Oversight costs are fully covered by fees charged to critical ICT third-party service providers."
+  },
+  "97": {
+   "a": [
+    "art-50",
+    "art-54",
+    "art-48"
+   ],
+   "r": "Supervisory, investigative and sanctioning powers, publication of penalties and cooperation among authorities."
+  },
+  "98": {
+   "a": [
+    "art-31",
+    "art-43",
+    "art-57"
+   ],
+   "r": "Delegated acts further specifying designation criteria and oversight fees, and the exercise of the delegation."
+  },
+  "99": {
+   "a": [
+    "art-15",
+    "art-16",
+    "art-18",
+    "art-20",
+    "art-26",
+    "art-28",
+    "art-30"
+   ],
+   "r": "Explains the RTS mandates for ICT risk management, incident reporting, testing and ICT third-party risk, applied proportionately."
+  },
+  "100": {
+   "a": [
+    "art-20",
+    "art-28"
+   ],
+   "r": "ITS on standard incident reporting templates (Article 20) and on register of information templates (Article 28(9))."
+  },
+  "101": {
+   "a": [
+    "art-60",
+    "art-61",
+    "art-59",
+    "art-62"
+   ],
+   "r": "Carrying over and updating ICT risk rules previously specified under CRAR, EMIR, MiFIR and CSDR."
+  },
+  "102": {
+   "a": [
+    "art-59",
+    "art-60",
+    "art-61",
+    "art-62",
+    "art-63"
+   ],
+   "r": "Amendments to sectoral Regulations to clarify that ICT risk provisions are laid down in this Regulation."
+  },
+  "103": {
+   "a": [
+    "art-60",
+    "art-61",
+    "art-62"
+   ],
+   "r": "Narrowing of operational risk empowerments in sectoral Regulations to exclude ICT risk aspects."
+  },
+  "104": {
+   "a": [
+    "art-58"
+   ],
+   "r": "Review of extending the scope to operators of payment systems and payment-processing entities (Article 58(2))."
+  },
+  "105": {
+   "a": [],
+   "r": "Subsidiarity and proportionality statement."
+  },
+  "106": {
+   "a": [],
+   "r": "Consultation of the European Data Protection Supervisor."
+  }
+ }
+}

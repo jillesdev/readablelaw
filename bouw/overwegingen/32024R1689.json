@@ -1,0 +1,1150 @@
+{
+ "celex": "32024R1689",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "States the purpose of the Regulation (internal market, human-centric trustworthy AI, protection of health, safety and fundamental rights), as set out in Article 1."
+  },
+  "2": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Frames the Union values and objectives reflected in the subject matter and purpose of Article 1."
+  },
+  "3": {
+   "a": [],
+   "r": "Concerns fragmentation risk, the legal basis in Articles 114 and 16 TFEU and consultation of the EDPB; purely general."
+  },
+  "4": {
+   "a": [],
+   "r": "General background on the economic and societal benefits of AI."
+  },
+  "5": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Describes the risks and harms of AI that the protective purpose in Article 1 addresses."
+  },
+  "6": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Grounds the human-centric approach in Union values and the Charter, reflected in Article 1(1)."
+  },
+  "7": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the need for common rules for high-risk AI systems to protect health, safety and fundamental rights, as announced in Article 1(2)."
+  },
+  "8": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the need for a Union framework of harmonised rules and innovation support, particularly for SMEs, listed in Article 1(2)."
+  },
+  "9": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Clarifies that the Regulation is without prejudice to other Union law on consumer protection, product safety and workers, as provided in Article 2(9) and (11)."
+  },
+  "10": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Clarifies that Union data protection law remains unaffected, as provided in Article 2(7)."
+  },
+  "11": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Preserves the liability regime for intermediary services under Regulation (EU) 2022/2065, as provided in Article 2(5)."
+  },
+  "12": {
+   "a": [
+    "art-3",
+    "art-96"
+   ],
+   "r": "Explains the definition of 'AI system' in Article 3(1), on which the Commission issues guidelines under Article 96."
+  },
+  "13": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Explains the notion of 'deployer' in Article 3(4), including the personal non-professional use exclusion also reflected in Article 2(10)."
+  },
+  "14": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the notion of 'biometric data' defined in Article 3(34)."
+  },
+  "15": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains 'biometric identification' and its distinction from biometric verification, defined in Article 3(35) and (36)."
+  },
+  "16": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains 'biometric categorisation system' including the ancillary-feature exclusion in Article 3(40)."
+  },
+  "17": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains 'remote biometric identification system' and the real-time/post distinction in Article 3(41) to (43)."
+  },
+  "18": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains 'emotion recognition system' defined in Article 3(39)."
+  },
+  "19": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains 'publicly accessible space' defined in Article 3(44)."
+  },
+  "20": {
+   "a": [
+    "art-4",
+    "art-3",
+    "art-66"
+   ],
+   "r": "Explains AI literacy (defined in Article 3(56)), the obligation and support measures in Article 4, and the Board's role in promoting it under Article 66."
+  },
+  "21": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Justifies applying the rules to providers irrespective of establishment and to deployers in the Union, as set out in Article 2(1)."
+  },
+  "22": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the extension of scope to third-country providers and deployers whose output is used in the Union and the exemption for third-country public authorities in law enforcement cooperation, in Article 2(1) and (4)."
+  },
+  "23": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Confirms that Union institutions, bodies, offices and agencies are covered when acting as provider or deployer, which follows from the scope in Article 2 and the definitions in Article 3(3) and (4)."
+  },
+  "24": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Justifies the exclusion of military, defence and national security uses in Article 2(3)."
+  },
+  "25": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Justifies the exclusions for scientific research and for pre-market research, testing and development in Article 2(6) and (8)."
+  },
+  "26": {
+   "a": [
+    "art-1",
+    "art-5",
+    "art-6"
+   ],
+   "r": "Sets out the risk-based approach (prohibitions, high-risk requirements, transparency) reflected in Article 1(2) and implemented through Articles 5 and 6."
+  },
+  "27": {
+   "a": [
+    "art-95"
+   ],
+   "r": "Recalls the AI HLEG ethics guidelines, which should serve as a basis for voluntary codes of conduct under Article 95(2)."
+  },
+  "28": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Gives the general justification for prohibiting manipulative, exploitative and social control practices in Article 5."
+  },
+  "29": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the prohibitions of manipulative techniques and exploitation of vulnerabilities in Article 5(1), first subparagraph, points (a) and (b)."
+  },
+  "30": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the prohibition of biometric categorisation to infer sensitive characteristics and its exception for labelling or filtering datasets in Article 5(1), point (g)."
+  },
+  "31": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the prohibition of social scoring in Article 5(1), point (c)."
+  },
+  "32": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains why real-time remote biometric identification in public spaces for law enforcement is particularly intrusive, underpinning Article 5(1), point (h)."
+  },
+  "33": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the narrowly defined exceptions to the real-time RBI prohibition, including the offence list and four-year threshold, in Article 5(1), point (h)."
+  },
+  "34": {
+   "a": [
+    "art-5",
+    "art-27",
+    "art-49"
+   ],
+   "r": "Explains the elements to be considered and the conditions (FRIA, registration, limitation to targeted individual) for real-time RBI use in Article 5(2), referring to Articles 27 and 49."
+  },
+  "35": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the prior judicial or independent administrative authorisation and the urgency procedure for real-time RBI in Article 5(3)."
+  },
+  "36": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the notification of each real-time RBI use and the annual reporting in Article 5(4), (6) and (7)."
+  },
+  "37": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains that Member States must opt in through national rules notified to the Commission, as provided in Article 5(5)."
+  },
+  "38": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains that the real-time RBI rules in Article 5(1)(h) and (2) to (6) act as lex specialis to Article 10 of Directive (EU) 2016/680 and do not cover non-law-enforcement uses."
+  },
+  "39": {
+   "a": [
+    "art-5",
+    "art-2"
+   ],
+   "r": "Clarifies that other biometric processing remains subject to data protection law, reflected in the final subparagraph of Article 5(1) and in Article 2(7)."
+  },
+  "40": {
+   "a": [
+    "art-5",
+    "art-26"
+   ],
+   "r": "States that Ireland is not bound by the Article 16 TFEU-based rules in Article 5(1)(d), (g) and (h), Article 5(2) to (6) and Article 26(10)."
+  },
+  "41": {
+   "a": [
+    "art-5",
+    "art-26"
+   ],
+   "r": "States that Denmark is not bound by the Article 16 TFEU-based rules in Article 5(1)(d), (g) and (h), Article 5(2) to (6) and Article 26(10)."
+  },
+  "42": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the prohibition of individual criminal risk assessments based solely on profiling or personality traits in Article 5(1), point (d), and its limits."
+  },
+  "43": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the prohibition of untargeted scraping of facial images to build facial recognition databases in Article 5(1), point (e)."
+  },
+  "44": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the prohibition of emotion recognition in the workplace and education, with the medical or safety exception, in Article 5(1), point (f)."
+  },
+  "45": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Clarifies that prohibitions under other Union law remain unaffected, as stated in Article 5(8)."
+  },
+  "46": {
+   "a": [
+    "art-8",
+    "art-6"
+   ],
+   "r": "Explains mandatory requirements for high-risk systems and the flexibility to integrate compliance with Annex I harmonisation legislation in Article 8(2), and limits high-risk classification under Article 6 to significant harm."
+  },
+  "47": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains the health and safety rationale for treating AI safety components of products as high-risk under Article 6(1)."
+  },
+  "48": {
+   "a": [
+    "art-6",
+    "art-7"
+   ],
+   "r": "Identifies the fundamental rights whose potential impairment is relevant to high-risk classification under Article 6 and amendments of Annex III under Article 7(2)."
+  },
+  "49": {
+   "a": [
+    "art-102",
+    "art-103",
+    "art-104",
+    "art-105",
+    "art-106",
+    "art-107",
+    "art-108",
+    "art-109"
+   ],
+   "r": "Justifies the amendments to the sectoral acts (aviation security, vehicles, marine equipment, rail, aviation) so that the Commission takes the high-risk requirements into account, made in Articles 102 to 109."
+  },
+  "50": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains that AI safety components of Annex I products are high-risk where the product undergoes third-party conformity assessment, as in Article 6(1)."
+  },
+  "51": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Clarifies that high-risk classification under Article 6(1) does not imply that the product is high-risk under the sectoral legislation."
+  },
+  "52": {
+   "a": [
+    "art-6",
+    "art-7"
+   ],
+   "r": "Explains classification of stand-alone high-risk systems in pre-defined areas (Annex III) under Article 6(2) and the Commission's power to amend that list under Article 7."
+  },
+  "53": {
+   "a": [
+    "art-6",
+    "art-49"
+   ],
+   "r": "Explains the derogation in Article 6(3) for Annex III systems not posing significant risk, the profiling exception, the documentation duty and guidelines in Article 6(4)-(5), and registration under Article 49(2)."
+  },
+  "54": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Justifies classifying remote biometric identification, sensitive biometric categorisation and emotion recognition as high-risk via Article 6(2) and Annex III point 1."
+  },
+  "55": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Justifies classifying safety components of critical infrastructure as high-risk via Article 6(2) and Annex III."
+  },
+  "56": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Justifies classifying certain AI systems in education and vocational training as high-risk via Article 6(2) and Annex III."
+  },
+  "57": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Justifies classifying AI systems in employment and workers management as high-risk via Article 6(2) and Annex III."
+  },
+  "58": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Justifies classifying AI systems for essential public and private services (benefits, creditworthiness, insurance, emergency calls) as high-risk via Article 6(2) and Annex III."
+  },
+  "59": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Justifies classifying certain law enforcement AI systems as high-risk via Article 6(2) and Annex III."
+  },
+  "60": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Justifies classifying AI systems in migration, asylum and border control management as high-risk via Article 6(2) and Annex III."
+  },
+  "61": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Justifies classifying AI systems for the administration of justice and ADR as high-risk via Article 6(2) and Annex III, excluding purely ancillary administrative tasks."
+  },
+  "62": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Justifies classifying AI systems intended to influence elections or voting behaviour as high-risk via Article 6(2) and Annex III."
+  },
+  "63": {
+   "a": [
+    "art-6",
+    "art-2"
+   ],
+   "r": "Clarifies that high-risk classification under Article 6 does not make a use lawful nor provide a legal ground for processing personal data, consistent with Article 2(7)."
+  },
+  "64": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Explains compliance with the high-risk requirements in light of the intended purpose, the state of the art and the risk management system, and the flexibility to integrate with Annex I legislation, as set out in Article 8."
+  },
+  "65": {
+   "a": [
+    "art-9",
+    "art-13"
+   ],
+   "r": "Explains the continuous iterative risk management system of Article 9 and the inclusion of foreseeable risk circumstances in the instructions for use under Article 13(3)."
+  },
+  "66": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Lists the categories of mandatory requirements for high-risk AI systems laid down in Chapter III, Section 2 (Articles 8 to 15)."
+  },
+  "67": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains the data quality and data governance requirements, including bias examination and contextual setting, in Article 10(2) to (4)."
+  },
+  "68": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Gives background on access to high-quality data sets (data spaces, competent authorities) needed to meet the data requirements of Article 10."
+  },
+  "69": {
+   "a": [
+    "art-10",
+    "art-2"
+   ],
+   "r": "Recalls data minimisation and privacy by design when processing personal data, without prejudice to the data governance requirements of Article 10 and to data protection law under Article 2(7)."
+  },
+  "70": {
+   "a": [
+    "art-4a",
+    "art-10"
+   ],
+   "r": "Justifies the exceptional processing of special categories of personal data for bias detection and correction, now regulated in Article 4a and linked to Article 10(2)(f) and (g)."
+  },
+  "71": {
+   "a": [
+    "art-11",
+    "art-12"
+   ],
+   "r": "Explains the need for technical documentation (Article 11) and automatic logging over the lifetime of the system (Article 12)."
+  },
+  "72": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the transparency and instructions-for-use requirements for high-risk AI systems in Article 13."
+  },
+  "73": {
+   "a": [
+    "art-14",
+    "art-26"
+   ],
+   "r": "Explains the human oversight requirements, including the two-person verification for biometric identification and its exception, in Article 14, and competent overseers under Article 26(2)."
+  },
+  "74": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Explains the accuracy requirement, declaration of metrics in instructions and development of benchmarks in Article 15(1) to (3)."
+  },
+  "75": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Explains the technical robustness requirement, including fail-safe plans, in Article 15(4)."
+  },
+  "76": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Explains the cybersecurity requirement and AI-specific attacks such as data poisoning in Article 15(5)."
+  },
+  "77": {
+   "a": [
+    "art-42",
+    "art-15"
+   ],
+   "r": "Explains that compliance with the Cyber Resilience Act's essential requirements demonstrates compliance with the cybersecurity requirements of Article 15, as provided in Article 42(3)."
+  },
+  "78": {
+   "a": [
+    "art-43",
+    "art-42"
+   ],
+   "r": "Explains how conformity assessment interacts with the Cyber Resilience Act for cybersecurity requirements of high-risk AI systems, relevant to Article 43 and the presumption in Article 42(3)."
+  },
+  "79": {
+   "a": [
+    "art-16",
+    "art-3"
+   ],
+   "r": "Justifies placing responsibility on the provider (defined in Article 3(3)) whose obligations are listed in Article 16."
+  },
+  "80": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Explains the provider's obligation to ensure compliance with accessibility requirements under Directives 2016/2102 and 2019/882 in Article 16."
+  },
+  "81": {
+   "a": [
+    "art-17",
+    "art-16",
+    "art-72"
+   ],
+   "r": "Explains the provider's quality management system, including integration into sectoral QMS (Article 17(3)), alongside conformity assessment and documentation duties (Article 16) and post-market monitoring (Article 72)."
+  },
+  "82": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Justifies the obligation of third-country providers to appoint an authorised representative in the Union by written mandate under Article 22."
+  },
+  "83": {
+   "a": [
+    "art-23",
+    "art-24"
+   ],
+   "r": "Explains the need to clarify the specific obligations of importers and distributors along the value chain, set out in Articles 23 and 24."
+  },
+  "84": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains when a distributor, importer, deployer or third party becomes the provider of a high-risk AI system under Article 25(1)."
+  },
+  "85": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains that providers of general-purpose AI systems usable as or within high-risk systems should cooperate along the value chain, reflected in Article 25(1)(c) and (2)."
+  },
+  "86": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains the initial provider's duty to cooperate with the new provider unless it excluded high-risk use, in Article 25(2)."
+  },
+  "87": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains that the product manufacturer is considered the provider of an embedded high-risk AI safety component, in Article 25(3)."
+  },
+  "88": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains the written agreement with third-party suppliers of tools, services, components or processes in Article 25(4)."
+  },
+  "89": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains the exemption in Article 25(4) for free and open-source tools, services, processes or components other than general-purpose AI models."
+  },
+  "90": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains the voluntary model contractual terms for value-chain cooperation provided for in Article 25(4)."
+  },
+  "91": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Explains the deployer obligations on use according to instructions, competent human oversight, monitoring and log keeping in Article 26(1), (2), (5) and (6)."
+  },
+  "92": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Justifies the obligation of employer-deployers to inform workers and their representatives before using a high-risk AI system at the workplace in Article 26(7)."
+  },
+  "93": {
+   "a": [
+    "art-26",
+    "art-86"
+   ],
+   "r": "Explains the deployer's role and its duty to inform natural persons subject to Annex III high-risk decisions in Article 26(11), including information on the right to explanation in Article 86."
+  },
+  "94": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Recalls that biometric identification for law enforcement must comply with Article 10 of Directive (EU) 2016/680, as preserved in Article 26(10)."
+  },
+  "95": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Explains the safeguards for post-remote biometric identification (authorisation, targeted use, no indiscriminate surveillance) in Article 26(10)."
+  },
+  "96": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Explains the fundamental rights impact assessment for public-law bodies, private entities providing public services and certain banking and insurance deployers in Article 27."
+  },
+  "97": {
+   "a": [
+    "art-3",
+    "art-53"
+   ],
+   "r": "Explains the definition of 'general-purpose AI model' in Article 3(63) and when model obligations under Article 53 apply, including on integration in own systems."
+  },
+  "98": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Gives an indicator (at least a billion parameters) for the significant generality element in the definition of general-purpose AI model in Article 3(63)."
+  },
+  "99": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Gives large generative models as a typical example of a general-purpose AI model under Article 3(63)."
+  },
+  "100": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the notion of 'general-purpose AI system' defined in Article 3(66)."
+  },
+  "101": {
+   "a": [
+    "art-53"
+   ],
+   "r": "Explains the documentation and downstream-information obligations of general-purpose AI model providers and the power to amend the annexes, in Article 53(1)(a)-(b) and (6)."
+  },
+  "102": {
+   "a": [
+    "art-53",
+    "art-54",
+    "art-2"
+   ],
+   "r": "Explains when a general-purpose AI model is released under a free and open-source licence with public weights, the condition for the exemptions in Articles 53(2) and 54(6) and the open-source exclusion in Article 2(12)."
+  },
+  "103": {
+   "a": [
+    "art-2",
+    "art-25",
+    "art-53"
+   ],
+   "r": "Defines which free and open-source AI components benefit from the exceptions (not when monetised), relevant to Article 2(12), Article 25(4) and Article 53(2)."
+  },
+  "104": {
+   "a": [
+    "art-53",
+    "art-54"
+   ],
+   "r": "Explains the open-source exemption from the documentation obligations and the authorised representative duty, its non-application to systemic-risk models and to the copyright and training summary duties, in Articles 53(2) and 54(6)."
+  },
+  "105": {
+   "a": [
+    "art-53"
+   ],
+   "r": "Gives copyright and text-and-data-mining background for the copyright compliance policy of general-purpose AI model providers in Article 53(1)(c)."
+  },
+  "106": {
+   "a": [
+    "art-53"
+   ],
+   "r": "Explains the obligation to put in place a copyright policy respecting reservations under Article 4(3) of Directive 2019/790, regardless of where training occurs, in Article 53(1)(c)."
+  },
+  "107": {
+   "a": [
+    "art-53"
+   ],
+   "r": "Explains the publicly available summary of training content based on an AI Office template in Article 53(1)(d)."
+  },
+  "108": {
+   "a": [
+    "art-53",
+    "art-89"
+   ],
+   "r": "Explains that the AI Office monitors fulfilment of the copyright policy and training summary obligations of Article 53(1)(c)-(d) without work-by-work assessment, within its monitoring powers under Article 89."
+  },
+  "109": {
+   "a": [
+    "art-53"
+   ],
+   "r": "Explains proportionality of general-purpose AI model obligations, simplified compliance for SMEs and limitation to the modification in case of fine-tuning, in Article 53."
+  },
+  "110": {
+   "a": [
+    "art-51",
+    "art-3",
+    "art-55"
+   ],
+   "r": "Describes the systemic risks of general-purpose AI models (defined in Article 3(65)) that underlie classification under Article 51 and the obligations in Article 55."
+  },
+  "111": {
+   "a": [
+    "art-51",
+    "art-52"
+   ],
+   "r": "Explains the classification methodology (high-impact capabilities, FLOP threshold and its adjustment) in Article 51 and Commission designation and reassessment in Article 52(4)-(5)."
+  },
+  "112": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Explains the two-week notification duty and the possibility to argue that a model exceptionally does not present systemic risk, in Article 52(1)-(3)."
+  },
+  "113": {
+   "a": [
+    "art-52",
+    "art-90"
+   ],
+   "r": "Explains the Commission's power to designate non-notified systemic-risk models (Article 52(1) and (4)) and the scientific panel's qualified alerts (Article 90)."
+  },
+  "114": {
+   "a": [
+    "art-55"
+   ],
+   "r": "Explains the additional obligations of providers of systemic-risk models, including model evaluation, adversarial testing and continuous risk assessment, in Article 55(1)(a)-(b)."
+  },
+  "115": {
+   "a": [
+    "art-55"
+   ],
+   "r": "Explains serious incident reporting and cybersecurity protection for systemic-risk models in Article 55(1)(c)-(d)."
+  },
+  "116": {
+   "a": [
+    "art-56"
+   ],
+   "r": "Explains the AI Office's role in drawing up codes of practice covering general-purpose AI model obligations and a systemic risk taxonomy, in Article 56."
+  },
+  "117": {
+   "a": [
+    "art-56",
+    "art-53",
+    "art-55"
+   ],
+   "r": "Explains reliance on codes of practice, their approval or common rules by implementing act, and presumption of conformity via harmonised standards, in Article 56 and Articles 53(4) and 55(2)."
+  },
+  "118": {
+   "a": [
+    "art-55",
+    "art-2"
+   ],
+   "r": "Explains the complementarity with the Digital Services Act risk-management framework for models embedded in very large online platforms, relevant to systemic-risk obligations in Article 55 and to the DSA safeguard in Article 2(5)."
+  },
+  "119": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Clarifies that AI systems may be provided as intermediary services under Regulation (EU) 2022/2065, relevant to the relationship with the DSA in Article 2(5)."
+  },
+  "120": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Explains the relevance of the marking and disclosure obligations for AI-generated content in Article 50(2) and (4) for the DSA systemic-risk obligations."
+  },
+  "121": {
+   "a": [
+    "art-40",
+    "art-41"
+   ],
+   "r": "Explains the role of harmonised standards and standardisation requests (Article 40) and common specifications as an exceptional fallback (Article 41)."
+  },
+  "122": {
+   "a": [
+    "art-42"
+   ],
+   "r": "Explains the presumptions of conformity for data reflecting the specific setting and for EU cybersecurity certification, in Article 42(1) and (2)."
+  },
+  "123": {
+   "a": [
+    "art-43"
+   ],
+   "r": "Requires conformity assessment of high-risk AI systems before placing on the market, governed by Article 43."
+  },
+  "124": {
+   "a": [
+    "art-43"
+   ],
+   "r": "Explains that compliance of Annex I product-related AI systems is assessed within the sectoral conformity assessment, as in Article 43(3)."
+  },
+  "125": {
+   "a": [
+    "art-43"
+   ],
+   "r": "Explains why third-party assessment is limited initially and internal control applies except for biometrics, in Article 43(1) and (2)."
+  },
+  "126": {
+   "a": [
+    "art-31",
+    "art-30"
+   ],
+   "r": "Explains the requirements for notified bodies (independence, competence, cybersecurity) in Article 31 and their notification via the electronic tool in Article 30."
+  },
+  "127": {
+   "a": [
+    "art-39"
+   ],
+   "r": "Explains recognition of third-country conformity assessment bodies under agreements with the Union in Article 39."
+  },
+  "128": {
+   "a": [
+    "art-43",
+    "art-3"
+   ],
+   "r": "Explains that a substantial modification (Article 3(23)) requires a new conformity assessment and that pre-determined learning changes do not, as in Article 43(4)."
+  },
+  "129": {
+   "a": [
+    "art-48"
+   ],
+   "r": "Explains the physical and digital CE marking of high-risk AI systems in Article 48."
+  },
+  "130": {
+   "a": [
+    "art-46"
+   ],
+   "r": "Explains the derogation allowing market surveillance or urgent law enforcement use without prior conformity assessment in Article 46."
+  },
+  "131": {
+   "a": [
+    "art-49",
+    "art-71"
+   ],
+   "r": "Explains registration duties of providers and public deployers, the secure non-public section and national registration (Article 49) and the EU database (Article 71)."
+  },
+  "132": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Explains the transparency duties for AI interacting with persons and for emotion recognition or biometric categorisation, and accessibility of information, in Article 50(1), (3) and (5)."
+  },
+  "133": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Explains the machine-readable marking obligation for synthetic content and its exception for assistive editing in Article 50(2)."
+  },
+  "134": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Explains the deep fake and public-interest text disclosure obligations of deployers and their limitations in Article 50(4)."
+  },
+  "135": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Explains the codes of practice on detection and labelling of AI-generated content in Article 50(7)."
+  },
+  "136": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Explains the relevance of the Article 50 marking and disclosure obligations for the Digital Services Act and their relation to notices on illegal content."
+  },
+  "137": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Clarifies that compliance with transparency obligations does not imply lawfulness and is without prejudice to other transparency duties, as in Article 50(6)."
+  },
+  "138": {
+   "a": [
+    "art-57"
+   ],
+   "r": "Explains the obligation of Member States to establish at least one national AI regulatory sandbox with adequate resources in Article 57(1) and (4)."
+  },
+  "139": {
+   "a": [
+    "art-57",
+    "art-58"
+   ],
+   "r": "Explains the objectives, supervision, risk mitigation and cooperation within AI regulatory sandboxes (Article 57) and common implementing rules (Article 58)."
+  },
+  "140": {
+   "a": [
+    "art-59"
+   ],
+   "r": "Provides the data protection basis and conditions for further processing of personal data in the sandbox for public-interest AI systems in Article 59."
+  },
+  "141": {
+   "a": [
+    "art-60",
+    "art-61"
+   ],
+   "r": "Explains the regime and safeguards for testing high-risk AI systems in real-world conditions outside sandboxes (Article 60) and the informed consent of subjects (Article 61)."
+  },
+  "142": {
+   "a": [],
+   "r": "General policy encouragement for Member States to fund socially and environmentally beneficial AI research; no specific article implements it."
+  },
+  "143": {
+   "a": [
+    "art-62"
+   ],
+   "r": "Explains the support measures for SMEs and start-ups (priority sandbox access, dedicated channels, standardisation participation, reduced fees, templates, information platform) in Article 62."
+  },
+  "144": {
+   "a": [],
+   "r": "General statement that Union funding programmes and the AI-on-demand platform should contribute to the Regulation's objectives; no specific article."
+  },
+  "145": {
+   "a": [
+    "art-58",
+    "art-62"
+   ],
+   "r": "Explains the support role of the AI-on-demand platform, European Digital Innovation Hubs and testing facilities, to which sandbox participants are directed under Article 58(3) and which complement the SME support in Article 62."
+  },
+  "146": {
+   "a": [
+    "art-63",
+    "art-17"
+   ],
+   "r": "Justifies allowing smaller operators to comply with the quality management system of Article 17 in a simplified manner, with Commission guidelines, as provided in Article 63."
+  },
+  "147": {
+   "a": [],
+   "r": "Encourages the Commission to facilitate access to testing and experimentation facilities for bodies under harmonisation legislation; no specific article implements it."
+  },
+  "148": {
+   "a": [
+    "art-64",
+    "art-65",
+    "art-67",
+    "art-68"
+   ],
+   "r": "Sets out the governance framework: the AI Office (Article 64), the Board (Article 65), the advisory forum (Article 67) and the scientific panel (Article 68)."
+  },
+  "149": {
+   "a": [
+    "art-65",
+    "art-66"
+   ],
+   "r": "Explains the composition and sub-groups of the Board, including the ADCO role (Article 65), and its advisory tasks (Article 66)."
+  },
+  "150": {
+   "a": [
+    "art-67"
+   ],
+   "r": "Explains the establishment and balanced composition of the advisory forum, including permanent members, in Article 67."
+  },
+  "151": {
+   "a": [
+    "art-68",
+    "art-69"
+   ],
+   "r": "Explains the scientific panel of independent experts (Article 68) and Member States' access to the pool of experts (Article 69)."
+  },
+  "152": {
+   "a": [
+    "art-84"
+   ],
+   "r": "Justifies the Union AI testing support structures in Article 84."
+  },
+  "153": {
+   "a": [
+    "art-70"
+   ],
+   "r": "Explains the designation of notifying and market surveillance authorities and a single point of contact in Article 70(1)-(2)."
+  },
+  "154": {
+   "a": [
+    "art-70",
+    "art-78"
+   ],
+   "r": "Explains the independence and impartiality of national competent authorities in Article 70(1) and their confidentiality obligations under Article 78."
+  },
+  "155": {
+   "a": [
+    "art-72",
+    "art-73"
+   ],
+   "r": "Explains the provider's post-market monitoring system (Article 72) and the reporting of serious incidents (Article 73)."
+  },
+  "156": {
+   "a": [
+    "art-74",
+    "art-79"
+   ],
+   "r": "Explains full application of Regulation (EU) 2019/1020 and the EDPS as market surveillance authority for Union bodies (Article 74), and measures against any AI system presenting a risk (Article 79)."
+  },
+  "157": {
+   "a": [
+    "art-77",
+    "art-79"
+   ],
+   "r": "Explains access to documentation by fundamental rights authorities (Article 77) and the procedure for AI systems presenting a risk, covering high-risk, prohibited and non-transparent systems (Article 79)."
+  },
+  "158": {
+   "a": [
+    "art-74",
+    "art-17",
+    "art-26"
+   ],
+   "r": "Explains designation of financial supervisors as market surveillance authorities and ECB reporting (Article 74(6)-(7)) and integration of QMS and deployer monitoring obligations for financial institutions (Articles 17(4) and 26(5))."
+  },
+  "159": {
+   "a": [
+    "art-74"
+   ],
+   "r": "Explains the investigative powers and independence of market surveillance authorities for biometric, law enforcement, migration and justice high-risk systems designated under Article 74(8)."
+  },
+  "160": {
+   "a": [
+    "art-74"
+   ],
+   "r": "Explains joint activities and investigations of market surveillance authorities with AI Office coordination in Article 74(11)."
+  },
+  "161": {
+   "a": [
+    "art-75",
+    "art-75a"
+   ],
+   "r": "Explains AI Office supervision of AI systems built on the same provider's general-purpose AI model, cooperation on high-risk general-purpose AI systems and mutual assistance (Article 75), with market surveillance powers for the AI Office (Article 75a)."
+  },
+  "162": {
+   "a": [
+    "art-88",
+    "art-89"
+   ],
+   "r": "Explains the Commission's exclusive competence to supervise and enforce general-purpose AI model obligations through the AI Office (Article 88) and its monitoring and downstream-provider complaints (Article 89)."
+  },
+  "163": {
+   "a": [
+    "art-90",
+    "art-91",
+    "art-68"
+   ],
+   "r": "Explains qualified alerts by the scientific panel (Article 90), its ability to request the Commission to seek information (Article 91(3)) and its support role (Article 68)."
+  },
+  "164": {
+   "a": [
+    "art-91",
+    "art-92",
+    "art-93",
+    "art-94"
+   ],
+   "r": "Explains the AI Office's powers to request information (Article 91), conduct evaluations with independent experts (Article 92), request measures (Article 93), and providers' procedural rights (Article 94)."
+  },
+  "165": {
+   "a": [
+    "art-95"
+   ],
+   "r": "Explains codes of conduct for voluntary application of high-risk requirements and additional requirements to other AI systems in Article 95."
+  },
+  "166": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Notes that the General Product Safety Regulation applies as a safety net for non-high-risk AI products, consistent with the without-prejudice clause for product safety law in Article 2(9)."
+  },
+  "167": {
+   "a": [
+    "art-78"
+   ],
+   "r": "Explains the confidentiality obligations of all parties applying the Regulation in Article 78."
+  },
+  "168": {
+   "a": [
+    "art-99",
+    "art-100"
+   ],
+   "r": "Explains Member State penalties, maximum fines and criteria including SME size (Article 99) and EDPS fines on Union bodies (Article 100)."
+  },
+  "169": {
+   "a": [
+    "art-101"
+   ],
+   "r": "Explains fines for providers of general-purpose AI models and Court of Justice review in Article 101."
+  },
+  "170": {
+   "a": [
+    "art-85"
+   ],
+   "r": "Explains the right to lodge a complaint with a market surveillance authority in Article 85."
+  },
+  "171": {
+   "a": [
+    "art-86"
+   ],
+   "r": "Explains the right to an explanation of individual decision-making based on high-risk AI output in Article 86."
+  },
+  "172": {
+   "a": [
+    "art-87"
+   ],
+   "r": "Explains the application of the Whistleblower Directive to infringements of the Regulation in Article 87."
+  },
+  "173": {
+   "a": [
+    "art-97"
+   ],
+   "r": "Justifies the delegation of powers to the Commission (e.g. Articles 6, 7, 11, 43, 47, 51, 52, 53) and the conditions for its exercise set out in Article 97."
+  },
+  "174": {
+   "a": [
+    "art-112"
+   ],
+   "r": "Explains the Commission's evaluation and review obligations and their timetable in Article 112."
+  },
+  "175": {
+   "a": [
+    "art-98"
+   ],
+   "r": "Explains the conferral of implementing powers exercised under Regulation (EU) No 182/2011 via the committee procedure in Article 98."
+  },
+  "176": {
+   "a": [],
+   "r": "Concerns subsidiarity and proportionality; purely general."
+  },
+  "177": {
+   "a": [
+    "art-111"
+   ],
+   "r": "Explains transitional rules for high-risk AI systems already on the market and the deadlines for large-scale IT systems and public authority use in Article 111(1)-(2)."
+  },
+  "178": {
+   "a": [
+    "art-113",
+    "art-111"
+   ],
+   "r": "Encourages voluntary early compliance during the transitional period resulting from the staggered application dates in Article 113 and transitional rules in Article 111."
+  },
+  "179": {
+   "a": [
+    "art-113"
+   ],
+   "r": "Explains the general and staggered dates of application of the prohibitions, governance, notified bodies, general-purpose AI model obligations and penalties in Article 113."
+  },
+  "180": {
+   "a": [],
+   "r": "Records the consultation of the EDPS and EDPB; purely general."
+  }
+ }
+}

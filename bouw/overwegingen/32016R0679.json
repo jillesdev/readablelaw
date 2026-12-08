@@ -1,0 +1,1131 @@
+{
+ "celex": "32016R0679",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "States the fundamental right to data protection that Article 1(2) says the Regulation protects."
+  },
+  "2": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Describes the protective and internal-market objectives set out in Article 1."
+  },
+  "3": {
+   "a": [
+    "art-1",
+    "art-94"
+   ],
+   "r": "Background on Directive 95/46/EC's dual aim (protection and free flow), which the Regulation continues and repeals."
+  },
+  "4": {
+   "a": [
+    "art-1",
+    "art-85"
+   ],
+   "r": "Explains that data protection is balanced against other fundamental rights, notably freedom of expression."
+  },
+  "5": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on increased cross-border data flows underlying the free-movement objective of Article 1(3)."
+  },
+  "6": {
+   "a": [
+    "art-1",
+    "art-44"
+   ],
+   "r": "Technological change requires high protection while facilitating free flow within the Union and transfers to third countries."
+  },
+  "7": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Justifies a strong, coherent framework giving persons control over their data."
+  },
+  "8": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Allows Member States to incorporate elements of the Regulation where it provides for national specification, as in Article 6(2)-(3)."
+  },
+  "9": {
+   "a": [
+    "art-1",
+    "art-94"
+   ],
+   "r": "Explains the fragmentation under Directive 95/46/EC that justifies replacing it with a Regulation."
+  },
+  "10": {
+   "a": [
+    "art-6",
+    "art-9"
+   ],
+   "r": "Margin for national law specifying processing for legal obligations/public tasks (Art. 6(2)-(3)) and for sensitive data (Art. 9(4))."
+  },
+  "11": {
+   "a": [
+    "art-1",
+    "art-58",
+    "art-83"
+   ],
+   "r": "Calls for detailed rights and obligations plus equivalent supervisory powers and sanctions."
+  },
+  "12": {
+   "a": [],
+   "r": "Treaty legal basis (Article 16(2) TFEU) only."
+  },
+  "13": {
+   "a": [
+    "art-30",
+    "art-1"
+   ],
+   "r": "Justifies the record-keeping derogation for organisations under 250 employees (Art. 30(5)) and the free-movement guarantee of Art. 1(3)."
+  },
+  "14": {
+   "a": [
+    "art-1",
+    "art-4"
+   ],
+   "r": "Protection covers natural persons only, not legal persons, per Article 1 and the definition of personal data."
+  },
+  "15": {
+   "a": [
+    "art-2",
+    "art-4"
+   ],
+   "r": "Technological neutrality: material scope covers automated and filing-system manual processing; defines filing system."
+  },
+  "16": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Exclusion of activities outside Union law and CFSP from material scope (Art. 2(2)(a)-(b))."
+  },
+  "17": {
+   "a": [
+    "art-2",
+    "art-98"
+   ],
+   "r": "Processing by Union institutions governed by Regulation 45/2001 to be adapted (Art. 2(3), Art. 98)."
+  },
+  "18": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Household exemption of Article 2(2)(c)."
+  },
+  "19": {
+   "a": [
+    "art-2",
+    "art-23",
+    "art-6"
+   ],
+   "r": "Exclusion of law-enforcement processing (Art. 2(2)(d)), national specification and restrictions for public-security purposes."
+  },
+  "20": {
+   "a": [
+    "art-55"
+   ],
+   "r": "Supervisory authorities are not competent for courts acting in their judicial capacity (Art. 55(3))."
+  },
+  "21": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Without prejudice to the e-Commerce Directive's intermediary liability rules (Art. 2(4))."
+  },
+  "22": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the establishment criterion of territorial scope in Article 3(1)."
+  },
+  "23": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the targeting criterion of offering goods or services in Article 3(2)(a)."
+  },
+  "24": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the monitoring-of-behaviour criterion in Article 3(2)(b)."
+  },
+  "25": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Application to controllers in places where Member State law applies by public international law (Art. 3(3))."
+  },
+  "26": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Clarifies identifiability, pseudonymised data and anonymous data under the definition of personal data (Art. 4(1), 4(5))."
+  },
+  "27": {
+   "a": [
+    "art-4",
+    "art-2"
+   ],
+   "r": "Data of deceased persons fall outside the notion of natural person/data subject and thus the scope."
+  },
+  "28": {
+   "a": [
+    "art-4",
+    "art-25",
+    "art-32"
+   ],
+   "r": "Pseudonymisation (defined in Art. 4(5)) as a risk-reducing measure used in Articles 25 and 32."
+  },
+  "29": {
+   "a": [
+    "art-4",
+    "art-25"
+   ],
+   "r": "Pseudonymisation within the same controller with additional information kept separately, as in Art. 4(5)."
+  },
+  "30": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Online identifiers as identifiers that can make a person identifiable and enable profiling (Art. 4(1), 4(4))."
+  },
+  "31": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Public authorities receiving data for a particular inquiry are not recipients (Art. 4(9))."
+  },
+  "32": {
+   "a": [
+    "art-4",
+    "art-7"
+   ],
+   "r": "Explains the definition of consent as a clear affirmative act (Art. 4(11)) and conditions for consent."
+  },
+  "33": {
+   "a": [
+    "art-6",
+    "art-89"
+   ],
+   "r": "Allows broad consent to areas of scientific research as a basis for processing."
+  },
+  "34": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Elaborates the definition of genetic data (Art. 4(13))."
+  },
+  "35": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Elaborates the definition of data concerning health (Art. 4(15))."
+  },
+  "36": {
+   "a": [
+    "art-4",
+    "art-56"
+   ],
+   "r": "Elaborates main establishment (Art. 4(16)) and its role in determining the lead supervisory authority."
+  },
+  "37": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Elaborates the definition of group of undertakings (Art. 4(19))."
+  },
+  "38": {
+   "a": [
+    "art-8",
+    "art-6"
+   ],
+   "r": "Specific protection of children, including parental consent for services offered directly to a child."
+  },
+  "39": {
+   "a": [
+    "art-5",
+    "art-12"
+   ],
+   "r": "Explains the principles of lawfulness, fairness, transparency, purpose limitation, minimisation, accuracy, storage limitation and security."
+  },
+  "40": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Processing must rest on consent or another legal basis listed in Article 6(1)."
+  },
+  "41": {
+   "a": [
+    "art-6",
+    "art-23"
+   ],
+   "r": "Clarifies what counts as a legal basis or legislative measure (Art. 6(3), Art. 23)."
+  },
+  "42": {
+   "a": [
+    "art-7",
+    "art-4"
+   ],
+   "r": "Burden of demonstrating consent, distinguishable written declarations and informed, freely given consent (Art. 7(1)-(3))."
+  },
+  "43": {
+   "a": [
+    "art-7",
+    "art-4"
+   ],
+   "r": "Imbalance of power and conditionality of contracts on consent affecting whether consent is freely given (Art. 7(4))."
+  },
+  "44": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Contractual necessity legal basis (Art. 6(1)(b))."
+  },
+  "45": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Legal obligation and public task bases need a basis in Union or Member State law that may specify conditions (Art. 6(1)(c),(e), 6(3))."
+  },
+  "46": {
+   "a": [
+    "art-6",
+    "art-9"
+   ],
+   "r": "Vital interests basis (Art. 6(1)(d)), including humanitarian situations; cf. Art. 9(2)(c)."
+  },
+  "47": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Legitimate interests basis, balancing, exclusion for public authorities, fraud prevention and direct marketing (Art. 6(1)(f))."
+  },
+  "48": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Legitimate interest in intra-group transmission for administrative purposes (Art. 6(1)(f))."
+  },
+  "49": {
+   "a": [
+    "art-6",
+    "art-32"
+   ],
+   "r": "Network and information security as a legitimate interest (Art. 6(1)(f))."
+  },
+  "50": {
+   "a": [
+    "art-6",
+    "art-5"
+   ],
+   "r": "Further processing and the compatibility test (Art. 6(4)) and purpose limitation (Art. 5(1)(b))."
+  },
+  "51": {
+   "a": [
+    "art-9",
+    "art-4"
+   ],
+   "r": "Prohibition on processing special categories, photographs as biometric data, and derogations such as explicit consent and associations (Art. 9(1)-(2))."
+  },
+  "52": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Derogations for employment, social protection, public health, research and legal claims (Art. 9(2)(b),(f),(h),(i),(j))."
+  },
+  "53": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Health-related processing by professionals bound by secrecy and Member State further conditions (Art. 9(2)(h),(i), 9(3), 9(4))."
+  },
+  "54": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Public health derogation without consent (Art. 9(2)(i))."
+  },
+  "55": {
+   "a": [
+    "art-9",
+    "art-6"
+   ],
+   "r": "Processing by official authorities for aims of recognised religious associations is in the public interest (Art. 9(2)(g), 6(1)(e))."
+  },
+  "56": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Political parties processing political opinions for public interest with safeguards (Art. 9(2)(g))."
+  },
+  "57": {
+   "a": [
+    "art-11",
+    "art-12"
+   ],
+   "r": "No obligation to acquire additional information for identification, but must accept it from the data subject (Art. 11, 12(2))."
+  },
+  "58": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Transparent, concise and clear information, including for children (Art. 12(1))."
+  },
+  "59": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Modalities for exercising rights: free of charge, electronic requests, one-month response, reasons for refusal (Art. 12(2)-(5))."
+  },
+  "60": {
+   "a": [
+    "art-13",
+    "art-14",
+    "art-12"
+   ],
+   "r": "Information obligations including profiling and consequences of not providing data, and standardised icons (Art. 12(7))."
+  },
+  "61": {
+   "a": [
+    "art-14",
+    "art-13"
+   ],
+   "r": "Timing of information: at collection, within reasonable period, at first disclosure, before further processing (Art. 13(1),(3), 14(3),(4))."
+  },
+  "62": {
+   "a": [
+    "art-14",
+    "art-13"
+   ],
+   "r": "Exceptions to the information duty: already informed, laid down by law, impossible or disproportionate effort (Art. 14(5), 13(4))."
+  },
+  "63": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Right of access, its content, remote access and limits for rights of others (Art. 15)."
+  },
+  "64": {
+   "a": [
+    "art-12",
+    "art-15",
+    "art-11"
+   ],
+   "r": "Verification of identity of requesters (Art. 12(6)) and no retention solely to answer requests."
+  },
+  "65": {
+   "a": [
+    "art-17",
+    "art-16"
+   ],
+   "r": "Rights to rectification and erasure, grounds and exceptions (Art. 16, 17(1),(3))."
+  },
+  "66": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Obligation of a controller who made data public to inform other controllers of erasure requests (Art. 17(2))."
+  },
+  "67": {
+   "a": [
+    "art-18",
+    "art-4"
+   ],
+   "r": "Methods of restricting processing (Art. 18; definition in Art. 4(3))."
+  },
+  "68": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Right to data portability, its conditions and limits (Art. 20)."
+  },
+  "69": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Right to object to processing based on public task or legitimate interest; controller bears burden of compelling grounds (Art. 21(1))."
+  },
+  "70": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Right to object to direct marketing and its explicit presentation (Art. 21(2)-(4))."
+  },
+  "71": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Right not to be subject to solely automated decisions, exceptions, safeguards and special categories (Art. 22)."
+  },
+  "72": {
+   "a": [
+    "art-22",
+    "art-70"
+   ],
+   "r": "Profiling is subject to general rules; the Board may issue guidance on it (Art. 70(1)(f))."
+  },
+  "73": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Grounds on which Union or Member State law may restrict rights and obligations (Art. 23)."
+  },
+  "74": {
+   "a": [
+    "art-24",
+    "art-5"
+   ],
+   "r": "Responsibility of the controller to implement measures and demonstrate compliance (Art. 24, 5(2))."
+  },
+  "75": {
+   "a": [
+    "art-24",
+    "art-35",
+    "art-32"
+   ],
+   "r": "Describes the risks to rights and freedoms that the risk-based obligations address."
+  },
+  "76": {
+   "a": [
+    "art-24",
+    "art-35"
+   ],
+   "r": "Objective assessment of likelihood and severity of risk by nature, scope, context and purposes."
+  },
+  "77": {
+   "a": [
+    "art-24",
+    "art-40",
+    "art-42",
+    "art-70"
+   ],
+   "r": "Guidance on measures and demonstration of compliance through codes, certification, Board guidelines and the DPO."
+  },
+  "78": {
+   "a": [
+    "art-25",
+    "art-24"
+   ],
+   "r": "Data protection by design and by default as measures to demonstrate compliance (Art. 25)."
+  },
+  "79": {
+   "a": [
+    "art-26",
+    "art-28",
+    "art-24"
+   ],
+   "r": "Clear allocation of responsibilities between joint controllers and processors."
+  },
+  "80": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Designation, exemptions and role of representatives of non-EU controllers and processors (Art. 27)."
+  },
+  "81": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Choice of processors with sufficient guarantees, binding contract content, standard clauses and return/deletion of data (Art. 28)."
+  },
+  "82": {
+   "a": [
+    "art-30",
+    "art-31"
+   ],
+   "r": "Records of processing activities made available to the supervisory authority, and cooperation duty."
+  },
+  "83": {
+   "a": [
+    "art-32"
+   ],
+   "r": "Security of processing appropriate to the risk, such as encryption (Art. 32)."
+  },
+  "84": {
+   "a": [
+    "art-35",
+    "art-36"
+   ],
+   "r": "DPIA for high-risk processing and prior consultation where risk cannot be mitigated."
+  },
+  "85": {
+   "a": [
+    "art-33"
+   ],
+   "r": "Notification of breaches to the supervisory authority within 72 hours, reasons for delay and phased information (Art. 33)."
+  },
+  "86": {
+   "a": [
+    "art-34"
+   ],
+   "r": "Communication of high-risk breaches to data subjects (Art. 34)."
+  },
+  "87": {
+   "a": [
+    "art-33",
+    "art-34"
+   ],
+   "r": "Assessing whether breach notification was without undue delay and possible supervisory intervention."
+  },
+  "88": {
+   "a": [
+    "art-33",
+    "art-34"
+   ],
+   "r": "Format and procedures for breach notification taking account of protection measures and law-enforcement interests."
+  },
+  "89": {
+   "a": [
+    "art-35"
+   ],
+   "r": "Abolishing general notification in favour of procedures focused on high-risk processing, i.e. the DPIA."
+  },
+  "90": {
+   "a": [
+    "art-35"
+   ],
+   "r": "DPIA prior to processing and its content (Art. 35(1),(7))."
+  },
+  "91": {
+   "a": [
+    "art-35"
+   ],
+   "r": "Cases where a DPIA is required, incl. large-scale, profiling, special categories and public monitoring (Art. 35(3)-(4))."
+  },
+  "92": {
+   "a": [
+    "art-35"
+   ],
+   "r": "A single DPIA may cover a set of similar processing operations (Art. 35(1))."
+  },
+  "93": {
+   "a": [
+    "art-35"
+   ],
+   "r": "DPIA in the context of adopting the legal basis for public tasks (Art. 35(10))."
+  },
+  "94": {
+   "a": [
+    "art-36"
+   ],
+   "r": "Prior consultation of the supervisory authority after a DPIA showing unmitigated high risk (Art. 36(1)-(3))."
+  },
+  "95": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Processor assists the controller with DPIA and prior consultation obligations (Art. 28(3)(f))."
+  },
+  "96": {
+   "a": [
+    "art-36"
+   ],
+   "r": "Consultation of the supervisory authority in preparing legislative measures (Art. 36(4))."
+  },
+  "97": {
+   "a": [
+    "art-37",
+    "art-38"
+   ],
+   "r": "Cases requiring a DPO, expert knowledge and independence of the DPO (Art. 37, 38)."
+  },
+  "98": {
+   "a": [
+    "art-40"
+   ],
+   "r": "Encouragement of codes of conduct by representative associations (Art. 40(1)-(2))."
+  },
+  "99": {
+   "a": [
+    "art-40"
+   ],
+   "r": "Stakeholder consultation in drawing up codes of conduct."
+  },
+  "100": {
+   "a": [
+    "art-42"
+   ],
+   "r": "Encouragement of certification mechanisms, seals and marks (Art. 42(1))."
+  },
+  "101": {
+   "a": [
+    "art-44"
+   ],
+   "r": "Transfers must not undermine the level of protection, including onward transfers (Art. 44)."
+  },
+  "102": {
+   "a": [
+    "art-96",
+    "art-44"
+   ],
+   "r": "Relationship with international agreements on transfers, including those concluded by Member States."
+  },
+  "103": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Commission adequacy decisions allowing transfers without further authorisation, and their revocation (Art. 45(1),(3),(5))."
+  },
+  "104": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Elements for assessing adequacy: rule of law, supervision, redress (Art. 45(2))."
+  },
+  "105": {
+   "a": [
+    "art-45",
+    "art-70"
+   ],
+   "r": "International commitments as adequacy element (Art. 45(2)(c)) and Board opinion on adequacy (Art. 70(1)(s))."
+  },
+  "106": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Monitoring and periodic review of adequacy decisions (Art. 45(3)-(4))."
+  },
+  "107": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Repeal or suspension of adequacy, consultations and fallback to other transfer tools (Art. 45(5)-(7))."
+  },
+  "108": {
+   "a": [
+    "art-46"
+   ],
+   "r": "Appropriate safeguards in the absence of adequacy, including administrative arrangements requiring authorisation (Art. 46)."
+  },
+  "109": {
+   "a": [
+    "art-46"
+   ],
+   "r": "Use of standard data protection clauses within wider contracts and with additional safeguards (Art. 46(2)(c)-(d))."
+  },
+  "110": {
+   "a": [
+    "art-47"
+   ],
+   "r": "Binding corporate rules for intra-group transfers (Art. 47)."
+  },
+  "111": {
+   "a": [
+    "art-49"
+   ],
+   "r": "Derogations for specific situations: consent, contract, legal claims, public interest, public registers (Art. 49(1)-(2))."
+  },
+  "112": {
+   "a": [
+    "art-49"
+   ],
+   "r": "Public interest and vital interest derogations and national limits on transfers (Art. 49(1)(d),(f), 49(4)-(5))."
+  },
+  "113": {
+   "a": [
+    "art-49"
+   ],
+   "r": "Residual transfers for compelling legitimate interests (Art. 49(1) second subparagraph)."
+  },
+  "114": {
+   "a": [
+    "art-46",
+    "art-44"
+   ],
+   "r": "Absent adequacy, solutions must give enforceable and effective data subject rights (Art. 46(1))."
+  },
+  "115": {
+   "a": [
+    "art-48"
+   ],
+   "r": "Third-country judgments and decisions requiring disclosure not based on international agreements (Art. 48)."
+  },
+  "116": {
+   "a": [
+    "art-50"
+   ],
+   "r": "International cooperation and mutual assistance with third-country authorities (Art. 50)."
+  },
+  "117": {
+   "a": [
+    "art-51",
+    "art-52"
+   ],
+   "r": "Establishment of independent supervisory authorities, possibly more than one per Member State."
+  },
+  "118": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Independence does not exclude financial control or judicial review (Art. 52(6))."
+  },
+  "119": {
+   "a": [
+    "art-51",
+    "art-68"
+   ],
+   "r": "Member States with several authorities must designate a representative/single contact point for the consistency mechanism (Art. 51(3))."
+  },
+  "120": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Resources and separate public annual budget for supervisory authorities (Art. 52(4),(6))."
+  },
+  "121": {
+   "a": [
+    "art-53",
+    "art-52",
+    "art-54"
+   ],
+   "r": "Appointment of members, integrity, incompatibilities and own staff."
+  },
+  "122": {
+   "a": [
+    "art-55",
+    "art-57"
+   ],
+   "r": "Territorial competence of each supervisory authority and its core tasks (complaints, investigations, awareness)."
+  },
+  "123": {
+   "a": [
+    "art-51",
+    "art-57"
+   ],
+   "r": "Supervisory authorities monitor application and contribute to consistency by cooperating (Art. 51(1)-(2))."
+  },
+  "124": {
+   "a": [
+    "art-56",
+    "art-4",
+    "art-70"
+   ],
+   "r": "Lead authority for cross-border processing, authorities concerned (Art. 4(22)-(24)) and Board guidelines."
+  },
+  "125": {
+   "a": [
+    "art-60",
+    "art-56"
+   ],
+   "r": "Lead authority adopts binding decisions involving concerned authorities; rejection by the authority with which a complaint was lodged (Art. 60(7)-(8))."
+  },
+  "126": {
+   "a": [
+    "art-60"
+   ],
+   "r": "Jointly agreed decision addressed to the main establishment and compliance by the controller (Art. 60(6),(7),(10))."
+  },
+  "127": {
+   "a": [
+    "art-56"
+   ],
+   "r": "Local cases handled by non-lead authorities and the lead authority's choice to handle them (Art. 56(2)-(5))."
+  },
+  "128": {
+   "a": [
+    "art-55"
+   ],
+   "r": "No one-stop-shop for processing by public authorities or bodies in the public interest (Art. 55(2))."
+  },
+  "129": {
+   "a": [
+    "art-58",
+    "art-57"
+   ],
+   "r": "Equal investigative, corrective, authorisation and advisory powers with procedural safeguards (Art. 58)."
+  },
+  "130": {
+   "a": [
+    "art-60"
+   ],
+   "r": "Lead authority cooperation with the authority with which a complaint was lodged."
+  },
+  "131": {
+   "a": [
+    "art-56"
+   ],
+   "r": "Handling of purely local complaints or infringements by the receiving authority (Art. 56(2),(5))."
+  },
+  "132": {
+   "a": [
+    "art-57"
+   ],
+   "r": "Awareness-raising tasks of supervisory authorities (Art. 57(1)(b),(d))."
+  },
+  "133": {
+   "a": [
+    "art-61"
+   ],
+   "r": "Mutual assistance and provisional measures after one month without reply (Art. 61(1),(8))."
+  },
+  "134": {
+   "a": [
+    "art-62"
+   ],
+   "r": "Joint operations of supervisory authorities and the duty to respond (Art. 62)."
+  },
+  "135": {
+   "a": [
+    "art-63",
+    "art-64"
+   ],
+   "r": "Establishment and scope of the consistency mechanism."
+  },
+  "136": {
+   "a": [
+    "art-64",
+    "art-65"
+   ],
+   "r": "Board opinions and binding dispute-resolution decisions by two-thirds majority."
+  },
+  "137": {
+   "a": [
+    "art-66"
+   ],
+   "r": "Urgency procedure with provisional measures of at most three months (Art. 66(1))."
+  },
+  "138": {
+   "a": [
+    "art-63",
+    "art-64",
+    "art-60"
+   ],
+   "r": "Mandatory consistency mechanism as condition for lawfulness; otherwise cooperation without it."
+  },
+  "139": {
+   "a": [
+    "art-68",
+    "art-69",
+    "art-70"
+   ],
+   "r": "Establishment, composition, independence and tasks of the European Data Protection Board."
+  },
+  "140": {
+   "a": [
+    "art-75"
+   ],
+   "r": "Board secretariat provided by the EDPS under instructions of the Chair (Art. 75)."
+  },
+  "141": {
+   "a": [
+    "art-77",
+    "art-78",
+    "art-57"
+   ],
+   "r": "Right to lodge a complaint, judicial remedy against inaction, information on progress and complaint forms (Art. 57(2))."
+  },
+  "142": {
+   "a": [
+    "art-80"
+   ],
+   "r": "Representation of data subjects by not-for-profit bodies, with or without mandate (Art. 80)."
+  },
+  "143": {
+   "a": [
+    "art-78"
+   ],
+   "r": "Judicial remedies against supervisory authority decisions before national courts, and Board decisions."
+  },
+  "144": {
+   "a": [
+    "art-81"
+   ],
+   "r": "Suspension of related proceedings pending in another Member State (Art. 81)."
+  },
+  "145": {
+   "a": [
+    "art-79"
+   ],
+   "r": "Choice of forum for proceedings against controllers or processors (Art. 79(2))."
+  },
+  "146": {
+   "a": [
+    "art-82"
+   ],
+   "r": "Right to compensation, exemption, joint liability and recourse (Art. 82)."
+  },
+  "147": {
+   "a": [
+    "art-79",
+    "art-82"
+   ],
+   "r": "Specific jurisdiction rules of the Regulation prevail over general rules such as Regulation 1215/2012 (Art. 79(2), 82(6))."
+  },
+  "148": {
+   "a": [
+    "art-83",
+    "art-58"
+   ],
+   "r": "Fines in addition to or instead of corrective measures, reprimands, criteria and procedural safeguards (Art. 83(2),(8), 58(2))."
+  },
+  "149": {
+   "a": [
+    "art-84"
+   ],
+   "r": "Member State criminal and other penalties (Art. 84)."
+  },
+  "150": {
+   "a": [
+    "art-83"
+   ],
+   "r": "Power to impose administrative fines, maximums, criteria and fines on public authorities (Art. 83)."
+  },
+  "151": {
+   "a": [
+    "art-83"
+   ],
+   "r": "Application of fines in legal systems without administrative fines (Denmark, Estonia) (Art. 83(9))."
+  },
+  "152": {
+   "a": [
+    "art-84"
+   ],
+   "r": "Member States must provide effective, proportionate and dissuasive penalties where not harmonised (Art. 84)."
+  },
+  "153": {
+   "a": [
+    "art-85"
+   ],
+   "r": "Reconciling data protection with freedom of expression and journalistic purposes via exemptions (Art. 85)."
+  },
+  "154": {
+   "a": [
+    "art-86"
+   ],
+   "r": "Public access to official documents (Art. 86)."
+  },
+  "155": {
+   "a": [
+    "art-88"
+   ],
+   "r": "Specific rules for processing in the employment context (Art. 88)."
+  },
+  "156": {
+   "a": [
+    "art-89"
+   ],
+   "r": "Safeguards and derogations for archiving, research and statistical purposes (Art. 89)."
+  },
+  "157": {
+   "a": [
+    "art-89",
+    "art-9"
+   ],
+   "r": "Registry-based scientific research under conditions and safeguards in law (Art. 89, 9(2)(j))."
+  },
+  "158": {
+   "a": [
+    "art-89"
+   ],
+   "r": "Archiving purposes in the public interest and further processing for archiving (Art. 89(3))."
+  },
+  "159": {
+   "a": [
+    "art-89"
+   ],
+   "r": "Broad notion of scientific research purposes (Art. 89)."
+  },
+  "160": {
+   "a": [
+    "art-89"
+   ],
+   "r": "Historical and genealogical research purposes (Art. 89)."
+  },
+  "161": {
+   "a": [
+    "art-89"
+   ],
+   "r": "Consent to clinical trials governed by Regulation 536/2014, relevant to research processing."
+  },
+  "162": {
+   "a": [
+    "art-89"
+   ],
+   "r": "Statistical purposes and their safeguards (Art. 89)."
+  },
+  "163": {
+   "a": [
+    "art-89"
+   ],
+   "r": "Statistical confidentiality for official statistics as a safeguard for statistical processing."
+  },
+  "164": {
+   "a": [
+    "art-90"
+   ],
+   "r": "Member State rules on supervisory access powers vis-a-vis professional secrecy (Art. 90)."
+  },
+  "165": {
+   "a": [
+    "art-91"
+   ],
+   "r": "Respect for the status of churches and religious associations (Art. 91)."
+  },
+  "166": {
+   "a": [
+    "art-92",
+    "art-12",
+    "art-43"
+   ],
+   "r": "Delegated acts on icons (Art. 12(8)) and certification requirements (Art. 43(8)) under Art. 92."
+  },
+  "167": {
+   "a": [
+    "art-93"
+   ],
+   "r": "Implementing powers exercised under Regulation 182/2011 via the committee procedure (Art. 93)."
+  },
+  "168": {
+   "a": [
+    "art-93",
+    "art-28",
+    "art-40",
+    "art-43",
+    "art-45",
+    "art-46",
+    "art-47",
+    "art-61",
+    "art-67"
+   ],
+   "r": "Lists implementing acts adopted under the examination procedure (Art. 93(2)) in the articles concerned."
+  },
+  "169": {
+   "a": [
+    "art-45",
+    "art-93"
+   ],
+   "r": "Immediately applicable implementing acts on loss of adequacy (Art. 45(5), 93(3))."
+  },
+  "170": {
+   "a": [],
+   "r": "Subsidiarity and proportionality only."
+  },
+  "171": {
+   "a": [
+    "art-94",
+    "art-99",
+    "art-45",
+    "art-46"
+   ],
+   "r": "Repeal of Directive 95/46/EC, transition period and continued validity of earlier decisions and authorisations (Art. 45(9), 46(5))."
+  },
+  "172": {
+   "a": [],
+   "r": "Consultation of the EDPS only."
+  },
+  "173": {
+   "a": [
+    "art-95"
+   ],
+   "r": "Relationship with the ePrivacy Directive 2002/58/EC (Art. 95)."
+  }
+ }
+}

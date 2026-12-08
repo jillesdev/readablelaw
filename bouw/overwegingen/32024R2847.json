@@ -1,0 +1,855 @@
+{
+ "celex": "32024R2847",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1",
+    "art-6"
+   ],
+   "r": "Sets out the problem and the aim of a uniform framework of essential cybersecurity requirements for placing products with digital elements on the market."
+  },
+  "2": {
+   "a": [
+    "art-1",
+    "art-13"
+   ],
+   "r": "States the objectives of secure-by-design products and lifecycle security, including transparency on the support period (Art. 13(8), (19))."
+  },
+  "3": {
+   "a": [],
+   "r": "General background on existing Union cybersecurity law not covering product requirements."
+  },
+  "4": {
+   "a": [
+    "art-1",
+    "art-4"
+   ],
+   "r": "Justifies horizontal harmonised rules for the internal market on cybersecurity of products with digital elements."
+  },
+  "5": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains how the SME categories defined by reference to Recommendation 2003/361/EC (Art. 3(19)) are to be determined."
+  },
+  "6": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Describes the Commission guidance and its minimum topics, mirroring Art. 26(2)."
+  },
+  "7": {
+   "a": [],
+   "r": "Political background calling for Union cybersecurity requirements for connected products."
+  },
+  "8": {
+   "a": [
+    "art-6",
+    "art-1"
+   ],
+   "r": "Justifies objective-oriented, technology-neutral essential cybersecurity requirements applying horizontally to all products."
+  },
+  "9": {
+   "a": [
+    "art-2",
+    "art-3",
+    "art-13"
+   ],
+   "r": "Explains why the scope covers direct, indirect, logical and physical connections (Art. 2(1), Art. 3(8)-(10)) and manufacturers' design obligation."
+  },
+  "10": {
+   "a": [
+    "art-7",
+    "art-6"
+   ],
+   "r": "Explains that consumer products classified as important products (e.g. smart home, toys) undergo stricter conformity assessment."
+  },
+  "11": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Explains the definition and scope limits of remote data processing solutions (Art. 3(1)-(2))."
+  },
+  "12": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Clarifies when cloud solutions qualify as remote data processing under the definition and delineates them from NIS2 cloud services."
+  },
+  "13": {
+   "a": [
+    "art-4",
+    "art-5"
+   ],
+   "r": "Explains free movement and that additional requirements may only be set for procurement or use, including the procurement consideration duty of Art. 5(2)."
+  },
+  "14": {
+   "a": [
+    "art-5",
+    "art-2"
+   ],
+   "r": "Allows additional measures for national security or defence procurement and use (Art. 5(1)) and safeguards national security (Art. 2(7)-(8))."
+  },
+  "15": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Explains the notion of commercial activity underlying 'making available on the market' (Art. 3(22)) that determines scope."
+  },
+  "16": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Clarifies that cost-recovery services and public administration own-use products are not making available on the market."
+  },
+  "17": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Justifies taking account of free and open-source development models when applying the Regulation to FOSS supplied commercially."
+  },
+  "18": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Defines FOSS (Art. 3(48)) and explains when its provision counts as commercial activity and thus falls within scope."
+  },
+  "19": {
+   "a": [
+    "art-24",
+    "art-3"
+   ],
+   "r": "Justifies the light-touch regime for open-source software stewards (Art. 24) and their definition (Art. 3(14))."
+  },
+  "20": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Clarifies that hosting on open repositories is not making available and when such providers count as distributors (Art. 3(17), (22))."
+  },
+  "21": {
+   "a": [
+    "art-25",
+    "art-13"
+   ],
+   "r": "Justifies voluntary security attestation programmes for FOSS to support the due diligence obligation of Art. 13(5)."
+  },
+  "22": {
+   "a": [
+    "art-13",
+    "art-52"
+   ],
+   "r": "Explains the ADCO Union dependency assessment and SBOM requests laid down in Art. 13(25), ADCO being set up under Art. 52(15)."
+  },
+  "23": {
+   "a": [
+    "art-10",
+    "art-52",
+    "art-33"
+   ],
+   "r": "Explains the need for cybersecurity skills measures (Art. 10), adequate resourcing of market surveillance authorities (Art. 52(8)) and support for SMEs."
+  },
+  "24": {
+   "a": [
+    "art-6",
+    "art-13"
+   ],
+   "r": "Background on the importance of secure products for internet infrastructure and access to timely security updates."
+  },
+  "25": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Justifies the exclusion of medical devices and in vitro diagnostic devices under Art. 2(2)."
+  },
+  "26": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the exclusion of national security, defence and classified-information products in Art. 2(7)."
+  },
+  "27": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Justifies the exclusion of vehicle type-approval products and aviation-certified products in Art. 2(2) and (3)."
+  },
+  "28": {
+   "a": [
+    "art-2",
+    "art-61"
+   ],
+   "r": "Explains the power to limit or exclude application where sectoral rules give equivalent protection, by delegated act under Art. 2(5)."
+  },
+  "29": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Justifies the spare parts exemption of Art. 2(6)."
+  },
+  "30": {
+   "a": [
+    "art-27",
+    "art-26"
+   ],
+   "r": "Links radio equipment standardisation work to future harmonised standards and calls for guidance for manufacturers subject to both regimes."
+  },
+  "31": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the complementarity with product liability rules and that security update obligations of manufacturers are laid down in this Regulation."
+  },
+  "32": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Explains cooperation of market surveillance authorities with data protection authorities and their access to documentation (Art. 52(7))."
+  },
+  "33": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Explains that EUDI wallet providers can use certification with a delegated-act presumption of conformity under Art. 27(8)-(9)."
+  },
+  "34": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the due diligence obligation for third-party components and reporting of component vulnerabilities (Art. 13(5)-(6))."
+  },
+  "35": {
+   "a": [
+    "art-13",
+    "art-69"
+   ],
+   "r": "Explains how due diligence on components (Art. 13(5)) is exercised right after the transitional period when CE marking cannot be checked."
+  },
+  "36": {
+   "a": [
+    "art-30",
+    "art-4"
+   ],
+   "r": "Explains the CE marking requirement and free movement, including presentation of non-compliant products at trade fairs (Art. 4(2))."
+  },
+  "37": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Justifies the derogation for unfinished software made available for testing in Art. 4(3)."
+  },
+  "38": {
+   "a": [
+    "art-6",
+    "art-3",
+    "art-13"
+   ],
+   "r": "Explains that essential requirements apply to each individual product when placed on the market and introduces substantial modification (Art. 3(30))."
+  },
+  "39": {
+   "a": [
+    "art-3",
+    "art-26"
+   ],
+   "r": "Elaborates when software updates constitute a substantial modification (Art. 3(30)) and calls for Commission guidance on the concept (Art. 26(2))."
+  },
+  "40": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Justifies providing security updates only for the latest substantially modified software version under Art. 13(10)."
+  },
+  "41": {
+   "a": [
+    "art-3",
+    "art-22",
+    "art-21"
+   ],
+   "r": "Explains that a substantial modification requires verification of compliance and possibly a new conformity assessment, the modifier being treated as manufacturer."
+  },
+  "42": {
+   "a": [
+    "art-3",
+    "art-22"
+   ],
+   "r": "Clarifies that refurbishment, maintenance and repair do not necessarily amount to a substantial modification."
+  },
+  "43": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains the criteria for classifying important products with digital elements in Art. 7(2)."
+  },
+  "44": {
+   "a": [
+    "art-7",
+    "art-32"
+   ],
+   "r": "Justifies dividing important products into classes I and II, with class II subject to stricter conformity assessment (Art. 32(3))."
+  },
+  "45": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains the core-functionality test of Art. 7(1) and the implementing act on technical descriptions in Art. 7(4)."
+  },
+  "46": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Justifies possible mandatory European cybersecurity certification of critical products by delegated act after a market impact assessment (Art. 8(1))."
+  },
+  "47": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Explains that delegated acts set the products subject to mandatory certification and a proportionate assurance level of at least 'substantial' (Art. 8(1))."
+  },
+  "48": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Explains the delegated power and criteria to add or withdraw categories of critical products in Art. 8(2)."
+  },
+  "49": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Explains structured stakeholder consultation, notably when updating the lists of important or critical products (Art. 9(1))."
+  },
+  "50": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Justifies the derogation applying parts of the General Product Safety Regulation to non-cybersecurity safety risks (Art. 11)."
+  },
+  "51": {
+   "a": [
+    "art-12",
+    "art-13"
+   ],
+   "r": "Explains the presumption of compliance of high-risk AI systems and the applicable conformity assessment rules and derogation in Art. 12."
+  },
+  "52": {
+   "a": [
+    "art-6",
+    "art-54"
+   ],
+   "r": "States that essential requirements are without prejudice to coordinated supply-chain risk assessments and national non-technical requirements."
+  },
+  "53": {
+   "a": [
+    "art-6",
+    "art-26"
+   ],
+   "r": "Explains the interplay with the Machinery Regulation and calls for guidance for manufacturers subject to both acts (Art. 26(2))."
+  },
+  "54": {
+   "a": [
+    "art-13",
+    "art-6"
+   ],
+   "r": "Explains the cybersecurity risk assessment determining which product-property requirements apply, while vulnerability handling applies throughout (Art. 13(2)-(3))."
+  },
+  "55": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the clear justification for non-applicable essential requirements in the technical documentation (Art. 13(4))."
+  },
+  "56": {
+   "a": [
+    "art-6",
+    "art-13"
+   ],
+   "r": "Explains the automatic security update requirements of Annex I and the end-of-support notification to users (Art. 13(19))."
+  },
+  "57": {
+   "a": [
+    "art-6",
+    "art-13"
+   ],
+   "r": "Explains the Annex I vulnerability handling requirement to provide security updates separately from functionality updates."
+  },
+  "58": {
+   "a": [
+    "art-54",
+    "art-56",
+    "art-19"
+   ],
+   "r": "Justifies considering non-technical risk factors when determining significant cybersecurity risk (Art. 54(2), 56(2), 19(3))."
+  },
+  "59": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains how manufacturers determine the support period and the criteria to be taken into account (Art. 13(8))."
+  },
+  "60": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the minimum five-year support period and the exception for shorter expected use (Art. 13(8))."
+  },
+  "61": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Encourages release of source code at the end of the support period as a complement to the support-period obligations of Art. 13(8)."
+  },
+  "62": {
+   "a": [
+    "art-52",
+    "art-13"
+   ],
+   "r": "Explains ADCO statistics and guidance on support periods (Art. 52(16)) and delegated acts on minimum support periods (Art. 13(8))."
+  },
+  "63": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the single point of contact for users, not relying solely on automated tools (Art. 13(17))."
+  },
+  "64": {
+   "a": [
+    "art-6",
+    "art-13"
+   ],
+   "r": "Explains the Annex I requirements of secure-by-default configuration and free security updates, with the tailor-made product exception."
+  },
+  "65": {
+   "a": [
+    "art-14",
+    "art-16"
+   ],
+   "r": "Explains simultaneous notification to the CSIRT coordinator and ENISA via the single reporting platform (Art. 14(1), (3), (7))."
+  },
+  "66": {
+   "a": [
+    "art-14",
+    "art-17"
+   ],
+   "r": "Justifies mandatory notification of actively exploited vulnerabilities and ENISA adding fixed vulnerabilities to the European vulnerability database (Art. 17(5))."
+  },
+  "67": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains notification of severe incidents and informing users about incidents and mitigating measures (Art. 14(3), (8))."
+  },
+  "68": {
+   "a": [
+    "art-14",
+    "art-3"
+   ],
+   "r": "Clarifies the notions of actively exploited vulnerability and severe incident triggering notification (Art. 3(42), Art. 14(5))."
+  },
+  "69": {
+   "a": [
+    "art-16",
+    "art-17"
+   ],
+   "r": "Explains the ENISA single reporting platform, information to market surveillance authorities and ENISA's biennial trend report (Art. 17(3))."
+  },
+  "70": {
+   "a": [
+    "art-16",
+    "art-14"
+   ],
+   "r": "Explains delayed dissemination on cybersecurity grounds and restricted ENISA access in Art. 16(2), with the delegated act under Art. 14(9)."
+  },
+  "71": {
+   "a": [
+    "art-14",
+    "art-16"
+   ],
+   "r": "Explains the manufacturer's indication of sensitivity (Art. 14(2)) and its use by CSIRTs in deciding on delayed dissemination (Art. 16(2))."
+  },
+  "72": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Encourages national single entry points and their integration with the single reporting platform's notification end-points."
+  },
+  "73": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Guides ENISA in establishing the single reporting platform, consulting other agencies and the vulnerability database."
+  },
+  "74": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Explains voluntary reporting of vulnerabilities, cyber threats, incidents and near misses (Art. 15(1)-(2))."
+  },
+  "75": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Encourages Member States to protect vulnerability researchers, background to voluntary vulnerability reporting."
+  },
+  "76": {
+   "a": [
+    "art-13",
+    "art-6"
+   ],
+   "r": "Explains coordinated vulnerability disclosure policies required under Art. 13(8) and Annex I Part II, including bug bounties."
+  },
+  "77": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the SBOM requirement of Annex I Part II and its non-publication, with format specified under Art. 13(24)."
+  },
+  "78": {
+   "a": [
+    "art-3",
+    "art-20"
+   ],
+   "r": "Clarifies when online marketplace providers qualify as economic operators such as distributors or manufacturers."
+  },
+  "79": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Explains the presumption of conformity based on harmonised standards and consideration of international standards (Art. 27(1))."
+  },
+  "80": {
+   "a": [
+    "art-27",
+    "art-32"
+   ],
+   "r": "Stresses timely harmonised standards, which enable class I manufacturers to use internal control under Art. 32(2)."
+  },
+  "81": {
+   "a": [
+    "art-27",
+    "art-32"
+   ],
+   "r": "Explains the presumption of conformity via European cybersecurity certification schemes and exemption from third-party assessment (Art. 27(8)-(9))."
+  },
+  "82": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Explains a delegated act specifying how the EUCC scheme gives a presumption of conformity and removes third-party assessment (Art. 27(9))."
+  },
+  "83": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Justifies common specifications by implementing act as a fallback where harmonised standards are lacking (Art. 27(2))."
+  },
+  "84": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Requires stakeholder involvement when establishing common specifications (Art. 27(4))."
+  },
+  "85": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Defines the 'reasonable period' condition for publication of harmonised standards references in Art. 27(2)."
+  },
+  "86": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Explains the presumption of conformity for products complying with common specifications (Art. 27(5))."
+  },
+  "87": {
+   "a": [
+    "art-27",
+    "art-31"
+   ],
+   "r": "Encourages use of presumption-of-conformity instruments and requires documenting alternative compliance in the technical documentation."
+  },
+  "88": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Explains the EU declaration of conformity and the single declaration for all applicable Union acts (Art. 28(3))."
+  },
+  "89": {
+   "a": [
+    "art-29",
+    "art-30"
+   ],
+   "r": "Explains that the CE marking follows the general principles of Regulation 765/2008 and that affixing rules are laid down here."
+  },
+  "90": {
+   "a": [
+    "art-32"
+   ],
+   "r": "Justifies conformity assessment procedures based on the modules of Decision 768/2008/EC covering product and processes."
+  },
+  "91": {
+   "a": [
+    "art-32"
+   ],
+   "r": "Explains which conformity assessment modules apply to default, class I, class II and FOSS important products (Art. 32(1)-(3), (5))."
+  },
+  "92": {
+   "a": [
+    "art-32"
+   ],
+   "r": "Clarifies what counts as production for software when applying the conformity assessment modules."
+  },
+  "93": {
+   "a": [
+    "art-33"
+   ],
+   "r": "Justifies the simplified technical documentation form for micro and small enterprises (Art. 33(5))."
+  },
+  "94": {
+   "a": [
+    "art-33"
+   ],
+   "r": "Explains Member State support initiatives for micro and small enterprises, including sandboxes, and language accommodations."
+  },
+  "95": {
+   "a": [
+    "art-35",
+    "art-33",
+    "art-10"
+   ],
+   "r": "Explains ensuring a sufficient number of notified bodies before application (Art. 35(2)) and support for SMEs' assessment costs."
+  },
+  "96": {
+   "a": [
+    "art-32",
+    "art-39",
+    "art-47"
+   ],
+   "r": "Explains SME-sensitive fees (Art. 32(6), 39(12)) and risk-based, proportionate conduct of conformity assessment (Art. 47(2))."
+  },
+  "97": {
+   "a": [
+    "art-33"
+   ],
+   "r": "Sets out the objectives of cyber resilience regulatory sandboxes (Art. 33(2))."
+  },
+  "98": {
+   "a": [
+    "art-35",
+    "art-39",
+    "art-43"
+   ],
+   "r": "Explains that conformity assessment bodies must be notified and meet independence and competence requirements."
+  },
+  "99": {
+   "a": [
+    "art-36",
+    "art-37",
+    "art-42"
+   ],
+   "r": "Justifies requirements for notifying authorities and the use of accreditation for notification."
+  },
+  "100": {
+   "a": [
+    "art-35",
+    "art-43"
+   ],
+   "r": "Clarifies that bodies notified under other Union acts must be newly assessed and notified under this Regulation."
+  },
+  "101": {
+   "a": [
+    "art-43",
+    "art-36",
+    "art-42"
+   ],
+   "r": "Explains accreditation as preferred evidence of competence and documentary evidence where it is not used (Art. 43(4), 42(3))."
+  },
+  "102": {
+   "a": [
+    "art-41"
+   ],
+   "r": "Justifies that subcontractors and subsidiaries of notified bodies meet the same requirements (Art. 41(1))."
+  },
+  "103": {
+   "a": [
+    "art-43",
+    "art-44"
+   ],
+   "r": "Explains notification via the NANDO information system (Art. 43(2)) and the public list of notified bodies."
+  },
+  "104": {
+   "a": [
+    "art-43"
+   ],
+   "r": "Justifies the objection period before a body may act as notified body (Art. 43(5))."
+  },
+  "105": {
+   "a": [
+    "art-47",
+    "art-51"
+   ],
+   "r": "Explains proportionate application of procedures by notified bodies and their coordination for consistency."
+  },
+  "106": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Explains that Regulation 2019/1020 on market surveillance applies to products with digital elements (Art. 52(1))."
+  },
+  "107": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Explains designation of market surveillance authorities and their resources (Art. 52(2), (8))."
+  },
+  "108": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Explains establishment and composition of the dedicated ADCO (Art. 52(15))."
+  },
+  "109": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Explains cooperation of market surveillance authorities through ADCO and guidance for market surveillance."
+  },
+  "110": {
+   "a": [
+    "art-55",
+    "art-54"
+   ],
+   "r": "Justifies the Union safeguard procedure for national measures against products presenting a significant cybersecurity risk."
+  },
+  "111": {
+   "a": [
+    "art-57"
+   ],
+   "r": "Explains measures against compliant products that still present significant risks and the Commission's evaluation (Art. 57(1)-(5))."
+  },
+  "112": {
+   "a": [
+    "art-56",
+    "art-57"
+   ],
+   "r": "Explains exceptional Commission intervention with ENISA evaluation and Union-level implementing measures (Art. 56(3)-(7), 57(6)-(11))."
+  },
+  "113": {
+   "a": [
+    "art-59"
+   ],
+   "r": "Explains joint activities of market surveillance authorities where non-compliance is indicated in several Member States."
+  },
+  "114": {
+   "a": [
+    "art-60"
+   ],
+   "r": "Explains sweeps, their targeting including non-technical risk factors, and ENISA proposals for sweeps (Art. 60(1), (3))."
+  },
+  "115": {
+   "a": [
+    "art-59",
+    "art-60",
+    "art-56"
+   ],
+   "r": "Explains ENISA's role in proposing joint activities and sweeps and evaluating products at the Commission's request."
+  },
+  "116": {
+   "a": [],
+   "r": "Budgetary statement on ENISA resources, without a corresponding provision."
+  },
+  "117": {
+   "a": [
+    "art-61",
+    "art-7",
+    "art-8"
+   ],
+   "r": "Lists the delegated powers (Art. 2(5), 7(3), 8, 13(8), 14(9), 25, 27(9), 28(5), 31(5)) and the conditions for their exercise in Art. 61."
+  },
+  "118": {
+   "a": [
+    "art-62",
+    "art-7",
+    "art-14"
+   ],
+   "r": "Lists the implementing powers (Art. 7(4), 13(24), 14(10), 27(2), 30(6), 33(5), 56, 57) exercised under the committee procedure of Art. 62."
+  },
+  "119": {
+   "a": [
+    "art-63"
+   ],
+   "r": "Justifies the confidentiality obligation for all parties applying the Regulation."
+  },
+  "120": {
+   "a": [
+    "art-64"
+   ],
+   "r": "Explains maximum administrative fines, criteria for setting them and exemptions for small enterprises and open-source software stewards (Art. 64(10))."
+  },
+  "121": {
+   "a": [
+    "art-64"
+   ],
+   "r": "Explains fines on non-undertakings and Member State discretion on fines for public authorities (Art. 64(7))."
+  },
+  "122": {
+   "a": [
+    "art-64"
+   ],
+   "r": "Encourages use of penalty revenues to support cybersecurity policies."
+  },
+  "123": {
+   "a": [
+    "art-34"
+   ],
+   "r": "Explains mutual recognition agreements with third countries under Art. 218 TFEU."
+  },
+  "124": {
+   "a": [
+    "art-65",
+    "art-67"
+   ],
+   "r": "Explains applicability of the Representative Actions Directive and the amendment of its Annex I."
+  },
+  "125": {
+   "a": [
+    "art-70"
+   ],
+   "r": "Explains periodic evaluation and review of the Regulation."
+  },
+  "126": {
+   "a": [
+    "art-71",
+    "art-69"
+   ],
+   "r": "Explains the dates of application, including earlier application of reporting obligations and notified body provisions (Art. 71(2))."
+  },
+  "127": {
+   "a": [
+    "art-33",
+    "art-10"
+   ],
+   "r": "Explains Union programmes and centres supporting SMEs in implementation, including testing and conformity assessment."
+  },
+  "128": {
+   "a": [
+    "art-33",
+    "art-10"
+   ],
+   "r": "Encourages Member State support measures for SMEs such as sandboxes and dedicated communication channels (Art. 33(1)-(2))."
+  },
+  "129": {
+   "a": [],
+   "r": "Subsidiarity and proportionality statement."
+  },
+  "130": {
+   "a": [],
+   "r": "Records consultation of the European Data Protection Supervisor."
+  }
+ }
+}

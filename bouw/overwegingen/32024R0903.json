@@ -1,0 +1,370 @@
+{
+ "celex": "32024R0903",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Sets out the need for a legal framework for cross-border interoperability of public services, which is the subject matter laid down in Article 1."
+  },
+  "2": {
+   "a": [
+    "art-1"
+   ],
+   "r": "General background on cross-border cooperation between public sector bodies supporting the Regulation's objective in Article 1."
+  },
+  "3": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Describes the policy context and states that the Regulation creates a structured cooperation framework, the subject matter of Article 1."
+  },
+  "4": {
+   "a": [],
+   "r": "General remark on digital infrastructure and connectivity in rural areas, not tied to a specific provision."
+  },
+  "5": {
+   "a": [
+    "art-2",
+    "art-6"
+   ],
+   "r": "Explains legal, organisational, semantic and technical interoperability layers used in the definition of cross-border interoperability and in the EIF."
+  },
+  "6": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Repeats and illustrates the definition of trans-European digital public services in Article 2(2)."
+  },
+  "7": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Recalls Member State competence to define public services (Article 1(3)) and encourages accessible service design."
+  },
+  "8": {
+   "a": [
+    "art-15",
+    "art-7",
+    "art-16"
+   ],
+   "r": "Announces the governance structure centred on the Board, the Interoperable Europe solutions label and the community."
+  },
+  "9": {
+   "a": [
+    "art-16",
+    "art-17"
+   ],
+   "r": "Role of regional and local authorities and involvement of SMEs, research and civil society, reflected in the community and national coordination provisions."
+  },
+  "10": {
+   "a": [
+    "art-1",
+    "art-2"
+   ],
+   "r": "Justifies the personal scope covering Union entities and public sector bodies at all levels that set binding requirements."
+  },
+  "11": {
+   "a": [
+    "art-12",
+    "art-11"
+   ],
+   "r": "Data protection law remains unaffected, most relevant to the personal data processing rules for regulatory sandboxes."
+  },
+  "12": {
+   "a": [
+    "art-2",
+    "art-4"
+   ],
+   "r": "Explains the broad concept of interoperability solutions (Article 2(4)) and the need for reusable solutions across administrative levels."
+  },
+  "13": {
+   "a": [
+    "art-1",
+    "art-6"
+   ],
+   "r": "Justifies cross-sector application of the Regulation, including sector-specific frameworks based on the EIF."
+  },
+  "14": {
+   "a": [
+    "art-1",
+    "art-15"
+   ],
+   "r": "Promotes a common understanding and interoperability-by-design via structured cooperation, a Board task under Article 15(5)."
+  },
+  "15": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Introduces the interoperability assessment for binding requirements."
+  },
+  "16": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains when an interoperability assessment must be carried out and that Member States may organise support for it (Article 3(1) and (3))."
+  },
+  "17": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Purpose of the assessment and its voluntary use in other cases, as allowed by Article 3(1)."
+  },
+  "18": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Explains the definition of binding requirement (Article 2(15)) and which changes do not trigger a mandatory assessment under Article 3(1)."
+  },
+  "19": {
+   "a": [
+    "art-3",
+    "art-15"
+   ],
+   "r": "Proportionate approach to assessments, single assessment for a set of requirements, and Board guidelines on assessment content (Article 3(5), 15(5)(a))."
+  },
+  "20": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Concerns the consultation of directly affected service recipients under Article 3(4)."
+  },
+  "21": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Describes what the interoperability assessment must evaluate, namely the effects of binding requirements on cross-border interoperability (Article 3(2))."
+  },
+  "22": {
+   "a": [
+    "art-3",
+    "art-15"
+   ],
+   "r": "Publication of the assessment report, its limits and sharing with the Board under Article 3(2), and the Board's analysis task under Article 15(5)."
+  },
+  "23": {
+   "a": [
+    "art-3",
+    "art-15"
+   ],
+   "r": "Explains the common checklist in the Annex referenced in Article 3(2) and the Board guidelines on it under Article 15(5)(a)."
+  },
+  "24": {
+   "a": [
+    "art-3",
+    "art-8"
+   ],
+   "r": "Explains the Commission's online tool for assessment reports and publication on the portal under Article 3(3)."
+  },
+  "25": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains the obligation to share interoperability solutions on request, prioritising non-restrictive licences and the IP exception in Article 4."
+  },
+  "26": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Gives the public-interest rationale for sharing interoperability solutions under Article 4."
+  },
+  "27": {
+   "a": [
+    "art-5",
+    "art-15"
+   ],
+   "r": "Concerns the Board's monitoring of coherence and compatibility of recommended solutions under Article 5(2) and Article 15(5)."
+  },
+  "28": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains the role of the EIF and the non-binding specialised interoperability frameworks in Article 6."
+  },
+  "29": {
+   "a": [
+    "art-6"
+   ],
+   "r": "States that the EIF should promote multilingualism, relating to the content of the EIF under Article 6."
+  },
+  "30": {
+   "a": [
+    "art-6",
+    "art-15"
+   ],
+   "r": "Development and updating of the EIF by the Board (Article 6(1), 15(5)) and the Board's composition (Article 15(2))."
+  },
+  "31": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Specialised interoperability frameworks under Article 6(3) should not prejudice existing sectoral frameworks."
+  },
+  "32": {
+   "a": [
+    "art-7",
+    "art-15"
+   ],
+   "r": "Explains the recommendation, labelling and withdrawal of Interoperable Europe solutions under Article 7 on criteria agreed by the Board (Article 15(5))."
+  },
+  "33": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Justifies the portal as single point of entry, including access to solutions provided for under Union policies (Article 8(1))."
+  },
+  "34": {
+   "a": [
+    "art-8",
+    "art-16"
+   ],
+   "r": "Describes the Interoperable Europe portal as point of reference open to input from the community."
+  },
+  "35": {
+   "a": [
+    "art-8",
+    "art-7"
+   ],
+   "r": "Explains the portal's functions, the distinction between Interoperable Europe solutions and other solutions, and searchability (Article 8(1), Article 7(1))."
+  },
+  "36": {
+   "a": [
+    "art-8",
+    "art-4"
+   ],
+   "r": "Justifies the requirement in Article 8(4) that connected portals allow use of the EUPL, and the promotion of open source licences."
+  },
+  "37": {
+   "a": [
+    "art-9",
+    "art-10"
+   ],
+   "r": "Strategic rationale for the Interoperable Europe support measures and avoiding technological lock-in."
+  },
+  "38": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Explains policy implementation support projects proposed by the Board and set up by the Commission (Article 9)."
+  },
+  "39": {
+   "a": [
+    "art-10",
+    "art-11"
+   ],
+   "r": "Supports GovTech cooperation, which is part of innovation measures and of sandbox objectives."
+  },
+  "40": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains innovation measures fostering GovTech and scaling up solutions (Article 10)."
+  },
+  "41": {
+   "a": [
+    "art-11",
+    "art-12"
+   ],
+   "r": "Justifies interoperability regulatory sandboxes, their objectives and supervision (including by the EDPS) and common rules for their operation."
+  },
+  "42": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains the further processing of personal data in sandboxes for other purposes under the conditions of Article 12(6) and the without-prejudice clause of Article 12(7)."
+  },
+  "43": {
+   "a": [
+    "art-8",
+    "art-12"
+   ],
+   "r": "Justifies the portal function providing information on personal data processing in sandboxes (Article 8(1)) and sandbox information on the portal (Article 12(9))."
+  },
+  "44": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains training material, training courses and the certification programme provided for in Article 13."
+  },
+  "45": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains the voluntary peer review mechanism and Commission guidelines on its methodology (Article 14)."
+  },
+  "46": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Describes the Board's role in steering the structured cooperation (Article 15(1))."
+  },
+  "47": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Board coordination with other Union entities such as the European Data Innovation Board and the Chair's power to invite experts (Article 15(4) and (5))."
+  },
+  "48": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Explains the purpose of the Interoperable Europe Community."
+  },
+  "49": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Open and easy membership of the Interoperable Europe Community, as regulated in Article 16(2) to (4)."
+  },
+  "50": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Justifies the designation of national competent authorities and a single point of contact (Article 17(1))."
+  },
+  "51": {
+   "a": [
+    "art-19",
+    "art-21"
+   ],
+   "r": "Explains the Interoperable Europe Agenda as coordinating instrument for investments and funding (Article 19(2))."
+  },
+  "52": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Explains monitoring and evaluation, including the evaluation criteria and the Board's consultation on methodology (Article 20(1), (5) and (6))."
+  },
+  "53": {
+   "a": [
+    "art-20",
+    "art-15"
+   ],
+   "r": "Explains the annual report under Article 20(4) and the provision of data through the Board (Article 15(5))."
+  },
+  "54": {
+   "a": [
+    "art-12",
+    "art-22"
+   ],
+   "r": "Justifies the implementing acts on sandboxes in Article 12(10) adopted under the committee procedure of Article 22."
+  },
+  "55": {
+   "a": [],
+   "r": "Purely general recital on subsidiarity and proportionality."
+  },
+  "56": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Explains the deferred application dates, including later application of Articles 3(1)-(4) and 17 (Article 23(2))."
+  },
+  "57": {
+   "a": [],
+   "r": "Records the consultation of the European Data Protection Supervisor."
+  }
+ }
+}

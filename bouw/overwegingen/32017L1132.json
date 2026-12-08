@@ -1,0 +1,546 @@
+{
+ "celex": "32017L1132",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-166"
+   ],
+   "r": "Codification of the listed directives, which Article 166 repeals and replaces."
+  },
+  "2": {
+   "a": [
+    "art-2",
+    "art-44"
+   ],
+   "r": "Explains why coordination is focused on public limited liability companies (Annex I), the scope of the formation and capital rules."
+  },
+  "3": {
+   "a": [
+    "art-44",
+    "art-2"
+   ],
+   "r": "Justifies coordinating formation rules and capital maintenance, increase and reduction for public limited liability companies."
+  },
+  "4": {
+   "a": [
+    "art-3",
+    "art-4"
+   ],
+   "r": "Statutes or instrument of incorporation must show basic particulars including the composition of the capital."
+  },
+  "5": {
+   "a": [
+    "art-9",
+    "art-8",
+    "art-7"
+   ],
+   "r": "Restricting grounds of invalidity of company obligations is implemented by the rules on binding acts of organs, irregular appointments and pre-incorporation acts."
+  },
+  "6": {
+   "a": [
+    "art-11",
+    "art-12"
+   ],
+   "r": "Limits grounds of nullity and its effects, and sets the six-month limit for third-party challenges."
+  },
+  "7": {
+   "a": [
+    "art-7",
+    "art-1"
+   ],
+   "r": "General justification for coordinating disclosure, validity of obligations and nullity in Section 1 of Chapter III."
+  },
+  "8": {
+   "a": [
+    "art-14",
+    "art-16"
+   ],
+   "r": "Basic documents and particulars of persons authorised to represent the company must be disclosed."
+  },
+  "9": {
+   "a": [
+    "art-16",
+    "art-13j"
+   ],
+   "r": "Companies may file compulsory documents by paper or electronic means, kept in the register file."
+  },
+  "10": {
+   "a": [
+    "art-16a"
+   ],
+   "r": "Copies of register documents can be obtained by paper or electronic means."
+  },
+  "11": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Article 16(3) allows publication in a national gazette or by equally effective means."
+  },
+  "12": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Voluntary disclosure of translations and third parties' reliance on them."
+  },
+  "13": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Compulsory particulars on letters, order forms and company websites."
+  },
+  "14": {
+   "a": [
+    "art-29"
+   ],
+   "r": "Background for the rules on disclosure for branches opened in another Member State."
+  },
+  "15": {
+   "a": [
+    "art-29",
+    "art-30"
+   ],
+   "r": "Lack of coordination of branch disclosure justifies the branch disclosure regime."
+  },
+  "16": {
+   "a": [
+    "art-29"
+   ],
+   "r": "Branch disclosure in the Member State of the branch, using the Article 16 procedure."
+  },
+  "17": {
+   "a": [
+    "art-30",
+    "art-37"
+   ],
+   "r": "Branch disclosure covers a range of documents and particulars and their amendments."
+  },
+  "18": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Branch disclosure is confined to branch information plus a register reference, except powers of representation, name, legal form, winding-up and insolvency."
+  },
+  "19": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Branch disclosure of accounting documents limited to those audited and disclosed by the company."
+  },
+  "20": {
+   "a": [
+    "art-35",
+    "art-39"
+   ],
+   "r": "Branch letters and order forms must state company information and the branch register."
+  },
+  "21": {
+   "a": [
+    "art-36",
+    "art-37",
+    "art-38"
+   ],
+   "r": "Specific disclosure rules for branches of companies governed by the law of third countries."
+  },
+  "22": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Clarifies that the exhaustive branch disclosure list does not affect disclosure required under employment, tax or statistical law."
+  },
+  "23": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Rationale for the system of interconnection of registers."
+  },
+  "24": {
+   "a": [
+    "art-22"
+   ],
+   "r": "The e-Justice portal serves as the European electronic access point within the interconnection system."
+  },
+  "25": {
+   "a": [
+    "art-22",
+    "art-24"
+   ],
+   "r": "Platform as common interface linking registers, portal and optional access points, with standard message format and unique identifiers set by implementing acts."
+  },
+  "26": {
+   "a": [
+    "art-24"
+   ],
+   "r": "Only the data necessary for the platform's functioning are to be defined, via the implementing act on platform data."
+  },
+  "27": {
+   "a": [
+    "art-22"
+   ],
+   "r": "The interconnection does not oblige Member States to change their internal register systems."
+  },
+  "28": {
+   "a": [
+    "art-18",
+    "art-17"
+   ],
+   "r": "Portal search service with explanatory labels, and information on the legal value of disclosed documents."
+  },
+  "29": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Optional access points and notification of their establishment and changes to the Commission."
+  },
+  "30": {
+   "a": [
+    "art-16",
+    "art-29"
+   ],
+   "r": "Unique identifiers for companies and branches used for communication between registers."
+  },
+  "31": {
+   "a": [
+    "art-20",
+    "art-34"
+   ],
+   "r": "Exchange of winding-up, insolvency and striking-off information and striking off branches, with exception for legal successors."
+  },
+  "32": {
+   "a": [
+    "art-36",
+    "art-34"
+   ],
+   "r": "Limits interconnection provisions as regards branches of third-country companies (Article 36 regime)."
+  },
+  "33": {
+   "a": [
+    "art-15",
+    "art-16"
+   ],
+   "r": "Timely updating and disclosure of changes in the register, excluding annual accounting documents."
+  },
+  "34": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Development of the platform through a third party under the Financial Regulation, with procurement specifications by implementing acts."
+  },
+  "35": {
+   "a": [
+    "art-23",
+    "art-162"
+   ],
+   "r": "Operation through a third party, supervision and operational rules, and regular dialogue with Member States."
+  },
+  "36": {
+   "a": [
+    "art-24",
+    "art-164"
+   ],
+   "r": "Implementing powers for technical specifications under the examination procedure."
+  },
+  "37": {
+   "a": [
+    "art-19",
+    "art-24"
+   ],
+   "r": "Member States may charge fees; payment modalities set in implementing acts."
+  },
+  "38": {
+   "a": [],
+   "r": "Policy aspiration on future third-country participation with no corresponding provision."
+  },
+  "39": {
+   "a": [
+    "art-25",
+    "art-163"
+   ],
+   "r": "Funding split between Union and Member States and delegated acts on platform fees."
+  },
+  "40": {
+   "a": [
+    "art-56",
+    "art-60"
+   ],
+   "r": "Capital maintenance via restrictions on distributions and on acquisition of own shares."
+  },
+  "41": {
+   "a": [
+    "art-60",
+    "art-59"
+   ],
+   "r": "Restrictions on acquiring or subscribing own shares also cover persons acting in their own name on the company's behalf."
+  },
+  "42": {
+   "a": [
+    "art-67"
+   ],
+   "r": "Acquisitions and subscriptions by companies in which the PLC holds a majority or dominant influence are treated as its own."
+  },
+  "43": {
+   "a": [
+    "art-67"
+   ],
+   "r": "Article 67(1) second subparagraph extends the rule to subsidiaries governed by third-country law."
+  },
+  "44": {
+   "a": [
+    "art-67"
+   ],
+   "r": "Article 67(1) third subparagraph allows mere suspension of voting rights where the relationship is indirect."
+  },
+  "45": {
+   "a": [
+    "art-67"
+   ],
+   "r": "Article 67(4) exempts acquisitions by professional dealers in securities."
+  },
+  "46": {
+   "a": [
+    "art-85",
+    "art-75",
+    "art-72"
+   ],
+   "r": "Equal treatment of shareholders and protection of creditors whose claims predate a reduction in capital."
+  },
+  "47": {
+   "a": [
+    "art-75"
+   ],
+   "r": "Creditors may apply to an administrative or judicial authority for safeguards on a capital reduction."
+  },
+  "48": {
+   "a": [
+    "art-60"
+   ],
+   "r": "Acquisition of own shares is without prejudice to the Market Abuse Regulation (EU) No 596/2014."
+  },
+  "49": {
+   "a": [
+    "art-88",
+    "art-87"
+   ],
+   "r": "Requires Member States to provide for and coordinate rules on mergers of public limited liability companies."
+  },
+  "50": {
+   "a": [
+    "art-96",
+    "art-95",
+    "art-97"
+   ],
+   "r": "Shareholder information through reports and inspection of documents, and waiver of the expert examination if all shareholders agree."
+  },
+  "51": {
+   "a": [
+    "art-99",
+    "art-100",
+    "art-101"
+   ],
+   "r": "Protection of creditors, debenture holders and holders of other securities in mergers."
+  },
+  "52": {
+   "a": [
+    "art-92",
+    "art-104"
+   ],
+   "r": "Disclosure of the draft terms of merger and of the completed merger."
+  },
+  "53": {
+   "a": [
+    "art-110",
+    "art-116",
+    "art-117"
+   ],
+   "r": "Merger safeguards extended to operations similar to mergers."
+  },
+  "54": {
+   "a": [
+    "art-108"
+   ],
+   "r": "Limits nullity of mergers, requires remedying defects and sets a six-month limit for proceedings."
+  },
+  "55": {
+   "a": [
+    "art-118",
+    "art-119",
+    "art-121"
+   ],
+   "r": "Scope and definition of cross-border mergers of limited liability companies."
+  },
+  "56": {
+   "a": [
+    "art-121"
+   ],
+   "r": "Merging companies remain subject to the national merger law and formalities unless the Directive provides otherwise."
+  },
+  "57": {
+   "a": [
+    "art-122"
+   ],
+   "r": "Minimum content of common draft terms of cross-border merger."
+  },
+  "58": {
+   "a": [
+    "art-123",
+    "art-130"
+   ],
+   "r": "Disclosure of the common draft terms and registration of completion of the cross-border merger."
+  },
+  "59": {
+   "a": [
+    "art-125",
+    "art-126"
+   ],
+   "r": "Independent expert report, with option of a single report, and approval by each general meeting."
+  },
+  "60": {
+   "a": [
+    "art-127",
+    "art-128",
+    "art-129"
+   ],
+   "r": "Scrutiny of legality by the authorities of the merging companies and of the resulting company, and the law determining the effective date."
+  },
+  "61": {
+   "a": [
+    "art-131",
+    "art-134"
+   ],
+   "r": "Consequences of a cross-border merger by type of operation, and no declaration of nullity after it takes effect."
+  },
+  "62": {
+   "a": [
+    "art-121"
+   ],
+   "r": "Article 121(1) preserves merger control, referring to Article 21 of Regulation (EC) No 139/2004."
+  },
+  "63": {
+   "a": [],
+   "r": "General without-prejudice statement on financial-sector legislation with no corresponding provision."
+  },
+  "64": {
+   "a": [
+    "art-122",
+    "art-127"
+   ],
+   "r": "Member States may demand information on central administration beyond the minimum draft terms, e.g. as additional information for the pre-merger certificate."
+  },
+  "65": {
+   "a": [
+    "art-121",
+    "art-126c"
+   ],
+   "r": "Employees' rights other than participation remain governed by national law and the listed directives."
+  },
+  "66": {
+   "a": [
+    "art-133"
+   ],
+   "r": "Employee participation in the company resulting from the cross-border merger based on the SE rules."
+  },
+  "67": {
+   "a": [
+    "art-133"
+   ],
+   "r": "Article 133(2)(a) measures participation including the management group covering profit units."
+  },
+  "68": {
+   "a": [
+    "art-135"
+   ],
+   "r": "Coordination of divisions of public limited liability companies where Member States permit them."
+  },
+  "69": {
+   "a": [
+    "art-141",
+    "art-142",
+    "art-143"
+   ],
+   "r": "Shareholder information through management report, expert report and inspection of documents in divisions."
+  },
+  "70": {
+   "a": [
+    "art-146",
+    "art-147"
+   ],
+   "r": "Protection of creditors, debenture holders and holders of special securities in divisions."
+  },
+  "71": {
+   "a": [
+    "art-138",
+    "art-150"
+   ],
+   "r": "Publication of the draft terms of division and of the division itself."
+  },
+  "72": {
+   "a": [
+    "art-159",
+    "art-158"
+   ],
+   "r": "Division safeguards extended to operations similar to divisions."
+  },
+  "73": {
+   "a": [
+    "art-153"
+   ],
+   "r": "Limits nullity of divisions, remedying defects and six-month limit."
+  },
+  "74": {
+   "a": [
+    "art-92",
+    "art-138",
+    "art-97"
+   ],
+   "r": "Use of company websites or designated websites for publication of draft terms and documents, with security and authenticity guarantees."
+  },
+  "75": {
+   "a": [
+    "art-95",
+    "art-144",
+    "art-97"
+   ],
+   "r": "Reporting and information requirements in mergers and divisions may be waived with all shareholders' agreement."
+  },
+  "76": {
+   "a": [
+    "art-95",
+    "art-144",
+    "art-99"
+   ],
+   "r": "Such shareholder waivers do not affect creditor protection or information to employees and authorities."
+  },
+  "77": {
+   "a": [
+    "art-97",
+    "art-143"
+   ],
+   "r": "No accounting statement needed where a half-yearly financial report is published under Directive 2004/109/EC."
+  },
+  "78": {
+   "a": [
+    "art-49",
+    "art-70"
+   ],
+   "r": "Dispensing with or combining the report on consideration other than in cash when a merger or division expert report is drawn up."
+  },
+  "79": {
+   "a": [
+    "art-161"
+   ],
+   "r": "Processing of personal data under the Directive must comply with data protection law."
+  },
+  "80": {
+   "a": [
+    "art-161"
+   ],
+   "r": "Respect for the right to protection of personal data (Charter Article 8)."
+  },
+  "81": {
+   "a": [
+    "art-166"
+   ],
+   "r": "Without prejudice to transposition deadlines of the repealed directives in Annex III, Part B."
+  }
+ }
+}

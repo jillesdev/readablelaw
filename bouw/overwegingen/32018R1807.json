@@ -1,0 +1,255 @@
+{
+ "celex": "32018R1807",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "General background on the data economy motivating the Regulation's aim of free flow of non-personal data."
+  },
+  "2": {
+   "a": [
+    "art-1",
+    "art-4",
+    "art-6"
+   ],
+   "r": "Identifies the two obstacles addressed: data localisation requirements (Art 4) and vendor lock-in (Art 6 porting)."
+  },
+  "3": {
+   "a": [
+    "art-4",
+    "art-1"
+   ],
+   "r": "Explains that national localisation requirements hamper data processing services, justifying their prohibition."
+  },
+  "4": {
+   "a": [
+    "art-4",
+    "art-3"
+   ],
+   "r": "Describes localisation requirements and equivalent-effect rules covered by the definition and prohibition; contractual freedom on location preserved."
+  },
+  "5": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Private restrictions on porting data between providers, addressed by the porting codes of conduct."
+  },
+  "6": {
+   "a": [
+    "art-6",
+    "art-4"
+   ],
+   "r": "Vendor lock-in and localisation policies harming competition and research justify porting and localisation rules."
+  },
+  "7": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Justifies uniform Union-wide rules for the free flow of data set out in the subject matter."
+  },
+  "8": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Personal data framework is unaffected; Regulation covers only non-personal data and does not prejudice the GDPR."
+  },
+  "9": {
+   "a": [
+    "art-3",
+    "art-2",
+    "art-8"
+   ],
+   "r": "Examples of non-personal data and treatment of de-anonymised data, linked to the data definition, mixed data sets and evaluation of deanonymisation."
+  },
+  "10": {
+   "a": [
+    "art-4",
+    "art-2"
+   ],
+   "r": "Free movement principle for non-personal data with a public security exception, coherent with the GDPR for mixed data."
+  },
+  "11": {
+   "a": [
+    "art-1",
+    "art-6",
+    "art-7"
+   ],
+   "r": "Principle-based framework relying on Member State cooperation and self-regulation."
+  },
+  "12": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Activities outside the scope of Union law, such as national security, are excluded."
+  },
+  "13": {
+   "a": [
+    "art-3",
+    "art-4",
+    "art-2"
+   ],
+   "r": "Public authorities are covered and localisation requirements include administrative practices and public procurement."
+  },
+  "14": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the without-prejudice clause on Member States' internal organisation and insourcing."
+  },
+  "15": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Territorial scope: services provided to users in the Union, including by non-EU providers."
+  },
+  "16": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Clarifies that the Regulation does not govern applicable law in commercial matters (Rome I)."
+  },
+  "17": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Data processing understood in the broadest sense, covering in-house and outsourced IaaS/PaaS/SaaS."
+  },
+  "18": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Localisation requirements banned unless justified on public security grounds and proportionate."
+  },
+  "19": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Defines the public security exception and the proportionality test for localisation requirements."
+  },
+  "20": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Obligation to notify draft acts introducing or changing localisation requirements under Directive 2015/1535."
+  },
+  "21": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Transitional review of existing localisation requirements and Commission examination and comments."
+  },
+  "22": {
+   "a": [
+    "art-4",
+    "art-3"
+   ],
+   "r": "Notification duties apply only to general acts and draft acts, not individual decisions."
+  },
+  "23": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Transparency via national single information points and the Commission's consolidated list."
+  },
+  "24": {
+   "a": [
+    "art-5",
+    "art-3"
+   ],
+   "r": "Competent authorities' access powers are unaffected and access cannot be refused because data are processed elsewhere."
+  },
+  "25": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Obligations to provide data can be met by electronic access regardless of where data are processed."
+  },
+  "26": {
+   "a": [
+    "art-5",
+    "art-7"
+   ],
+   "r": "Assistance from other Member States' authorities where no specific cooperation mechanism exists, via single points of contact."
+  },
+  "27": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Access to premises in assistance requests must follow Union or national procedural law."
+  },
+  "28": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Penalties and interim measures, including notification of re-localisation beyond 180 days."
+  },
+  "29": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Data porting and switching for professional users is key to competition."
+  },
+  "30": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Information and porting requirements to be defined through self-regulatory Union codes of conduct."
+  },
+  "31": {
+   "a": [
+    "art-6",
+    "art-8"
+   ],
+   "r": "Content of codes of conduct, stakeholder involvement and Commission evaluation of their implementation."
+  },
+  "32": {
+   "a": [
+    "art-7",
+    "art-5"
+   ],
+   "r": "Procedure for assistance requests through single points of contact."
+  },
+  "33": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Trust in security of cross-border processing reduces use of localisation, supporting its prohibition."
+  },
+  "34": {
+   "a": [
+    "art-4"
+   ],
+   "r": "National security requirements continue to apply when data are processed in another Member State, complementing the localisation ban."
+  },
+  "35": {
+   "a": [
+    "art-4"
+   ],
+   "r": "National security requirements must be necessary and proportionate, so they do not act as disguised localisation."
+  },
+  "36": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Background on NIS Directive security obligations supporting trust in cross-border processing without localisation."
+  },
+  "37": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Commission report on implementation, mixed data sets and public security exception, and guidance on interaction with the GDPR."
+  },
+  "38": {
+   "a": [],
+   "r": "General statement on respect for fundamental rights."
+  },
+  "39": {
+   "a": [],
+   "r": "Subsidiarity and proportionality."
+  }
+ }
+}

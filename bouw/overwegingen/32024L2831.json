@@ -1,0 +1,453 @@
+{
+ "celex": "32024L2831",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [],
+   "r": "General statement of Union aims under Article 3 TEU."
+  },
+  "2": {
+   "a": [],
+   "r": "General overview of Charter rights forming the background of the Directive."
+  },
+  "3": {
+   "a": [],
+   "r": "General reference to principles of the European Pillar of Social Rights."
+  },
+  "4": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on algorithmic technologies and risks motivating the Directive's purpose."
+  },
+  "5": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Describes platform work, online and on-location, underlying the definitions."
+  },
+  "6": {
+   "a": [
+    "art-4",
+    "art-1"
+   ],
+   "r": "Explains the problem of misclassification of employment status that the status provisions address."
+  },
+  "7": {
+   "a": [
+    "art-4",
+    "art-5"
+   ],
+   "r": "Court cases reclassifying platform workers based on direction and control motivate status determination and the presumption."
+  },
+  "8": {
+   "a": [
+    "art-9",
+    "art-11",
+    "art-10"
+   ],
+   "r": "Lack of information, explanation and contestation of algorithmic decisions motivates transparency, review and oversight rules."
+  },
+  "9": {
+   "a": [
+    "art-17",
+    "art-16"
+   ],
+   "r": "Lack of data for authorities on cross-border platform work motivates declaration and information-access obligations."
+  },
+  "10": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Overview of existing Union labour acquis that continues to apply alongside the Directive."
+  },
+  "11": {
+   "a": [],
+   "r": "General reference to Council Recommendation on social protection."
+  },
+  "12": {
+   "a": [
+    "art-7",
+    "art-9"
+   ],
+   "r": "Background on GDPR, which the algorithmic management data-protection rules supplement."
+  },
+  "13": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Background on Regulation 2019/1150, relevant to the business-user exclusion in Article 11(5)."
+  },
+  "14": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Sets out the need for and objectives of the Directive, mirroring its subject matter."
+  },
+  "15": {
+   "a": [],
+   "r": "Describes social partner and stakeholder consultation."
+  },
+  "16": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the dual objectives and legal bases reflected in the subject matter."
+  },
+  "17": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the personal scope of the Directive set out in Article 1(2)."
+  },
+  "18": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains territorial application irrespective of place of establishment in Article 1(3)."
+  },
+  "19": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains what distinguishes digital labour platforms for the definition."
+  },
+  "20": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the organisation-of-work element and exclusions in the definition of digital labour platform."
+  },
+  "21": {
+   "a": [
+    "art-25",
+    "art-2"
+   ],
+   "r": "Background on social dialogue and workers' representation supporting collective bargaining promotion and the representatives definition."
+  },
+  "22": {
+   "a": [
+    "art-2"
+   ],
+   "r": "ILO Convention 135 background for the definition of workers' representatives."
+  },
+  "23": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Cooperation spirit and non-interference in information and consultation arrangements under the Directive."
+  },
+  "24": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains equal protection for persons working through intermediaries, including joint and several liability."
+  },
+  "25": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains procedures to determine correct employment status and identification of the employer under Article 4(1) and (3)."
+  },
+  "26": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Clarifies that temporary-agency rules apply when the identified employer is a temporary-work agency (Article 4(3))."
+  },
+  "27": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains the primacy of facts principle in Article 4(2)."
+  },
+  "28": {
+   "a": [
+    "art-4",
+    "art-5"
+   ],
+   "r": "Background on false self-employment justifying status determination measures."
+  },
+  "29": {
+   "a": [
+    "art-25",
+    "art-4"
+   ],
+   "r": "Collective agreements for genuine self-employed must not undermine correct classification."
+  },
+  "30": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Justifies the legal presumption of employment where facts indicating direction and control are found."
+  },
+  "31": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the effective, rebuttable presumption, non-burdensome requirements and the platform's burden of proof in Article 5(1)-(2)."
+  },
+  "32": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains application in all relevant proceedings and the optional tax, criminal and social security exception in Article 5(3)."
+  },
+  "33": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains non-retroactivity of the presumption from 2 December 2026 in Article 5(6)."
+  },
+  "34": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains rebuttal of the presumption and the platform's burden of proof."
+  },
+  "35": {
+   "a": [
+    "art-6",
+    "art-27"
+   ],
+   "r": "Describes the framework of supporting measures, including guidance, controls and dissemination of information."
+  },
+  "36": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains staffing, training, technical expertise and targeting of controls for competent authorities in Article 6."
+  },
+  "37": {
+   "a": [
+    "art-24",
+    "art-6"
+   ],
+   "r": "Cooperation and information exchange between authorities on employment status (Article 24(3) and Article 6(b))."
+  },
+  "38": {
+   "a": [
+    "art-7",
+    "art-28",
+    "art-1"
+   ],
+   "r": "Explains the relation to the GDPR and Article 88 GDPR for the specific data-protection rules on algorithmic management."
+  },
+  "39": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains restrictions on platforms' processing of personal data, including that consent cannot be relied on."
+  },
+  "40": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Lists the prohibited categories of personal data processing in Article 7(1)."
+  },
+  "41": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains the ban on one-to-many biometric identification in Article 7(1), distinguishing permitted verification."
+  },
+  "42": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Describes biometrics-based data relevant to the biometric processing limitation in Article 7."
+  },
+  "43": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Explains the mandatory DPIA and consultation of persons performing platform work and their representatives."
+  },
+  "44": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Explains content, form and timing of transparency information to individuals, representatives and authorities."
+  },
+  "45": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Explains the data portability right and free tools in Article 9(6)."
+  },
+  "46": {
+   "a": [
+    "art-10",
+    "art-11",
+    "art-9"
+   ],
+   "r": "Defines account restriction, relevant to human-decision, statement-of-reasons and information rules on restricting accounts."
+  },
+  "47": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains human oversight, biennial evaluation, oversight staff protection and corrective measures."
+  },
+  "48": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Justifies that decisions to restrict, suspend or terminate accounts must be taken by a human being (Article 10(5))."
+  },
+  "49": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Explains the right to explanation, contact person, written reasons, review, rectification and the business-user exception."
+  },
+  "50": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains the safety and health risk evaluation, preventive measures and the ban on undue pressure."
+  },
+  "51": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains preventive measures and reporting channels against violence and harassment in Article 12(5)."
+  },
+  "52": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains information and consultation of workers' representatives on algorithmic systems and expert assistance."
+  },
+  "53": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains direct information to workers where there are no representatives."
+  },
+  "54": {
+   "a": [
+    "art-1",
+    "art-15",
+    "art-11"
+   ],
+   "r": "Explains extension of data-protection algorithmic management rights to the self-employed and the business-user exception."
+  },
+  "55": {
+   "a": [
+    "art-13",
+    "art-9",
+    "art-10"
+   ],
+   "r": "Clarifies obligations on algorithmic systems apply also when systems are run by external providers."
+  },
+  "56": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Explains the obligation to declare platform work in the Member State where it is performed, without prejudice to other declaration obligations."
+  },
+  "57": {
+   "a": [
+    "art-24",
+    "art-16"
+   ],
+   "r": "Role of the European Labour Authority in cross-border cooperation and tackling undeclared platform work."
+  },
+  "58": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains the information to be made available to authorities and representatives and the right to ask for clarifications."
+  },
+  "59": {
+   "a": [
+    "art-17",
+    "art-3",
+    "art-16"
+   ],
+   "r": "Transparency obligations and intermediary rules address undeclared work through rented identities."
+  },
+  "60": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains the right to redress, including after the end of the relationship."
+  },
+  "61": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Explains procedures by representatives on behalf or in support of persons performing platform work."
+  },
+  "62": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Explains private communication channels and the ban on platforms monitoring them."
+  },
+  "63": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Explains court or authority orders to disclose evidence, including confidential information."
+  },
+  "64": {
+   "a": [
+    "art-24"
+   ],
+   "r": "Explains GDPR supervisory authorities' competence and fine ceilings for the data-protection provisions (Article 24(1))."
+  },
+  "65": {
+   "a": [
+    "art-24"
+   ],
+   "r": "Explains cooperation and information exchange between data-protection and other authorities (Article 24(2))."
+  },
+  "66": {
+   "a": [
+    "art-23",
+    "art-22"
+   ],
+   "r": "Justifies protection from dismissal, termination or account suspension for exercising rights."
+  },
+  "67": {
+   "a": [],
+   "r": "Subsidiarity and proportionality."
+  },
+  "68": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Explains minimum requirements, more favourable provisions and non-regression."
+  },
+  "69": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Explains that social partners may conclude collective agreements derogating from certain provisions."
+  },
+  "70": {
+   "a": [
+    "art-17",
+    "art-30",
+    "art-27"
+   ],
+   "r": "Concern for SMEs reflected in lighter update frequency, review attention to SMEs and information to SMEs."
+  },
+  "71": {
+   "a": [
+    "art-29"
+   ],
+   "r": "Explains entrusting social partners with implementation and promoting social dialogue (Article 29(3)-(4))."
+  },
+  "72": {
+   "a": [],
+   "r": "Explanatory documents accompanying transposition notification; general."
+  },
+  "73": {
+   "a": [],
+   "r": "Consultation of the European Data Protection Supervisor."
+  }
+ }
+}

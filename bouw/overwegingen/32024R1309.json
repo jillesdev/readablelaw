@@ -1,0 +1,554 @@
+{
+ "celex": "32024R1309",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on the importance of VHCN connectivity for everybody, underpinning the Regulation's aim of facilitating VHCN roll-out."
+  },
+  "2": {
+   "a": [
+    "art-1",
+    "art-16"
+   ],
+   "r": "Explains the 2030 Digital Decade connectivity targets that the Regulation's aim serves and against which its implementation is reviewed."
+  },
+  "3": {
+   "a": [
+    "art-1",
+    "art-7"
+   ],
+   "r": "States the need to speed up and lower costs of deployment, including simplified permit procedures."
+  },
+  "4": {
+   "a": [
+    "art-1",
+    "art-16"
+   ],
+   "r": "Notes that ground elements of satellite connectivity may benefit from the Regulation and that satellite backhauling is relevant to its review."
+  },
+  "5": {
+   "a": [
+    "art-1",
+    "art-3"
+   ],
+   "r": "Justifies sharing of physical infrastructure to reduce civil engineering costs."
+  },
+  "6": {
+   "a": [
+    "art-1",
+    "art-3",
+    "art-5",
+    "art-7"
+   ],
+   "r": "Identifies the cost inefficiencies (infrastructure use, civil works coordination, permits, in-building) the Regulation addresses."
+  },
+  "7": {
+   "a": [
+    "art-18",
+    "art-1"
+   ],
+   "r": "Background on Directive 2014/61/EU and the call to review it, which this Regulation replaces and repeals."
+  },
+  "8": {
+   "a": [
+    "art-1",
+    "art-18"
+   ],
+   "r": "Explains that the measures of Directive 2014/61/EU should be strengthened and streamlined by this Regulation."
+  },
+  "9": {
+   "a": [
+    "art-1",
+    "art-3"
+   ],
+   "r": "Justifies measures making existing infrastructure use more efficient while protecting safety and competition."
+  },
+  "10": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the need for harmonised Union rules under a minimum harmonisation principle."
+  },
+  "11": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains that Member States may keep or introduce stricter or more detailed rules beyond the minimum requirements (Article 1(3))."
+  },
+  "12": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains that Directives 2018/1972, 2002/77 and 2022/2555 prevail in case of conflict (Article 1(2))."
+  },
+  "13": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Justifies including utilities and transport networks in the definition of network operator subject to access obligations."
+  },
+  "14": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Justifies the right of access to physical infrastructure on fair and reasonable terms, without prejudice to property rights."
+  },
+  "15": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Explains extending the network operator definition to tower companies and the good-faith negotiation of access to land in Article 3(2)."
+  },
+  "16": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Allows Member States to extend obligations to bodies outside the scope, as more detailed national measures under Article 1(3)."
+  },
+  "17": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Explains that passive physical infrastructure can host network elements, the operators' right to offer access for other networks, and administrative requirements of requests."
+  },
+  "18": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Explains access to non-network public sector infrastructure such as street furniture and the exemption categories in Article 3(10)."
+  },
+  "19": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the optional access obligation for private commercial buildings in rural or remote areas under Article 3(3)."
+  },
+  "20": {
+   "a": [
+    "art-3",
+    "art-1"
+   ],
+   "r": "Explains safeguards for security, safety and the main service, and that national bans on negotiating access should be abolished."
+  },
+  "21": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the exclusion of infrastructure already subject to regulatory or State aid access obligations (Article 3(9))."
+  },
+  "22": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the grounds for refusing access in Article 3(5), including alternative passive wholesale access, and duly justified refusal."
+  },
+  "23": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the optional refusal ground based on alternative wholesale active access in Article 3(6)."
+  },
+  "24": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the obligation to meet reasonable access requests on fair and reasonable (and for public bodies non-discriminatory) terms and factors influencing those terms."
+  },
+  "25": {
+   "a": [
+    "art-3",
+    "art-13"
+   ],
+   "r": "Explains the pricing criteria in Article 3(4), including cost recovery, fair return and use of existing contracts as a benchmark also by dispute settlement bodies."
+  },
+  "26": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the optional coordinating body for access to public sector infrastructure in Article 3(8)."
+  },
+  "27": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the Commission guidance, in cooperation with BEREC, on applying the access provisions (Article 3(13))."
+  },
+  "28": {
+   "a": [
+    "art-4",
+    "art-6"
+   ],
+   "r": "Explains the right to minimum information on existing physical infrastructure and planned civil works via a single information point, with the two-month deadline before permit applications."
+  },
+  "29": {
+   "a": [
+    "art-4",
+    "art-12"
+   ],
+   "r": "Explains the terms, limitations and digital form of making minimum information available via the single information point."
+  },
+  "30": {
+   "a": [
+    "art-4",
+    "art-6"
+   ],
+   "r": "Explains the right to on-site surveys (Article 4(5)) and to request information on planned civil works, subject to security and confidentiality safeguards."
+  },
+  "31": {
+   "a": [
+    "art-7",
+    "art-6"
+   ],
+   "r": "Justifies allowing rejection of permit applications where planned civil works information was not first made available (Article 7(4))."
+  },
+  "32": {
+   "a": [
+    "art-12",
+    "art-14"
+   ],
+   "r": "Explains the digitalisation of single information points and the single national digital entry point, and allocation of SIP functions to several competent bodies."
+  },
+  "33": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains the exceptions to the transparency obligation on existing infrastructure, including the cost-benefit analysis in Article 4(7)."
+  },
+  "34": {
+   "a": [
+    "art-14",
+    "art-4"
+   ],
+   "r": "Explains consultation and cooperation among competent bodies to minimise the burden of transparency obligations on physical infrastructure."
+  },
+  "35": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains the exceptions from transparency on planned civil works for critical infrastructure, national security, limited-scope works and emergencies (Article 6(2))."
+  },
+  "36": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Justifies the right to negotiate civil works coordination agreements (Article 5(1)) and freedom for privately financed works."
+  },
+  "37": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the obligation to meet reasonable requests to coordinate publicly financed civil works and its conditions (Article 5(2))."
+  },
+  "38": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains when a coordination request to an electronic communications operator may be deemed unreasonable and the duty to deploy sufficient capacity (Article 5(4))."
+  },
+  "39": {
+   "a": [
+    "art-5",
+    "art-6"
+   ],
+   "r": "Explains the exemption of limited-scope civil works from coordination and transparency obligations (Articles 5(5) and 6(2))."
+  },
+  "40": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the BEREC guidelines on civil works coordination (Article 5(6))."
+  },
+  "41": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the benefits of coordination and why requests must be filed as soon as possible (Article 5(2), point (c))."
+  },
+  "42": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains the consistency of permit rules, publication of permit conditions and electronic submission of applications via a single information point (Article 7(1)-(3))."
+  },
+  "43": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains the four-month permit deadline, non-hindrance by competent authorities and justified refusals (Article 7(1), (5))."
+  },
+  "44": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains the 20-working-day completeness check, rejection of applications without prior civil works information, and the four-month deadline for rights of way (Article 7(4)-(6))."
+  },
+  "45": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Explains permit exemptions for small-scale works, the derogations for protected sites and security, and the optional prior notification (Article 9)."
+  },
+  "46": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Explains tacit approval of permits, the derogation with alternative remedies and the conciliation meeting (Article 8)."
+  },
+  "47": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains the limitation of permit fees to administrative costs (Article 7(9))."
+  },
+  "48": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains the obligation to equip new and majorly renovated buildings with fibre-ready infrastructure, fibre wiring and an access point (Article 10(1)-(3))."
+  },
+  "49": {
+   "a": [
+    "art-10",
+    "art-11"
+   ],
+   "r": "Explains why multi-dwelling buildings need an access point easily accessible to more than one operator."
+  },
+  "50": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Clarifies that the in-building fibre requirements do not preclude other technologies or additional wiring."
+  },
+  "51": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains exemptions from the in-building requirements where disproportionate in cost or for heritage reasons (Article 10(7)-(8))."
+  },
+  "52": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains the voluntary 'fibre-ready' label (Article 10(6))."
+  },
+  "53": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Explains the right to roll out the network up to the access point and to access existing in-building infrastructure (Article 11(1)-(2))."
+  },
+  "54": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains Member State flexibility in equipping buildings and that cost recovery is not harmonised."
+  },
+  "55": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains the national standards or technical specifications and compliance procedures (Article 10(4)-(5))."
+  },
+  "56": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Explains the right to terminate the network at the subscriber's premises where no fibre-ready infrastructure exists (Article 11(4))."
+  },
+  "57": {
+   "a": [
+    "art-11",
+    "art-1"
+   ],
+   "r": "Delimits the scope: access to in-building physical infrastructure falls under this Regulation, access to in-building fibre wiring under Directive 2018/1972."
+  },
+  "58": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Explains the BEREC guidelines on access to in-building physical infrastructure (Article 11(6))."
+  },
+  "59": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains fully online single information points with digital tools and a single national digital entry point (Article 12(1), (3))."
+  },
+  "60": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains reuse, interconnection and integration of existing digital tools for single information points (Article 12(2))."
+  },
+  "61": {
+   "a": [
+    "art-12",
+    "art-14"
+   ],
+   "r": "Explains the need for adequate resources for single information points (Articles 12(4) and 14(7))."
+  },
+  "62": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Notes that costs of setting up single information points and the national entry point may be eligible for Union funding."
+  },
+  "63": {
+   "a": [
+    "art-13",
+    "art-3",
+    "art-5"
+   ],
+   "r": "Explains recourse to the dispute settlement body and the criteria for setting prices and cost-sharing for access and civil works coordination."
+  },
+  "64": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the four-month and one-month dispute settlement deadlines and exceptional extensions (Article 13(2))."
+  },
+  "65": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains binding decisions, the preservation of court recourse and publication of decisions (Article 13(2), (4), (5))."
+  },
+  "66": {
+   "a": [
+    "art-18",
+    "art-13"
+   ],
+   "r": "Transitional rule that Directive 2014/61/EU dispute settlement provisions continue to govern proceedings started under it, linked to its repeal."
+  },
+  "67": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains Member State discretion to designate competent bodies, including existing ones, and publication and notification of their tasks (Article 14(1), (5), (8), (9))."
+  },
+  "68": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains independence, structural separation, impartiality and resources of the dispute settlement body and single information point bodies (Article 14(2), (6), (7))."
+  },
+  "69": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Explains the requirement for effective, proportionate and dissuasive penalties."
+  },
+  "70": {
+   "a": [],
+   "r": "Purely general recital on subsidiarity and proportionality."
+  },
+  "71": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains that the Regulation is without prejudice to national security and essential State functions (Article 1(5))."
+  },
+  "72": {
+   "a": [],
+   "r": "General statement on respect for the Charter of Fundamental Rights."
+  },
+  "73": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains the repeal of Directive 2014/61/EU and the temporary continuation of some of its provisions (Article 18(1)-(2))."
+  },
+  "74": {
+   "a": [
+    "art-19",
+    "art-18"
+   ],
+   "r": "Explains the 18-month gap before application and the later application dates for transparency, digitalisation, permits and in-building rules."
+  },
+  "75": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Background on the intra-EU communications price caps in Regulation 2015/2120 that Article 17 amends."
+  },
+  "76": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Background on the proportionality of the existing intra-EU communications retail price caps."
+  },
+  "77": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Background evaluation showing the intra-EU communications measures were effective, justifying their prolongation."
+  },
+  "78": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Justifies prolonging the intra-EU communications measures based on their limited impact on providers and the consultation outcome."
+  },
+  "79": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Justifies amending Regulation 2015/2120 to prolong Article 5a(1) on intra-EU communications."
+  },
+  "80": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains the voluntary exemption from 1 January 2025 subject to fair use (new Article 5a(8))."
+  },
+  "81": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains the ban on different retail prices for domestic and intra-EU communications from 2029, subject to safeguards (new Article 5a(7))."
+  },
+  "82": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains the Commission review by 30 June 2027 (new Article 5a(9))."
+  },
+  "83": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains the elements of the review assessment (new Article 5a(10))."
+  },
+  "84": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains the implementing act on safeguards and possible legislative proposal following the review (new Article 5a(7), (9))."
+  },
+  "85": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains confidentiality of provider data collected for monitoring intra-EU communications (new Article 5a(11))."
+  },
+  "86": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains the expiry of the intra-EU communications measures on 30 June 2032 (amended Article 10(5) of Regulation 2015/2120)."
+  },
+  "87": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Explains entry into force on the third day after publication (Article 19(1))."
+  }
+ }
+}

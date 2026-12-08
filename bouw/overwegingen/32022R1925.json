@@ -1,0 +1,701 @@
+{
+ "celex": "32022R1925",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on the economic role of digital services that motivates the Regulation's subject matter."
+  },
+  "2": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Describes characteristics of core platform services that can confer gatekeeper position, and excludes non-commercial services from the core platform service notion."
+  },
+  "3": {
+   "a": [
+    "art-3",
+    "art-1"
+   ],
+   "r": "Explains how large undertakings with ecosystem control and entry barriers can qualify for gatekeeper designation."
+  },
+  "4": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on imbalances in bargaining power leading to unfair practices, underpinning the Regulation's objective."
+  },
+  "5": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains why Articles 101 and 102 TFEU are insufficient, justifying ex ante rules complementary to competition law."
+  },
+  "6": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains fragmentation from divergent national rules, justifying harmonised rules and the bar on further national obligations."
+  },
+  "7": {
+   "a": [
+    "art-1"
+   ],
+   "r": "States the purpose of the Regulation: contestability and fairness for the proper functioning of the internal market."
+  },
+  "8": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Justifies a targeted set of harmonised obligations at Union level."
+  },
+  "9": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains Article 1(5): Member States may not impose further obligations within scope, but may pursue other legitimate interests."
+  },
+  "10": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains Article 1(6): without prejudice to Articles 101/102 TFEU, national competition rules and merger control."
+  },
+  "11": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the different legal interest protected and the without-prejudice clause in Article 1(6)."
+  },
+  "12": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the relationship with other Union acts such as the GDPR and P2B Regulation (scope and without-prejudice)."
+  },
+  "13": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Justifies focusing the Regulation on a limited list of core platform services."
+  },
+  "14": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the list of core platform services and the technology-neutral definition, including the notion of end user."
+  },
+  "15": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the three qualitative designation criteria of Article 3(1) and the listing of individual gateway services."
+  },
+  "16": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Justifies direct designation based on quantitative thresholds and a fast designation process."
+  },
+  "17": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the turnover and market capitalisation thresholds in Article 3(2)(a) presuming significant impact on the internal market."
+  },
+  "18": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains how sustained market capitalisation strengthens the presumption in Article 3(2)(a)."
+  },
+  "19": {
+   "a": [
+    "art-3",
+    "art-17"
+   ],
+   "r": "Explains market capitalisation factors that may warrant in-depth assessment of rebuttal arguments under Article 3(5)."
+  },
+  "20": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the user thresholds of Article 3(2)(b), the Annex methodology and the delegated power in Article 3(7)."
+  },
+  "21": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the entrenched and durable position presumption in Article 3(2)(c) based on three years."
+  },
+  "22": {
+   "a": [
+    "art-3",
+    "art-49"
+   ],
+   "r": "Justifies the delegated act power in Article 3(6) to specify threshold methodology without amending thresholds."
+  },
+  "23": {
+   "a": [
+    "art-3",
+    "art-17"
+   ],
+   "r": "Explains rebuttal of the threshold presumption under Article 3(5), the 45-working-day rejection and designation on available information under Article 3(3)."
+  },
+  "24": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains qualitative designation under Article 3(8) of undertakings not meeting all thresholds, with care for SMEs."
+  },
+  "25": {
+   "a": [
+    "art-17",
+    "art-3"
+   ],
+   "r": "Explains that qualitative designation requires a market investigation and lists the Article 3(8) elements, including adverse inferences."
+  },
+  "26": {
+   "a": [
+    "art-17",
+    "art-3"
+   ],
+   "r": "Justifies a subset of rules for undertakings foreseeably enjoying an entrenched position (Article 17(4))."
+  },
+  "27": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains that only necessary obligations preventing leveraging and facilitating switching apply to emerging gatekeepers under Article 17(4), with regular review."
+  },
+  "28": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Justifies the proportionate application of the limited obligations under Article 17(4)."
+  },
+  "29": {
+   "a": [
+    "art-5",
+    "art-6",
+    "art-8"
+   ],
+   "r": "Explains that obligations apply per listed core platform service and that the Commission may specify implementing measures."
+  },
+  "30": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains regular review of gatekeeper status at least every 3 years and when designation must be amended."
+  },
+  "31": {
+   "a": [
+    "art-5",
+    "art-6",
+    "art-7"
+   ],
+   "r": "Justifies the set of harmonised obligations for gatekeepers, including for services provided together with core platform services."
+  },
+  "32": {
+   "a": [
+    "art-5",
+    "art-6",
+    "art-12"
+   ],
+   "r": "Defines contestability, the rationale for the obligations and a criterion for unfair or contestability-limiting practices."
+  },
+  "33": {
+   "a": [
+    "art-5",
+    "art-6",
+    "art-12"
+   ],
+   "r": "Defines unfairness as an imbalance of rights and obligations, as used in the obligations and Article 12(5)."
+  },
+  "34": {
+   "a": [
+    "art-5",
+    "art-6"
+   ],
+   "r": "Explains that obligations may address both contestability and fairness."
+  },
+  "35": {
+   "a": [
+    "art-5",
+    "art-6",
+    "art-7"
+   ],
+   "r": "Justifies the necessity of the obligations to address public policy concerns."
+  },
+  "36": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the Article 5(2) ban on processing, combining, cross-using personal data and sign-in without consent."
+  },
+  "37": {
+   "a": [
+    "art-5",
+    "art-13"
+   ],
+   "r": "Explains consent requirements, the once-a-year repeat limit in Article 5(2) and the ban on manipulative interface design."
+  },
+  "38": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Notes protection of children's personal data in relation to data processing obligations."
+  },
+  "39": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the Article 5(3) ban on parity clauses restricting business users' prices and conditions elsewhere."
+  },
+  "40": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains Article 5(4) on business users communicating and contracting with acquired end users free of charge."
+  },
+  "41": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains Article 5(5) on end users accessing items acquired outside the core platform service via business user apps."
+  },
+  "42": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains Article 5(6) prohibiting gatekeepers from preventing users raising non-compliance issues with public authorities."
+  },
+  "43": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains Article 5(7) ban on requiring use of the gatekeeper's identification service, browser engine or payment service."
+  },
+  "44": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains Article 5(8) ban on tying registration with other core platform services."
+  },
+  "45": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the daily advertising price and remuneration transparency obligations for advertisers and publishers in Article 5(9) and (10)."
+  },
+  "46": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains Article 6(2) ban on using non-public business user data in competition with business users."
+  },
+  "47": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Extends the Article 6(2) data-use ban to data provided for online advertising services."
+  },
+  "48": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Clarifies the Article 6(2) data-use ban for cloud computing services and permitted use of aggregated data."
+  },
+  "49": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains Article 6(3) on un-installation of apps, changing default settings and the choice screen."
+  },
+  "50": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains Article 6(4) on sideloading and third-party app stores, including integrity and security exceptions."
+  },
+  "51": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains self-preferencing in ranking, indexing and crawling addressed by Article 6(5)."
+  },
+  "52": {
+   "a": [
+    "art-6",
+    "art-2"
+   ],
+   "r": "Explains the Article 6(5) ban on preferential ranking and the broad notion of ranking defined in Article 2."
+  },
+  "53": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains Article 6(6) prohibiting restrictions on switching between apps and services."
+  },
+  "54": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains Article 6(6) regarding free choice of internet access service providers."
+  },
+  "55": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains Article 6(7) interoperability with hardware and software features for service and hardware providers such as wearables."
+  },
+  "56": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Background for Article 6(7) on gatekeepers restricting device functionalities such as NFC."
+  },
+  "57": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Justifies Article 6(7) free-of-charge interoperability with the same operating system, hardware or software features."
+  },
+  "58": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains Article 6(8) access to performance measuring tools and data for advertisers and publishers."
+  },
+  "59": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains Article 6(9) effective, continuous and real-time end user data portability."
+  },
+  "60": {
+   "a": [
+    "art-6",
+    "art-13"
+   ],
+   "r": "Explains Article 6(10) business user data access and enabling business users to obtain end user consent (Article 13(5))."
+  },
+  "61": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains Article 6(11) FRAND access to search ranking, query, click and view data with anonymisation."
+  },
+  "62": {
+   "a": [
+    "art-6",
+    "art-8"
+   ],
+   "r": "Explains Article 6(12) FRAND general conditions of access with dispute settlement and fairness benchmarks, cf. Article 8(8)."
+  },
+  "63": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains Article 6(13) on proportionate termination conditions for core platform services."
+  },
+  "64": {
+   "a": [
+    "art-7",
+    "art-1"
+   ],
+   "r": "Explains Article 7 interoperability of messaging services, the reference offer and security, without prejudice to the EECC (Article 1(4))."
+  },
+  "65": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Explains compliance by design consistent with applicable law and the specification process in Article 8."
+  },
+  "66": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Explains suspension of a specific obligation where compliance endangers economic viability due to exceptional circumstances, with regular review."
+  },
+  "67": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains exemption from specific obligations on grounds of public health or public security, reviewed every year."
+  },
+  "68": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Explains the mandatory compliance report and its published non-confidential summary linked on the Commission website."
+  },
+  "69": {
+   "a": [
+    "art-12",
+    "art-19",
+    "art-41"
+   ],
+   "r": "Explains updating obligations after a market investigation, which may be requested by at least three Member States, or proposing amendments."
+  },
+  "70": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains anti-circumvention: behavioural techniques, interface design, undermining interoperability and splitting services to avoid thresholds."
+  },
+  "71": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains the obligation to inform the Commission of intended concentrations, the information required and sharing with Member States."
+  },
+  "72": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Explains the independently audited description of consumer profiling techniques transmitted to the EDPB and the methodology."
+  },
+  "73": {
+   "a": [
+    "art-16",
+    "art-17",
+    "art-18",
+    "art-19"
+   ],
+   "r": "Introduces the three types of market investigation with clear procedures and deadlines."
+  },
+  "74": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains qualitative designation after market investigation and limited obligations for emerging gatekeepers under Article 17(4)."
+  },
+  "75": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains systematic non-compliance (three decisions in 8 years), behavioural/structural remedies and a temporary concentration ban."
+  },
+  "76": {
+   "a": [
+    "art-25",
+    "art-18"
+   ],
+   "r": "Explains binding commitments offered during a systematic non-compliance investigation and their reopening."
+  },
+  "77": {
+   "a": [
+    "art-19",
+    "art-53"
+   ],
+   "r": "Justifies regular review of the list of core platform services and obligations, based on market investigations."
+  },
+  "78": {
+   "a": [
+    "art-19",
+    "art-12"
+   ],
+   "r": "Explains market investigations into new services and practices leading to delegated acts or amendment proposals."
+  },
+  "79": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains updating obligations by delegated act after a market investigation and the predefined legal standard in Article 12(5)."
+  },
+  "80": {
+   "a": [
+    "art-21",
+    "art-23",
+    "art-34"
+   ],
+   "r": "Justifies strong investigative and enforcement powers while respecting the right to be heard and access to the file."
+  },
+  "81": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Explains the power to request information including access to data and algorithms."
+  },
+  "82": {
+   "a": [
+    "art-21",
+    "art-22"
+   ],
+   "r": "Explains requests for information from undertakings, Member State authorities and persons."
+  },
+  "83": {
+   "a": [
+    "art-23",
+    "art-22"
+   ],
+   "r": "Explains the powers to conduct inspections and to interview persons and record statements."
+  },
+  "84": {
+   "a": [
+    "art-24"
+   ],
+   "r": "Explains interim measures on a prima facie finding of infringement with risk of serious and irreparable damage."
+  },
+  "85": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Explains monitoring of obligations, including the appointment of external experts and auditors."
+  },
+  "86": {
+   "a": [
+    "art-30",
+    "art-31",
+    "art-32"
+   ],
+   "r": "Explains enforcement by fines and periodic penalty payments subject to limitation periods and ne bis in idem."
+  },
+  "87": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Explains Article 30(5) on recovering fines from members of an insolvent association of undertakings."
+  },
+  "88": {
+   "a": [
+    "art-34",
+    "art-44",
+    "art-36"
+   ],
+   "r": "Explains the right to be heard and access to the file, publication of decisions and purpose limitation of collected information."
+  },
+  "89": {
+   "a": [
+    "art-8",
+    "art-18"
+   ],
+   "r": "Requires protection of business secrets when publishing non-confidential summaries for third-party comments under Articles 8(6) and 18(5)/(6)."
+  },
+  "90": {
+   "a": [
+    "art-37",
+    "art-21"
+   ],
+   "r": "Explains cooperation and coordination between the Commission and national authorities, including providing information."
+  },
+  "91": {
+   "a": [
+    "art-38"
+   ],
+   "r": "Explains the Commission as sole enforcer, national competition authority investigations and the information mechanisms in Article 38."
+  },
+  "92": {
+   "a": [
+    "art-39",
+    "art-1"
+   ],
+   "r": "Explains cooperation with national courts and that national decisions must not run counter to Commission decisions."
+  },
+  "93": {
+   "a": [
+    "art-40"
+   ],
+   "r": "Explains the establishment, tasks and composition of the high-level group."
+  },
+  "94": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Explains the unlimited jurisdiction of the Court of Justice regarding fines and periodic penalty payments."
+  },
+  "95": {
+   "a": [
+    "art-47"
+   ],
+   "r": "Explains the Commission's power to adopt guidelines."
+  },
+  "96": {
+   "a": [
+    "art-48"
+   ],
+   "r": "Explains mandating European standardisation bodies to develop standards facilitating obligations."
+  },
+  "97": {
+   "a": [
+    "art-49",
+    "art-3",
+    "art-12"
+   ],
+   "r": "Explains the delegated powers on threshold methodology (Article 3(6)-(7)) and updating obligations (Article 12)."
+  },
+  "98": {
+   "a": [
+    "art-49"
+   ],
+   "r": "Explains consultation of experts before adopting delegated acts, per the Better Law-Making agreement."
+  },
+  "99": {
+   "a": [
+    "art-46",
+    "art-50"
+   ],
+   "r": "Lists the implementing powers conferred on the Commission, exercised under Regulation 182/2011."
+  },
+  "100": {
+   "a": [
+    "art-50",
+    "art-46"
+   ],
+   "r": "Explains the use of the examination procedure for cooperation arrangements and the advisory procedure for other implementing acts."
+  },
+  "101": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Explains Member State representation in the Digital Markets Advisory Committee."
+  },
+  "102": {
+   "a": [
+    "art-43"
+   ],
+   "r": "Explains application of the Whistleblower Directive to reports of breaches of this Regulation."
+  },
+  "103": {
+   "a": [
+    "art-51",
+    "art-43"
+   ],
+   "r": "Explains the amendment of the Annex to Directive 2019/1937 to reflect its applicability."
+  },
+  "104": {
+   "a": [
+    "art-42",
+    "art-52",
+    "art-54"
+   ],
+   "r": "Explains representative actions under Directive 2020/1828, amendment of its Annex and the date of application."
+  },
+  "105": {
+   "a": [
+    "art-53"
+   ],
+   "r": "Explains periodic evaluation of the Regulation, including the scope of the interoperability obligation."
+  },
+  "106": {
+   "a": [],
+   "r": "General statement on adequate Commission resources; no specific article."
+  },
+  "107": {
+   "a": [],
+   "r": "General statement on subsidiarity and proportionality."
+  },
+  "108": {
+   "a": [],
+   "r": "Records consultation of the European Data Protection Supervisor."
+  },
+  "109": {
+   "a": [],
+   "r": "General statement on respect for fundamental rights under the Charter."
+  }
+ }
+}

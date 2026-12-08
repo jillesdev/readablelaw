@@ -143,7 +143,10 @@ def overwegingen(s):
     for d in s.find_all("div", id=re.compile(r"^rct_\d+$")):
         for a in d.find_all("a", href=re.compile(r"^#(E\d+|ntr\d+-)")):   # voetnootverwijzing '( 4 )'
             a.decompose()
-        cellen = d.find_all("td")
+        # de tekstcel is de laatste cel van de eerste rij; find_all("td") gaf bij een overweging met een
+        # opsomming (geneste tabellen, EHDS overweging 105) alleen het laatste punt
+        rij = d.find("tr")
+        cellen = rij.find_all("td", recursive=False) if rij else []
         t = tekst(cellen[-1]) if cellen else tekst(d)
         uit[d["id"][4:]] = t
     return uit
@@ -371,6 +374,17 @@ def main():
             plek = next((i for i, x in enumerate(eenheden) if x["id"] == g.get("na")), len(eenheden) - 1)
             eenheden.insert(plek + 1, stub)
         ow = {t: overwegingen(so[t]) for t in ("en", "nl")}
+        # koppeling overwegingen-artikelen (bouw/overwegingen/<celex>.json): per eenheid de overwegingen die erbij horen
+        kp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "overwegingen", h["celex"] + ".json")
+        if os.path.exists(kp) and ow["en"]:
+            per = {}
+            for n, k in json.load(open(kp, encoding="utf-8"))["koppeling"].items():
+                if n in ow["en"]:
+                    for a in k["a"]:
+                        per.setdefault(a, []).append(n)
+            for e in eenheden:
+                if per.get(e["id"]) and not e.get("weg"):
+                    e["ow"] = sorted(per[e["id"]], key=lambda n: (int(re.sub(r"\D", "", n) or 0), n))
         handelingen.append({
             "id": sleutel, "celex": h["celex"], "kort": kort.get(h["celex"]) or f"{jaar}/{int(nr)}",
             "hoofd": h["celex"] in volgorde,

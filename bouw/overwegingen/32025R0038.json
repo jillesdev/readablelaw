@@ -1,0 +1,395 @@
+{
+ "celex": "32025R0038",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "General background on ICT dependence and vulnerabilities underpinning the Regulation's objectives."
+  },
+  "2": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Describes the growing threat landscape that motivates the measures and objectives set out in Article 1."
+  },
+  "3": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the competitiveness, resilience and skills objectives laid down in Article 1(2) and (3)."
+  },
+  "4": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Describes the existing Union framework which the Regulation complements (Article 1(4))."
+  },
+  "5": {
+   "a": [
+    "art-1",
+    "art-10"
+   ],
+   "r": "Calls for strengthened solidarity and an emergency response instrument, realised through the objectives and the Cybersecurity Emergency Mechanism."
+  },
+  "6": {
+   "a": [
+    "art-1",
+    "art-3",
+    "art-14"
+   ],
+   "r": "The Cyber Solidarity Initiative's SOC infrastructure, cyber reserve and testing are the pillars set out in Article 1 and established by Articles 3 and 14."
+  },
+  "7": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Sets out the three pillars, respect for Member State competences and complementarity with CSIRTs network, EU-CyCLONe and NIS Cooperation Group (Article 1(1) and (4))."
+  },
+  "8": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Justifies the amendments to Regulation (EU) 2021/694, including new operational objectives and participation of third-country-controlled entities."
+  },
+  "9": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains the opening of ECAS and Reserve tenders to third-country-controlled entities under security conditions, inserted in Article 12(5a)-(6) DEP by Article 22."
+  },
+  "10": {
+   "a": [
+    "art-22",
+    "art-3",
+    "art-10"
+   ],
+   "r": "Financing is provided through the DEP as basic act, as set out in Articles 3(3), 10(3) and the DEP amendments."
+  },
+  "11": {
+   "a": [],
+   "r": "General statement on the applicability of horizontal financial rules under Article 322 TFEU."
+  },
+  "12": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Justifies the carry-over of unused appropriations for the Reserve and mutual assistance inserted as Article 9(8) DEP."
+  },
+  "13": {
+   "a": [
+    "art-3",
+    "art-5"
+   ],
+   "r": "Explains the purpose and structure of the European Cybersecurity Alert System composed of Cross-Border Cyber Hubs grouping at least three National Cyber Hubs."
+  },
+  "14": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains voluntary participation, designation of National Cyber Hubs, cooperation with private entities and telemetry data (Article 4)."
+  },
+  "15": {
+   "a": [
+    "art-5",
+    "art-2"
+   ],
+   "r": "Explains the composition and objectives of Cross-Border Cyber Hubs as set out in Article 5(4) and the definition in Article 2."
+  },
+  "16": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Explains the joint procurement with the ECCC, grants and exclusion of private entities in the funding of hubs (Article 9(1) and (3))."
+  },
+  "17": {
+   "a": [
+    "art-9",
+    "art-4"
+   ],
+   "r": "Explains the two-year ineligibility rule (Article 9(2)) and the commitment to join a Cross-Border Cyber Hub (Article 4(4))."
+  },
+  "18": {
+   "a": [
+    "art-7",
+    "art-3"
+   ],
+   "r": "Explains the complementarity of the Alert System with the CSIRTs network and close cooperation of Cross-Border Cyber Hubs with it."
+  },
+  "19": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains information sharing within hubs under the consortium agreement, cooperation agreements between hubs and ENISA interoperability guidelines (Article 6)."
+  },
+  "20": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains the procedural arrangements on cooperation and information sharing between Cross-Border Cyber Hubs and the CSIRTs network (Article 7(1))."
+  },
+  "21": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains the obligation to provide information and early warnings on large-scale incidents via EU-CyCLONe and the CSIRTs network (Article 7(2))."
+  },
+  "22": {
+   "a": [
+    "art-6",
+    "art-8"
+   ],
+   "r": "Explains interoperability and security requirements for entities in the Alert System (Articles 6(4) and 8)."
+  },
+  "23": {
+   "a": [
+    "art-8",
+    "art-3"
+   ],
+   "r": "Explains the need for highly secure state-of-the-art tools and infrastructure in the Alert System (Articles 8 and 3(2))."
+  },
+  "24": {
+   "a": [
+    "art-3",
+    "art-1"
+   ],
+   "r": "Explains the contribution of the Alert System to technological sovereignty and AI/data analytics development (Article 3(2) and objectives in Article 1(2))."
+  },
+  "25": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Clarifies the civilian nature of the European Cybersecurity Alert System established by Article 3."
+  },
+  "26": {
+   "a": [
+    "art-6",
+    "art-1"
+   ],
+   "r": "Requires information sharing in the Alert System to comply with data protection and competition law."
+  },
+  "27": {
+   "a": [
+    "art-1",
+    "art-6"
+   ],
+   "r": "Explains the confidentiality rule for information sharing (Article 1(6)) and consortium agreement conditions for sharing (Article 6(2))."
+  },
+  "28": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Explains the specific confidentiality rules for information shared in requesting and providing Reserve services (Article 16(2))."
+  },
+  "29": {
+   "a": [
+    "art-10",
+    "art-14",
+    "art-11"
+   ],
+   "r": "Justifies the Cybersecurity Emergency Mechanism and limits Reserve support to initial recovery."
+  },
+  "30": {
+   "a": [
+    "art-10",
+    "art-19"
+   ],
+   "r": "Explains the complementarity of the Mechanism with Member State and other Union support, including for DEP-associated third countries (Article 10(2))."
+  },
+  "31": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Explains that the Regulation is without prejudice to and complements Union crisis management mechanisms such as UCPM and IPCR (Article 20)."
+  },
+  "32": {
+   "a": [
+    "art-10",
+    "art-15"
+   ],
+   "r": "Explains the complementary nature of assistance and the need for requests to include justifying information (Articles 10(2) and 15(5))."
+  },
+  "33": {
+   "a": [
+    "art-11",
+    "art-10"
+   ],
+   "r": "Background on NIS2 crisis obligations and the types of preparedness and response actions supported by the Mechanism."
+  },
+  "34": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains coordinated preparedness testing, identification of sectors by the Commission and common risk scenarios (Article 12(4)-(6))."
+  },
+  "35": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains support for other preparedness actions in sectors not covered by coordinated testing (Article 13)."
+  },
+  "36": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains voluntary participation and remediation plans following preparedness testing (Article 12(1) and (7))."
+  },
+  "37": {
+   "a": [
+    "art-11",
+    "art-14",
+    "art-20"
+   ],
+   "r": "Explains incident response support under the Mechanism and its complementarity with the UCPM."
+  },
+  "38": {
+   "a": [
+    "art-18",
+    "art-22"
+   ],
+   "r": "Explains support for mutual assistance between Member States and eligible costs (Article 18 and amended Article 19 DEP)."
+  },
+  "39": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Encourages pro bono initiatives to comply with the criteria applicable to trusted managed security service providers (Article 17(2))."
+  },
+  "40": {
+   "a": [
+    "art-14",
+    "art-15"
+   ],
+   "r": "Explains the establishment and users of the EU Cybersecurity Reserve, pre-committed services and the content of requests (Articles 14 and 15(5))."
+  },
+  "41": {
+   "a": [
+    "art-14",
+    "art-17"
+   ],
+   "r": "Explains the convertibility of unused pre-committed services into preparedness services (Articles 14(2) and 17(2))."
+  },
+  "42": {
+   "a": [
+    "art-16",
+    "art-19",
+    "art-15"
+   ],
+   "r": "Explains which authority assesses Reserve requests from Member States, CERT-EU and third countries (Articles 16(1) and 19(10))."
+  },
+  "43": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Explains the prioritisation criteria and priority for Member State users in concurrent requests (Article 16(3) and (4))."
+  },
+  "44": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains the Commission's overall responsibility and entrustment of the Reserve to ENISA (Article 14(4) and (5))."
+  },
+  "45": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains the Member States' role and the Commission's determination of Reserve priorities with the NIS Cooperation Group (Article 14(4))."
+  },
+  "46": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Clarifies that Reserve contracts do not affect existing business relationships, relevant to the specific agreements in Article 16(5)."
+  },
+  "47": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains the minimum and additional selection criteria for trusted managed security service providers (Article 17(2) and (3))."
+  },
+  "48": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains language requirements in the procurement of Reserve services (Article 17(1)(a) and (2))."
+  },
+  "49": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Background to the certification requirement for managed security service providers (Article 17(2))."
+  },
+  "50": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Explains the European Cybersecurity Incident Review Mechanism and incident review reports by ENISA (Article 21)."
+  },
+  "51": {
+   "a": [
+    "art-19",
+    "art-14"
+   ],
+   "r": "Justifies the possibility for DEP-associated third countries to request Reserve support (Article 19(1))."
+  },
+  "52": {
+   "a": [
+    "art-19",
+    "art-16"
+   ],
+   "r": "Explains eligibility conditions and the three criteria for DEP-associated third countries (Article 19(1) and (3)) and use for equivalent entities (Article 16(8))."
+  },
+  "53": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Explains Council implementing powers to authorise support to third countries and Commission cooperation with the High Representative (Article 19(3)-(6), (11))."
+  },
+  "54": {
+   "a": [
+    "art-1",
+    "art-14"
+   ],
+   "r": "Explains the skills objective (Article 1(2)) and assessment of workforce skills in the Reserve mapping (Article 14(6))."
+  },
+  "55": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Relates to the objectives of innovation and open strategic autonomy in Article 1(2)."
+  },
+  "56": {
+   "a": [],
+   "r": "General reference to the European Declaration on Digital Rights and Principles."
+  },
+  "57": {
+   "a": [
+    "art-14",
+    "art-23"
+   ],
+   "r": "Justifies the delegated power to specify response services of the Reserve (Article 14(7)) and its exercise (Article 23)."
+  },
+  "58": {
+   "a": [
+    "art-15",
+    "art-24"
+   ],
+   "r": "Justifies implementing powers on procedural arrangements for Reserve requests (Article 15(7)) under the committee procedure (Article 24)."
+  },
+  "59": {
+   "a": [],
+   "r": "General statement on ENISA budgeting and staffing needs, without a corresponding provision."
+  },
+  "60": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains the evaluation and review of the Regulation (Article 25)."
+  },
+  "61": {
+   "a": [],
+   "r": "Subsidiarity and proportionality."
+  }
+ }
+}

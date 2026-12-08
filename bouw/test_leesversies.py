@@ -132,6 +132,22 @@ def lezer(l, cfg_site, werkset_mappen):
     for h in d["handelingen"]:
         hw = f"{waar} {h.get('kort', h['id'])}"
         bwb = wetcfg.get("bron") == "bwb" or h.get("bwb")
+        # koppeling overwegingen-artikelen (bouw/overwegingen/<celex>.json): elke overweging en elk artikel bestaat,
+        # en de koppeling komt op de pagina terecht
+        kp = os.path.join(HIER, "overwegingen", h["celex"] + ".json")
+        if os.path.exists(kp):
+            k = json.load(open(kp, encoding="utf-8"))["koppeling"]
+            ow_n = {o["n"] for o in h.get("overwegingen", [])}
+            ids = {u["id"] for u in h["eenheden"]}
+            if set(k) - ow_n:
+                fout(hw, f"koppeling noemt overwegingen die niet op de pagina staan: {sorted(set(k) - ow_n)[:5]}")
+            weg = sorted({a for v in k.values() for a in v["a"]} - ids)
+            if weg:
+                fout(hw, f"koppeling noemt artikelen die niet op de pagina staan: {weg[:5]}")
+            op = {n for u in h["eenheden"] for n in u.get("ow", [])}
+            nodig = {n for n, v in k.items() if v["a"] and n in ow_n and set(v["a"]) & ids}
+            if nodig - op:
+                fout(hw, f"{len(nodig - op)} gekoppelde overwegingen staan bij geen artikel op de pagina")
         per_def = {}
         for b in h.get("begrippen", []):
             if b["taal"] == "en":

@@ -139,6 +139,8 @@ h3.at{grid-column:1/-1;font-family:var(--serif);font-size:21px;font-weight:600;l
 /* toelichtingen (Nederlandse regelgeving) */
 .tlp{margin:2px 0 16px;padding:14px 16px 10px;border:1px solid var(--rule);border-left:3px solid var(--acc);border-radius:8px;background:var(--card);font-family:var(--sans)}
 .tln{font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+.owr{margin:0 0 16px}.owr p{margin:4px 0}.own{font-family:var(--mono);font-size:12px;color:var(--acc);text-decoration:none}.owsec{color:var(--muted)}
+.owa{font:12px var(--sans);color:var(--faint);margin-top:4px}.owa a{color:var(--muted)}
 .tld{padding:10px 0 8px;border-top:1px solid var(--rule)}
 .tld:first-of-type{border-top:0;padding-top:2px}
 .tlh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:13.5px}

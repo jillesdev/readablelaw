@@ -1,0 +1,489 @@
+{
+ "celex": "32024R1083",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on the role of media services and the limited scope of Directive 2010/13/EU, justifying common internal-market rules for all media sectors."
+  },
+  "2": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the aim of protecting media freedom and pluralism as part of a well-functioning internal market for media services."
+  },
+  "3": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Describes the cross-border relevance of digital media services underlying the internal-market scope of the Regulation."
+  },
+  "4": {
+   "a": [
+    "art-1",
+    "art-17"
+   ],
+   "r": "Identifies internal-market failures (platforms, fragmentation, weak regulatory cooperation, third-country manipulation) that the Regulation addresses."
+  },
+  "5": {
+   "a": [
+    "art-1",
+    "art-21"
+   ],
+   "r": "Explains how fragmented and protectionist national measures hamper cross-border media activity, justifying harmonised rules."
+  },
+  "6": {
+   "a": [
+    "art-14",
+    "art-25",
+    "art-18"
+   ],
+   "r": "Background on insufficient regulatory cooperation, biased state advertising and the position of media vis-a-vis online platforms."
+  },
+  "7": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Justifies harmonising certain aspects of national rules on media pluralism and editorial independence."
+  },
+  "8": {
+   "a": [
+    "art-3",
+    "art-1",
+    "art-4"
+   ],
+   "r": "Explains the right of recipients to plural media content, the possibility of stricter national rules (Art. 1(3)) and respect for Member States' essential state functions (Art. 4(9))."
+  },
+  "9": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the definitions of media service and media service provider."
+  },
+  "10": {
+   "a": [
+    "art-2",
+    "art-5"
+   ],
+   "r": "Explains the definition of public service media provider."
+  },
+  "11": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains when video-sharing or very large online platform providers can also qualify as media service providers."
+  },
+  "12": {
+   "a": [
+    "art-2",
+    "art-24"
+   ],
+   "r": "Explains the definition of audience measurement, including proprietary systems."
+  },
+  "13": {
+   "a": [
+    "art-2",
+    "art-25"
+   ],
+   "r": "Explains the broad definition of state advertising and the exclusion of emergency announcements."
+  },
+  "14": {
+   "a": [
+    "art-3",
+    "art-6"
+   ],
+   "r": "Explains the recipients' right to access quality, independent media content, in particular news and current affairs."
+  },
+  "15": {
+   "a": [
+    "art-3",
+    "art-1"
+   ],
+   "r": "Places the right to plural media content in the context of the Charter and positive obligations to guarantee pluralism."
+  },
+  "16": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains that media services should not be subject to restrictions other than those allowed under Union law (Art. 4(1))."
+  },
+  "17": {
+   "a": [
+    "art-4",
+    "art-6"
+   ],
+   "r": "Explains the importance of editorial independence and the right of media service providers to exercise economic activities freely."
+  },
+  "18": {
+   "a": [
+    "art-4",
+    "art-6"
+   ],
+   "r": "Background on interference with editorial decisions, justifying safeguards for editorial freedom."
+  },
+  "19": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains the need to protect journalistic sources and confidential communications (Art. 4(3))."
+  },
+  "20": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains extension of source protection to persons with a regular or professional relationship with media service providers (Art. 4(3))."
+  },
+  "21": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains prior authorisation by an independent authority and regular review of measures affecting sources (Art. 4(4) and 4(6))."
+  },
+  "22": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains the right to effective judicial protection and assistance by an independent authority or self-regulatory body (Art. 4(8))."
+  },
+  "23": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains the common minimum prohibition on coercive measures to obtain journalistic sources and confidential communications (Art. 4(3))."
+  },
+  "24": {
+   "a": [
+    "art-4",
+    "art-1"
+   ],
+   "r": "Justifies Union-level harmonisation of source protection without prejudice to stronger national protection (Art. 1(3))."
+  },
+  "25": {
+   "a": [
+    "art-4",
+    "art-2"
+   ],
+   "r": "Explains the particular risk of intrusive surveillance software (spyware) and the need for harmonised protection (Art. 4(3)(c), definition in Art. 2)."
+  },
+  "26": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Sets out the conditions for deploying intrusive surveillance software (Art. 4(5))."
+  },
+  "27": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Background on the role of public service media and their exposure to interference."
+  },
+  "28": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Background on divergent rules on balanced coverage, management appointment/dismissal and funding of public service media."
+  },
+  "29": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the competitive role of public service media and risks of politicised funding."
+  },
+  "30": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains how 'media capture' of public service media distorts the internal market."
+  },
+  "31": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains safeguards for appointment/dismissal of management and transparent, adequate funding of public service media (Art. 5(2)-(3))."
+  },
+  "32": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains the obligation of media service providers to disclose ownership and state advertising information (Art. 6(1))."
+  },
+  "33": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains national media ownership databases (Art. 6(2))."
+  },
+  "34": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains internal safeguards for editorial independence and disclosure of conflicts of interest (Art. 6(3))."
+  },
+  "35": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains that internal safeguards should be tailored and respect the prerogatives of private media owners (Art. 6(3))."
+  },
+  "36": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains the role, resources and information powers of national regulatory authorities or bodies."
+  },
+  "37": {
+   "a": [
+    "art-8",
+    "art-9",
+    "art-28"
+   ],
+   "r": "Explains the establishment and independence of the Board replacing ERGA and the amendment of Directive 2010/13/EU."
+  },
+  "38": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains the composition of the Board, joint representatives, experts and permanent observers."
+  },
+  "39": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains two-thirds majority voting, Chair/Vice-Chair, Steering Group and rules of procedure of the Board."
+  },
+  "40": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains the consultation mechanism of the Board for sectors beyond audiovisual media."
+  },
+  "41": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the advisory and supporting tasks of the Board towards the Commission and the non-binding nature of its opinions."
+  },
+  "42": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Explains the secretariat of the Board, its resources and its acting on the Board's instructions."
+  },
+  "43": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Background on the need for a structured cooperation framework between national regulatory authorities or bodies."
+  },
+  "44": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains the legally binding framework for structured and accelerated cooperation between regulators (Art. 14(1)-(6))."
+  },
+  "45": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Explains the mechanism for requests to enforce video-sharing platform obligations under Article 28b of Directive 2010/13/EU, with Board mediation."
+  },
+  "46": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Explains Commission guidelines assisted by the Board, including on prominence (Art. 7a AVMSD) and media ownership information."
+  },
+  "47": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains coordination of national measures against media services from outside the Union posing risks to public security."
+  },
+  "48": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains Board opinions on and coordination of national measures concerning third-country media services (Art. 17(2)-(3))."
+  },
+  "49": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains the list of criteria the Board develops regarding media service providers from outside the Union (Art. 17(4))."
+  },
+  "50": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains the statement of reasons and 24-hour reply opportunity before very large online platforms restrict media content (Art. 18(4))."
+  },
+  "51": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Clarifies that labelling is not a restriction, the information duty after reply, and preservation of DSA/AVMSD obligations (Art. 18(4))."
+  },
+  "52": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Justifies priority handling of complaints by media service providers against very large online platforms (Art. 18(5))."
+  },
+  "53": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains the self-declaration functionality, reasonable doubt confirmation and Commission guidelines (Art. 18(1), (3), (9))."
+  },
+  "54": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains the importance of co-regulatory and self-regulatory mechanisms referred to in the self-declaration (Art. 18(1)(d))."
+  },
+  "55": {
+   "a": [
+    "art-18",
+    "art-13"
+   ],
+   "r": "Explains the dialogue between very large online platforms and media service providers and Board opinions on its outcome (Art. 18(6))."
+  },
+  "56": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Explains the structured dialogue organised by the Board between platforms, media and civil society."
+  },
+  "57": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Explains users' right to change device and user interface configuration and default settings (Art. 20(1), (2), (4))."
+  },
+  "58": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Explains the obligation to keep the visual identity of media service providers visible (Art. 20(3))."
+  },
+  "59": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Explains promotion of harmonised standards for devices and user interfaces (Art. 20(5))."
+  },
+  "60": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Explains requirements for national measures affecting media pluralism or editorial independence, timeframes and right of appeal (Art. 21(1)-(3))."
+  },
+  "61": {
+   "a": [
+    "art-21",
+    "art-13"
+   ],
+   "r": "Explains Board opinions on national measures likely to significantly affect media service providers in the internal market, incl. requests by affected providers (Art. 21(4))."
+  },
+  "62": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Background on divergent national rules and procedures for assessing media market concentrations."
+  },
+  "63": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Justifies a common framework for assessing media market concentrations."
+  },
+  "64": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains the national rules for assessing media market concentrations with significant impact on pluralism (Art. 22(1))."
+  },
+  "65": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains substantive involvement of national regulators and criteria set out in advance for media concentration assessments (Art. 22(1))."
+  },
+  "66": {
+   "a": [
+    "art-22",
+    "art-1"
+   ],
+   "r": "Explains the relationship with Article 21(4) of the EU Merger Regulation (Art. 22(1)) and leeway for more detailed national rules (Art. 1(3))."
+  },
+  "67": {
+   "a": [
+    "art-22",
+    "art-23"
+   ],
+   "r": "Explains Board opinions on draft national assessments and own-initiative opinions where no assessment or consultation took place (Art. 22(4)-(6), Art. 23)."
+  },
+  "68": {
+   "a": [
+    "art-22",
+    "art-23"
+   ],
+   "r": "Explains the elements to be taken into account in assessing media market concentrations (Art. 22(2))."
+  },
+  "69": {
+   "a": [
+    "art-24",
+    "art-2"
+   ],
+   "r": "Explains the principles of transparency, impartiality and comparability for audience measurement systems (Art. 24(1))."
+  },
+  "70": {
+   "a": [
+    "art-24"
+   ],
+   "r": "Explains transparency, annual audit and data-access obligations for proprietary audience measurement providers, respecting trade secrets (Art. 24(2))."
+  },
+  "71": {
+   "a": [
+    "art-24"
+   ],
+   "r": "Explains encouragement of codes of conduct for audience measurement (Art. 24(3))."
+  },
+  "72": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Background on the risks of opaque and biased allocation of public funds for state advertising and supply or service contracts."
+  },
+  "73": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains the transparency and non-discrimination requirements, publication duties and monitoring for state advertising (Art. 25(1)-(3))."
+  },
+  "74": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Explains the independent monitoring exercise of the internal market for media services by the Commission."
+  },
+  "75": {
+   "a": [],
+   "r": "Recalls the Commission's general duty under Article 17 TEU to monitor application of Union law; no specific article."
+  },
+  "76": {
+   "a": [],
+   "r": "Subsidiarity and proportionality."
+  },
+  "77": {
+   "a": [],
+   "r": "General statement on respect for Charter rights and national constitutional press freedom."
+  },
+  "78": {
+   "a": [],
+   "r": "Consultation of the European Data Protection Supervisor."
+  }
+ }
+}

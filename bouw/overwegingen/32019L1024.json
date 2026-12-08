@@ -1,0 +1,458 @@
+{
+ "celex": "32019L1024",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Explains that Directive 2003/98/EC is recast, which Article 19 repeals."
+  },
+  "2": {
+   "a": [],
+   "r": "Legislative history: evaluation of the predecessor directive after stakeholder consultation."
+  },
+  "3": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Justifies Union action to remove barriers to re-use, reflected in the subject matter and aim of Article 1."
+  },
+  "4": {
+   "a": [
+    "art-1",
+    "art-5",
+    "art-12",
+    "art-6"
+   ],
+   "r": "Lists the main changes: wider scope (public undertakings, research data), dynamic data, new exclusive arrangements and charging exceptions."
+  },
+  "5": {
+   "a": [],
+   "r": "General statement on the fundamental right of access to information under the Charter."
+  },
+  "6": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background for the without-prejudice clause on personal data protection in Article 1(4)."
+  },
+  "7": {
+   "a": [],
+   "r": "Treaty basis: internal market and undistorted competition."
+  },
+  "8": {
+   "a": [
+    "art-1",
+    "art-5"
+   ],
+   "r": "Describes the value of public sector information, including dynamic data in electronic formats."
+  },
+  "9": {
+   "a": [],
+   "r": "General statement on the economic potential of public sector information and AI."
+  },
+  "10": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Recalls the minimum rules of Directive 2003/98/EC now carried forward in Article 1(1)."
+  },
+  "11": {
+   "a": [],
+   "r": "General remark on the data-based society."
+  },
+  "12": {
+   "a": [],
+   "r": "General remark on digital content and job creation by SMEs."
+  },
+  "13": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the aim of facilitating re-use of public sector and general-interest information set out in Article 1(1)."
+  },
+  "14": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Justifies the general principle of allowing re-use by its benefits for society and the public sector."
+  },
+  "15": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Justifies minimum harmonisation of re-use rules, as framed in Article 1(1)."
+  },
+  "16": {
+   "a": [
+    "art-5",
+    "art-1"
+   ],
+   "r": "Encourages 'open by design and by default' (Article 5(2)) while protecting security and personal data (Article 1(2) and 1(4))."
+  },
+  "17": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Justifies minimum harmonisation at Union level."
+  },
+  "18": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains minimum harmonisation consistent with and without prejudice to access regimes (Article 1(3))."
+  },
+  "19": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Refers to documents of public undertakings exposed to competition, excluded by Article 1(2)(b)(ii), which Member States may still cover."
+  },
+  "20": {
+   "a": [
+    "art-2",
+    "art-8",
+    "art-11"
+   ],
+   "r": "Explains the notions of re-use and document (Article 2) and fair, non-discriminatory conditions."
+  },
+  "21": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the public-task limitation in Article 1(2)(a)."
+  },
+  "22": {
+   "a": [
+    "art-11",
+    "art-2",
+    "art-1"
+   ],
+   "r": "Re-use includes internal use for activities outside the public task to avoid cross-subsidies (Article 11(2)), linked to the re-use definition."
+  },
+  "23": {
+   "a": [
+    "art-3",
+    "art-1"
+   ],
+   "r": "Explains the obligation to make existing documents re-usable, building on access regimes and excluding particular-interest cases (Article 1(2)(e), 1(3))."
+  },
+  "24": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background for extending scope to public undertakings."
+  },
+  "25": {
+   "a": [
+    "art-1",
+    "art-2"
+   ],
+   "r": "Specifies the public undertakings brought within scope by Article 1(1)(b) and defined in Article 2(3)."
+  },
+  "26": {
+   "a": [
+    "art-3",
+    "art-4",
+    "art-1"
+   ],
+   "r": "No general obligation for public undertakings (Article 3(2)); exemption from request processing (Article 4(6)); critical infrastructure (Article 1(2)(d))."
+  },
+  "27": {
+   "a": [
+    "art-10",
+    "art-2"
+   ],
+   "r": "Background on research data, open access and FAIR principles, defined in Article 2(9) and addressed by Article 10."
+  },
+  "28": {
+   "a": [
+    "art-10",
+    "art-1"
+   ],
+   "r": "Justifies open access policies and the re-usability of publicly funded research data in repositories (Article 10) and scope limits (Article 1(1)(c), 1(2))."
+  },
+  "29": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the definitions of public sector body, body governed by public law and public undertaking."
+  },
+  "30": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the definition of document."
+  },
+  "31": {
+   "a": [
+    "art-4",
+    "art-5"
+   ],
+   "r": "Time limits for requests and exemptions (Article 4), and immediate availability of dynamic data (Article 5(5)-(6))."
+  },
+  "32": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains APIs and bulk download for dynamic data and the disproportionate-effort exception in Article 5(5)-(6)."
+  },
+  "33": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains availability in pre-existing formats and no obligation to create extracts with disproportionate effort (Article 5(1), 5(3))."
+  },
+  "34": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Open, machine-readable formats with metadata (Article 5(1))."
+  },
+  "35": {
+   "a": [
+    "art-2",
+    "art-5"
+   ],
+   "r": "Explains the notion of machine-readable format (Article 2(13)) used in Article 5."
+  },
+  "36": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Justifies free re-use, marginal-cost charging and the exceptions for revenue-generating bodies and public undertakings."
+  },
+  "37": {
+   "a": [
+    "art-2",
+    "art-6"
+   ],
+   "r": "Explains the reasonable return on investment defined in Article 2(16) and used in Article 6."
+  },
+  "38": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains the charging rules for libraries, museums and archives in Article 6(5)."
+  },
+  "39": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Upper charging limits do not prevent lower or no charges."
+  },
+  "40": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Member States lay down criteria for charging above marginal cost (Article 6(4))."
+  },
+  "41": {
+   "a": [
+    "art-7",
+    "art-9",
+    "art-4"
+   ],
+   "r": "Transparency of conditions and information on redress (Article 7), indices of documents (Article 9), exempted entities (Article 4(6))."
+  },
+  "42": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains the impartial review body in the means of redress under Article 4(4)."
+  },
+  "43": {
+   "a": [],
+   "r": "General statement on democracy and the right to knowledge."
+  },
+  "44": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Explains conditions for re-use and standard licences."
+  },
+  "45": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Relates to ceasing availability or updating of documents, in line with Article 5(4)."
+  },
+  "46": {
+   "a": [
+    "art-11",
+    "art-2"
+   ],
+   "r": "Explains non-discrimination and that exchange between public sector bodies is not re-use (Article 2(11))."
+  },
+  "47": {
+   "a": [
+    "art-14",
+    "art-1"
+   ],
+   "r": "Market distortion by re-use of public undertakings' documents, addressed in Article 14(3) and the exclusion in Article 1(2)(b)."
+  },
+  "48": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains the ban on exclusive arrangements and the public-interest exception (Article 12(1)-(2))."
+  },
+  "49": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains the specific rules for exclusive rights on digitisation of cultural resources (Article 12(3))."
+  },
+  "50": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains publication of arrangements that de facto restrict availability (Article 12(4))."
+  },
+  "51": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Minimising first-mover advantage and applicability of State aid rules to contractual arrangements."
+  },
+  "52": {
+   "a": [
+    "art-1",
+    "art-2",
+    "art-6"
+   ],
+   "r": "Without prejudice to data protection (Article 1(4)); anonymisation (Article 2(7)) and its cost as part of charging (Article 6(1))."
+  },
+  "53": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Data protection impact assessments under the GDPR, which Article 1(4) leaves unaffected."
+  },
+  "54": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Intellectual property rights of third parties and international IP agreements (Article 1(2)(c), 1(5))."
+  },
+  "55": {
+   "a": [
+    "art-1",
+    "art-4"
+   ],
+   "r": "Exclusion of documents with third-party IP rights (Article 1(2)(c)) and its application to libraries, museums and archives (cf. Article 4(3))."
+  },
+  "56": {
+   "a": [],
+   "r": "Saving clause for employees' rights under national law; no corresponding article."
+  },
+  "57": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Public sector body retains the right to exploit its documents, on the same terms as other users (Article 11(2))."
+  },
+  "58": {
+   "a": [],
+   "r": "General without-prejudice statement on Directive 2014/24/EU."
+  },
+  "59": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Explains practical arrangements such as asset lists, portals and preservation."
+  },
+  "60": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Commission cooperation with Member States on interoperable access (Article 9(2))."
+  },
+  "61": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the restriction on the database sui generis right in Article 1(6)."
+  },
+  "62": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Open data maturity report supports monitoring and evaluation."
+  },
+  "63": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Monitoring of re-use by Member States feeding the evaluation in Article 18."
+  },
+  "64": {
+   "a": [
+    "art-8",
+    "art-6",
+    "art-14"
+   ],
+   "r": "Commission guidelines on standard licences, datasets and charging."
+  },
+  "65": {
+   "a": [
+    "art-1",
+    "art-3"
+   ],
+   "r": "Explains inclusion of libraries, museums and archives and exclusion of other cultural establishments (Article 1(2)(j), Article 3(2))."
+  },
+  "66": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the thematic categories of high-value datasets in Annex I."
+  },
+  "67": {
+   "a": [
+    "art-15",
+    "art-13"
+   ],
+   "r": "Delegated power to add thematic categories (Article 13(2)) and its exercise (Article 15)."
+  },
+  "68": {
+   "a": [
+    "art-14",
+    "art-16"
+   ],
+   "r": "Implementing acts listing specific high-value datasets (Article 14) under the committee procedure (Article 16)."
+  },
+  "69": {
+   "a": [
+    "art-14",
+    "art-6",
+    "art-5"
+   ],
+   "r": "High-value datasets free of charge and via APIs (Articles 14(1), 6(6), 5(8))."
+  },
+  "70": {
+   "a": [],
+   "r": "Subsidiarity and proportionality."
+  },
+  "71": {
+   "a": [],
+   "r": "General statement on fundamental rights."
+  },
+  "72": {
+   "a": [],
+   "r": "Consultation of the European Data Protection Supervisor."
+  },
+  "73": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains the Commission evaluation."
+  },
+  "74": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Transposition obligations under the repealed directives (Annex II Part B) referred to in Article 19."
+  }
+ }
+}

@@ -1,0 +1,772 @@
+{
+ "celex": "32023R2854",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [],
+   "r": "General background on the transformative effect and value of data-driven technologies."
+  },
+  "2": {
+   "a": [],
+   "r": "General description of barriers to data sharing motivating the Regulation."
+  },
+  "3": {
+   "a": [],
+   "r": "General problem statement on SMEs' lack of digital capacity and data access."
+  },
+  "4": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the need for a harmonised framework on who may use product and related service data, defining the Regulation's subject matter and scope."
+  },
+  "5": {
+   "a": [
+    "art-1",
+    "art-4"
+   ],
+   "r": "Summarises the Regulation's subject matter (Art. 1(1)) and clarifies it confers no new right on data holders to use data, cf. Art. 4(13)."
+  },
+  "6": {
+   "a": [
+    "art-1",
+    "art-44"
+   ],
+   "r": "Justifies a horizontal approach to access and use rights that sector-specific Union or national law may build on."
+  },
+  "7": {
+   "a": [
+    "art-1",
+    "art-4",
+    "art-5"
+   ],
+   "r": "Explains that data protection law prevails (Art. 1(5)) and that personal data go to non-data-subject users or third parties only with a valid GDPR legal basis (Arts. 4(12), 5(7))."
+  },
+  "8": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Stresses data minimisation and protection by design as part of the GDPR framework this Regulation leaves unaffected."
+  },
+  "9": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Without-prejudice clause for national contract law and Union consumer protection law (Art. 1(9))."
+  },
+  "10": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Mirrors the exclusions for criminal law enforcement, AML, national security, customs and taxation in Art. 1(6)."
+  },
+  "11": {
+   "a": [
+    "art-44"
+   ],
+   "r": "Union law on physical design and data requirements for products remains unaffected, as other Union acts on data access do under Art. 44."
+  },
+  "12": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Without-prejudice statement regarding Union accessibility requirements, a scope-delimitation point."
+  },
+  "13": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Without-prejudice clause for intellectual property law in Art. 1(8)."
+  },
+  "14": {
+   "a": [
+    "art-2",
+    "art-1"
+   ],
+   "r": "Explains the concept of 'connected product' (Art. 2(5)) and the scope of Chapter II."
+  },
+  "15": {
+   "a": [
+    "art-2",
+    "art-3",
+    "art-4"
+   ],
+   "r": "Explains 'product data' and 'related service data' (Art. 2(15)-(16)), including metadata and excluding derived/inferred data, which determines what Arts. 3 and 4 make accessible."
+  },
+  "16": {
+   "a": [
+    "art-1",
+    "art-2"
+   ],
+   "r": "Excludes content (Art. 1(2)) and data stored on behalf of others (definition of connected product, Art. 2(5))."
+  },
+  "17": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the definition of 'related service' in Art. 2(6)."
+  },
+  "18": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the definition of 'user' in Art. 2(12), including multiple users."
+  },
+  "19": {
+   "a": [
+    "art-37"
+   ],
+   "r": "Explains the competent authorities' task of promoting data literacy (Art. 37(5)(a))."
+  },
+  "20": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Justifies access-by-design obligations of Art. 3(1) and explains 'readily available data' (Art. 2(17))."
+  },
+  "21": {
+   "a": [
+    "art-4",
+    "art-3"
+   ],
+   "r": "Explains multiple users, user accounts and access on simple request with automatic execution (Art. 4(1)) and related design of products (Art. 3(1))."
+  },
+  "22": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Describes direct access via on-device storage or remote server (Art. 3(1)) and clarifies that GDPR processors are not data holders (Art. 2(13))."
+  },
+  "23": {
+   "a": [
+    "art-1",
+    "art-2"
+   ],
+   "r": "Brings virtual assistants within the access rights (Art. 1(4)) and relates to their definition (Art. 2(31))."
+  },
+  "24": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the pre-contractual information obligations of Art. 3(2) and (3)."
+  },
+  "25": {
+   "a": [
+    "art-4",
+    "art-2"
+   ],
+   "r": "Explains that data holders may use non-personal data only on the basis of a contract with the user (Art. 4(13)) and notes the scope of 'data holder' (Art. 2(13))."
+  },
+  "26": {
+   "a": [
+    "art-5",
+    "art-4"
+   ],
+   "r": "Justifies the user's right to share data with third parties (Art. 5) and the ban on data holders sharing non-personal product data except to fulfil the user contract (Art. 4(14))."
+  },
+  "27": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains the prohibition on data holders deriving insights about the user's economic situation from non-personal data (Art. 4(13))."
+  },
+  "28": {
+   "a": [
+    "art-13",
+    "art-1"
+   ],
+   "r": "Points to consumer law for consumers (Art. 1(9)) and to non-binding unfair terms imposed on enterprises (Art. 13)."
+  },
+  "29": {
+   "a": [
+    "art-4",
+    "art-5"
+   ],
+   "r": "Concerns verification of the user's entitlement, limited to what is necessary (Arts. 4(5) and 5(4))."
+  },
+  "30": {
+   "a": [
+    "art-5",
+    "art-4"
+   ],
+   "r": "Explains the user's right to have data shared with a third party, including an aftermarket competitor, at the same quality (Art. 5(1))."
+  },
+  "31": {
+   "a": [
+    "art-4",
+    "art-5"
+   ],
+   "r": "Explains the trade secret safeguards, withholding/suspension, the exceptional refusal for serious economic damage and redress in Arts. 4(6)-(9) and 5(9)-(12)."
+  },
+  "32": {
+   "a": [
+    "art-4",
+    "art-6"
+   ],
+   "r": "Justifies the ban on using data to develop a competing connected product (Arts. 4(10), 6(2)(e)) while permitting related services and reverse engineering."
+  },
+  "33": {
+   "a": [
+    "art-5",
+    "art-6"
+   ],
+   "r": "Explains the ban on data holders deriving insights about third parties (Art. 5(6)) and onward transfer by third parties with user agreement (Art. 6(2)(c))."
+  },
+  "34": {
+   "a": [
+    "art-4",
+    "art-1"
+   ],
+   "r": "Explains that a user who is not the data subject needs a GDPR legal basis to obtain personal data (Art. 4(12)) and the primacy of data protection law (Art. 1(5))."
+  },
+  "35": {
+   "a": [
+    "art-5",
+    "art-1",
+    "art-9"
+   ],
+   "r": "Explains the third-party sharing right as a complement to GDPR portability (Arts. 5, 1(5)), compensation borne by third parties (Art. 9) and Art. 5(8)."
+  },
+  "36": {
+   "a": [
+    "art-1",
+    "art-4"
+   ],
+   "r": "Recalls that ePrivacy rules on terminal equipment apply (Art. 1(5)), as reflected in the conditions in Arts. 4(12) and 5(7)."
+  },
+  "37": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains purpose limitation and restrictions on onward sharing for third parties (Art. 6(1) and (2)(c))."
+  },
+  "38": {
+   "a": [
+    "art-6",
+    "art-4"
+   ],
+   "r": "Explains the ban on dark patterns by third parties (Art. 6(2)(a)) and data holders (Art. 4(4))."
+  },
+  "39": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains the profiling ban, the erasure duty and the competing-product ban for third parties (Art. 6(1), (2)(b) and (e))."
+  },
+  "40": {
+   "a": [
+    "art-5",
+    "art-6"
+   ],
+   "r": "Justifies excluding gatekeepers as eligible third parties (Art. 5(3)) and the ban on third parties passing data to gatekeepers (Art. 6(2)(d))."
+  },
+  "41": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Justifies the exemption of micro and small enterprises, its limits, and the one-year transition for medium-sized enterprises in Art. 7(1)."
+  },
+  "42": {
+   "a": [
+    "art-8",
+    "art-12",
+    "art-41"
+   ],
+   "r": "Explains the horizontal FRAND rules that apply whenever Union or national law obliges data holders to share (Arts. 8, 12), supported by model contractual terms (Art. 41)."
+  },
+  "43": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Confirms contractual freedom to agree on the arrangements for making data available under Art. 8(1)."
+  },
+  "44": {
+   "a": [
+    "art-8",
+    "art-13"
+   ],
+   "r": "Explains why Art. 8(2) refers to the unfair-terms rule of Art. 13."
+  },
+  "45": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Explains non-discrimination between comparable categories of data recipients and the reversed burden of proof in Art. 8(3)."
+  },
+  "46": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Justifies reasonable compensation in B2B data sharing and the Commission guidelines (Art. 9(1) and (5))."
+  },
+  "47": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Details the cost elements and margin that make up reasonable compensation (Art. 9(1)-(3))."
+  },
+  "48": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Explains why the compensation cap in Art. 9(4) protects only SME recipients and not large enterprises."
+  },
+  "49": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Justifies limiting compensation paid by SMEs and not-for-profit research organisations to direct costs (Art. 9(4))."
+  },
+  "50": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Allows other Union or national law to exclude or regulate compensation (Art. 9(6))."
+  },
+  "51": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Explains the duty to inform the data recipient of the basis for calculating compensation (Art. 9(7))."
+  },
+  "52": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains the role and certification of dispute settlement bodies (Art. 10(1) and (5))."
+  },
+  "53": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains the voluntary nature of dispute settlement and free choice of body (Art. 10)."
+  },
+  "54": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains the refusal to deal with disputes already pending elsewhere (Art. 10(7))."
+  },
+  "55": {
+   "a": [
+    "art-10",
+    "art-41"
+   ],
+   "r": "Dispute settlement bodies should take into account the Commission's model contractual terms (Arts. 10, 41)."
+  },
+  "56": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Preserves the right to an effective court remedy (Art. 10(13)) and requires annual activity reports (Art. 10(10))."
+  },
+  "57": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Explains technical protection measures and remedial measures against abusive data recipients (Art. 11(1)-(3))."
+  },
+  "58": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Justifies the non-binding nature of unfair unilaterally imposed data-related terms (Art. 13(1))."
+  },
+  "59": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the notion of 'unilaterally imposed' terms (Art. 13(6))."
+  },
+  "60": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Limits the unfairness test to data-related terms (Art. 13(1))."
+  },
+  "61": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the general unfairness test of gross deviation from good commercial practice (Art. 13(3))."
+  },
+  "62": {
+   "a": [
+    "art-13",
+    "art-41"
+   ],
+   "r": "Explains the black list (Art. 13(4)), grey list (Art. 13(5)), severability (Art. 13(7)) and the supporting model contractual terms (Art. 41)."
+  },
+  "63": {
+   "a": [
+    "art-15",
+    "art-14"
+   ],
+   "r": "Explains the notion of exceptional need and the limitation of micro and small enterprises' obligations to public emergencies (Art. 15(2)), within the Art. 14 obligation."
+  },
+  "64": {
+   "a": [
+    "art-15",
+    "art-14",
+    "art-2"
+   ],
+   "r": "Justifies the obligation to provide data in public emergencies (Arts. 14, 15(1)(a)) and the notion of public emergency (Art. 2(29))."
+  },
+  "65": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Explains the non-emergency exceptional need limited to non-personal data, the exhaustion of other means and the statistics rule (Art. 15(1)(b) and (3))."
+  },
+  "66": {
+   "a": [
+    "art-16",
+    "art-1"
+   ],
+   "r": "Leaves reporting and compliance-verification obligations unaffected (Art. 16(1)) and voluntary arrangements outside scope (Art. 1(6))."
+  },
+  "67": {
+   "a": [
+    "art-44",
+    "art-16"
+   ],
+   "r": "Without-prejudice clause for existing Union and national law on access to data for official statistics."
+  },
+  "68": {
+   "a": [
+    "art-16",
+    "art-1"
+   ],
+   "r": "Excludes law enforcement, administrative offences, customs and taxation from Chapter V (Art. 16(2)) and from the Regulation generally (Art. 1(6))."
+  },
+  "69": {
+   "a": [
+    "art-17",
+    "art-18",
+    "art-37"
+   ],
+   "r": "Explains the content, proportionality and publication requirements of requests (Art. 17), the once-only principle (Art. 18(2)(b)) and the data coordinator's publication role (Art. 37(6))."
+  },
+  "70": {
+   "a": [
+    "art-17",
+    "art-21"
+   ],
+   "r": "Excludes re-use under the DGA and Open Data Directive and allows exchange between public bodies (Art. 17(3)-(4)) and sharing for research and statistics (Art. 21)."
+  },
+  "71": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains the grounds and 5/30 working day deadlines for declining or seeking modification of a request (Art. 18(2)-(3))."
+  },
+  "72": {
+   "a": [
+    "art-18",
+    "art-17",
+    "art-15"
+   ],
+   "r": "Explains anonymisation/pseudonymisation of personal data (Art. 18(4)), the preference for non-personal data in requests (Art. 17(2)(e)) and the non-personal limit of Art. 15(1)(b)."
+  },
+  "73": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Explains purpose limitation and erasure obligations of receiving bodies (Art. 19(1)(a) and (c))."
+  },
+  "74": {
+   "a": [
+    "art-19",
+    "art-20"
+   ],
+   "r": "Explains the ban on developing competing products, security responsibility and trade secret protection (Art. 19(2)-(4)) and public acknowledgement (Art. 20(1))."
+  },
+  "75": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Explains free provision in emergencies, compensation for micro/small enterprises and in non-emergency cases, the statistics exception and challenges (Art. 20)."
+  },
+  "76": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Explains sharing of data with researchers and statistical bodies and the conditions on such recipients (Art. 21)."
+  },
+  "77": {
+   "a": [
+    "art-22",
+    "art-17"
+   ],
+   "r": "Explains cross-border requests examined by the competent authority of the data holder's Member State (Art. 22(3)-(4)) and notification of the GDPR supervisory authority (Art. 17(2))."
+  },
+  "78": {
+   "a": [
+    "art-23",
+    "art-34"
+   ],
+   "r": "Justifies switching rights including after free-tier offerings (Art. 23) and multi-provider use (Art. 34)."
+  },
+  "79": {
+   "a": [
+    "art-23",
+    "art-1"
+   ],
+   "r": "Justifies minimum obligations to remove obstacles to switching (Art. 23) as a complement to Regulation 2018/1807 (Art. 1(7))."
+  },
+  "80": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the definition of 'data processing service' (Art. 2(8))."
+  },
+  "81": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains delivery models and the concept of 'same service type' (Art. 2(9))."
+  },
+  "82": {
+   "a": [
+    "art-25",
+    "art-2",
+    "art-26"
+   ],
+   "r": "Explains the scope of exportable data and its exemptions to be specified in the contract (Art. 25(2)(e)-(f)), the definition in Art. 2(38) and related information duties (Art. 26)."
+  },
+  "83": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the definition of 'digital assets' (Art. 2(32))."
+  },
+  "84": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Describes the elements of switching that providers must not obstruct (Art. 23)."
+  },
+  "85": {
+   "a": [
+    "art-2",
+    "art-25",
+    "art-27"
+   ],
+   "r": "Explains the switching process (Art. 2(34)), the customer's notification of its choice (Art. 25(3)) and good-faith cooperation, including third parties acting for the customer (Art. 27)."
+  },
+  "86": {
+   "a": [
+    "art-30",
+    "art-2"
+   ],
+   "r": "Explains functional equivalence (Art. 2(37)) and limits the duty to facilitate it to IaaS-type services (Art. 30(1))."
+  },
+  "87": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains extension of the transitional period for technical unfeasibility and the customer's own extension right (Art. 25(4)-(5))."
+  },
+  "88": {
+   "a": [
+    "art-29",
+    "art-2"
+   ],
+   "r": "Justifies the gradual withdrawal of switching charges including egress charges (Art. 29(1)-(2)) and defines them (Art. 2(35)-(36))."
+  },
+  "89": {
+   "a": [
+    "art-29",
+    "art-2"
+   ],
+   "r": "Clarifies what counts as switching charges versus standard service fees and early termination penalties (Arts. 29, 2(36))."
+  },
+  "90": {
+   "a": [
+    "art-35"
+   ],
+   "r": "Background on the regulatory approach to cloud interoperability and ISO/IEC 19941 as reflected in Art. 35."
+  },
+  "91": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Notes that providers who are themselves customers benefit from switching rights while remaining bound by switching obligations."
+  },
+  "92": {
+   "a": [
+    "art-30",
+    "art-25"
+   ],
+   "r": "Explains the limits of the functional-equivalence duty and the obligation to facilitate it with tools and information (Art. 30(1), (6)) and assistance during switching (Art. 25(2)(a))."
+  },
+  "93": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Explains the duty to remove obstacles, including to on-premises switching and unbundling (Art. 23)."
+  },
+  "94": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains maintaining a high level of security during switching (Art. 25(2)(a)(iv)) and leaves termination rights under Directive 2019/770 unaffected."
+  },
+  "95": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Specifies the information on switching procedures, formats and limitations to be given to customers (Art. 26)."
+  },
+  "96": {
+   "a": [
+    "art-41"
+   ],
+   "r": "Encourages use of standard contractual clauses for cloud contracts (Art. 41)."
+  },
+  "97": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Explains the good-faith cooperation obligation of all parties in switching (Art. 27)."
+  },
+  "98": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Explains the specific regime for custom-built data processing services and the prior information duty (Art. 31(1), (3))."
+  },
+  "99": {
+   "a": [
+    "art-34"
+   ],
+   "r": "Explains interoperability for in-parallel use and the continued cost-based egress charges (Art. 34)."
+  },
+  "100": {
+   "a": [
+    "art-35",
+    "art-30"
+   ],
+   "r": "Explains open interoperability specifications, harmonised standards and the central repository (Art. 35) and providers' compatibility duty (Art. 30(3))."
+  },
+  "101": {
+   "a": [
+    "art-32"
+   ],
+   "r": "Explains recognition of third-country decisions only via international agreements, the conditions otherwise, and informing the customer (Art. 32(2), (3), (5))."
+  },
+  "102": {
+   "a": [
+    "art-32",
+    "art-28"
+   ],
+   "r": "Justifies providers' measures to prevent unlawful third-country governmental access (Art. 32(1)) and the related transparency on such measures (Art. 28(1)(b))."
+  },
+  "103": {
+   "a": [
+    "art-33"
+   ],
+   "r": "Explains essential interoperability requirements for data space participants, presumption of conformity, standards and common specifications (Art. 33)."
+  },
+  "104": {
+   "a": [
+    "art-36",
+    "art-2"
+   ],
+   "r": "Justifies essential requirements for smart contracts and their vendors (Art. 36(1)) and the technology-neutral notion of smart contract (Art. 2(39))."
+  },
+  "105": {
+   "a": [
+    "art-36"
+   ],
+   "r": "Explains the conformity assessment and EU declaration of conformity for smart contracts (Art. 36(2)-(3))."
+  },
+  "106": {
+   "a": [
+    "art-33"
+   ],
+   "r": "Encourages data space participants to support interoperability of data sharing tools including smart contracts (Art. 33(1)(d))."
+  },
+  "107": {
+   "a": [
+    "art-37"
+   ],
+   "r": "Explains the designation, cooperation and powers of competent authorities and data coordinators (Art. 37)."
+  },
+  "108": {
+   "a": [
+    "art-38",
+    "art-47",
+    "art-48"
+   ],
+   "r": "Explains the right to lodge complaints (Art. 38) and the amendments to Regulation 2017/2394 and Directive 2020/1828 (Arts. 47, 48)."
+  },
+  "109": {
+   "a": [
+    "art-40",
+    "art-37"
+   ],
+   "r": "Explains penalties and the criteria for imposing them (Art. 40) and competence over non-EU entities without a legal representative (Art. 37(13))."
+  },
+  "110": {
+   "a": [
+    "art-42"
+   ],
+   "r": "Describes the advisory and coordinating role of the EDIB (Art. 42)."
+  },
+  "111": {
+   "a": [
+    "art-41"
+   ],
+   "r": "Justifies the Commission's non-binding model contractual terms (Art. 41)."
+  },
+  "112": {
+   "a": [
+    "art-43"
+   ],
+   "r": "Explains the non-application of the database sui generis right to data from connected products (Art. 43)."
+  },
+  "113": {
+   "a": [
+    "art-45",
+    "art-29",
+    "art-33"
+   ],
+   "r": "Justifies the delegation of powers for the switching-charges monitoring mechanism (Art. 29(7)) and interoperability requirements (Art. 33(2)) under Art. 45."
+  },
+  "114": {
+   "a": [
+    "art-46",
+    "art-35",
+    "art-33"
+   ],
+   "r": "Justifies implementing powers for common specifications and the standards repository (Arts. 33(5), 35(5), (8), 36(6)) under the committee procedure (Art. 46)."
+  },
+  "115": {
+   "a": [
+    "art-44"
+   ],
+   "r": "Without-prejudice clause for sector-specific rules, data spaces and scientific research access (Art. 44(2)-(3))."
+  },
+  "116": {
+   "a": [],
+   "r": "General statement that competition rules under Articles 101 and 102 TFEU remain unaffected; no corresponding article."
+  },
+  "117": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Justifies the date of application of 12 September 2025 (Art. 50)."
+  },
+  "118": {
+   "a": [],
+   "r": "Records the consultation of the EDPS and EDPB."
+  },
+  "119": {
+   "a": [],
+   "r": "Subsidiarity and proportionality statement."
+  }
+ }
+}

@@ -1,0 +1,736 @@
+{
+ "celex": "32019R0881",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "General background on the role of network and information systems for the internal market, underlying the Regulation's aim in Article 1."
+  },
+  "2": {
+   "a": [
+    "art-1",
+    "art-46"
+   ],
+   "r": "Insufficient security by design and limited use of certification justify the certification framework announced in Article 1 and established in Article 46."
+  },
+  "3": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Rising cyber risks justify the overall aim of a high level of cybersecurity set out in Article 1."
+  },
+  "4": {
+   "a": [
+    "art-8",
+    "art-11",
+    "art-9"
+   ],
+   "r": "ENISA's public information, support for the cybersecurity industry and cooperation with research relate to its market analysis, research and knowledge tasks."
+  },
+  "5": {
+   "a": [
+    "art-7",
+    "art-9"
+   ],
+   "r": "Need for coordinated Union-level crisis response and regular assessment of the threat landscape underlies ENISA's operational cooperation and analysis tasks."
+  },
+  "6": {
+   "a": [
+    "art-4",
+    "art-6",
+    "art-7"
+   ],
+   "r": "Objectives of capacity-building, cooperation and Union-level capabilities for cross-border incidents are reflected in ENISA's objectives and tasks."
+  },
+  "7": {
+   "a": [
+    "art-46",
+    "art-10",
+    "art-4"
+   ],
+   "r": "Need for awareness and for trust through Union-wide certification underlies the certification framework and ENISA's awareness tasks."
+  },
+  "8": {
+   "a": [
+    "art-10",
+    "art-4"
+   ],
+   "r": "Promotion of cyber-hygiene is an ENISA objective and awareness-raising task."
+  },
+  "9": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Maintaining Member States' response capabilities is supported by ENISA's capacity-building task."
+  },
+  "10": {
+   "a": [
+    "art-52",
+    "art-10"
+   ],
+   "r": "Accurate information on the assurance level of certification is addressed by the assurance level rules, alongside promotion of cyber-hygiene."
+  },
+  "11": {
+   "a": [
+    "art-51"
+   ],
+   "r": "Explains the security objective of identifying and documenting known dependencies and vulnerabilities."
+  },
+  "12": {
+   "a": [
+    "art-51",
+    "art-51a"
+   ],
+   "r": "Explains security-by-design, which is a security objective of certification schemes."
+  },
+  "13": {
+   "a": [
+    "art-51",
+    "art-51a"
+   ],
+   "r": "Explains security-by-default, which is a security objective of certification schemes."
+  },
+  "14": {
+   "a": [
+    "art-68"
+   ],
+   "r": "History of ENISA's earlier mandates, relevant to the repeal of Regulation 526/2013 and succession."
+  },
+  "15": {
+   "a": [
+    "art-5",
+    "art-3"
+   ],
+   "r": "Background on Directive 2016/1148 and ENISA's role in implementing it, reflected in its policy support tasks and mandate."
+  },
+  "16": {
+   "a": [
+    "art-3",
+    "art-4"
+   ],
+   "r": "Justifies the review of ENISA's mandate and its role as reference point for advice and expertise."
+  },
+  "17": {
+   "a": [
+    "art-68",
+    "art-3",
+    "art-5"
+   ],
+   "r": "ENISA succeeds the previous agency and carries out tasks under this and other Union acts as a reference point."
+  },
+  "18": {
+   "a": [
+    "art-44"
+   ],
+   "r": "Seat in Greece and the headquarters agreement and operating conditions provided by the host Member State."
+  },
+  "19": {
+   "a": [
+    "art-3",
+    "art-29"
+   ],
+   "r": "Increased financial and human resources for ENISA relate to developing its own resources and to its budget."
+  },
+  "20": {
+   "a": [
+    "art-4",
+    "art-3"
+   ],
+   "r": "ENISA as centre of expertise by virtue of independence and quality, avoiding duplication, as set out in its objectives and mandate."
+  },
+  "21": {
+   "a": [
+    "art-3",
+    "art-37"
+   ],
+   "r": "Strengthening ENISA's technical and human capabilities and secondment of national experts."
+  },
+  "22": {
+   "a": [
+    "art-5",
+    "art-20"
+   ],
+   "r": "ENISA's advice on development and review of Union policy and law, and informing the European Parliament."
+  },
+  "23": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Support for the security of the public core of the open internet is a policy task in Article 5."
+  },
+  "24": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Consistent implementation of Directive 2016/1148 and related law is supported under Article 5."
+  },
+  "25": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Capacity-building for Member States and Union bodies, including development of CSIRTs."
+  },
+  "26": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Assistance with national and Union cybersecurity strategies and training for public bodies are capacity-building tasks."
+  },
+  "27": {
+   "a": [
+    "art-10",
+    "art-23"
+   ],
+   "r": "Awareness-raising and education support, with education contact points possibly within the National Liaison Officers Network."
+  },
+  "28": {
+   "a": [
+    "art-6",
+    "art-5"
+   ],
+   "r": "Assistance to the Cooperation Group, notably on identification of operators of essential services, is set out in Article 6(1)."
+  },
+  "29": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Support for information sharing within and between sectors is set out in Article 6(2)."
+  },
+  "30": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Coordinated vulnerability disclosure background for ENISA's assistance with vulnerability disclosure policies in Article 6(1)."
+  },
+  "31": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Aggregation of voluntarily shared CSIRT and CERT-EU reports and work within the CSIRTs network are operational cooperation tasks."
+  },
+  "32": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Contribution to cooperative response to large-scale cross-border incidents and exercises under Article 7(5) and (7)."
+  },
+  "33": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Structured cooperation with CERT-EU is laid down in Article 7(4)."
+  },
+  "34": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Support within the CSIRTs network at Member States' request is laid down in Article 7(4)."
+  },
+  "35": {
+   "a": [
+    "art-7"
+   ],
+   "r": "The EU Cybersecurity Technical Situation Report is provided for in Article 7(6)."
+  },
+  "36": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Support for ex-post technical inquiries is laid down in Article 7(4)."
+  },
+  "37": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Cooperation of undertakings in providing information for ENISA's incident support under Article 7(4)."
+  },
+  "38": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Analysis of emerging technologies and cyber threats is a knowledge and information task."
+  },
+  "39": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Expertise on infrastructures of Annex II/III sectors and the information hub portal are set out in Article 9."
+  },
+  "40": {
+   "a": [
+    "art-10",
+    "art-9"
+   ],
+   "r": "Awareness-raising and outreach campaigns, and collecting information on significant incidents to compile reports for citizens."
+  },
+  "41": {
+   "a": [
+    "art-10",
+    "art-4"
+   ],
+   "r": "ENISA's role in end-user awareness and promotion of security-by-design falls under its awareness-raising task and objectives."
+  },
+  "42": {
+   "a": [
+    "art-8"
+   ],
+   "r": "The market observatory corresponds to the regular analyses of cybersecurity market trends in Article 8(7)."
+  },
+  "43": {
+   "a": [
+    "art-12",
+    "art-42"
+   ],
+   "r": "Contribution to Union cooperation with international organisations and frameworks."
+  },
+  "44": {
+   "a": [
+    "art-7",
+    "art-21"
+   ],
+   "r": "Liaison and synergies with Union bodies and data protection authorities (Article 7(2)) and representation of law enforcement and data protection authorities in the Advisory Group."
+  },
+  "45": {
+   "a": [
+    "art-21",
+    "art-20",
+    "art-11"
+   ],
+   "r": "Channels for input from consumer and other organisations and partnerships with academia relate to the Advisory Group, stakeholder dialogue and research."
+  },
+  "46": {
+   "a": [
+    "art-7"
+   ],
+   "r": "ENISA as secretariat of the CSIRTs network supporting operational cooperation, Article 7(3)."
+  },
+  "47": {
+   "a": [
+    "art-7",
+    "art-6"
+   ],
+   "r": "Regular Union-level cybersecurity exercises and biennial large-scale exercises under Article 7(5), referenced in Article 6(1)."
+  },
+  "48": {
+   "a": [
+    "art-8",
+    "art-4"
+   ],
+   "r": "ENISA's certification expertise and contribution to the European cybersecurity certification framework."
+  },
+  "49": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Facilitating the take-up of standards for risk management and security is set out in Article 8(5)."
+  },
+  "50": {
+   "a": [
+    "art-8",
+    "art-10"
+   ],
+   "r": "Encouraging higher security standards by manufacturers through guidelines on cybersecurity requirements and awareness work."
+  },
+  "51": {
+   "a": [
+    "art-8",
+    "art-10"
+   ],
+   "r": "Disseminating information on the cybersecurity level of ICT products relates to ENISA's market/certification guidance and awareness tasks."
+  },
+  "52": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Advice on research needs and priorities is set out in Article 11."
+  },
+  "53": {
+   "a": [
+    "art-49",
+    "art-8"
+   ],
+   "r": "Consultation of standardisation organisations when preparing candidate schemes (Article 49(3)) and monitoring of standardisation (Article 8(1))."
+  },
+  "54": {
+   "a": [
+    "art-12",
+    "art-42"
+   ],
+   "r": "Support for international cooperation by providing expertise and analysis."
+  },
+  "55": {
+   "a": [
+    "art-3",
+    "art-5"
+   ],
+   "r": "Ad hoc requests for advice within ENISA's mandate relate to its role as reference point for advice and expertise."
+  },
+  "56": {
+   "a": [
+    "art-13",
+    "art-24"
+   ],
+   "r": "Governance principles from the Common Approach on decentralised agencies inform ENISA's structure and programming."
+  },
+  "57": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Functions of the Management Board."
+  },
+  "58": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Expertise of Management Board members and limiting turnover, Article 14(3)."
+  },
+  "59": {
+   "a": [
+    "art-36",
+    "art-20",
+    "art-49"
+   ],
+   "r": "Appointment and duties of the Executive Director, including ad hoc working groups needed for candidate schemes (Articles 20(4) and 49(4))."
+  },
+  "60": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Role of the Executive Board in preparing Management Board decisions."
+  },
+  "61": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Establishment and role of the ENISA Advisory Group."
+  },
+  "62": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Establishment and composition of the Stakeholder Cybersecurity Certification Group."
+  },
+  "63": {
+   "a": [
+    "art-25",
+    "art-28",
+    "art-41",
+    "art-43"
+   ],
+   "r": "Conflicts of interest, access to documents, personal data and handling of sensitive and classified information."
+  },
+  "64": {
+   "a": [
+    "art-30",
+    "art-29",
+    "art-31"
+   ],
+   "r": "Autonomous budget, revenue sources including voluntary contributions, budgetary procedure and audit by the Court of Auditors."
+  },
+  "65": {
+   "a": [
+    "art-46"
+   ],
+   "r": "Background on the importance of certification for trust, justifying the certification framework."
+  },
+  "66": {
+   "a": [
+    "art-46"
+   ],
+   "r": "Fragmentation of the market and lack of Union-wide certification justify the European certification framework."
+  },
+  "67": {
+   "a": [
+    "art-46",
+    "art-56"
+   ],
+   "r": "Lack of mutual recognition of national certificates justifies the framework and Union-wide recognition of certificates."
+  },
+  "68": {
+   "a": [
+    "art-46"
+   ],
+   "r": "Limited success of SOG-IS MRA as background to a Union-wide certification framework."
+  },
+  "69": {
+   "a": [
+    "art-46",
+    "art-56",
+    "art-54"
+   ],
+   "r": "Purpose of the framework, Union-wide recognition of certificates, and basing schemes on European or international standards."
+  },
+  "70": {
+   "a": [
+    "art-46"
+   ],
+   "r": "Uniform framework across Member States to prevent certification shopping."
+  },
+  "71": {
+   "a": [
+    "art-54",
+    "art-49"
+   ],
+   "r": "Schemes should build on existing schemes and technical specifications, reflected in scheme elements and preparation."
+  },
+  "72": {
+   "a": [
+    "art-49"
+   ],
+   "r": "Avoiding outdated schemes relates to regular evaluation and review of schemes, Article 49(8)."
+  },
+  "73": {
+   "a": [
+    "art-49",
+    "art-58",
+    "art-56"
+   ],
+   "r": "Commission adoption of schemes by implementing act, supervision by national authorities and Union-wide validity of certificates."
+  },
+  "74": {
+   "a": [
+    "art-1"
+   ],
+   "r": "The framework is without prejudice to specific certification rules in other Union acts, Article 1(1)."
+  },
+  "75": {
+   "a": [
+    "art-46",
+    "art-51",
+    "art-54"
+   ],
+   "r": "Purpose of schemes to protect availability, authenticity, integrity and confidentiality, complemented by security objectives and scheme-level detail."
+  },
+  "76": {
+   "a": [
+    "art-54"
+   ],
+   "r": "Technical specifications referenced in schemes must meet Annex II to Regulation 1025/2012, Article 54(1)(c)."
+  },
+  "77": {
+   "a": [
+    "art-56",
+    "art-2"
+   ],
+   "r": "Third-party conformity assessment leading to a certificate, issued by a private or public body depending on assurance level (Article 56(4)-(6)); definition of conformity assessment."
+  },
+  "78": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Assurance level commensurate with the risk of intended use, Article 52(1)."
+  },
+  "79": {
+   "a": [
+    "art-53"
+   ],
+   "r": "Conformity self-assessment permitted only for low-risk products at assurance level basic, Article 53(1)."
+  },
+  "80": {
+   "a": [
+    "art-53",
+    "art-54"
+   ],
+   "r": "Schemes combining self-assessment and certification should let users distinguish them, via scheme elements such as content of statements and marks."
+  },
+  "81": {
+   "a": [
+    "art-53"
+   ],
+   "r": "Issuing the EU statement of conformity, responsibility of the manufacturer, and submission of a copy to the authority and ENISA, Article 53(2)-(3)."
+  },
+  "82": {
+   "a": [
+    "art-53",
+    "art-54"
+   ],
+   "r": "Making the statement and technical documentation available for the period set in the scheme, Article 53(3) and Article 54(1)."
+  },
+  "83": {
+   "a": [
+    "art-47",
+    "art-48",
+    "art-49"
+   ],
+   "r": "Governance of the framework covering planning, requesting, preparing, adopting and reviewing schemes."
+  },
+  "84": {
+   "a": [
+    "art-47",
+    "art-48",
+    "art-49",
+    "art-54"
+   ],
+   "r": "Union rolling work programme, requests outside it, ENISA preparation and refusal by the Management Board, adoption by implementing acts and minimum scheme elements."
+  },
+  "85": {
+   "a": [
+    "art-50",
+    "art-49a"
+   ],
+   "r": "Dedicated website on schemes, certificates and replaced national schemes, and public information on requests for candidate schemes."
+  },
+  "86": {
+   "a": [
+    "art-52",
+    "art-53"
+   ],
+   "r": "Assurance levels basic, substantial and high, with EU statements of conformity limited to basic."
+  },
+  "87": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Evaluation levels corresponding to assurance levels, Article 52(8)."
+  },
+  "88": {
+   "a": [
+    "art-52",
+    "art-53"
+   ],
+   "r": "Evaluation for assurance level basic (review of technical documentation), Article 52(5), and self-assessment."
+  },
+  "89": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Evaluation for assurance level substantial, Article 52(6)."
+  },
+  "90": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Evaluation for assurance level high including resistance to skilled attackers, Article 52(7)."
+  },
+  "91": {
+   "a": [
+    "art-56",
+    "art-53",
+    "art-54"
+   ],
+   "r": "Certification and EU statements of conformity are voluntary unless Union or Member State law provides otherwise (Articles 56(2), 53(4), 54(4))."
+  },
+  "92": {
+   "a": [
+    "art-56"
+   ],
+   "r": "Commission assessment of the efficiency and use of schemes and of whether to make certification mandatory, Article 56(3)."
+  },
+  "93": {
+   "a": [
+    "art-55",
+    "art-50"
+   ],
+   "r": "Supplementary cybersecurity information for end users, including support period and guidance, made available online."
+  },
+  "94": {
+   "a": [
+    "art-57",
+    "art-1"
+   ],
+   "r": "National schemes cease to produce effects, no new overlapping national schemes, notification of intended schemes; national security reserved under Article 1(2)."
+  },
+  "95": {
+   "a": [
+    "art-46"
+   ],
+   "r": "Purpose of schemes in harmonising practices and raising the level of cybersecurity."
+  },
+  "96": {
+   "a": [
+    "art-54"
+   ],
+   "r": "Schemes should set conditions for maintaining, renewing, extending or reducing certification scope in view of updates, Article 54(1)(k)."
+  },
+  "97": {
+   "a": [
+    "art-60",
+    "art-56"
+   ],
+   "r": "Accreditation of conformity assessment bodies for maximum five years and its restriction or revocation, Article 60(1) and (4)."
+  },
+  "98": {
+   "a": [
+    "art-57"
+   ],
+   "r": "Member States reflecting the replacement of national schemes in their legislation relates to national schemes ceasing to produce effects."
+  },
+  "99": {
+   "a": [
+    "art-59"
+   ],
+   "r": "Peer review of national cybersecurity certification authorities and implementing acts establishing a peer review plan."
+  },
+  "100": {
+   "a": [
+    "art-54",
+    "art-62",
+    "art-56"
+   ],
+   "r": "Scheme-specific peer assessment for bodies issuing high-level certificates (Article 54(1)(u)), supported by the ECCG."
+  },
+  "101": {
+   "a": [
+    "art-58"
+   ],
+   "r": "Designation of national cybersecurity certification authorities, including in another Member State, Article 58(1)."
+  },
+  "102": {
+   "a": [
+    "art-58",
+    "art-63"
+   ],
+   "r": "Tasks of national cybersecurity certification authorities, including handling complaints and cooperation, Article 58(7)."
+  },
+  "103": {
+   "a": [
+    "art-62"
+   ],
+   "r": "Establishment, composition and tasks of the ECCG."
+  },
+  "104": {
+   "a": [],
+   "r": "Commission guidelines to raise awareness of certification are not provided for in any specific article."
+  },
+  "105": {
+   "a": [
+    "art-54",
+    "art-12"
+   ],
+   "r": "Mutual recognition agreements with third countries: conditions in each scheme (Article 54(1)(t)) and ENISA advice to the Commission (Article 12)."
+  },
+  "106": {
+   "a": [
+    "art-66"
+   ],
+   "r": "Conferral of implementing powers exercised under Regulation 182/2011 via the committee procedure."
+  },
+  "107": {
+   "a": [
+    "art-66",
+    "art-49",
+    "art-59",
+    "art-61"
+   ],
+   "r": "Examination procedure for implementing acts on schemes, peer review plans and notification formats."
+  },
+  "108": {
+   "a": [
+    "art-67"
+   ],
+   "r": "Regular evaluation of ENISA and of the certification framework."
+  },
+  "109": {
+   "a": [],
+   "r": "Subsidiarity and proportionality statement."
+  },
+  "110": {
+   "a": [
+    "art-68"
+   ],
+   "r": "Repeal of Regulation 526/2013."
+  }
+ }
+}

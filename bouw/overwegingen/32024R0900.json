@@ -1,0 +1,734 @@
+{
+ "celex": "32024R0900",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-3",
+    "art-1"
+   ],
+   "r": "Describes the many forms and services of political advertising, background for the definitions and subject matter."
+  },
+  "2": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Explains that political advertising is spread through any online or offline means, reflected in the scope 'irrespective of the means used'."
+  },
+  "3": {
+   "a": [
+    "art-3",
+    "art-12"
+   ],
+   "r": "Qualifies advertising as a service under Art. 57 TFEU (definition of service) and recalls accessibility needs reflected in transparency notice accessibility."
+  },
+  "4": {
+   "a": [
+    "art-1",
+    "art-11"
+   ],
+   "r": "Sets out the transparency objective that underlies the Regulation and the labelling of political advertisements."
+  },
+  "5": {
+   "a": [
+    "art-1"
+   ],
+   "r": "States the objective of full respect of fundamental rights, as in Article 1(4)."
+  },
+  "6": {
+   "a": [
+    "art-3",
+    "art-18"
+   ],
+   "r": "Explains targeting and ad-delivery techniques (defined in Art. 3) and their risks justifying the restrictions in Art. 18."
+  },
+  "7": {
+   "a": [
+    "art-4",
+    "art-1"
+   ],
+   "r": "Describes heterogeneous national rules and cross-border restrictions that the internal market principle addresses."
+  },
+  "8": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Describes divergent national transparency measures that the full-harmonisation clause precludes."
+  },
+  "9": {
+   "a": [
+    "art-4",
+    "art-1"
+   ],
+   "r": "Explains internal market fragmentation justifying harmonisation and the internal market principle."
+  },
+  "10": {
+   "a": [
+    "art-4",
+    "art-1"
+   ],
+   "r": "Explains cross-border barriers, especially for SMEs, justifying harmonised rules and free provision."
+  },
+  "11": {
+   "a": [
+    "art-1",
+    "art-4"
+   ],
+   "r": "States the need for harmonised transparency and due diligence rules under Art. 114 TFEU."
+  },
+  "12": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains that Member States may not maintain or introduce diverging transparency provisions (Art. 4(1))."
+  },
+  "13": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Clarifies that full harmonisation does not prevent providers from voluntarily giving further information."
+  },
+  "14": {
+   "a": [
+    "art-2",
+    "art-1"
+   ],
+   "r": "Explains the limited scope and that rules on content, campaign financing and silence periods are unaffected (Art. 2(2))."
+  },
+  "15": {
+   "a": [
+    "art-14",
+    "art-16",
+    "art-9"
+   ],
+   "r": "Requires SMEs' needs to be considered, reflected in the SME exemptions and relaxed deadlines in several articles."
+  },
+  "16": {
+   "a": [
+    "art-2",
+    "art-1",
+    "art-3"
+   ],
+   "r": "Explains the services covered, the legal bases and territorial scope including ads from third-country providers directed to the Union."
+  },
+  "17": {
+   "a": [
+    "art-11",
+    "art-12"
+   ],
+   "r": "Requires adaptation to the medium, reflected in medium-adapted labels and transparency notices."
+  },
+  "18": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the non-discrimination principle for sponsors and European political parties in Art. 5(1)."
+  },
+  "19": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Justifies the three-month restriction on third-country sponsors in Art. 5(2)."
+  },
+  "20": {
+   "a": [],
+   "r": "Encourages online platforms to adopt anti-disinformation policies under the Code of Practice; no corresponding article."
+  },
+  "21": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Explains the need for a Union definition of political advertising to delimit scope."
+  },
+  "22": {
+   "a": [
+    "art-3",
+    "art-8"
+   ],
+   "r": "Explains the political-actor limb, ultimate control of the sponsor and the purely private/commercial exception, with factors as in Art. 8."
+  },
+  "23": {
+   "a": [
+    "art-3",
+    "art-8"
+   ],
+   "r": "Explains the 'liable and designed to influence' limb of the definition and the factors for identifying it listed in Art. 8(1)."
+  },
+  "24": {
+   "a": [
+    "art-3",
+    "art-18"
+   ],
+   "r": "Explains in-house activities in the definition of political advertising, relevant only to the targeting chapter."
+  },
+  "25": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Clarifies that commercial advertising liable and designed to influence elections falls within the definition."
+  },
+  "26": {
+   "a": [
+    "art-8",
+    "art-7"
+   ],
+   "r": "Asks the Commission to draw up common guidance on identifying political advertisements (Art. 8(2)) and supporting declarations (Art. 7)."
+  },
+  "27": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the exclusion of official public communication and electoral practical information from the definition."
+  },
+  "28": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the exclusion of free, legally provided candidate presentation from the definition."
+  },
+  "29": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains that editorial political opinions are not political advertising unless specifically paid (Art. 1(2))."
+  },
+  "30": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains that political opinions expressed in a personal capacity are excluded (Art. 1(3))."
+  },
+  "31": {
+   "a": [
+    "art-3",
+    "art-5"
+   ],
+   "r": "Clarifies the notion of elections used in the definitions and the pre-election obligations."
+  },
+  "32": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the definition of political advertisement (Art. 3 point 3)."
+  },
+  "33": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the definition of political actor including affiliated entities of parties."
+  },
+  "34": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains that candidates, office holders and government/Union institution members are political actors."
+  },
+  "35": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the definition of political advertising campaign (Art. 3 point 7)."
+  },
+  "36": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Clarifies that the definition does not affect national definitions or campaign rules."
+  },
+  "37": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Clarifies that the political actor definition does not affect national rules on who can campaign."
+  },
+  "38": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the broad notion of provider of political advertising services."
+  },
+  "39": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the exclusion of purely ancillary services from the provider definition."
+  },
+  "40": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the definition of sponsor (Art. 3 point 10)."
+  },
+  "41": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the definition of political advertising publisher (Art. 3 point 13)."
+  },
+  "42": {
+   "a": [
+    "art-3",
+    "art-11",
+    "art-12"
+   ],
+   "r": "Justifies giving publishers specific labelling and transparency-notice responsibilities."
+  },
+  "43": {
+   "a": [
+    "art-7",
+    "art-5"
+   ],
+   "r": "Explains the sponsor's truthful declaration on political nature and eligibility under Art. 5(2) (Art. 7(1))."
+  },
+  "44": {
+   "a": [
+    "art-7",
+    "art-6"
+   ],
+   "r": "Explains contractual arrangements for transmitting information, its correction and interface design (Art. 7(2)-(5), Art. 6(2))."
+  },
+  "45": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains when a declaration is manifestly erroneous (Art. 7(4))."
+  },
+  "46": {
+   "a": [],
+   "r": "Refers to VLOP/VLOSE systemic risk duties under Arts 34-35 DSA; no corresponding article in this Regulation."
+  },
+  "47": {
+   "a": [
+    "art-3",
+    "art-6"
+   ],
+   "r": "Limits due diligence to political advertising services and excludes unremunerated user content on intermediaries (Art. 3 point 5)."
+  },
+  "48": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Excludes sharing via electronic communication services absent a political advertising service."
+  },
+  "49": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on freedom of expression and permissible limitations, relevant to the Regulation's objectives."
+  },
+  "50": {
+   "a": [
+    "art-25",
+    "art-1"
+   ],
+   "r": "Protects press freedom rules, reflected in Art. 25(1) on sanctions taking press-freedom rules into account."
+  },
+  "51": {
+   "a": [
+    "art-2",
+    "art-12",
+    "art-13"
+   ],
+   "r": "Explains the relationship with the DSA and additional transparency granularity, e.g. on funding, for online publishers."
+  },
+  "52": {
+   "a": [
+    "art-6",
+    "art-19",
+    "art-3"
+   ],
+   "r": "Explains the complex chain of providers and joint controllership, requiring clear allocation of responsibilities."
+  },
+  "53": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Anti-circumvention: obligations apply to the entity that in substance provides the service."
+  },
+  "54": {
+   "a": [
+    "art-7",
+    "art-2"
+   ],
+   "r": "Clarifies there is no general monitoring obligation for intermediaries, consistent with the DSA."
+  },
+  "55": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Encourages intermediaries to provide mechanisms for users to declare political ads."
+  },
+  "56": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Explains labelling requirements and implementing acts on label format (Art. 11)."
+  },
+  "57": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains the content of the transparency notice (Art. 12(1))."
+  },
+  "58": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains reach and engagement information in the transparency notice (Art. 12(1) last point)."
+  },
+  "59": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains presentation, accessibility and implementing acts for transparency notices (Art. 12(3), (7))."
+  },
+  "60": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains machine-readable availability of transparency notices (Art. 12(3))."
+  },
+  "61": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Defines machine-readable as used for transparency notices."
+  },
+  "62": {
+   "a": [
+    "art-12",
+    "art-11"
+   ],
+   "r": "Explains persistence of notices on further dissemination and seven-year retention (Art. 12(3)-(4), Art. 11(3))."
+  },
+  "63": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains correction or discontinuation of non-compliant ads by publishers (Art. 12(2))."
+  },
+  "64": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the European repository for online political advertisements and implementing acts (Art. 13)."
+  },
+  "65": {
+   "a": [
+    "art-6",
+    "art-1"
+   ],
+   "r": "Requires providers to have due regard to fundamental rights when complying."
+  },
+  "66": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains VLOP/VLOSE obligations to make notices available in DSA repositories and the European repository (Art. 13(2))."
+  },
+  "67": {
+   "a": [
+    "art-6",
+    "art-11",
+    "art-12"
+   ],
+   "r": "Allocates labelling and notice responsibilities between hosting and interface providers acting jointly as publishers."
+  },
+  "68": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains periodic reporting in management reports and the SME exemption (Art. 14)."
+  },
+  "69": {
+   "a": [
+    "art-15",
+    "art-24"
+   ],
+   "r": "Explains notification mechanisms for non-compliant ads and fallback complaints to authorities."
+  },
+  "70": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Commission guidelines on notification mechanisms (Art. 15(11))."
+  },
+  "71": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Explains handling of notifications, information duties and the 48-hour pre-election deadline (Art. 15(4)-(9))."
+  },
+  "72": {
+   "a": [
+    "art-15",
+    "art-12"
+   ],
+   "r": "Requires publisher action to be strictly targeted, correcting information first and removal as last resort."
+  },
+  "73": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains transmission of information to interested entities, refusals and fees (Art. 17)."
+  },
+  "74": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Background on harms of personal-data-based targeting justifying additional restrictions (Art. 18)."
+  },
+  "75": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains prohibition of dark patterns and repeated consent requests (Art. 18(4))."
+  },
+  "76": {
+   "a": [
+    "art-18",
+    "art-19"
+   ],
+   "r": "Encourages solutions minimising discrimination in ad delivery."
+  },
+  "77": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains the ban on profiling with special categories, explicit consent and the members' communications exception (Art. 18(1), (3))."
+  },
+  "78": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains the ban on third-party data and data minimisation for targeting (Art. 18(1)(a))."
+  },
+  "79": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains the scope of the ban on profiling using special categories (Art. 18(1)(c))."
+  },
+  "80": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains explicit separate consent and easy withdrawal (Art. 18(1)(b), (4))."
+  },
+  "81": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains the equivalent alternative for users refusing consent (Art. 18(4)(b))."
+  },
+  "82": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Justifies the ban on targeting persons a year under voting age (Art. 18(2))."
+  },
+  "83": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Explains additional transparency requirements for controllers using targeting (Art. 19(1))."
+  },
+  "84": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Explains that requirements apply to all controllers and transmission to publishers (Art. 19(2))."
+  },
+  "85": {
+   "a": [
+    "art-10",
+    "art-19"
+   ],
+   "r": "Explains transmission of information by providers to publishers (Art. 10, Art. 19(3))."
+  },
+  "86": {
+   "a": [
+    "art-19",
+    "art-12"
+   ],
+   "r": "Explains tools for exercising data protection rights accessible from the notice (Art. 19(1)(e))."
+  },
+  "87": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Explains format and accessibility of targeting information (Art. 19(4))."
+  },
+  "88": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Explains transmission of targeting information to interested entities (Art. 20)."
+  },
+  "89": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Explains the legal representative obligation and registers (Art. 21)."
+  },
+  "90": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains designation and resourcing of competent authorities (Art. 22)."
+  },
+  "91": {
+   "a": [
+    "art-22",
+    "art-13"
+   ],
+   "r": "Explains supervision of intermediaries via DSA authorities and Commission oversight of VLOPs' repository duties."
+  },
+  "92": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains independent competent authorities and their powers (Art. 22(4)-(5))."
+  },
+  "93": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains EDPB guidelines for supervisory authorities (Art. 22(2))."
+  },
+  "94": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains DPA enforcement of targeting rules, including urgency in pre-election periods (Art. 22(1))."
+  },
+  "95": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains cooperation between competent authorities and GDPR supervisory authorities (Art. 22(7))."
+  },
+  "96": {
+   "a": [
+    "art-22",
+    "art-16"
+   ],
+   "r": "Explains mutatis mutandis application of existing EU information and cooperation rules."
+  },
+  "97": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Explains competence of the Member State of main establishment (Art. 23(1))."
+  },
+  "98": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Explains mutual assistance and notification to the main establishment authority (Art. 23(2)-(7))."
+  },
+  "99": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Explains joint investigations (Art. 23(8)-(10))."
+  },
+  "100": {
+   "a": [
+    "art-22",
+    "art-23"
+   ],
+   "r": "Explains cooperation between authorities at national and Union level (Art. 22(7)-(8))."
+  },
+  "101": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains the network of national contact points (Art. 22(8))."
+  },
+  "102": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Explains information requests by competent authorities, deadlines, statement of reasons and contact points (Art. 16)."
+  },
+  "103": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains designation of national contact points (Art. 22(9))."
+  },
+  "104": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains sanctions, criteria and particularly serious infringements (Art. 25)."
+  },
+  "105": {
+   "a": [
+    "art-24"
+   ],
+   "r": "Explains the right to lodge complaints with competent authorities (Art. 24)."
+  },
+  "106": {
+   "a": [
+    "art-22",
+    "art-25"
+   ],
+   "r": "Requires procedural safeguards for exercise of supervisory and sanctioning powers."
+  },
+  "107": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Explains publication of election dates and the Commission portal (Art. 26)."
+  },
+  "108": {
+   "a": [
+    "art-8",
+    "art-25"
+   ],
+   "r": "Encourages Commission guidelines on identifying political advertising and applying sanctions."
+  },
+  "109": {
+   "a": [
+    "art-28",
+    "art-12",
+    "art-19"
+   ],
+   "r": "Explains delegated powers for transparency notice and targeting information (Arts 12(6), 19(5), 28)."
+  },
+  "110": {
+   "a": [
+    "art-29",
+    "art-11",
+    "art-13"
+   ],
+   "r": "Explains implementing powers under the comitology procedure (labels, notices, repository)."
+  },
+  "111": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Explains evaluation and review after each European Parliament election (Art. 27)."
+  },
+  "112": {
+   "a": [],
+   "r": "Subsidiarity and proportionality statement."
+  },
+  "113": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Without-prejudice clause for listed Union acts (Art. 2(3))."
+  },
+  "114": {
+   "a": [],
+   "r": "Consultation of the European Data Protection Supervisor."
+  }
+ }
+}

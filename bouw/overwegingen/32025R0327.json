@@ -1,0 +1,761 @@
+{
+ "celex": "32025R0327",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "States the aims of establishing the EHDS for primary and secondary use and a uniform framework for EHR systems, as set out in the subject matter."
+  },
+  "2": {
+   "a": [
+    "art-1",
+    "art-24"
+   ],
+   "r": "COVID-19 background showing the need for a structural framework for health data exchange; mentions the Clinical Patient Management System later linkable to MyHealth@EU."
+  },
+  "3": {
+   "a": [
+    "art-92",
+    "art-75"
+   ],
+   "r": "FAIR principles and synergies with the European Open Science Cloud and research infrastructures, reflected in EHDS Board cooperation and HealthData@EU participation."
+  },
+  "4": {
+   "a": [
+    "art-1"
+   ],
+   "r": "General statement that the Regulation provides safeguards to build trust in primary and secondary use."
+  },
+  "5": {
+   "a": [
+    "art-1"
+   ],
+   "r": "References to Regulation 2016/679 also cover Regulation 2018/1725 for Union bodies, as provided in Article 1(4)."
+  },
+  "6": {
+   "a": [
+    "art-2",
+    "art-51"
+   ],
+   "r": "Explains the broad scope of (personal) electronic health data, including determinants of health and data collected for research, as defined in Article 2."
+  },
+  "7": {
+   "a": [
+    "art-3",
+    "art-4"
+   ],
+   "r": "Fragmented national access arrangements justify Union rights of access and inclusive, accessible access services."
+  },
+  "8": {
+   "a": [
+    "art-3",
+    "art-7",
+    "art-1"
+   ],
+   "r": "The EHDS rights complement GDPR rights and are additional to GDPR access and portability rights."
+  },
+  "9": {
+   "a": [
+    "art-3",
+    "art-4"
+   ],
+   "r": "Justifies the immediate, free-of-charge right of access to priority categories via an electronic health data access service."
+  },
+  "10": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the Member State option to delay access for patient safety or ethical reasons under Article 3(3)."
+  },
+  "11": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Member State competence over initial registration of personal electronic health data, relevant to the registration obligation."
+  },
+  "12": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Right of natural persons to insert information in their EHR, clearly distinguishable and without altering professionals' data."
+  },
+  "13": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Online rectification requests via access services handled under the GDPR, with health professional verification."
+  },
+  "14": {
+   "a": [
+    "art-7",
+    "art-3"
+   ],
+   "r": "Complements GDPR portability with access, transmission, download and one-way transfer to social security/reimbursement recipients."
+  },
+  "15": {
+   "a": [
+    "art-7",
+    "art-15"
+   ],
+   "r": "Portability in the European EHR exchange format and the duty of recipients to accept such data."
+  },
+  "16": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Right to information, including automatic notifications, on who accessed which data and when."
+  },
+  "17": {
+   "a": [
+    "art-8",
+    "art-11"
+   ],
+   "r": "Right to restrict access to parts of the data with information on risks, and vital-interest override in Article 11(5)."
+  },
+  "18": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Member State option for a reversible opt-out from primary-use access with national rules and safeguards."
+  },
+  "19": {
+   "a": [
+    "art-11",
+    "art-12"
+   ],
+   "r": "Health professionals' access to patient data via health professional access services, with national rules on categories of professionals."
+  },
+  "20": {
+   "a": [
+    "art-4",
+    "art-16"
+   ],
+   "r": "Member States must establish accessible electronic health data access services, with electronic identification of users."
+  },
+  "21": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Proxy services allowing authorised persons and guardians to access data on behalf of natural persons, aligned with eIDAS."
+  },
+  "22": {
+   "a": [
+    "art-11",
+    "art-12"
+   ],
+   "r": "Health professionals in primary care or other healthcare teams should get access to data for primary use."
+  },
+  "23": {
+   "a": [
+    "art-22",
+    "art-21"
+   ],
+   "r": "GDPR supervisory authorities enforce the additional primary-use rights and may impose administrative fines."
+  },
+  "24": {
+   "a": [],
+   "r": "General call to adhere to ethical principles for digital health in applying the Regulation, not tied to a specific provision."
+  },
+  "25": {
+   "a": [
+    "art-14",
+    "art-23",
+    "art-15"
+   ],
+   "r": "Justifies the priority categories, additional national categories and voluntary cross-border exchange of those additional categories."
+  },
+  "26": {
+   "a": [
+    "art-15",
+    "art-14",
+    "art-7"
+   ],
+   "r": "Access and transmission in the European EHR exchange format, which recipients must accept and be able to read, subject to transition periods."
+  },
+  "27": {
+   "a": [
+    "art-13",
+    "art-15"
+   ],
+   "r": "Systematic electronic registration of certain health data with data quality requirements based on the exchange format."
+  },
+  "28": {
+   "a": [
+    "art-24",
+    "art-23"
+   ],
+   "r": "Telemedicine and online pharmacies should not hinder cross-border data flows; supplementary services cover telemedicine and pharmacies must accept foreign e-prescriptions."
+  },
+  "29": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Electronic identification via eIDAS means, complementary identity matching mechanisms and implementing acts for cross-border authentication."
+  },
+  "30": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Designation, impartiality and cooperation duties of digital health authorities."
+  },
+  "31": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Effective judicial remedy against decisions or inaction of a digital health authority on complaints."
+  },
+  "32": {
+   "a": [
+    "art-19",
+    "art-83",
+    "art-85"
+   ],
+   "r": "Tasks and cooperation of digital health authorities, training of health professionals and use of standards in procurement."
+  },
+  "33": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Mandatory participation in MyHealth@EU and connection of healthcare providers and pharmacies to the national contact points."
+  },
+  "34": {
+   "a": [
+    "art-23"
+   ],
+   "r": "MyHealth@EU compliance checks, Member States as joint controllers and the Commission as processor."
+  },
+  "35": {
+   "a": [
+    "art-24",
+    "art-90"
+   ],
+   "r": "Supplementary services such as vaccination certificates and connection of third-country contact points subject to compliance checks and GDPR transfer rules."
+  },
+  "36": {
+   "a": [
+    "art-25",
+    "art-40",
+    "art-37",
+    "art-36"
+   ],
+   "r": "Mandatory self-assessment of the harmonised software components, digital testing environments and technical documentation."
+  },
+  "37": {
+   "a": [
+    "art-38",
+    "art-30"
+   ],
+   "r": "EHR systems must be accompanied by an information sheet and instructions for use."
+  },
+  "38": {
+   "a": [
+    "art-25"
+   ],
+   "r": "General purpose software used in healthcare is excluded from Chapter III under Article 25(2)."
+  },
+  "39": {
+   "a": [
+    "art-39",
+    "art-26"
+   ],
+   "r": "Mandatory self-assessment in the form of an EU declaration of conformity by the manufacturer."
+  },
+  "40": {
+   "a": [
+    "art-41"
+   ],
+   "r": "Affixing of the CE marking of conformity to accompanying documents or packaging."
+  },
+  "41": {
+   "a": [
+    "art-42"
+   ],
+   "r": "Member States may set national requirements for other EHR components and must inform the Commission so they do not affect the harmonised components."
+  },
+  "42": {
+   "a": [
+    "art-27",
+    "art-36"
+   ],
+   "r": "Medical devices and high-risk AI systems claiming interoperability must meet the harmonised component requirements and common specifications."
+  },
+  "43": {
+   "a": [
+    "art-29"
+   ],
+   "r": "Member States may keep specific rules on procurement, reimbursement or financing of EHR systems without impeding free movement."
+  },
+  "44": {
+   "a": [
+    "art-26",
+    "art-105"
+   ],
+   "r": "In-house EHR systems are deemed put into service and subject to manufacturer requirements after an extended transition period."
+  },
+  "45": {
+   "a": [
+    "art-30",
+    "art-32",
+    "art-33"
+   ],
+   "r": "Distribution of obligations among economic operators (manufacturers, importers, distributors) in the EHR supply chain."
+  },
+  "46": {
+   "a": [
+    "art-36",
+    "art-19"
+   ],
+   "r": "Common specifications on datasets, coding, exchange and security adopted by implementing acts, with input from digital health authorities and data protection bodies."
+  },
+  "47": {
+   "a": [
+    "art-43"
+   ],
+   "r": "Regulation 2019/1020 applies to EHR systems and digital health authorities may act as market surveillance authorities if conflicts of interest are avoided."
+  },
+  "48": {
+   "a": [
+    "art-43"
+   ],
+   "r": "Independence and absence of conflicts of interest of market surveillance authority staff."
+  },
+  "49": {
+   "a": [
+    "art-47",
+    "art-48"
+   ],
+   "r": "Mandatory labelling of wellness applications claiming interoperability and information to users instead of certification."
+  },
+  "50": {
+   "a": [
+    "art-48",
+    "art-1"
+   ],
+   "r": "Clarifies that the Regulation only covers wellness applications as regards claimed interoperability, leaving other aspects to Member States."
+  },
+  "51": {
+   "a": [
+    "art-49"
+   ],
+   "r": "EU database for registration of EHR systems and wellness applications, with medical devices and AI systems registered in their own databases."
+  },
+  "52": {
+   "a": [
+    "art-60",
+    "art-68",
+    "art-51"
+   ],
+   "r": "Legal basis for secondary use: holders' legal obligation to make data available, data permits issued by health data access bodies, and only stricter national safeguards allowed."
+  },
+  "53": {
+   "a": [
+    "art-66",
+    "art-53"
+   ],
+   "r": "Benefits of secondary use and reliance on pseudonymised or anonymised data to preclude identification."
+  },
+  "54": {
+   "a": [
+    "art-71"
+   ],
+   "r": "Right to opt out from secondary use and the national public-interest exception mechanism with its conditions."
+  },
+  "55": {
+   "a": [
+    "art-60",
+    "art-51"
+   ],
+   "r": "All health data holders should contribute by making their data categories available for secondary use."
+  },
+  "56": {
+   "a": [
+    "art-51"
+   ],
+   "r": "Explains the broad minimum categories of electronic health data for secondary use."
+  },
+  "57": {
+   "a": [
+    "art-51",
+    "art-60"
+   ],
+   "r": "Member State rules on enriched datasets (Article 51(3)), availability of non-personal data and pathogen data."
+  },
+  "58": {
+   "a": [
+    "art-80",
+    "art-78"
+   ],
+   "r": "Prioritising high-value, high-quality datasets for secondary use."
+  },
+  "59": {
+   "a": [
+    "art-50",
+    "art-2",
+    "art-78"
+   ],
+   "r": "Definition of health data holders, exemption of natural persons and microenterprises, intermediation entities, and publicly funded datasets."
+  },
+  "60": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Protection of intellectual property rights and trade secrets when making such data available for secondary use."
+  },
+  "61": {
+   "a": [
+    "art-53",
+    "art-57"
+   ],
+   "r": "Explains the permitted secondary-use purposes, public sector bodies' access incl. via third parties, broad notion of scientific research, and HDAB support to public bodies under the Data Act."
+  },
+  "62": {
+   "a": [
+    "art-54",
+    "art-61",
+    "art-68"
+   ],
+   "r": "Prohibited secondary uses, ban on making data available to third parties not in the permit, and naming the principal investigator in the data permit."
+  },
+  "63": {
+   "a": [
+    "art-1",
+    "art-53"
+   ],
+   "r": "Law enforcement is excluded from the scope and from secondary-use purposes; courts are neither health data users nor holders."
+  },
+  "64": {
+   "a": [
+    "art-55"
+   ],
+   "r": "Designation, coordination, independence and resourcing of health data access bodies."
+  },
+  "65": {
+   "a": [
+    "art-57",
+    "art-55",
+    "art-65"
+   ],
+   "r": "Tasks and cooperation of health data access bodies, incl. pseudonymisation/anonymisation techniques, with GDPR authorities remaining competent for data protection."
+  },
+  "66": {
+   "a": [
+    "art-58",
+    "art-57",
+    "art-61"
+   ],
+   "r": "Public information on data permits, safeguards, rights and outcomes of secondary use, including results published by users."
+  },
+  "67": {
+   "a": [
+    "art-58",
+    "art-61"
+   ],
+   "r": "Informing natural persons via health data holders of significant findings reported by users, with a right not to be informed."
+  },
+  "68": {
+   "a": [
+    "art-59"
+   ],
+   "r": "Biennial activity reports of health data access bodies following a structure agreed by the EHDS Board."
+  },
+  "69": {
+   "a": [
+    "art-62",
+    "art-60"
+   ],
+   "r": "Health data holders must not withhold data or charge unjustified fees; public-sector holder costs exclude initial collection."
+  },
+  "70": {
+   "a": [
+    "art-62"
+   ],
+   "r": "Fees charged by health data access bodies, reduced fees, holder cost compensation, single invoice and implementing acts on fee policies."
+  },
+  "71": {
+   "a": [
+    "art-63",
+    "art-64"
+   ],
+   "r": "Enforcement measures, exclusions and administrative fines by health data access bodies with right to be heard."
+  },
+  "72": {
+   "a": [
+    "art-66",
+    "art-61",
+    "art-69"
+   ],
+   "r": "Data minimisation with anonymised or pseudonymised data, prohibition of re-identification, and anonymised statistical responses to health data requests."
+  },
+  "73": {
+   "a": [
+    "art-67",
+    "art-68",
+    "art-70"
+   ],
+   "r": "Content and assessment of health data access applications, ethics assessment, health data requests and harmonised templates."
+  },
+  "74": {
+   "a": [
+    "art-68"
+   ],
+   "r": "Extension and amendment of data permits and harmonisation of permits."
+  },
+  "75": {
+   "a": [
+    "art-68"
+   ],
+   "r": "Accelerated two-month procedure for public bodies and Union institutions with a public health mandate under Article 68(6)."
+  },
+  "76": {
+   "a": [
+    "art-72"
+   ],
+   "r": "Simplified procedure via designated trusted health data holders, with the HDAB not bound by their proposal."
+  },
+  "77": {
+   "a": [
+    "art-73"
+   ],
+   "r": "All secondary-use access through secure processing environments meeting high security standards, with only non-personal data downloadable."
+  },
+  "78": {
+   "a": [
+    "art-73",
+    "art-57"
+   ],
+   "r": "Secure processing environments of data altruism organisations must meet EHDS criteria; HDABs cooperate with data altruism authorities."
+  },
+  "79": {
+   "a": [
+    "art-74"
+   ],
+   "r": "Allocation of controller and processor roles among holders, HDABs, trusted holders and users."
+  },
+  "80": {
+   "a": [
+    "art-75",
+    "art-79"
+   ],
+   "r": "Establishment of HealthData@EU, national contact points, authorised participants, interoperability with other data spaces and Commission services."
+  },
+  "81": {
+   "a": [
+    "art-90",
+    "art-75"
+   ],
+   "r": "Transfers of personal data linked to HealthData@EU connections require GDPR Chapter V transfer instruments."
+  },
+  "82": {
+   "a": [
+    "art-76"
+   ],
+   "r": "Competent health data access body for cross-border registries is that of the Member State of the registry coordinator."
+  },
+  "83": {
+   "a": [
+    "art-67",
+    "art-68"
+   ],
+   "r": "Single application principle for multi-country access applications and mutual recognition of permits."
+  },
+  "84": {
+   "a": [
+    "art-77",
+    "art-79",
+    "art-60"
+   ],
+   "r": "Dataset descriptions in national catalogues, annual check by holders, and the EU dataset catalogue."
+  },
+  "85": {
+   "a": [
+    "art-78"
+   ],
+   "r": "Data quality and utility label as a transparency mechanism that does not prevent availability of datasets."
+  },
+  "86": {
+   "a": [
+    "art-79",
+    "art-77"
+   ],
+   "r": "User-friendly EU dataset catalogue connecting national catalogues and interoperable with other infrastructures."
+  },
+  "87": {
+   "a": [
+    "art-80",
+    "art-77"
+   ],
+   "r": "Implementing acts for harmonised specifications of datasets such as registries for consistent secondary use."
+  },
+  "88": {
+   "a": [
+    "art-82"
+   ],
+   "r": "Commission support for capacity building and best-practice exchange in digital health for primary and secondary use."
+  },
+  "89": {
+   "a": [
+    "art-84",
+    "art-83"
+   ],
+   "r": "Digital health literacy for natural persons and training for health professionals."
+  },
+  "90": {
+   "a": [
+    "art-85"
+   ],
+   "r": "Reference to EHDS technical specifications in public procurement and conditions for Union funding."
+  },
+  "91": {
+   "a": [
+    "art-85",
+    "art-82"
+   ],
+   "r": "Need for investment, capacity building and fair sharing of implementation costs between Union and national funds."
+  },
+  "92": {
+   "a": [
+    "art-88"
+   ],
+   "r": "Certain anonymised health data remain highly sensitive for third-country transfers under Article 5(13) of Regulation 2022/868."
+  },
+  "93": {
+   "a": [
+    "art-87",
+    "art-86"
+   ],
+   "r": "Storage and processing of personal electronic health data within the Union unless an adequacy decision applies."
+  },
+  "94": {
+   "a": [
+    "art-91"
+   ],
+   "r": "Reciprocity for access by third-country applicants, established and reviewed by implementing acts."
+  },
+  "95": {
+   "a": [
+    "art-92",
+    "art-94"
+   ],
+   "r": "Establishment, co-chairing, subgroups and tasks of the EHDS Board."
+  },
+  "96": {
+   "a": [
+    "art-92"
+   ],
+   "r": "The EHDS Board may invite observers such as the EDPS and Union institutions."
+  },
+  "97": {
+   "a": [
+    "art-93"
+   ],
+   "r": "Establishment and balanced composition of the stakeholder forum."
+  },
+  "98": {
+   "a": [
+    "art-95"
+   ],
+   "r": "Steering groups for MyHealth@EU and HealthData@EU taking operational decisions."
+  },
+  "99": {
+   "a": [
+    "art-21",
+    "art-81"
+   ],
+   "r": "Right to lodge complaints with digital health authorities and health data access bodies, transmission to GDPR authorities and cooperation."
+  },
+  "100": {
+   "a": [
+    "art-101"
+   ],
+   "r": "Right of natural persons to mandate a not-for-profit body to lodge a complaint on their behalf."
+  },
+  "101": {
+   "a": [
+    "art-100"
+   ],
+   "r": "Right to full and effective compensation for damage resulting from infringements of the Regulation."
+  },
+  "102": {
+   "a": [
+    "art-99",
+    "art-64"
+   ],
+   "r": "Penalties, including administrative fines, for infringements, subject to procedural safeguards."
+  },
+  "103": {
+   "a": [
+    "art-64"
+   ],
+   "r": "Administrative fines by health data access bodies for serious infringements, with upper limits, criteria and Member State choice on public authorities."
+  },
+  "104": {
+   "a": [
+    "art-97",
+    "art-14",
+    "art-49",
+    "art-78"
+   ],
+   "r": "Delegation of power for Annex I, the EU database data list and the data quality label elements."
+  },
+  "105": {
+   "a": [
+    "art-98"
+   ],
+   "r": "Conferral of implementing powers exercised under Regulation 182/2011 via the committee procedure."
+  },
+  "106": {
+   "a": [
+    "art-99"
+   ],
+   "r": "Member States must lay down effective, proportionate and dissuasive penalties, re-identification being a serious breach."
+  },
+  "107": {
+   "a": [
+    "art-102"
+   ],
+   "r": "Annual Commission progress reports until full application under Article 102(4)."
+  },
+  "108": {
+   "a": [
+    "art-102"
+   ],
+   "r": "Targeted and overall evaluations of the Regulation and reporting on findings."
+  },
+  "109": {
+   "a": [],
+   "r": "General reference to the European Interoperability Framework as a common reference, not tied to a specific provision."
+  },
+  "110": {
+   "a": [],
+   "r": "Subsidiarity and proportionality."
+  },
+  "111": {
+   "a": [
+    "art-103"
+   ],
+   "r": "Justifies amending Directive 2011/24/EU (deletion of its Article 14 on the eHealth Network)."
+  },
+  "112": {
+   "a": [
+    "art-104"
+   ],
+   "r": "Interplay with the Cyber Resilience Act: single technical documentation and conformity assessment via the EHDS framework."
+  },
+  "113": {
+   "a": [],
+   "r": "Consultation of the EDPS and EDPB."
+  },
+  "114": {
+   "a": [],
+   "r": "General statement that competition rules are unaffected."
+  },
+  "115": {
+   "a": [
+    "art-105"
+   ],
+   "r": "Date of application and staged implementation."
+  }
+ }
+}

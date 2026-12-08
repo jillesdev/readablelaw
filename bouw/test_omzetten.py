@@ -275,6 +275,16 @@ def kleine_verliezen_gevonden_met_de_tekstvergelijking():
     assert koppel(zonder, zonder)[0][0]["id"] == "tekst"
 
 @geval
+def overweging_met_opsomming():
+    """EHDS overweging 105: de opsomming staat in geneste tabellen; naar_lezer nam de laatste cel van de hele
+    overweging en toonde alleen het laatste punt (8 december 2026)."""
+    from bs4 import BeautifulSoup
+    import naar_lezer
+    s = BeautifulSoup(open(os.path.join(HIER, "testgevallen", "overweging_met_opsomming.xhtml"), encoding="utf-8").read(), "lxml")
+    t = naar_lezer.overwegingen(s)["105"]
+    assert t.startswith("Implementing powers") and "proxy services" in t and t.endswith("EHDS Board."), t
+
+@geval
 def voetnoot_alleen_aan_het_begin_van_een_cel():
     """NIS2 bijlage I: de titel van de richtlijn uit voetnoot 1 staat ook midden in een cel; tabelnoten zette daar een
     tweede {noot:1} ("of¹ Directive (EU) 2019/944"). Gevonden met test_browser.py (8 december 2026)."""

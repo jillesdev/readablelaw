@@ -1,0 +1,578 @@
+{
+ "celex": "32018R1725",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "States the fundamental right to protection of personal data that Article 1 sets as the Regulation's objective."
+  },
+  "2": {
+   "a": [
+    "art-99",
+    "art-52"
+   ],
+   "r": "Describes Regulation 45/2001 and the EDPS it created, which Article 99 repeals and Article 52 re-establishes."
+  },
+  "3": {
+   "a": [],
+   "r": "General background on the adoption of the GDPR and the Law Enforcement Directive."
+  },
+  "4": {
+   "a": [],
+   "r": "General background: GDPR mandate to adapt Regulation 45/2001."
+  },
+  "5": {
+   "a": [],
+   "r": "General statement on alignment with the GDPR and homogeneous interpretation."
+  },
+  "6": {
+   "a": [
+    "art-1",
+    "art-3"
+   ],
+   "r": "Clarifies that only natural (living) persons are protected, framing the subject matter and the definition of personal data."
+  },
+  "7": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Technological neutrality underlies the material scope covering automated and non-automated processing in Article 2(5)."
+  },
+  "8": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Explains the material scope (all institutions, automated and filing-system processing) and the filing-system concept defined in Article 3(7)."
+  },
+  "9": {
+   "a": [
+    "art-70",
+    "art-2",
+    "art-3"
+   ],
+   "r": "Justifies a distinct Chapter IX for operational personal data, as applied by Articles 2(2) and 70 and defined in Article 3(2)."
+  },
+  "10": {
+   "a": [
+    "art-70",
+    "art-71"
+   ],
+   "r": "Explains that Chapter IX rules on operational personal data must be consistent with Directive 2016/680."
+  },
+  "11": {
+   "a": [
+    "art-70",
+    "art-98"
+   ],
+   "r": "Explains that Chapter IX applies without prejudice to specific (lex specialis) rules, as in Article 70, and that those rules should be made consistent (Article 98)."
+  },
+  "12": {
+   "a": [
+    "art-2",
+    "art-70"
+   ],
+   "r": "Explains the reach of Chapter IX and the exclusion of Europol and EPPO until their acts are adapted (Article 2(3))."
+  },
+  "13": {
+   "a": [
+    "art-98",
+    "art-97"
+   ],
+   "r": "Calls for the Commission review of legal acts on operational data and of this Regulation."
+  },
+  "14": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Clarifies that administrative (staff) data of JHA bodies fall under the general rules, not Chapter IX, per Article 2."
+  },
+  "15": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains that CFSP processing is covered but CSDP missions are excluded under Article 2(4)."
+  },
+  "16": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the notion of identifiability and personal data versus anonymous data defined in Article 3(1)."
+  },
+  "17": {
+   "a": [
+    "art-3",
+    "art-27",
+    "art-33"
+   ],
+   "r": "Explains the role of pseudonymisation (defined in Article 3(6)) as a protective measure used in data protection by design and security."
+  },
+  "18": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Online identifiers are among the identifiers in the definition of personal data in Article 3(1)."
+  },
+  "19": {
+   "a": [
+    "art-7",
+    "art-3"
+   ],
+   "r": "Explains the requirements for valid consent, its withdrawal and freely given character, as defined in Article 3(15) and regulated in Article 7."
+  },
+  "20": {
+   "a": [
+    "art-4",
+    "art-14"
+   ],
+   "r": "Explains the processing principles (lawfulness, transparency, purpose limitation, minimisation, storage limitation, accuracy, security)."
+  },
+  "21": {
+   "a": [
+    "art-4",
+    "art-5"
+   ],
+   "r": "Applies the accountability principle to transmissions within and between Union institutions, requiring verification of the lawful ground and necessity."
+  },
+  "22": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the legal grounds for lawful processing, including public tasks for management of institutions and vital interests."
+  },
+  "23": {
+   "a": [
+    "art-5",
+    "art-25"
+   ],
+   "r": "Sets quality requirements for the Union law relied upon as legal basis (Article 5(2)) and for restrictions (Article 25)."
+  },
+  "24": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Describes the internal rules whose requirements are laid down in Article 25(5)."
+  },
+  "25": {
+   "a": [
+    "art-6",
+    "art-4"
+   ],
+   "r": "Explains compatible further processing and the compatibility criteria in Article 6, and the presumption for archiving/research in Article 4(1)(b)."
+  },
+  "26": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains the conditions for consent: demonstrability, distinguishable written declarations, freely given."
+  },
+  "27": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Justifies specific protection of children when information society services are offered directly to them on consent."
+  },
+  "28": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Explains the conditions for transmission to recipients in the Union other than Union institutions and bodies."
+  },
+  "29": {
+   "a": [
+    "art-10",
+    "art-3"
+   ],
+   "r": "Explains the prohibition on special categories and its derogations, and the limited treatment of photographs as biometric data."
+  },
+  "30": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains processing of health data for health purposes by persons under professional secrecy (Article 10(2)(h)-(i) and 10(3))."
+  },
+  "31": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains processing of health data for reasons of public interest in public health without consent (Article 10(2)(i))."
+  },
+  "32": {
+   "a": [
+    "art-12",
+    "art-14"
+   ],
+   "r": "Explains that a controller need not acquire extra data to identify a data subject but must accept identifying information offered to exercise rights."
+  },
+  "33": {
+   "a": [
+    "art-13",
+    "art-25"
+   ],
+   "r": "Explains safeguards for archiving, research and statistical processing (Article 13) and their provision in Union law or internal rules (Article 25(3)-(4))."
+  },
+  "34": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains modalities for exercising data subject rights: free of charge, electronic requests, one-month response and reasons for refusal."
+  },
+  "35": {
+   "a": [
+    "art-15",
+    "art-16",
+    "art-14"
+   ],
+   "r": "Explains the information to be given to data subjects, including on profiling and obligation to provide data, and the use of standardised icons (Article 14(7))."
+  },
+  "36": {
+   "a": [
+    "art-16",
+    "art-15"
+   ],
+   "r": "Explains the timing of information when data are obtained from other sources, on disclosure and before further processing."
+  },
+  "37": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains the right of access and its limits regarding the rights and freedoms of others."
+  },
+  "38": {
+   "a": [
+    "art-19",
+    "art-18"
+   ],
+   "r": "Explains the rights to rectification and erasure and the exceptions permitting further retention (Article 19(3))."
+  },
+  "39": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Explains the extended duty to inform other controllers where data have been made public (Article 19(2))."
+  },
+  "40": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Describes methods of restricting processing and technical marking in automated filing systems (Article 20(4))."
+  },
+  "41": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains the right to data portability, its conditions and its non-applicability to public-task processing."
+  },
+  "42": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Explains the right to object to public-task processing and the controller's burden to show compelling grounds."
+  },
+  "43": {
+   "a": [
+    "art-24",
+    "art-3"
+   ],
+   "r": "Explains the right not to be subject to solely automated decisions including profiling, its exceptions and safeguards."
+  },
+  "44": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains the restrictions of principles and rights that legal acts or internal rules may impose and the objectives they may pursue."
+  },
+  "45": {
+   "a": [
+    "art-26",
+    "art-4"
+   ],
+   "r": "Explains the controller's responsibility to implement measures and demonstrate compliance (accountability)."
+  },
+  "46": {
+   "a": [
+    "art-26",
+    "art-39",
+    "art-33"
+   ],
+   "r": "Describes the kinds of risk to rights and freedoms that the risk-based obligations of the controller must address."
+  },
+  "47": {
+   "a": [
+    "art-26",
+    "art-39"
+   ],
+   "r": "Explains how the likelihood and severity of risk is determined, underpinning risk-based obligations and the high-risk test for DPIAs."
+  },
+  "48": {
+   "a": [
+    "art-27",
+    "art-26"
+   ],
+   "r": "Explains data protection by design and by default and internal data protection policies."
+  },
+  "49": {
+   "a": [
+    "art-26",
+    "art-27",
+    "art-33"
+   ],
+   "r": "Allows demonstration of compliance through GDPR Article 42 certification, as provided in Articles 26(3), 27(3) and 33(4)."
+  },
+  "50": {
+   "a": [
+    "art-28",
+    "art-29"
+   ],
+   "r": "Calls for clear allocation of responsibilities between joint controllers and between controllers and processors."
+  },
+  "51": {
+   "a": [
+    "art-29"
+   ],
+   "r": "Explains processor guarantees, codes of conduct and certification, the binding contract, standard clauses and return or deletion of data."
+  },
+  "52": {
+   "a": [
+    "art-31",
+    "art-32"
+   ],
+   "r": "Explains records of processing activities, the central public register and cooperation with the EDPS."
+  },
+  "53": {
+   "a": [
+    "art-33"
+   ],
+   "r": "Explains the obligation to evaluate risks and implement appropriate security measures such as encryption."
+  },
+  "54": {
+   "a": [
+    "art-36",
+    "art-37",
+    "art-38"
+   ],
+   "r": "Explains confidentiality of electronic communications, protection of terminal equipment information and of directories of users."
+  },
+  "55": {
+   "a": [
+    "art-34"
+   ],
+   "r": "Explains notification of personal data breaches to the EDPS within 72 hours and in phases."
+  },
+  "56": {
+   "a": [
+    "art-35"
+   ],
+   "r": "Explains communication of high-risk personal data breaches to the data subject."
+  },
+  "57": {
+   "a": [
+    "art-39"
+   ],
+   "r": "Explains the data protection impact assessment for high-risk processing operations."
+  },
+  "58": {
+   "a": [
+    "art-40"
+   ],
+   "r": "Explains prior consultation of the EDPS where a DPIA shows a high residual risk, and the response period."
+  },
+  "59": {
+   "a": [
+    "art-41"
+   ],
+   "r": "Explains informing the EDPS of administrative measures and consulting it on internal rules."
+  },
+  "60": {
+   "a": [
+    "art-42"
+   ],
+   "r": "Explains the Commission's obligation to consult the EDPS (and optionally the EDPB) on legislative and other acts, with an eight-week deadline."
+  },
+  "61": {
+   "a": [
+    "art-57",
+    "art-54"
+   ],
+   "r": "The EDPS providing the EDPB secretariat is a task in Article 57(1) and reflected in staffing rules of Article 54(4)."
+  },
+  "62": {
+   "a": [
+    "art-43",
+    "art-45",
+    "art-44"
+   ],
+   "r": "Explains the designation, expertise, tasks and independent position of the data protection officer."
+  },
+  "63": {
+   "a": [
+    "art-46"
+   ],
+   "r": "States the general principle that transfers, including onward transfers, must not undermine the level of protection."
+  },
+  "64": {
+   "a": [
+    "art-47"
+   ],
+   "r": "Explains transfers on the basis of a Commission adequacy decision without further authorisation."
+  },
+  "65": {
+   "a": [
+    "art-48"
+   ],
+   "r": "Explains appropriate safeguards for transfers absent adequacy, including standard clauses, EDPS-authorised clauses and administrative arrangements."
+  },
+  "66": {
+   "a": [
+    "art-48",
+    "art-29"
+   ],
+   "r": "Allows standard data protection clauses to be included in wider contracts and supplemented by additional safeguards."
+  },
+  "67": {
+   "a": [
+    "art-49"
+   ],
+   "r": "Explains why third-country judgments or decisions requiring transfer or disclosure are recognised only under an international agreement."
+  },
+  "68": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Explains derogations for specific situations, including consent, contracts, legal claims, public interest and public registers."
+  },
+  "69": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Illustrates the public interest and vital interest derogations and Union-law limits on transfers of specific categories (Article 50(1)(d),(f) and 50(5))."
+  },
+  "70": {
+   "a": [
+    "art-48"
+   ],
+   "r": "Requires solutions providing enforceable and effective data subject rights where no adequacy decision exists (Article 48(1))."
+  },
+  "71": {
+   "a": [
+    "art-51",
+    "art-61"
+   ],
+   "r": "Justifies international cooperation by the EDPS and cooperation with national supervisory authorities on cross-border enforcement."
+  },
+  "72": {
+   "a": [
+    "art-55",
+    "art-53",
+    "art-52"
+   ],
+   "r": "Stresses the EDPS's complete independence and the qualifications required for appointment."
+  },
+  "73": {
+   "a": [
+    "art-58",
+    "art-57"
+   ],
+   "r": "Explains that the EDPS should have tasks and effective investigative, corrective, authorisation and advisory powers, subject to safeguards."
+  },
+  "74": {
+   "a": [
+    "art-57"
+   ],
+   "r": "Explains the exclusion of the Court of Justice acting in its judicial capacity from EDPS supervision (Article 57(1)(a))."
+  },
+  "75": {
+   "a": [
+    "art-60"
+   ],
+   "r": "Concerns publication of EDPS decisions in the annual activities report and other reports."
+  },
+  "76": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Requires the EDPS to comply with Regulation 1049/2001 on access to documents (Article 52(4))."
+  },
+  "77": {
+   "a": [
+    "art-61"
+   ],
+   "r": "Justifies effective cooperation between the EDPS and national supervisory authorities."
+  },
+  "78": {
+   "a": [
+    "art-62"
+   ],
+   "r": "Explains the single model of coordinated supervision within the framework of the EDPB."
+  },
+  "79": {
+   "a": [
+    "art-63",
+    "art-64",
+    "art-57"
+   ],
+   "r": "Explains the right to complain to the EDPS, the right to a judicial remedy and the complaint submission form (Article 57(2))."
+  },
+  "80": {
+   "a": [
+    "art-65"
+   ],
+   "r": "Explains the right to compensation for damage from an infringement."
+  },
+  "81": {
+   "a": [
+    "art-66"
+   ],
+   "r": "Explains the EDPS power to impose administrative fines on Union institutions and the criteria for setting them."
+  },
+  "82": {
+   "a": [
+    "art-67"
+   ],
+   "r": "Explains representation of data subjects by not-for-profit bodies for complaints, judicial remedies and compensation."
+  },
+  "83": {
+   "a": [
+    "art-69"
+   ],
+   "r": "Explains disciplinary liability of officials under the Staff Regulations."
+  },
+  "84": {
+   "a": [
+    "art-96",
+    "art-29",
+    "art-48",
+    "art-40"
+   ],
+   "r": "Explains the Commission's implementing powers under the examination procedure for standard clauses and the prior-consultation list (Articles 29(7), 48(2), 40(4))."
+  },
+  "85": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Background on statistical confidentiality relevant to safeguards for processing for statistical purposes; no specific article implements it."
+  },
+  "86": {
+   "a": [
+    "art-99"
+   ],
+   "r": "Explains the repeal of Regulation 45/2001 and Decision 1247/2002/EC."
+  },
+  "87": {
+   "a": [
+    "art-100"
+   ],
+   "r": "Explains the transitional measures for the current EDPS and Assistant Supervisor."
+  },
+  "88": {
+   "a": [],
+   "r": "General statement on the principle of proportionality."
+  },
+  "89": {
+   "a": [],
+   "r": "General statement on consultation of the EDPS on the proposal."
+  }
+ }
+}

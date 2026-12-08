@@ -1,0 +1,502 @@
+{
+ "celex": "32018R1724",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [],
+   "r": "General background on the internal market and the Single Market Strategy."
+  },
+  "2": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Policy background explaining the creation of a single digital gateway as a European single entry point."
+  },
+  "3": {
+   "a": [],
+   "r": "General political calls for better information and assistance; no specific provision."
+  },
+  "4": {
+   "a": [
+    "art-1",
+    "art-2"
+   ],
+   "r": "Describes the gateway's aim of giving easy access to information, procedures and assistance, i.e. the subject matter and content of the gateway."
+  },
+  "5": {
+   "a": [
+    "art-1",
+    "art-2"
+   ],
+   "r": "Explains the purpose of the gateway in providing online access to information, procedures and assistance services."
+  },
+  "6": {
+   "a": [],
+   "r": "States the objectives and the Treaty legal basis (Articles 21(2) and 114(1) TFEU)."
+  },
+  "7": {
+   "a": [
+    "art-9",
+    "art-4",
+    "art-10"
+   ],
+   "r": "Explains the requirement of sufficiently comprehensive, user-friendly information on rights, rules and procedures at Union and national level."
+  },
+  "8": {
+   "a": [
+    "art-2",
+    "art-3",
+    "art-13"
+   ],
+   "r": "Excludes national judicial systems from the information rules, treats courts as competent authorities in some cases and applies non-discrimination to online court-access procedures."
+  },
+  "9": {
+   "a": [
+    "art-1",
+    "art-12",
+    "art-13"
+   ],
+   "r": "Background on cross-border users' disadvantages, justifying online information in an understood language, fully online procedures and assistance."
+  },
+  "10": {
+   "a": [],
+   "r": "Background on existing sectorial one-stop shops and networks (PSCs, SOLVIT, Your Europe)."
+  },
+  "11": {
+   "a": [],
+   "r": "Background on the current fragmentation of information, procedures and assistance services."
+  },
+  "12": {
+   "a": [
+    "art-1",
+    "art-2",
+    "art-14"
+   ],
+   "r": "Sets out the gateway as single entry point, its non-affection of existing rights and the once-only principle for evidence exchange."
+  },
+  "13": {
+   "a": [
+    "art-25",
+    "art-26",
+    "art-19"
+   ],
+   "r": "Explains user-centricity, avoidance of overlaps and the anonymous feedback tools on services and the internal market."
+  },
+  "14": {
+   "a": [
+    "art-2",
+    "art-18",
+    "art-21"
+   ],
+   "r": "Explains the common user interface integrated into Your Europe, its multilingual availability and Commission-developed technical tools."
+  },
+  "15": {
+   "a": [
+    "art-9",
+    "art-11"
+   ],
+   "r": "Explains that information should include descriptions of assistance and problem-solving services users can refer to (contact details)."
+  },
+  "16": {
+   "a": [
+    "art-2",
+    "art-9",
+    "art-4"
+   ],
+   "r": "Explains the listing of information areas in Annex I and the quality requirements for information (clear, accurate, up-to-date)."
+  },
+  "17": {
+   "a": [
+    "art-19",
+    "art-4"
+   ],
+   "r": "Allows reuse of information already collected under other Union acts and links to existing information, as in Article 19(7)."
+  },
+  "18": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains the non-discrimination principle for cross-border access to online procedures and the obstacles to be removed."
+  },
+  "19": {
+   "a": [
+    "art-13",
+    "art-12"
+   ],
+   "r": "Explains that instructions for online procedures should be available in a broadly understood language without requiring translation of forms."
+  },
+  "20": {
+   "a": [
+    "art-13",
+    "art-6"
+   ],
+   "r": "Clarifies which national online procedures must be accessible to non-resident cross-border users and allows national identification numbers for residents."
+  },
+  "21": {
+   "a": [
+    "art-13",
+    "art-30"
+   ],
+   "r": "Builds on eIDAS for cross-border electronic identification in online procedures (Article 13(2)(c)) and encourages uptake of online identification means."
+  },
+  "22": {
+   "a": [
+    "art-6",
+    "art-1"
+   ],
+   "r": "Justifies requiring further key procedures (Annex II) to be offered fully online alongside those under sectorial directives."
+  },
+  "23": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains the obligation to make Annex II procedures fully online where established, the criteria for fully online and the exclusions for company-law procedures."
+  },
+  "24": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Clarifies what a fully online procedure entails, including acknowledgement of receipt, electronic output and direct contact with users (Article 6(2) and (5))."
+  },
+  "25": {
+   "a": [
+    "art-6",
+    "art-1"
+   ],
+   "r": "States that the Regulation does not affect the substance of Annex II procedures but only sets technical requirements for fully online availability."
+  },
+  "26": {
+   "a": [
+    "art-6",
+    "art-1",
+    "art-14"
+   ],
+   "r": "Preserves national competences, back-office workflows and involvement of notaries while requiring fully online completion of procedures."
+  },
+  "27": {
+   "a": [
+    "art-6",
+    "art-30"
+   ],
+   "r": "Explains the public-interest exceptions requiring physical presence, their notification to other Member States (Article 6(3)-(4)) and discussion of best practices in the coordination group."
+  },
+  "28": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Clarifies that both deregistration and registration of change of address are Annex II procedures covered by the fully online obligation."
+  },
+  "29": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Limits the Annex II academic recognition procedure to what is not covered by Directive 2005/36/EC."
+  },
+  "30": {
+   "a": [
+    "art-1"
+   ],
+   "r": "States that social security coordination rules are unaffected, reflecting the non-affection and precedence clauses of Article 1(2)-(3)."
+  },
+  "31": {
+   "a": [
+    "art-2",
+    "art-16",
+    "art-7"
+   ],
+   "r": "Explains inclusion of Annex III assistance services in the gateway, their binding quality requirements and that voluntary services must comply to be included."
+  },
+  "32": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains the addition of other national, private or semi-private assistance services under the conditions of Article 7(2)-(4)."
+  },
+  "33": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Justifies the common assistance service finder."
+  },
+  "34": {
+   "a": [
+    "art-9",
+    "art-10",
+    "art-11"
+   ],
+   "r": "Explains the minimum quality requirements for information and services and Member States' discretion in presentation, e.g. information on redress."
+  },
+  "35": {
+   "a": [
+    "art-12",
+    "art-9",
+    "art-30"
+   ],
+   "r": "Explains the choice of a broadly understood language, translation limited by Union budget, Commission translation arrangements and coordination group guidance on languages."
+  },
+  "36": {
+   "a": [
+    "art-8",
+    "art-18"
+   ],
+   "r": "Background on web accessibility obligations under Directive 2016/2102 and the UN CRPD underlying the accessibility requirements."
+  },
+  "37": {
+   "a": [
+    "art-8",
+    "art-18"
+   ],
+   "r": "Explains that the Commission must make the common user interface and its webpages perceivable, operable, understandable and robust."
+  },
+  "38": {
+   "a": [
+    "art-13",
+    "art-16"
+   ],
+   "r": "Explains cross-border payment means for fees in online procedures and for assistance services."
+  },
+  "39": {
+   "a": [
+    "art-10",
+    "art-11"
+   ],
+   "r": "Explains informing users of deadlines, tacit approval/administrative silence or indicative times for procedures."
+  },
+  "40": {
+   "a": [
+    "art-15",
+    "art-35",
+    "art-38"
+   ],
+   "r": "Explains verification of electronic evidence via IMI cooperation and the amendment of Regulation 1024/2012 to admit Union bodies to IMI."
+  },
+  "41": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Background on reuse of data justifying the once-only principle for cross-border users."
+  },
+  "42": {
+   "a": [
+    "art-14",
+    "art-33",
+    "art-30"
+   ],
+   "r": "Requires the once-only exchange to comply with data protection principles and security/privacy by design."
+  },
+  "43": {
+   "a": [
+    "art-33",
+    "art-14"
+   ],
+   "r": "Requires clear information on personal data processing under Articles 13-14 GDPR, referred to in Article 14(5)."
+  },
+  "44": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Justifies the technical system for automated evidence exchange at the explicit request of the user and the issuing authorities' obligation limited to lawfully issued electronic evidence (Article 14(2) and (7))."
+  },
+  "45": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Requires an appropriate legal basis for cross-border evidence exchange for the procedures covered by Article 14(1)."
+  },
+  "46": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains the explicit-request rule and its exception where Union or national law allows automated exchange (Article 14(4))."
+  },
+  "47": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains voluntary use of the technical system, the preview possibility and limited storage (Article 14(3)(f),(i) and (4))."
+  },
+  "48": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains the security and authenticity of evidence exchanged via the technical system (Article 14(3) and (8))."
+  },
+  "49": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Background on CEF building blocks (eDelivery, eID) usable to set up the technical system."
+  },
+  "50": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Clarifies that the technical system is additional to and does not affect other exchange systems (Article 14(10))."
+  },
+  "51": {
+   "a": [
+    "art-14",
+    "art-37"
+   ],
+   "r": "Justifies implementing powers on technical and operational specifications of the technical system (Article 14(9)) under the committee procedure."
+  },
+  "52": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Requires account of standards and GDPR security standards when adopting implementing acts for the technical system."
+  },
+  "53": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Commission to seek EDPS advice on managing its parts of the technical system (Article 14(11))."
+  },
+  "54": {
+   "a": [
+    "art-17",
+    "art-28"
+   ],
+   "r": "Explains quality monitoring by national coordinators and the Commission and the Commission's measures in case of deterioration."
+  },
+  "55": {
+   "a": [
+    "art-19",
+    "art-18",
+    "art-20"
+   ],
+   "r": "Explains the functions of the common user interface, repository for links (avoiding duplication, automatic linking, open data) and assistance service finder."
+  },
+  "56": {
+   "a": [
+    "art-18",
+    "art-21"
+   ],
+   "r": "Explains the search facility of the common user interface and linking between websites."
+  },
+  "57": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains the quality requirements for the common user interface (Article 18(4))."
+  },
+  "58": {
+   "a": [
+    "art-18",
+    "art-37"
+   ],
+   "r": "Justifies implementing powers on interoperability requirements for findability (Article 18(5))."
+  },
+  "59": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Explains allocation of responsibilities for ICT applications between the Commission and Member States."
+  },
+  "60": {
+   "a": [
+    "art-23",
+    "art-30"
+   ],
+   "r": "Explains coordinated promotion, search engine optimisation and common branding, coordinated in the coordination group."
+  },
+  "61": {
+   "a": [
+    "art-23",
+    "art-22"
+   ],
+   "r": "Encourages Union bodies to promote the gateway with its logo and links."
+  },
+  "62": {
+   "a": [
+    "art-22",
+    "art-23"
+   ],
+   "r": "Sets the name 'Your Europe' and visibility of the logo and common user interface."
+  },
+  "63": {
+   "a": [
+    "art-24"
+   ],
+   "r": "Explains collection of user statistics to measure and improve the gateway."
+  },
+  "64": {
+   "a": [
+    "art-24",
+    "art-37"
+   ],
+   "r": "Justifies implementing powers on the method of collecting and exchanging user statistics (Article 24(4))."
+  },
+  "65": {
+   "a": [
+    "art-25",
+    "art-27",
+    "art-17"
+   ],
+   "r": "Explains the user feedback tool on service quality, implementing powers and publication of online summary overviews."
+  },
+  "66": {
+   "a": [
+    "art-26",
+    "art-27"
+   ],
+   "r": "Explains the tool to signal internal market obstacles combined with aggregated information from assistance services."
+  },
+  "67": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Explains Member States' freedom in appointing one or more national coordinators and the single contact coordinator."
+  },
+  "68": {
+   "a": [
+    "art-29",
+    "art-30",
+    "art-31"
+   ],
+   "r": "Explains the composition and tasks of the gateway coordination group and the non-binding annual work programme."
+  },
+  "69": {
+   "a": [
+    "art-32"
+   ],
+   "r": "Explains the allocation of costs between the Union budget and Member States."
+  },
+  "70": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on cybersecurity and fraud prevention, reflected in the saving clause of Article 1(3)."
+  },
+  "71": {
+   "a": [
+    "art-33"
+   ],
+   "r": "Requires processing of personal data to comply with GDPR and Regulation 2018/1725."
+  },
+  "72": {
+   "a": [
+    "art-34"
+   ],
+   "r": "Explains streamlining of governance arrangements of services and networks to avoid duplication."
+  },
+  "73": {
+   "a": [],
+   "r": "Subsidiarity and proportionality."
+  },
+  "74": {
+   "a": [
+    "art-39"
+   ],
+   "r": "Explains the deferred dates of application, including for municipal authorities and for Articles 6, 13 and 14."
+  },
+  "75": {
+   "a": [],
+   "r": "General statement on respect for fundamental rights."
+  },
+  "76": {
+   "a": [],
+   "r": "Consultation of the European Data Protection Supervisor."
+  }
+ }
+}

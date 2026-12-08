@@ -1,0 +1,402 @@
+{
+ "celex": "32022R0868",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [],
+   "r": "General recital on the TFEU internal market objective and fundamental rights; no specific provision."
+  },
+  "2": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Background on the European strategy for data and common European data spaces, which the Board's tasks (guidelines for common European data spaces, interoperability) address."
+  },
+  "3": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains the horizontal scope, the without-prejudice clauses for sector-specific law and national security, and the application of additional sectoral requirements in Article 1(2) and (5)."
+  },
+  "4": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains Article 1(3): without prejudice to GDPR and related law, no new legal basis, and data protection law prevails in case of conflict."
+  },
+  "5": {
+   "a": [
+    "art-1"
+   ],
+   "r": "General justification of the Union-wide governance framework covering the subject matter listed in Article 1(1)."
+  },
+  "6": {
+   "a": [
+    "art-3",
+    "art-5"
+   ],
+   "r": "Background on protected categories of public-sector data that are under-used, justifying the re-use regime and clear conditions for access."
+  },
+  "7": {
+   "a": [
+    "art-7",
+    "art-5"
+   ],
+   "r": "Privacy-preserving techniques and secure processing environments with which Member States support public sector bodies (Art. 7(4)) and which condition re-use (Art. 5(3))."
+  },
+  "8": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Prohibition of re-identification of data subjects from anonymised datasets, laid down in Article 5(5)."
+  },
+  "9": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Encourages open-by-design data creation facilitating anonymisation to speed up re-use under the conditions of Article 5."
+  },
+  "10": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Defines the categories of protected data (commercial/statistical confidentiality, IP, personal data outside Directive 2019/1024) in Article 3(1)."
+  },
+  "11": {
+   "a": [
+    "art-1"
+   ],
+   "r": "No obligation to allow re-use and without prejudice to sector-specific obligations and access to official documents, as in Article 1(2)."
+  },
+  "12": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Explains the exclusions in Article 3(2) (public tasks, public undertakings, cultural and educational establishments) and the exclusion of inter-public-sector exchange from 're-use' in Article 2(2)."
+  },
+  "13": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Prohibition of exclusive arrangements and the general-interest derogation, 12-month limit and publication requirement in Article 4."
+  },
+  "14": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Transitional termination of pre-existing exclusive arrangements under Article 4(6)."
+  },
+  "15": {
+   "a": [
+    "art-5",
+    "art-7"
+   ],
+   "r": "Conditions for re-use: non-discriminatory conditions, anonymisation, secure processing environments, breach notification and assistance in seeking consent or permission (Art. 5(2)-(6)), with competent-body support (Art. 7(4))."
+  },
+  "16": {
+   "a": [
+    "art-5",
+    "art-6"
+   ],
+   "r": "Encourages harmonised, easy access for scientific research, linked to re-use conditions and research incentives."
+  },
+  "17": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Re-use only in compliance with IP rights and public sector bodies exercising copyright to facilitate re-use, Article 5(7)."
+  },
+  "18": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Sui generis database right not to be used to prevent re-use, Article 5(7)."
+  },
+  "19": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Additional safeguards protecting rights and interests of third parties in re-use, including transfers to third countries, under Article 5(3)-(10)."
+  },
+  "20": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Transfer of protected non-personal data to third countries only with contractual commitments and acceptance of jurisdiction, Article 5(9)-(10)."
+  },
+  "21": {
+   "a": [
+    "art-5",
+    "art-30"
+   ],
+   "r": "Commission implementing acts declaring third-country equivalence (Art. 5(12)), assessed with input via the Board (Art. 30)."
+  },
+  "22": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Third-country court or administrative decisions requiring transfer of or access to non-personal data are enforceable only under an international agreement or the conditions of Article 31(2)-(3), plus contractual safeguards under Article 31(1)."
+  },
+  "23": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Reasonable technical, legal and organisational measures to prevent unlawful international access to non-personal data, Article 31(1)."
+  },
+  "24": {
+   "a": [
+    "art-5",
+    "art-32"
+   ],
+   "r": "Special conditions by delegated acts for transfers of highly sensitive non-personal data under Article 5(13), adopted under the delegation procedure in Article 32."
+  },
+  "25": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Fees for re-use, discounts or free re-use for research, SMEs, start-ups and civil society, and publication of the list of re-user categories, Article 6."
+  },
+  "26": {
+   "a": [
+    "art-8",
+    "art-7"
+   ],
+   "r": "Single information point with asset list (Art. 8) and competent bodies assisting public sector bodies with techniques and secure processing environments (Art. 7)."
+  },
+  "27": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Role of data intermediation services, including platforms and infrastructure for interconnecting data holders and users, as covered by Article 10."
+  },
+  "28": {
+   "a": [
+    "art-2",
+    "art-10"
+   ],
+   "r": "Delimits the concept of data intermediation service and its exclusions as defined in Article 2(11) and covered by Article 10."
+  },
+  "29": {
+   "a": [
+    "art-2",
+    "art-15"
+   ],
+   "r": "Further exclusions from the definition in Article 2(11) (copyright content, public sector services) and non-application to data altruism organisations without commercial relationships (Art. 15)."
+  },
+  "30": {
+   "a": [
+    "art-10",
+    "art-12"
+   ],
+   "r": "Intermediation services for data subjects (Art. 10, second category) and their duty to act in data subjects' best interest (Art. 12)."
+  },
+  "31": {
+   "a": [
+    "art-10",
+    "art-2"
+   ],
+   "r": "Explains services of data cooperatives listed in Article 10 and defined in Article 2(15)."
+  },
+  "32": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Harmonised trust requirements for data intermediation services, including additional tools used only at explicit request and format conversion, in Article 12."
+  },
+  "33": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Neutrality, structural separation via a separate legal person, non-tied pricing, use of data only for service improvement, and fiduciary duty towards data subjects, all in Article 12."
+  },
+  "34": {
+   "a": [
+    "art-12",
+    "art-30"
+   ],
+   "r": "Interoperability obligation of intermediaries under Article 12, with the Board facilitating standards under Article 30."
+  },
+  "35": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Without prejudice to GDPR obligations of intermediaries and supervisory authorities, reflecting Article 1(3)."
+  },
+  "36": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Procedures to prevent fraudulent or abusive practices by parties seeking access, a condition in Article 12."
+  },
+  "37": {
+   "a": [
+    "art-12",
+    "art-1"
+   ],
+   "r": "Protection of competitively sensitive information required by Article 12 and compliance with competition law preserved by Article 1(4)."
+  },
+  "38": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Notification procedure without prior authorisation decision and non-discriminatory, Article 11(1), (4) and (7)."
+  },
+  "39": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Notification in the Member State of the main establishment or legal representative, a mere declaration valid in all Member States, Article 11(2)-(5)."
+  },
+  "40": {
+   "a": [
+    "art-1",
+    "art-11"
+   ],
+   "r": "Notification procedure without prejudice to additional sector-specific requirements, as provided in Article 1(2)."
+  },
+  "41": {
+   "a": [
+    "art-2",
+    "art-11"
+   ],
+   "r": "Main establishment as the place of central administration (Art. 2(14)), determining jurisdiction over intermediaries (Art. 11(2))."
+  },
+  "42": {
+   "a": [
+    "art-11",
+    "art-2",
+    "art-14"
+   ],
+   "r": "Obligation of non-EU intermediaries offering services in the Union to designate a legal representative (Art. 11(3)), defined in Art. 2(21), who can be addressed in enforcement (Art. 14(5))."
+  },
+  "43": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Label and common logo for recognised data intermediation services providers, Article 11(9)."
+  },
+  "44": {
+   "a": [
+    "art-13",
+    "art-26"
+   ],
+   "r": "Designation and notification of competent authorities for intermediation services, without prejudice to DPAs (Art. 13), and their independence and impartiality (Art. 26)."
+  },
+  "45": {
+   "a": [
+    "art-16",
+    "art-2"
+   ],
+   "r": "Objectives of general interest and cost-only compensation in the data altruism definition (Art. 2(16)) and national arrangements and policies for data altruism (Art. 16)."
+  },
+  "46": {
+   "a": [
+    "art-18",
+    "art-19",
+    "art-22"
+   ],
+   "r": "Registration requirements (not-for-profit, establishment or legal representative, rulebook compliance) in Art. 18, Union-wide validity of registration in Art. 19(5), and the rulebook by delegated act in Art. 22."
+  },
+  "47": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Common logo with QR code linking to the public Union register of recognised data altruism organisations, Article 17(2)."
+  },
+  "48": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Without prejudice to national law on not-for-profit entities engaging in data altruism, which underlies the legal-person requirement in Article 18."
+  },
+  "49": {
+   "a": [],
+   "r": "General without-prejudice statement for open-licence sharing platforms with no corresponding provision in the articles."
+  },
+  "50": {
+   "a": [
+    "art-21",
+    "art-1"
+   ],
+   "r": "Collection and processing of data by data altruism organisations on the basis of GDPR consent or holder permission, framed by the safeguards in Art. 21 and GDPR primacy in Art. 1(3)."
+  },
+  "51": {
+   "a": [
+    "art-23",
+    "art-26"
+   ],
+   "r": "Designation and notification of competent authorities for registration of data altruism organisations and cooperation with DPAs (Art. 23), and their independence (Art. 26)."
+  },
+  "52": {
+   "a": [
+    "art-25"
+   ],
+   "r": "European data altruism consent form with a modular approach, Article 25."
+  },
+  "53": {
+   "a": [
+    "art-29"
+   ],
+   "r": "Establishment and composition of the European Data Innovation Board and its subgroups, Article 29."
+  },
+  "54": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Tasks of the Board on coordination, standardisation, the consent form and guidelines on common European data spaces, Article 30."
+  },
+  "55": {
+   "a": [
+    "art-34"
+   ],
+   "r": "Member States' rules on effective, proportionate and dissuasive penalties, Article 34."
+  },
+  "56": {
+   "a": [
+    "art-36"
+   ],
+   "r": "Notification and registration procedures offered via the single digital gateway by amending Annex II to Regulation 2018/1724, Article 36."
+  },
+  "57": {
+   "a": [
+    "art-36"
+   ],
+   "r": "Amendment of Regulation (EU) 2018/1724, Article 36."
+  },
+  "58": {
+   "a": [
+    "art-32",
+    "art-5",
+    "art-22"
+   ],
+   "r": "Delegation of power for special transfer conditions (Art. 5(13)) and the rulebook (Art. 22(1)), exercised under Article 32."
+  },
+  "59": {
+   "a": [
+    "art-33",
+    "art-5",
+    "art-25"
+   ],
+   "r": "Implementing powers for model clauses and equivalence decisions (Art. 5(11)-(12)), logos (Arts. 11(9), 17(2)) and the consent form (Art. 25), under the committee procedure of Article 33."
+  },
+  "60": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Without prejudice to competition law, Article 1(4)."
+  },
+  "61": {
+   "a": [],
+   "r": "Procedural recital on consultation of the EDPS and EDPB."
+  },
+  "62": {
+   "a": [],
+   "r": "General recital on respect for fundamental rights and accessibility."
+  },
+  "63": {
+   "a": [],
+   "r": "Subsidiarity and proportionality."
+  }
+ }
+}

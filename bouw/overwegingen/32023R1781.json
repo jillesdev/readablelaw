@@ -1,0 +1,550 @@
+{
+ "celex": "32023R1781",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Background on the importance of semiconductors and supply disruptions underpinning the framework set out in the subject matter."
+  },
+  "2": {
+   "a": [
+    "art-1"
+   ],
+   "r": "States the need for a framework for resilience of the semiconductor ecosystem, as established by Article 1(1)."
+  },
+  "3": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Restates the two general objectives laid down in Article 1(2) and (3)."
+  },
+  "4": {
+   "a": [
+    "art-1",
+    "art-4"
+   ],
+   "r": "Treaty basis (Art. 173(3) TFEU) for the first objective and the Initiative's capacity-building aims set out in Article 4."
+  },
+  "5": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Justifies the internal-market objective and harmonised framework (Art. 114 TFEU) incl. the monitoring and crisis mechanism announced in Article 1."
+  },
+  "6": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Need for both leading-edge and mature chips, reflected in the Initiative's objective covering cutting-edge and established technologies."
+  },
+  "7": {
+   "a": [
+    "art-28",
+    "art-29",
+    "art-30"
+   ],
+   "r": "Explains the establishment, tasks, composition and separate meetings/subgroups of the European Semiconductor Board."
+  },
+  "8": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Board's role advising on international cooperation and considering the Industrial Alliance's views (Art. 28(3))."
+  },
+  "9": {
+   "a": [
+    "art-22",
+    "art-28"
+   ],
+   "r": "Engagement with international partners to address supply disruptions, reflected in Commission consultations with third countries (Art. 22(2)(c)) and Board discussion on international cooperation."
+  },
+  "10": {
+   "a": [
+    "art-6",
+    "art-11"
+   ],
+   "r": "Workforce needs and synergies with existing Union programmes, reflected in programme synergies and skills activities of competence centres."
+  },
+  "11": {
+   "a": [
+    "art-28",
+    "art-15"
+   ],
+   "r": "Protection of IP and trade secrets in international cooperation, reflected in the Board's IP tasks and IP-protection criterion for facilities."
+  },
+  "12": {
+   "a": [
+    "art-3",
+    "art-4"
+   ],
+   "r": "Justifies setting up the Chips for Europe Initiative to strengthen competitiveness and innovation capacity."
+  },
+  "13": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Justifies Union-level collaborative action through the Initiative in semiconductor R&I."
+  },
+  "14": {
+   "a": [
+    "art-4",
+    "art-5"
+   ],
+   "r": "Large-scale capacity building, design platform, pilot lines, quantum chips and green transition goals of the Initiative."
+  },
+  "15": {
+   "a": [
+    "art-4",
+    "art-5"
+   ],
+   "r": "Explains operational objective 1, the virtual design platform."
+  },
+  "16": {
+   "a": [
+    "art-4",
+    "art-5",
+    "art-2"
+   ],
+   "r": "Explains operational objective 2 on pilot lines, including the TRL range of the pilot-line definition."
+  },
+  "17": {
+   "a": [
+    "art-4",
+    "art-5"
+   ],
+   "r": "Explains operational objective 3 on quantum chips: design libraries, pilot lines and testing facilities."
+  },
+  "18": {
+   "a": [
+    "art-11",
+    "art-4",
+    "art-5"
+   ],
+   "r": "Explains operational objective 4, competence centres in each Member State and access conditions to infrastructure."
+  },
+  "19": {
+   "a": [
+    "art-4",
+    "art-5"
+   ],
+   "r": "Explains operational objective 5, the Chips Fund activities via InvestEU blending and the EIC."
+  },
+  "20": {
+   "a": [
+    "art-6",
+    "art-4"
+   ],
+   "r": "Coordination and synergies with existing funding programmes and InvestEU blending for the Chips Fund."
+  },
+  "21": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Initiative support should address market failures and leverage private financing without crowding it out."
+  },
+  "22": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Entrusts the primary implementation of the Initiative to the Chips Joint Undertaking."
+  },
+  "23": {
+   "a": [
+    "art-3",
+    "art-6"
+   ],
+   "r": "Initiative builds on Horizon Europe and Digital Europe funding and synergies with Union programmes."
+  },
+  "24": {
+   "a": [
+    "art-12",
+    "art-4"
+   ],
+   "r": "Work programmes of the Chips JU must differentiate R&I actions from capacity-building actions (cf. Art. 4(3))."
+  },
+  "25": {
+   "a": [
+    "art-7",
+    "art-9"
+   ],
+   "r": "Explains the ECIC as legal entity: legal personality, minimum three members, openness and Public Authorities Board remedy, applicable law and seat."
+  },
+  "26": {
+   "a": [
+    "art-7"
+   ],
+   "r": "VAT/excise status of an ECIC as international body, declared by the host Member State under Article 7(3)."
+  },
+  "27": {
+   "a": [
+    "art-15",
+    "art-28"
+   ],
+   "r": "Protection of sensitive information, trade secrets and IP, reflected in the IP-protection application criterion and Board tasks."
+  },
+  "28": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Establishment, selection by the Chips JU and autonomy of the network of competence centres (Art. 11(3)-(4))."
+  },
+  "29": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Tasks and services of competence centres and synergies with European Digital Innovation Hubs."
+  },
+  "30": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains the 'design centre of excellence' label, its public-interest status and Member State support."
+  },
+  "31": {
+   "a": [
+    "art-13",
+    "art-14",
+    "art-16"
+   ],
+   "r": "Distinguishes integrated production facilities and open EU foundries by business model and justifies public support for them."
+  },
+  "32": {
+   "a": [
+    "art-2",
+    "art-13",
+    "art-14"
+   ],
+   "r": "Explains the 'first-of-a-kind' concept defined in Article 2(11) and required for both facility types."
+  },
+  "33": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Functional separation obligation for open EU foundries in Article 14(4)."
+  },
+  "34": {
+   "a": [
+    "art-13",
+    "art-14"
+   ],
+   "r": "Explains the positive spill-over effects requirement in Articles 13(3)(a) and 14(3)(a)."
+  },
+  "35": {
+   "a": [
+    "art-13",
+    "art-14",
+    "art-26"
+   ],
+   "r": "Assurance against extraterritorial public service obligations that could hinder compliance with priority-rated orders (Arts 13(3)(b), 14(3)(b), 26(1))."
+  },
+  "36": {
+   "a": [
+    "art-13",
+    "art-14"
+   ],
+   "r": "Continued innovation requirement and preferential access to pilot lines (Arts 13(3)(c),(4) and 14(3)(c),(5))."
+  },
+  "37": {
+   "a": [
+    "art-13",
+    "art-14"
+   ],
+   "r": "Talent pipeline requirement in Articles 13(3)(d) and 14(3)(d)."
+  },
+  "38": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Application procedure and assessment elements (Member State readiness, business plan, experience) for facility status."
+  },
+  "39": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Monitoring, review, repeal of status and continued priority-rated order obligation after repeal (Art. 15(4)-(8))."
+  },
+  "40": {
+   "a": [
+    "art-16",
+    "art-18"
+   ],
+   "r": "Public interest status of facilities and Member State support measures and administrative support in permit procedures."
+  },
+  "41": {
+   "a": [
+    "art-16",
+    "art-17"
+   ],
+   "r": "Member State State-aid support for related design capabilities."
+  },
+  "42": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Fast-tracking of permit procedures, coordinating authority and overriding public interest under environmental directives."
+  },
+  "43": {
+   "a": [
+    "art-32",
+    "art-15"
+   ],
+   "r": "Protection of confidential information, trade secrets and IP in implementing the Regulation."
+  },
+  "44": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Certification of green, trusted and secure chips, prepared by the Board under Article 28(2)(d)."
+  },
+  "45": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Identification of sectors in need of certified chips with the Board (Art. 28(2)(d))."
+  },
+  "46": {
+   "a": [
+    "art-19",
+    "art-20"
+   ],
+   "r": "General justification for strategic mapping, monitoring and tackling market disruptions."
+  },
+  "47": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Content and data sources of the strategic mapping, including voluntary information requests."
+  },
+  "48": {
+   "a": [
+    "art-19",
+    "art-20"
+   ],
+   "r": "List of early warning indicators developed from the mapping (Art. 19(3)) and focus of monitoring (Art. 20(1)(a))."
+  },
+  "49": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Monitoring of the value chain with the Board, best practices and minimal burden for SMEs."
+  },
+  "50": {
+   "a": [
+    "art-32",
+    "art-19"
+   ],
+   "r": "Standardised and secure means for information collection under Article 32(4), used for mapping requests."
+  },
+  "51": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Reporting of monitoring findings to the Board (Art. 20(7))."
+  },
+  "52": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Contact list of relevant undertakings kept by national competent authorities (Art. 20(5))."
+  },
+  "53": {
+   "a": [],
+   "r": "General statement on Commission resources, without a specific corresponding provision."
+  },
+  "54": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Identification of key market actors by Member States and the relevant criteria."
+  },
+  "55": {
+   "a": [],
+   "r": "Background on FDI screening under Regulation (EU) 2019/452, not implemented by any article here."
+  },
+  "56": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Member State monitoring of the integrity of key market actors' activities (Art. 20(1)(b))."
+  },
+  "57": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Alerts by national authorities and Commission preventive actions incl. extraordinary Board meeting, joint procurement and third-country consultations."
+  },
+  "58": {
+   "a": [
+    "art-23",
+    "art-2"
+   ],
+   "r": "Conditions for a semiconductor crisis and activation of the crisis stage (Art. 23(1))."
+  },
+  "59": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Commission assessment, proposal to the Council, 12-month maximum duration, prolongation and early termination of the crisis stage."
+  },
+  "60": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Justifies conferring the implementing power to activate, prolong and terminate the crisis stage on the Council (Art. 23(3)-(5))."
+  },
+  "61": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Coordination of national measures and extraordinary Board meetings during the crisis stage, and measures ceasing on expiry (Art. 23(6)-(7))."
+  },
+  "62": {
+   "a": [
+    "art-24",
+    "art-25",
+    "art-26",
+    "art-27"
+   ],
+   "r": "Explains the emergency toolbox: proportionality, restriction to critical sectors, Board advice incl. Regulation 2015/479, reporting and guidance."
+  },
+  "63": {
+   "a": [
+    "art-2",
+    "art-24"
+   ],
+   "r": "Critical sectors listed in Annex IV (definition Art. 2(20)) and restriction of emergency measures to affected sectors (Art. 24(2))."
+  },
+  "64": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Purpose, content, limits and procedure of crisis information requests, including third-country requests (Art. 25(7))."
+  },
+  "65": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Priority-rated orders as last resort: beneficiaries, extension to publicly supported undertakings, precedence and fair price."
+  },
+  "66": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Exchange of best practices on executing priority-rated orders."
+  },
+  "67": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Right to be heard and grounds for not issuing a priority-rated order (Art. 26(6))."
+  },
+  "68": {
+   "a": [
+    "art-26",
+    "art-38"
+   ],
+   "r": "Implementing act on practical arrangements for priority-rated orders (Art. 26(8))."
+  },
+  "69": {
+   "a": [
+    "art-26",
+    "art-33"
+   ],
+   "r": "Obligation to inform the Commission of third-country priority-rated orders and possible equivalent Union order (Art. 26(3))."
+  },
+  "70": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Exemption from contractual liability when complying with a priority-rated order (Art. 26(7))."
+  },
+  "71": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Compatibility of the prioritisation obligation with Charter rights."
+  },
+  "72": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Common purchasing by the Commission on behalf of Member States during the crisis stage."
+  },
+  "73": {
+   "a": [
+    "art-24"
+   ],
+   "r": "Board's opinion on protective measures under Regulation (EU) 2015/479 (Art. 24(3)(b))."
+  },
+  "74": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Tasks of the European Semiconductor Board, incl. IP exchange, international cooperation and crisis-structure coordination."
+  },
+  "75": {
+   "a": [
+    "art-29",
+    "art-30"
+   ],
+   "r": "Commission chair, Member State representatives, sub-groups and invited experts/observers."
+  },
+  "76": {
+   "a": [
+    "art-30",
+    "art-28"
+   ],
+   "r": "Separate meetings, observers from Union institutions and continuation of the expert group's tasks."
+  },
+  "77": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Designation of national competent authorities and a single point of contact."
+  },
+  "78": {
+   "a": [
+    "art-32"
+   ],
+   "r": "Confidentiality, professional secrecy and implementing acts on treatment of confidential information."
+  },
+  "79": {
+   "a": [
+    "art-33",
+    "art-34",
+    "art-35",
+    "art-36"
+   ],
+   "r": "Fines and periodic penalty payments with SME ceilings, limitation periods and right to be heard."
+  },
+  "80": {
+   "a": [
+    "art-37",
+    "art-12",
+    "art-17"
+   ],
+   "r": "Delegation of powers to amend Annexes I and II and to supplement rules on the design centre label."
+  },
+  "81": {
+   "a": [
+    "art-38",
+    "art-7",
+    "art-26",
+    "art-32"
+   ],
+   "r": "Implementing powers for ECIC selection, priority-rated order arrangements and confidential information, under the committee procedure."
+  },
+  "82": {
+   "a": [],
+   "r": "Subsidiarity and proportionality."
+  },
+  "83": {
+   "a": [
+    "art-41"
+   ],
+   "r": "Urgent entry into force."
+  }
+ }
+}

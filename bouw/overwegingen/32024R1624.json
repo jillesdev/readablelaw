@@ -1,0 +1,1139 @@
+{
+ "celex": "32024R1624",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [],
+   "r": "General background on Directive (EU) 2015/849 and the need for further improvement of the AML/CFT framework."
+  },
+  "2": {
+   "a": [],
+   "r": "General justification for choosing a directly applicable Regulation to overcome fragmented national implementation."
+  },
+  "3": {
+   "a": [],
+   "r": "Describes the AML package of which this Regulation forms part; no specific provision."
+  },
+  "4": {
+   "a": [],
+   "r": "General statement on international coordination and alignment with FATF standards."
+  },
+  "5": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains that money laundering and terrorist financing are defined by reference to Union criminal law directives in the definitions."
+  },
+  "6": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the notion of criminal activity/predicate offences used in the definitions, aligned with Directive 2018/1673."
+  },
+  "7": {
+   "a": [
+    "art-3",
+    "art-2",
+    "art-10"
+   ],
+   "r": "Justifies extending obliged entities to crypto-asset service providers and crowdfunding platforms and vigilance for new products in risk assessment."
+  },
+  "8": {
+   "a": [
+    "art-9",
+    "art-3"
+   ],
+   "r": "Describes obliged entities as gatekeepers and the need to mitigate risks of evasion of targeted financial sanctions through internal policies."
+  },
+  "9": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Justifies excluding insurance intermediaries that do not collect premiums from the definition of financial institution."
+  },
+  "10": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Explains inclusion of (financial and non-financial) mixed activity holding companies as obliged entities and their definitions."
+  },
+  "11": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Clarifies scope: intra-group financial services are not covered by the obligations for obliged entities."
+  },
+  "12": {
+   "a": [
+    "art-3",
+    "art-70",
+    "art-21"
+   ],
+   "r": "Justifies covering legal professionals and tax advice and the legal privilege exemptions from reporting and CDD consequences."
+  },
+  "13": {
+   "a": [
+    "art-70",
+    "art-21",
+    "art-24"
+   ],
+   "r": "Extends the legal privilege exemptions to auditors, accountants and tax advisors when defending or ascertaining a client's legal position."
+  },
+  "14": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Justifies covering crypto-asset service providers as defined in MiCA as obliged entities."
+  },
+  "15": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Background on unique/non-fungible crypto-assets, which fall outside the crypto-asset definition."
+  },
+  "16": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Justifies making all crowdfunding service providers obliged entities."
+  },
+  "17": {
+   "a": [
+    "art-3",
+    "art-2",
+    "art-19"
+   ],
+   "r": "Justifies including crowdfunding intermediaries, their definition and the wide range of projects covered."
+  },
+  "18": {
+   "a": [
+    "art-80",
+    "art-3"
+   ],
+   "r": "Justifies the Union-wide EUR 10 000 cash payment limit and removing general traders in goods from obliged entities."
+  },
+  "19": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Justifies covering persons trading in precious metals, stones and high-value goods as a regular or principal activity."
+  },
+  "20": {
+   "a": [
+    "art-74",
+    "art-3",
+    "art-2"
+   ],
+   "r": "Justifies covering traders in high-end vehicles, watercraft and aircraft and the threshold-based reporting of such sales, including by banks."
+  },
+  "21": {
+   "a": [
+    "art-3",
+    "art-41"
+   ],
+   "r": "Justifies making investment migration operators obliged entities, with related EDD for residence-by-investment applicants, excluding citizenship schemes."
+  },
+  "22": {
+   "a": [
+    "art-3",
+    "art-2"
+   ],
+   "r": "Justifies including mortgage and consumer credit intermediaries except those acting under the responsibility of creditors."
+  },
+  "23": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the aligned definition of collective investment undertakings including UCITS/AIF managers in the financial institution definition."
+  },
+  "24": {
+   "a": [
+    "art-3",
+    "art-5",
+    "art-2"
+   ],
+   "r": "Justifies covering professional football clubs and football agents for specific transactions and allowing exemptions for low-risk clubs."
+  },
+  "25": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the conditions (turnover below EUR 5 million, proven low risk) for exempting top-division and lower-division football clubs."
+  },
+  "26": {
+   "a": [
+    "art-8",
+    "art-2"
+   ],
+   "r": "Explains application of host Member State additional rules to establishments and clarifies the notion of establishment."
+  },
+  "27": {
+   "a": [
+    "art-2",
+    "art-8"
+   ],
+   "r": "Clarifies what constitutes an establishment (e.g. crypto ATMs yes, letter-box or back-office no)."
+  },
+  "28": {
+   "a": [
+    "art-7",
+    "art-6",
+    "art-4"
+   ],
+   "r": "Justifies Member State exemptions for low-risk limited activities, prior Commission verification and annual publication."
+  },
+  "29": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Explains the requirement for proportionate risk-based internal policies, procedures and controls."
+  },
+  "30": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains the business-wide risk assessment covering customers, products, geography and channels, regularly updated."
+  },
+  "31": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Explains AMLA guidelines on minimum content and information sources for the business-wide risk assessment."
+  },
+  "32": {
+   "a": [
+    "art-10"
+   ],
+   "r": "Justifies allowing supervisors to exempt smaller entities from individual documented risk assessments where sector risks are clear."
+  },
+  "33": {
+   "a": [
+    "art-10",
+    "art-9"
+   ],
+   "r": "Justifies extending risk assessment and mitigation to non-implementation and evasion of all targeted financial sanctions."
+  },
+  "34": {
+   "a": [
+    "art-20",
+    "art-26",
+    "art-9"
+   ],
+   "r": "Explains screening of customers against targeted financial sanctions lists without replacing the freezing obligation or other screening rules."
+  },
+  "35": {
+   "a": [
+    "art-10",
+    "art-9"
+   ],
+   "r": "Introduces the requirement to identify and mitigate risks of non-implementation or evasion of targeted financial sanctions at entity level."
+  },
+  "36": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Justifies record-keeping of funds and transactions for customers subject to UN financial sanctions before Union transposition."
+  },
+  "37": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Guides assessment of ownership or control of a legal entity customer by sanctioned persons in the CDD sanctions check."
+  },
+  "38": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Explains the responsibility of the management body, the compliance manager and the compliance officer."
+  },
+  "39": {
+   "a": [
+    "art-11",
+    "art-9"
+   ],
+   "r": "Allows prudential compliance officers and internal audit heads to perform AML/CFT functions and splitting of compliance roles."
+  },
+  "40": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains awareness and training obligations for employees, agents and distributors."
+  },
+  "41": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains integrity assessment of compliance staff and prevention of conflicts of interest with close customers."
+  },
+  "42": {
+   "a": [
+    "art-15",
+    "art-3"
+   ],
+   "r": "Clarifies that in-house professionals and employees of obliged entities are not obliged entities in their own right."
+  },
+  "43": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Explains group-wide policies by the parent undertaking, intra-group information sharing and AMLA RTS."
+  },
+  "44": {
+   "a": [
+    "art-2",
+    "art-16"
+   ],
+   "r": "Explains the broad accounting-based definition of a group used for group-wide requirements."
+  },
+  "45": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Justifies AMLA specifying when group-wide policies apply to networks and partnerships sharing common ownership or control."
+  },
+  "46": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Explains requirements for branches and subsidiaries in third countries with less strict rules and AMLA RTS on additional measures."
+  },
+  "47": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains outsourcing, retained responsibility of the obliged entity and what does not count as outsourcing."
+  },
+  "48": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Justifies that final decisions on policies and controls cannot be outsourced."
+  },
+  "49": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Clarifies the effect of notifying outsourcing arrangements to the supervisor."
+  },
+  "50": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Justifies AMLA guidelines on outsourcing conditions, roles and supervisory approaches."
+  },
+  "51": {
+   "a": [
+    "art-20",
+    "art-22"
+   ],
+   "r": "Explains the purpose of CDD, including identifying persons on whose behalf a transaction is conducted."
+  },
+  "52": {
+   "a": [
+    "art-20",
+    "art-22",
+    "art-28"
+   ],
+   "r": "Justifies harmonised, risk-based CDD and identification requirements across the Union."
+  },
+  "53": {
+   "a": [
+    "art-20",
+    "art-21"
+   ],
+   "r": "Explains that the risk-based approach should not lead to de-risking of civil society organisations."
+  },
+  "54": {
+   "a": [
+    "art-24",
+    "art-22"
+   ],
+   "r": "Explains verification of beneficial owners, consultation of central registers and reporting of discrepancies, with a minor-error derogation."
+  },
+  "55": {
+   "a": [
+    "art-67",
+    "art-23"
+   ],
+   "r": "Justifies registration of foreign entities and arrangements' beneficial ownership as a precondition for a business relationship, risk-limited for foreign entities."
+  },
+  "56": {
+   "a": [
+    "art-23",
+    "art-19"
+   ],
+   "r": "Explains when CDD is triggered, in particular for real estate agents after an offer is accepted."
+  },
+  "57": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Justifies covering real estate intermediaries, including property developers, as obliged entities."
+  },
+  "58": {
+   "a": [
+    "art-19",
+    "art-28"
+   ],
+   "r": "Justifies supervisors' exemption of low-risk electronic money products from certain CDD measures under strict conditions."
+  },
+  "59": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Explains the EUR 10 000 occasional transaction threshold and AMLA RTS on lower thresholds for higher-risk sectors."
+  },
+  "60": {
+   "a": [
+    "art-19",
+    "art-2"
+   ],
+   "r": "Explains who is considered a customer in specific situations and the notion of business relationship without a contract."
+  },
+  "61": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Justifies identification and verification for occasional cash transactions of at least EUR 3 000 below the cash limit."
+  },
+  "62": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Explains that for payment initiation services the merchant is the customer for CDD purposes."
+  },
+  "63": {
+   "a": [
+    "art-4",
+    "art-7"
+   ],
+   "r": "Justifies Member State exemptions for low-risk gambling services, excluding casinos and online gambling/betting, subject to Commission approval."
+  },
+  "64": {
+   "a": [
+    "art-19"
+   ],
+   "r": "Explains the EUR 2 000 gambling threshold, attribution of transactions and identification upon entry to casinos."
+  },
+  "65": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Justifies detailed rules on identification and verification of natural persons, legal persons, trusts and other organisations."
+  },
+  "66": {
+   "a": [
+    "art-22",
+    "art-28"
+   ],
+   "r": "Explains use of eIDAS electronic identification and qualified trust services for verification of identity."
+  },
+  "67": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Explains timing of verification and derogations allowing completion during establishment or account opening without transactions."
+  },
+  "68": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains the obligation to understand the purpose and intended nature of the business relationship or occasional transaction."
+  },
+  "69": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Explains periodic and event-driven review and updating of customer information."
+  },
+  "70": {
+   "a": [
+    "art-26",
+    "art-21"
+   ],
+   "r": "Allows CDD for repeat customers via confirmation that information is unchanged, with recording of that confirmation."
+  },
+  "71": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Clarifies that CDD updating covers the business relationship as a whole across products and services."
+  },
+  "72": {
+   "a": [
+    "art-26",
+    "art-20"
+   ],
+   "r": "Explains risk-based transaction monitoring systems and AMLA guidelines on monitoring."
+  },
+  "73": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Explains termination where CDD cannot be completed and alternatives such as for life insurance and receipt of funds due."
+  },
+  "74": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Justifies AMLA RTS on the information necessary for CDD, including remote verification."
+  },
+  "75": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Explains avoidance of de-risking and record-keeping of CDD actions and grounds for refusal or termination."
+  },
+  "76": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Justifies regular review of specified categories of existing customers in ongoing monitoring."
+  },
+  "77": {
+   "a": [
+    "art-20",
+    "art-10"
+   ],
+   "r": "Background on risk variables affecting the extent of CDD measures (Annex I variables)."
+  },
+  "78": {
+   "a": [
+    "art-33",
+    "art-28"
+   ],
+   "r": "Explains simplified due diligence in low-risk situations and RTS specifying simplified measures."
+  },
+  "79": {
+   "a": [
+    "art-34",
+    "art-36"
+   ],
+   "r": "Justifies detailed enhanced due diligence rules, including for cross-border correspondent relationships."
+  },
+  "80": {
+   "a": [
+    "art-36",
+    "art-39",
+    "art-37"
+   ],
+   "r": "Explains risk-based EDD for correspondent relationships, the prohibition on shell institutions and CASP controls on nested exchanges."
+  },
+  "81": {
+   "a": [
+    "art-38"
+   ],
+   "r": "Explains AMLA recommendations on deficient third-country respondent institutions and the measures credit and financial institutions must take."
+  },
+  "82": {
+   "a": [
+    "art-34",
+    "art-2",
+    "art-36"
+   ],
+   "r": "Clarifies that senior management approval for EDD need not come from the board, consistent with the definition of senior management."
+  },
+  "83": {
+   "a": [
+    "art-29",
+    "art-30",
+    "art-31"
+   ],
+   "r": "Justifies Commission delegated acts identifying risky third countries within 20 days, using FATF information as baseline."
+  },
+  "84": {
+   "a": [
+    "art-29",
+    "art-35"
+   ],
+   "r": "Explains full EDD and countermeasures for high-risk third countries under FATF call for action, and Member State additional countermeasures."
+  },
+  "85": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Explains tailored EDD for third countries with compliance weaknesses under FATF increased monitoring."
+  },
+  "86": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Justifies identifying in exceptional cases third countries posing a specific and serious threat not listed by FATF."
+  },
+  "87": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Explains the implementing act setting out the methodology for identifying third countries posing a specific and serious threat."
+  },
+  "88": {
+   "a": [
+    "art-30",
+    "art-29",
+    "art-31"
+   ],
+   "r": "Justifies regular review of the delegated acts identifying third countries and their specific measures."
+  },
+  "89": {
+   "a": [
+    "art-32"
+   ],
+   "r": "Justifies AMLA guidelines on ML/TF risks, trends and methods from geographical areas outside the Union."
+  },
+  "90": {
+   "a": [
+    "art-42",
+    "art-2"
+   ],
+   "r": "Justifies EDD measures for politically exposed persons and AMLA guidelines on PEP risk levels."
+  },
+  "91": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains including heads of regional and local authorities above 50 000 inhabitants as PEPs and allowing lower national thresholds."
+  },
+  "92": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains including executives of state- and locally-controlled enterprises as PEPs and lower national thresholds."
+  },
+  "93": {
+   "a": [
+    "art-43"
+   ],
+   "r": "Explains national, international organisation and Union lists of prominent public functions and related implementing and delegated acts."
+  },
+  "94": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Justifies continuing EDD for at least 12 months after a person ceases to be a PEP."
+  },
+  "95": {
+   "a": [
+    "art-44"
+   ],
+   "r": "Explains measures to determine whether life insurance beneficiaries are PEPs, at payout or assignment at the latest."
+  },
+  "96": {
+   "a": [
+    "art-46",
+    "art-42",
+    "art-2"
+   ],
+   "r": "Justifies extending PEP measures to family members and close associates and AMLA guidelines on close associates."
+  },
+  "97": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains inclusion of siblings as family members of PEPs and the option for Member States to broaden that scope."
+  },
+  "98": {
+   "a": [
+    "art-42",
+    "art-46"
+   ],
+   "r": "Clarifies the preventive nature of PEP measures and that PEP status alone does not justify refusal."
+  },
+  "99": {
+   "a": [
+    "art-41"
+   ],
+   "r": "Justifies minimum EDD for third-country nationals applying for residence-by-investment."
+  },
+  "100": {
+   "a": [
+    "art-34"
+   ],
+   "r": "Explains specific EDD for high-net-worth customers holding at least EUR 50 million in assets."
+  },
+  "101": {
+   "a": [
+    "art-48",
+    "art-49"
+   ],
+   "r": "Justifies reliance on CDD by other obliged entities while ultimate responsibility remains with the relying entity."
+  },
+  "102": {
+   "a": [
+    "art-48",
+    "art-16",
+    "art-49"
+   ],
+   "r": "Explains intra-group reliance and leveraging group-wide systems for identification and verification."
+  },
+  "103": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Justifies AMLA guidelines on conditions, roles and supervisory approaches to third-party reliance."
+  },
+  "104": {
+   "a": [
+    "art-51",
+    "art-2"
+   ],
+   "r": "Background on the need for a consistent definition and identification of beneficial owners."
+  },
+  "105": {
+   "a": [
+    "art-51",
+    "art-54"
+   ],
+   "r": "Background on implementation questions in applying beneficial ownership rules to complex structures (Commission guidelines, no specific article)."
+  },
+  "106": {
+   "a": [
+    "art-51"
+   ],
+   "r": "Explains that the ownership-interest test and control-via-other-means test must be performed in parallel."
+  },
+  "107": {
+   "a": [
+    "art-52",
+    "art-88"
+   ],
+   "r": "Explains the 25 % ownership threshold and Commission power to set lower thresholds (max 15 %, up to below 25 %) for higher-risk entities."
+  },
+  "108": {
+   "a": [
+    "art-52",
+    "art-54"
+   ],
+   "r": "Explains calculation of indirect ownership in multi-layered structures by multiplying and adding shares at every level."
+  },
+  "109": {
+   "a": [
+    "art-55"
+   ],
+   "r": "Explains that beneficial owners of a legal arrangement or foundation holding shares are beneficial owners of the corporate entity."
+  },
+  "110": {
+   "a": [
+    "art-53",
+    "art-51"
+   ],
+   "r": "Explains the concept of control and means of control via other means, identified independently of ownership."
+  },
+  "111": {
+   "a": [
+    "art-54",
+    "art-53"
+   ],
+   "r": "Explains rules for chains where ownership interest and control coexist in the ownership structure."
+  },
+  "112": {
+   "a": [
+    "art-56",
+    "art-51"
+   ],
+   "r": "Explains broad coverage of legal entities and Member State notification of types of legal entities."
+  },
+  "113": {
+   "a": [
+    "art-52",
+    "art-56",
+    "art-63"
+   ],
+   "r": "Explains that for associations, unions, parties or churches senior managing officials exercising control are reported as beneficial owners."
+  },
+  "114": {
+   "a": [
+    "art-57",
+    "art-58"
+   ],
+   "r": "Explains harmonised beneficial ownership rules for entities and arrangements similar to express trusts, notifications and Commission implementing act."
+  },
+  "115": {
+   "a": [
+    "art-60",
+    "art-22",
+    "art-2"
+   ],
+   "r": "Justifies identifying objects of a power and default takers in discretionary trusts."
+  },
+  "116": {
+   "a": [
+    "art-58",
+    "art-2"
+   ],
+   "r": "Explains the notion of express trust and similar arrangements and Member State notification with justification."
+  },
+  "117": {
+   "a": [
+    "art-59"
+   ],
+   "r": "Explains identification of a class of beneficiaries where beneficiaries are undetermined or identification is disproportionate."
+  },
+  "118": {
+   "a": [
+    "art-59"
+   ],
+   "r": "Justifies identifying only the class of beneficiaries for pension schemes under Directive 2016/2341."
+  },
+  "119": {
+   "a": [
+    "art-61"
+   ],
+   "r": "Justifies harmonised beneficial ownership rules for collective investment undertakings."
+  },
+  "120": {
+   "a": [
+    "art-62"
+   ],
+   "r": "Explains the harmonised set of beneficial ownership information to be collected."
+  },
+  "121": {
+   "a": [
+    "art-62",
+    "art-2",
+    "art-63"
+   ],
+   "r": "Explains the multi-pronged approach to beneficial ownership information, including basic information on entities and arrangements."
+  },
+  "122": {
+   "a": [
+    "art-62"
+   ],
+   "r": "Justifies including a description of the ownership and control structure in beneficial ownership information."
+  },
+  "123": {
+   "a": [
+    "art-63"
+   ],
+   "r": "Explains that legal entities must obtain and hold beneficial ownership information and retain it for 5 years."
+  },
+  "124": {
+   "a": [
+    "art-63",
+    "art-62"
+   ],
+   "r": "Explains prompt updating and periodic (annual) verification of beneficial ownership information by legal entities."
+  },
+  "125": {
+   "a": [
+    "art-63",
+    "art-22"
+   ],
+   "r": "Explains reporting senior managing officials as a last resort when no beneficial owner can be identified, with records of actions taken."
+  },
+  "126": {
+   "a": [
+    "art-63"
+   ],
+   "r": "Explains justification and records required when resorting to senior managing officials or where no beneficial owner exists."
+  },
+  "127": {
+   "a": [
+    "art-65"
+   ],
+   "r": "Justifies exempting public law bodies and certain listed companies from legal entities' beneficial ownership obligations."
+  },
+  "128": {
+   "a": [
+    "art-64"
+   ],
+   "r": "Explains trustee obligations to obtain, hold and disclose beneficial ownership information, with cooperation of other beneficial owners."
+  },
+  "129": {
+   "a": [
+    "art-64"
+   ],
+   "r": "Explains information trustees must hold on the arrangement, its assets and agents, and its retention after their role ends."
+  },
+  "130": {
+   "a": [
+    "art-64",
+    "art-58"
+   ],
+   "r": "Applies equivalent beneficial ownership requirements to legal arrangements similar to express trusts."
+  },
+  "131": {
+   "a": [
+    "art-66"
+   ],
+   "r": "Justifies transparency obligations for nominee shareholders and directors and reporting by legal entities."
+  },
+  "132": {
+   "a": [
+    "art-67"
+   ],
+   "r": "Justifies registration of beneficial owners of foreign entities and arrangements doing business, buying real estate or goods, or winning public contracts in the Union."
+  },
+  "133": {
+   "a": [
+    "art-67"
+   ],
+   "r": "Explains the risk-based limitation of registration for foreign legal entities but not for foreign legal arrangements."
+  },
+  "134": {
+   "a": [
+    "art-68"
+   ],
+   "r": "Justifies effective, proportionate and dissuasive penalties for breaches of beneficial ownership requirements."
+  },
+  "135": {
+   "a": [
+    "art-68"
+   ],
+   "r": "Justifies Commission delegated acts on categories of breaches, gravity indicators and penalty criteria."
+  },
+  "136": {
+   "a": [
+    "art-69",
+    "art-72"
+   ],
+   "r": "Explains reporting of all suspicions to the FIU, AMLA guidelines on indicators and protection for good-faith disclosure."
+  },
+  "137": {
+   "a": [
+    "art-69"
+   ],
+   "r": "Explains comprehensive suspicion reporting and prioritisation according to key national risks."
+  },
+  "138": {
+   "a": [
+    "art-69"
+   ],
+   "r": "Explains the basis for assessing transactions and that the predicate offence need not be specified in a report."
+  },
+  "139": {
+   "a": [
+    "art-69"
+   ],
+   "r": "Justifies AMLA implementing technical standards for a common suspicious transaction report template."
+  },
+  "140": {
+   "a": [
+    "art-69"
+   ],
+   "r": "Explains FIU access to information from obliged entities and a common template for transaction records."
+  },
+  "141": {
+   "a": [
+    "art-69"
+   ],
+   "r": "Explains the 5-working-day deadline (24 hours if urgent, extensions possible) for replying to FIU requests."
+  },
+  "142": {
+   "a": [
+    "art-70"
+   ],
+   "r": "Justifies first-instance reporting to a self-regulatory body for certain professions."
+  },
+  "143": {
+   "a": [
+    "art-70"
+   ],
+   "r": "Explains the legal privilege exemption from reporting, its exceptions and Member State option to disapply it for high-risk transactions."
+  },
+  "144": {
+   "a": [
+    "art-71"
+   ],
+   "r": "Explains the exception allowing a suspicious transaction to be carried out before informing the FIU."
+  },
+  "145": {
+   "a": [
+    "art-73"
+   ],
+   "r": "Justifies the prohibition of disclosure (tipping-off) and its exceptions."
+  },
+  "146": {
+   "a": [
+    "art-73",
+    "art-16"
+   ],
+   "r": "Explains permitted disclosures within groups, networks and between entities involved in the same transaction."
+  },
+  "147": {
+   "a": [
+    "art-75"
+   ],
+   "r": "Justifies partnerships for information sharing with safeguards and no sole reliance on shared information."
+  },
+  "148": {
+   "a": [
+    "art-75"
+   ],
+   "r": "Explains supervisory verification and a prior data protection impact assessment for information-sharing partnerships."
+  },
+  "149": {
+   "a": [
+    "art-69",
+    "art-75"
+   ],
+   "r": "Clarifies that suspicions identified within a partnership must still be reported to the FIU, with restricted sharing of suspicion information."
+  },
+  "150": {
+   "a": [
+    "art-76"
+   ],
+   "r": "Explains GDPR application and safeguards for automated decision-making and profiling by obliged entities."
+  },
+  "151": {
+   "a": [
+    "art-76"
+   ],
+   "r": "Explains purpose limitation of personal data processing and the prohibition of processing for commercial purposes."
+  },
+  "152": {
+   "a": [
+    "art-76"
+   ],
+   "r": "Explains safeguards against biased or discriminatory decisions based on special categories of personal data."
+  },
+  "153": {
+   "a": [
+    "art-77"
+   ],
+   "r": "Justifies the 5-year retention period and possible extension by competent authorities by up to 5 years."
+  },
+  "154": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Interprets the definition of competent authorities as including the EPPO."
+  },
+  "155": {
+   "a": [
+    "art-81",
+    "art-83",
+    "art-82",
+    "art-84"
+   ],
+   "r": "Explains FIU dissemination to and information exchange with the EPPO and OLAF."
+  },
+  "156": {
+   "a": [
+    "art-77"
+   ],
+   "r": "Explains the transitional retention of information related to pending legal proceedings."
+  },
+  "157": {
+   "a": [
+    "art-76",
+    "art-73"
+   ],
+   "r": "Explains restrictions on data subject access rights regarding suspicious transaction reports."
+  },
+  "158": {
+   "a": [
+    "art-3",
+    "art-18"
+   ],
+   "r": "Clarifies that document-conversion, messaging and clearing/settlement service providers are outside the scope of obliged entities."
+  },
+  "159": {
+   "a": [
+    "art-79"
+   ],
+   "r": "Justifies conversion, immobilisation or deposit of bearer shares and restriction of bearer share warrants."
+  },
+  "160": {
+   "a": [
+    "art-79",
+    "art-2"
+   ],
+   "r": "Justifies prohibiting anonymous crypto-asset accounts and anonymity-enhancing coins by CASPs."
+  },
+  "161": {
+   "a": [
+    "art-80"
+   ],
+   "r": "Justifies the EUR 10 000 Union-wide cash payment limit, lower national limits and exemptions for private and bank-premises payments."
+  },
+  "162": {
+   "a": [
+    "art-80"
+   ],
+   "r": "Explains threshold-based reporting of large cash payments/deposits at bank premises to the FIU, distinct from suspicion reports."
+  },
+  "163": {
+   "a": [
+    "art-80"
+   ],
+   "r": "Explains the temporary suspension of the cash limit in cases of force majeure."
+  },
+  "164": {
+   "a": [
+    "art-88"
+   ],
+   "r": "Calls for a Commission assessment of adjusting the limit for large cash payments."
+  },
+  "165": {
+   "a": [
+    "art-88"
+   ],
+   "r": "Calls for a Commission assessment of lowering the 25 % beneficial ownership threshold."
+  },
+  "166": {
+   "a": [
+    "art-88"
+   ],
+   "r": "Calls for assessment of extending high-value goods, threshold-based disclosures and free-trade-zone information."
+  },
+  "167": {
+   "a": [
+    "art-85"
+   ],
+   "r": "Justifies the delegation of power to the Commission and its conditions."
+  },
+  "168": {
+   "a": [
+    "art-16",
+    "art-17",
+    "art-19",
+    "art-28"
+   ],
+   "r": "Empowers the Commission to adopt AMLA RTS on group policies, third-country measures, CDD thresholds and CDD information."
+  },
+  "169": {
+   "a": [
+    "art-86",
+    "art-31",
+    "art-43"
+   ],
+   "r": "Confers implementing powers (methodology for third countries, PEP list format, lists of trust-like entities/arrangements, ending national countermeasures)."
+  },
+  "170": {
+   "a": [
+    "art-69",
+    "art-81"
+   ],
+   "r": "Empowers the Commission to adopt ITS on formats for suspicion reports, transaction records and FIU reporting to the EPPO."
+  },
+  "171": {
+   "a": [],
+   "r": "General statement on respect for fundamental rights under the Charter."
+  },
+  "172": {
+   "a": [
+    "art-20",
+    "art-76"
+   ],
+   "r": "Requires non-discriminatory risk assessments in the context of customer due diligence."
+  },
+  "173": {
+   "a": [
+    "art-87"
+   ],
+   "r": "Requires the Commission's review report to consider respect for fundamental rights."
+  },
+  "174": {
+   "a": [],
+   "r": "Subsidiarity and proportionality."
+  },
+  "175": {
+   "a": [],
+   "r": "Consultation of the European Data Protection Supervisor."
+  }
+ }
+}

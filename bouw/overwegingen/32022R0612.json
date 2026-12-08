@@ -1,0 +1,464 @@
+{
+ "celex": "32022R0612",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-23"
+   ],
+   "r": "Recast of Regulation 531/2012, which Article 23 repeals."
+  },
+  "2": {
+   "a": [
+    "art-4",
+    "art-5",
+    "art-6"
+   ],
+   "r": "Background on abolition of retail surcharges (RLAH) subject to fair use and the sustainability derogation."
+  },
+  "3": {
+   "a": [
+    "art-11",
+    "art-9",
+    "art-10"
+   ],
+   "r": "Commission Report finds regulation still needed and wholesale price caps should be lowered further."
+  },
+  "4": {
+   "a": [
+    "art-24",
+    "art-21"
+   ],
+   "r": "Validity until 2032 and Commission reviews in 2025 and 2029."
+  },
+  "5": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains why national authorities cannot act alone, justifying the common Union approach."
+  },
+  "6": {
+   "a": [
+    "art-1",
+    "art-3"
+   ],
+   "r": "Fragmented market means roaming providers depend on purchasing wholesale roaming services."
+  },
+  "7": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Differences between domestic and roaming charges should be eliminated (no surcharge)."
+  },
+  "8": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Common harmonised approach to avoid excessive roaming prices, as stated in the subject matter."
+  },
+  "9": {
+   "a": [
+    "art-11"
+   ],
+   "r": "Data transport charges should not impede growth of data roaming."
+  },
+  "10": {
+   "a": [],
+   "r": "General background on the electronic communications Directives."
+  },
+  "11": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Justifies exceptional roaming-specific measures beyond Directive (EU) 2018/1972."
+  },
+  "12": {
+   "a": [
+    "art-1",
+    "art-9"
+   ],
+   "r": "Justifies departure from commercial price-setting via complementary obligations such as wholesale caps."
+  },
+  "13": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Determination of maximum charges in non-euro currencies using averaged ECB exchange rates (Art. 1(4))."
+  },
+  "14": {
+   "a": [
+    "art-3",
+    "art-4"
+   ],
+   "r": "Wholesale roaming access free of obstacles, technology neutral and good faith, enabling retail services equivalent to domestic ones."
+  },
+  "15": {
+   "a": [
+    "art-3",
+    "art-18",
+    "art-4"
+   ],
+   "r": "Obligation to meet reasonable access requests, refusal only on objective criteria, dispute resolution and BEREC guidelines."
+  },
+  "16": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Direct and resale wholesale access and publication of a reference offer."
+  },
+  "17": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Access covers all necessary components (Art. 3(3))."
+  },
+  "18": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Fair and reasonable charges for additional components in resale access (Art. 3(4), second subparagraph)."
+  },
+  "19": {
+   "a": [
+    "art-3",
+    "art-12"
+   ],
+   "r": "Reference offer must contain information enabling free emergency communications and caller location transmission."
+  },
+  "20": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Reference offer conditions against permanent roaming, information requests and NRA-authorised termination of wholesale agreements (Art. 3(6))."
+  },
+  "21": {
+   "a": [
+    "art-3",
+    "art-18"
+   ],
+   "r": "Innovative wholesale pricing, M2M access, option to agree that wholesale caps do not apply (Art. 3(4)) and cross-border dispute resolution."
+  },
+  "22": {
+   "a": [],
+   "r": "Explains discontinuation of the separate sale of data roaming services; no corresponding provision remains."
+  },
+  "23": {
+   "a": [
+    "art-7",
+    "art-20"
+   ],
+   "r": "Implementing powers on fair use and sustainability, examination procedure, and continued application of Implementing Regulation 2016/2286."
+  },
+  "24": {
+   "a": [
+    "art-1",
+    "art-4",
+    "art-9"
+   ],
+   "r": "Justifies regulating both retail and wholesale levels."
+  },
+  "25": {
+   "a": [
+    "art-6",
+    "art-4"
+   ],
+   "r": "Abolition of surcharges should not affect domestic pricing models, the rationale of the sustainability mechanism."
+  },
+  "26": {
+   "a": [
+    "art-2",
+    "art-4"
+   ],
+   "r": "Explains the definition of domestic retail price including the deemed charging mechanism."
+  },
+  "27": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Same quality of service as at home and avoiding handover delays (Art. 4(2))."
+  },
+  "28": {
+   "a": [
+    "art-5",
+    "art-7"
+   ],
+   "r": "Fair use policies limited to abusive or anomalous use, consistent with tariff plans, with implementing measures."
+  },
+  "29": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Review of implementing acts on fair use in light of market and travel patterns (Art. 7(1)-(2))."
+  },
+  "30": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Sustainability mechanism allowing an authorised surcharge."
+  },
+  "31": {
+   "a": [
+    "art-7",
+    "art-6"
+   ],
+   "r": "Basis for determining costs and revenues in the sustainability methodology (Art. 7(3))."
+  },
+  "32": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Former retail caps on surcharges beyond fair use are dropped; surcharges now governed by Art. 8(1)."
+  },
+  "33": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Surcharge on calls received capped at the Union-wide mobile voice termination rate (Art. 8(1)(b))."
+  },
+  "34": {
+   "a": [
+    "art-4",
+    "art-8"
+   ],
+   "r": "Tariff changes made to comply with the roaming rules do not trigger a right to withdraw from contracts."
+  },
+  "35": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Retail contract must specify roaming characteristics including quality of service (Art. 8(3))."
+  },
+  "36": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Publication of reasons why roaming quality may be less advantageous (Art. 8(5))."
+  },
+  "37": {
+   "a": [
+    "art-8",
+    "art-13"
+   ],
+   "r": "Contract information and notifications on increased charges for value-added services (Art. 8(4), Art. 13(1))."
+  },
+  "38": {
+   "a": [
+    "art-9",
+    "art-11",
+    "art-21"
+   ],
+   "r": "Wholesale caps must allow cost recovery; cost model and 2025 review."
+  },
+  "39": {
+   "a": [
+    "art-11",
+    "art-9",
+    "art-10"
+   ],
+   "r": "Wholesale caps reflecting decreasing costs and following a glide path until 2027."
+  },
+  "40": {
+   "a": [
+    "art-11",
+    "art-9",
+    "art-10"
+   ],
+   "r": "Cost estimates and cost model underpinning the maximum wholesale charges."
+  },
+  "41": {
+   "a": [
+    "art-9",
+    "art-10",
+    "art-11"
+   ],
+   "r": "Justifies maintaining Union-level wholesale charge regulation."
+  },
+  "42": {
+   "a": [
+    "art-9",
+    "art-10",
+    "art-11"
+   ],
+   "r": "Maximum wholesale charges act as a safeguard level allowing cost recovery and commercial margin."
+  },
+  "43": {
+   "a": [
+    "art-9"
+   ],
+   "r": "Per-second billing of wholesale roaming calls (Art. 9(3))."
+  },
+  "44": {
+   "a": [
+    "art-12"
+   ],
+   "r": "No wholesale charges for emergency communications."
+  },
+  "45": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Automatic pricing message with opt-out, value-added services webpage link, freephone charges and detailed info on request (Art. 13(1)-(2))."
+  },
+  "46": {
+   "a": [
+    "art-13",
+    "art-14",
+    "art-1"
+   ],
+   "r": "Transparency and safeguard measures, including opt-out, for connections to non-terrestrial networks (Art. 13(1),(6), Art. 14(7)-(8))."
+  },
+  "47": {
+   "a": [
+    "art-13",
+    "art-14"
+   ],
+   "r": "Notifications on fair use policy, exhausted fair use volume, surcharges and accumulated data consumption (Art. 13(1),(3), Art. 14(2)-(4))."
+  },
+  "48": {
+   "a": [
+    "art-13",
+    "art-14",
+    "art-17"
+   ],
+   "r": "Protection against inadvertent roaming in border regions and NRA vigilance (Art. 13(5), 14(6), 17(3))."
+  },
+  "49": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Transparency of data roaming charges, including non-terrestrial networks, and tools to control expenditure."
+  },
+  "50": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Financial or volume cut-off limits with notifications and default limit (Art. 14(4))."
+  },
+  "51": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Data roaming transparency measures are minimum safeguards."
+  },
+  "52": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Cut-off limit provisions also apply to pre-paid customers (Art. 14(4))."
+  },
+  "53": {
+   "a": [],
+   "r": "Concerns assessment of intra-EU communications caps under Regulation 2018/1971, not regulated in this Regulation's articles."
+  },
+  "54": {
+   "a": [
+    "art-14",
+    "art-13",
+    "art-1"
+   ],
+   "r": "Extension of transparency and safeguard measures to roaming outside the Union (Art. 14(8), Art. 13(1), Art. 1(2))."
+  },
+  "55": {
+   "a": [],
+   "r": "General encouragement of reciprocal initiatives with third countries; no corresponding provision."
+  },
+  "56": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Exemption from financial or volume limits where the third-country visited network does not allow real-time monitoring (Art. 14(8))."
+  },
+  "57": {
+   "a": [
+    "art-15"
+   ],
+   "r": "Automatic SMS on free access to 112 and a link to an accessible webpage on alternative means of access."
+  },
+  "58": {
+   "a": [
+    "art-15",
+    "art-16"
+   ],
+   "r": "Informing roaming customers of the national public warning app where its link is in the BEREC database."
+  },
+  "59": {
+   "a": [
+    "art-16",
+    "art-13"
+   ],
+   "r": "BEREC database of numbering ranges for value-added services, usable for retail transparency."
+  },
+  "60": {
+   "a": [
+    "art-16",
+    "art-15"
+   ],
+   "r": "BEREC database of means of access to emergency services, including public warning app links."
+  },
+  "61": {
+   "a": [
+    "art-17",
+    "art-1"
+   ],
+   "r": "Powers of NRAs and other competent authorities to monitor, supervise and enforce, and to publish information (Art. 17(1)-(3), Art. 1(5))."
+  },
+  "62": {
+   "a": [],
+   "r": "Allows national measures for in-country roaming in outermost regions; no specific article provides for this."
+  },
+  "63": {
+   "a": [
+    "art-17"
+   ],
+   "r": "NRA power to require information on wholesale agreements opting out of caps or containing permanent-roaming conditions (Art. 17(4))."
+  },
+  "64": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Use of Article 61 Directive powers to ensure access and end-to-end connectivity (Art. 17(6))."
+  },
+  "65": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Disputes on rates for regulated inputs to wholesale roaming, taking account of BEREC opinion (Art. 18(1))."
+  },
+  "66": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Content of the Commission's two review reports."
+  },
+  "67": {
+   "a": [
+    "art-21"
+   ],
+   "r": "BEREC data collection and the 2027 interim report (Art. 21(2))."
+  },
+  "68": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Assessment and data collection on machine-to-machine and IoT roaming in the reviews."
+  },
+  "69": {
+   "a": [
+    "art-17"
+   ],
+   "r": "Business confidentiality must not prevent timely information sharing (Art. 17(5))."
+  },
+  "70": {
+   "a": [],
+   "r": "Subsidiarity and proportionality."
+  },
+  "71": {
+   "a": [],
+   "r": "General statement on fundamental rights."
+  },
+  "72": {
+   "a": [],
+   "r": "Consultation of the European Data Protection Supervisor."
+  }
+ }
+}

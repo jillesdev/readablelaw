@@ -1,0 +1,2068 @@
+{
+ "celex": "32018L1972",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 8 december 2026 uit de volledige artikeltekst en de overwegingen. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-125"
+   ],
+   "r": "Explains that the four 2002 Directives are recast, which is given effect by their repeal and replacement."
+  },
+  "2": {
+   "a": [
+    "art-122"
+   ],
+   "r": "Refers to periodic review of the framework in light of technological and market developments, provided for in the review clause."
+  },
+  "3": {
+   "a": [
+    "art-1",
+    "art-3"
+   ],
+   "r": "Sets out the Digital Single Market aims of the review that are reflected in the Directive's aims and general objectives."
+  },
+  "4": {
+   "a": [
+    "art-125",
+    "art-1"
+   ],
+   "r": "Explains the REFIT recast of the four Directives into a single text replacing them."
+  },
+  "5": {
+   "a": [
+    "art-12",
+    "art-1"
+   ],
+   "r": "Explains the freedom to provide networks and services subject only to the Directive's conditions and Article 52(1) TFEU restrictions."
+  },
+  "6": {
+   "a": [
+    "art-1"
+   ],
+   "r": "Explains that the Directive is without prejudice to Member State measures on security, public policy and crime, as stated in the scope provision."
+  },
+  "7": {
+   "a": [
+    "art-1",
+    "art-3",
+    "art-2"
+   ],
+   "r": "Explains the separation of content regulation from electronic communications regulation and the authorities' contribution to media pluralism and cultural diversity."
+  },
+  "8": {
+   "a": [
+    "art-1",
+    "art-113"
+   ],
+   "r": "Explains that radio equipment remains under Directive 2014/53/EU while car radios and digital TV equipment are covered."
+  },
+  "9": {
+   "a": [
+    "art-1",
+    "art-113",
+    "art-46"
+   ],
+   "r": "Explains the inclusion of certain aspects of radio and digital TV equipment and of non-exclusive self-use of spectrum within scope."
+  },
+  "10": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Clarifies the relationship between electronic communications services and information society services under the definitions."
+  },
+  "11": {
+   "a": [
+    "art-2",
+    "art-13"
+   ],
+   "r": "Explains that content-related obligations may be imposed on the same undertaking outside this Directive, without prejudice to the Annex I conditions."
+  },
+  "12": {
+   "a": [
+    "art-45",
+    "art-1"
+   ],
+   "r": "Explains coverage of spectrum self-use by autonomous radio networks and internal-market limits on national requirements for spectrum use."
+  },
+  "13": {
+   "a": [
+    "art-2",
+    "art-82"
+   ],
+   "r": "Explains the concept and performance benchmark of very high capacity networks defined in Article 2 and specified by BEREC guidelines."
+  },
+  "14": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the technology-neutral definition of voice communications service replacing publicly available telephone service."
+  },
+  "15": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the functional definition of electronic communications service comprising three types of services."
+  },
+  "16": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the concept of remuneration in the definition of electronic communications service, including data and advertising."
+  },
+  "17": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the definition of interpersonal communications service and the narrow minor-ancillary-feature exception."
+  },
+  "18": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the distinction between number-based and number-independent interpersonal communications services."
+  },
+  "19": {
+   "a": [
+    "art-61",
+    "art-2"
+   ],
+   "r": "Explains the network termination point and the BEREC guidelines on its identification provided for in Article 61(7)."
+  },
+  "20": {
+   "a": [
+    "art-2",
+    "art-109"
+   ],
+   "r": "Explains the definitions of emergency communication, PSAP and emergency service used in the emergency access provisions."
+  },
+  "21": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the harmonised set of objectives and principles guiding the authorities."
+  },
+  "22": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Notes that the authorities' tasks contribute to broader policies, as reflected in the general objectives."
+  },
+  "23": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the new connectivity objective added to the general objectives."
+  },
+  "24": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains Commission benchmarking of Member States' progress towards the general objectives, as provided in Article 3(3)."
+  },
+  "25": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains the principle of technological neutrality in Article 3(4) and its limits."
+  },
+  "26": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains that efficient investment and competition should be pursued in tandem among the general objectives."
+  },
+  "27": {
+   "a": [
+    "art-3"
+   ],
+   "r": "Explains efficient infrastructure-based competition, referred to in the competition objective of Article 3(2)."
+  },
+  "28": {
+   "a": [
+    "art-3",
+    "art-74"
+   ],
+   "r": "Explains the need for incentives for investment in very high capacity networks while safeguarding competition."
+  },
+  "29": {
+   "a": [
+    "art-67",
+    "art-3"
+   ],
+   "r": "Explains that ex ante regulation should be imposed only absent effective competition and withdrawn when retail markets become competitive."
+  },
+  "30": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Explains the cross-sectoral approach to spectrum management for new wireless technologies, reflected in Article 45(2)."
+  },
+  "31": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Explains strategic planning and multiannual radio spectrum policy programmes."
+  },
+  "32": {
+   "a": [
+    "art-4",
+    "art-45"
+   ],
+   "r": "Explains why fragmented national spectrum policies harm the internal market, justifying coordination and harmonisation."
+  },
+  "33": {
+   "a": [
+    "art-45",
+    "art-28"
+   ],
+   "r": "Explains consistency of spectrum management with ITU and CEPT work."
+  },
+  "34": {
+   "a": [
+    "art-6"
+   ],
+   "r": "Explains the independence and adequate resources of national regulatory and other competent authorities."
+  },
+  "35": {
+   "a": [
+    "art-5",
+    "art-11"
+   ],
+   "r": "Explains which tasks are reserved to national regulatory authorities, stability of competences, consultation and information exchange."
+  },
+  "36": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains the NRA's task of monitoring market and competition issues regarding open internet access."
+  },
+  "37": {
+   "a": [
+    "art-8",
+    "art-7",
+    "art-9"
+   ],
+   "r": "Explains protection against political pressure, rules on dismissal, NRA budgets and structural separation."
+  },
+  "38": {
+   "a": [
+    "art-7"
+   ],
+   "r": "Explains minimum appointment qualifications and term of office for NRA heads and members."
+  },
+  "39": {
+   "a": [
+    "art-8"
+   ],
+   "r": "Explains the NRA's accountability through annual reporting."
+  },
+  "40": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Explains notification to the Commission of the national regulatory and other competent authorities."
+  },
+  "41": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains the use of the least onerous authorisation system."
+  },
+  "42": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains general authorisation without explicit decision, declaratory notification and the BEREC database."
+  },
+  "43": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains that notification is a mere declaration limited to the required information."
+  },
+  "44": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains why number-independent interpersonal communications services are excluded from the general authorisation."
+  },
+  "45": {
+   "a": [
+    "art-13",
+    "art-46"
+   ],
+   "r": "Explains information on conditions attached to rights of use and that spectrum conditions can be laid down in rights of use or general authorisation."
+  },
+  "46": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains that general authorisations contain only sector-specific conditions and do not duplicate other national law."
+  },
+  "47": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains that conditions attachable to general authorisations (Annex I) cover accessibility and emergency communications between authorities and the public."
+  },
+  "48": {
+   "a": [
+    "art-15",
+    "art-13"
+   ],
+   "r": "Explains the need to state the rights and obligations under the general authorisation explicitly, including interconnection rights."
+  },
+  "49": {
+   "a": [
+    "art-15",
+    "art-60"
+   ],
+   "r": "Explains the right of public providers under the general authorisation to negotiate interconnection."
+  },
+  "50": {
+   "a": [
+    "art-13",
+    "art-16"
+   ],
+   "r": "Explains lighter conditions and account taken of not-for-profit and non-public provision when setting authorisation conditions and charges."
+  },
+  "51": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains that SMP-based specific obligations are legally separate from the general authorisation, as provided in Article 13(2)."
+  },
+  "52": {
+   "a": [
+    "art-14"
+   ],
+   "r": "Explains standardised declarations confirming rights under the general authorisation."
+  },
+  "53": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Explains administrative charges limited to administrative costs and annual reporting of costs and charges."
+  },
+  "54": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Explains the design of administrative charges, attribution keys and a de minimis threshold."
+  },
+  "55": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Explains amendment of rights and conditions only where justified, with consultation except for minor amendments."
+  },
+  "56": {
+   "a": [
+    "art-19",
+    "art-18"
+   ],
+   "r": "Explains predictable and transparent procedures for restricting or withdrawing rights of use and rights to install facilities."
+  },
+  "57": {
+   "a": [
+    "art-20"
+   ],
+   "r": "Explains the authorities' and BEREC's power to request proportionate information from undertakings and publication of information."
+  },
+  "58": {
+   "a": [
+    "art-20",
+    "art-21",
+    "art-22"
+   ],
+   "r": "Explains the types of data authorities should gather, including retail accounting data and locally disaggregated data for geographical surveys."
+  },
+  "59": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Explains that information requests should be proportionate, not duplicate BEREC requests, state their purpose and not be a condition of market access."
+  },
+  "60": {
+   "a": [
+    "art-21"
+   ],
+   "r": "Explains that other reporting obligations under international agreements and non-sector law are not affected."
+  },
+  "61": {
+   "a": [
+    "art-20",
+    "art-11"
+   ],
+   "r": "Explains the exchange of confidential information between authorities, the Commission and BEREC."
+  },
+  "62": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains geographical surveys of broadband network deployments, forecasts, granularity, BEREC guidelines and open data."
+  },
+  "63": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains the procedure for designated areas and calls for declarations of intention to deploy very high capacity networks."
+  },
+  "64": {
+   "a": [
+    "art-29",
+    "art-22"
+   ],
+   "r": "Explains penalties for knowingly or grossly negligently providing misleading information in the deployment-intention procedure."
+  },
+  "65": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Explains informing interested parties whether lower-speed upgrades are present or foreseen in a designated area, as in Article 22(3)."
+  },
+  "66": {
+   "a": [
+    "art-23",
+    "art-32"
+   ],
+   "r": "Explains public consultation of interested parties and notification of draft measures to the Commission and other NRAs."
+  },
+  "67": {
+   "a": [
+    "art-24"
+   ],
+   "r": "Explains consultation mechanisms for end-users and consumers and cooperation on promotion of lawful content."
+  },
+  "68": {
+   "a": [
+    "art-25"
+   ],
+   "r": "Explains out-of-court dispute resolution for end-users through an NRA, competent authority or independent ADR body."
+  },
+  "69": {
+   "a": [
+    "art-26"
+   ],
+   "r": "Explains NRA resolution of disputes between undertakings in the same Member State."
+  },
+  "70": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Explains the need for a simple procedure for cross-border disputes between undertakings."
+  },
+  "71": {
+   "a": [
+    "art-27"
+   ],
+   "r": "Explains that NRAs should take full account of BEREC opinions in cross-border disputes."
+  },
+  "72": {
+   "a": [
+    "art-28"
+   ],
+   "r": "Explains cross-border radio spectrum coordination, the RSPG's role, implementing measures and Union support regarding third countries."
+  },
+  "73": {
+   "a": [
+    "art-4",
+    "art-28",
+    "art-35"
+   ],
+   "r": "Explains the role and tasks of the RSPG in spectrum policy, coordination and cross-border issues."
+  },
+  "74": {
+   "a": [
+    "art-30"
+   ],
+   "r": "Explains monitoring and enforcement of compliance with authorisation and rights-of-use conditions, including penalties and withdrawal."
+  },
+  "75": {
+   "a": [
+    "art-13"
+   ],
+   "r": "Explains that conditions attached to general authorisations and rights of use should be limited to what is strictly necessary."
+  },
+  "76": {
+   "a": [
+    "art-31",
+    "art-43"
+   ],
+   "r": "Explains the right of appeal to an independent body, including against decisions on rights to install facilities."
+  },
+  "77": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Explains effective appeal proceedings and restrictive grant of interim measures."
+  },
+  "78": {
+   "a": [
+    "art-31"
+   ],
+   "r": "Explains common standards for interim measures and collection and reporting of information on appeals."
+  },
+  "79": {
+   "a": [
+    "art-32"
+   ],
+   "r": "Explains simultaneous publication and reasoning of draft measures notified under the internal market mechanism."
+  },
+  "80": {
+   "a": [
+    "art-32"
+   ],
+   "r": "Explains the Commission's power to require withdrawal of draft measures on market definition and SMP designation."
+  },
+  "81": {
+   "a": [
+    "art-23",
+    "art-32",
+    "art-33"
+   ],
+   "r": "Explains that national consultation should precede consultation at Union level."
+  },
+  "82": {
+   "a": [
+    "art-32"
+   ],
+   "r": "Explains the deadline for amending or withdrawing a draft measure after a Commission withdrawal decision, set in Article 32(7)."
+  },
+  "83": {
+   "a": [
+    "art-33"
+   ],
+   "r": "Explains the procedure for consistent application of remedies, including Commission veto for Article 61(3) and Article 76 measures."
+  },
+  "84": {
+   "a": [
+    "art-34"
+   ],
+   "r": "Explains Commission recommendations or guidelines to simplify notification procedures and introduce exemptions."
+  },
+  "85": {
+   "a": [
+    "art-32",
+    "art-10"
+   ],
+   "r": "Explains cooperation of NRAs with each other, BEREC and the Commission for consistent application."
+  },
+  "86": {
+   "a": [
+    "art-32",
+    "art-10"
+   ],
+   "r": "Explains reconciling NRA discretion with consistent regulatory practice and support for the internal market."
+  },
+  "87": {
+   "a": [
+    "art-32"
+   ],
+   "r": "Explains what measures could affect trade between Member States for the notification procedure."
+  },
+  "88": {
+   "a": [
+    "art-35"
+   ],
+   "r": "Explains the RSPG Peer Review Forum for spectrum selection procedures."
+  },
+  "89": {
+   "a": [
+    "art-36"
+   ],
+   "r": "Explains strict implementation of harmonised assignment of radio spectrum agreed at Union level."
+  },
+  "90": {
+   "a": [
+    "art-37"
+   ],
+   "r": "Explains joint authorisation processes for cross-border spectrum use."
+  },
+  "91": {
+   "a": [
+    "art-38"
+   ],
+   "r": "Explains the limits of Commission harmonisation decisions to principles, approaches and methodologies."
+  },
+  "92": {
+   "a": [
+    "art-68",
+    "art-39"
+   ],
+   "r": "Notes WTO commitments on standards and the regulatory framework, reflected in the international-commitments exception in Article 68(3)."
+  },
+  "93": {
+   "a": [
+    "art-39"
+   ],
+   "r": "Explains market-driven standardisation and the possibility of compulsory Union standards for interoperability."
+  },
+  "94": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Explains security measures by providers; the operative security articles (40-41) are absent from the current text, so it is linked to the definitions of security of networks and security incident and the security objective."
+  },
+  "95": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Explains lighter security requirements for number-independent interpersonal services; the operative security article (40) is absent from the current text."
+  },
+  "96": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Explains informing users of significant security threats; the operative security article (40) is absent from the current text."
+  },
+  "97": {
+   "a": [
+    "art-3",
+    "art-1"
+   ],
+   "r": "Explains promotion of encryption to safeguard security, without prejudice to Member State security powers; the operative security article is absent from the current text."
+  },
+  "98": {
+   "a": [
+    "art-2",
+    "art-3"
+   ],
+   "r": "Explains competent authorities' powers and ENISA/CSIRT support on network integrity and incidents; the operative security article (41) is absent from the current text."
+  },
+  "99": {
+   "a": [
+    "art-42",
+    "art-95"
+   ],
+   "r": "Explains fees for rights to use scarce public resources and the prohibition of other charges."
+  },
+  "100": {
+   "a": [
+    "art-42"
+   ],
+   "r": "Explains that fees should reflect market value and ensure efficient spectrum assignment, including payment arrangements."
+  },
+  "101": {
+   "a": [
+    "art-42"
+   ],
+   "r": "Explains setting reserve prices for spectrum to ensure efficient assignment, as in Article 42(2)."
+  },
+  "102": {
+   "a": [
+    "art-42"
+   ],
+   "r": "Explains fee payment arrangements linked to actual spectrum availability to support infrastructure development."
+  },
+  "103": {
+   "a": [
+    "art-43"
+   ],
+   "r": "Explains timely, non-discriminatory and transparent procedures for granting rights to install facilities."
+  },
+  "104": {
+   "a": [
+    "art-43",
+    "art-120"
+   ],
+   "r": "Explains simplification of rights of way and accessibility of related information."
+  },
+  "105": {
+   "a": [
+    "art-44"
+   ],
+   "r": "Explains the power to impose co-location and facility sharing on holders of rights of way for environmental and public policy reasons."
+  },
+  "106": {
+   "a": [
+    "art-44"
+   ],
+   "r": "Explains reconciling mandated mast sharing with public health considerations on emissions."
+  },
+  "107": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Explains spectrum as a scarce public good to be allocated and assigned on objective, transparent and non-discriminatory criteria."
+  },
+  "108": {
+   "a": [
+    "art-1",
+    "art-45"
+   ],
+   "r": "Explains that spectrum policy is without prejudice to general interest objectives and Member States' public order, security and defence use."
+  },
+  "109": {
+   "a": [
+    "art-45",
+    "art-47"
+   ],
+   "r": "Explains the aim of Union-wide wireless broadband coverage and proportionate coverage obligations."
+  },
+  "110": {
+   "a": [
+    "art-45",
+    "art-58"
+   ],
+   "r": "Explains consistency on electromagnetic field exposure and use of the Directive (EU) 2015/1535 procedure."
+  },
+  "111": {
+   "a": [
+    "art-45",
+    "art-39"
+   ],
+   "r": "Explains coordination between spectrum harmonisation and standardisation with RSPG support, reflected in the RSPG opinion on standards in Article 45(2)."
+  },
+  "112": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Explains exceptional alternative use of a harmonised band in case of lack of demand, as in Article 45(3)."
+  },
+  "113": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Explains the principles of technology and service neutrality in spectrum management in Article 45(4) and (5)."
+  },
+  "114": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Explains permissible restrictions to technology neutrality listed in Article 45(4)."
+  },
+  "115": {
+   "a": [
+    "art-45"
+   ],
+   "r": "Explains service neutrality and exceptions for general interest objectives, including priority rather than exclusivity, in Article 45(5)."
+  },
+  "116": {
+   "a": [
+    "art-45",
+    "art-23"
+   ],
+   "r": "Explains that exceptions to technology and service neutrality should be transparent and subject to public consultation."
+  },
+  "117": {
+   "a": [
+    "art-12"
+   ],
+   "r": "Explains that limitations to the freedom to provide networks and services on public policy grounds must be reasoned."
+  },
+  "118": {
+   "a": [
+    "art-2",
+    "art-45",
+    "art-46"
+   ],
+   "r": "Explains the concept of harmful interference and the need to avoid it in spectrum management."
+  },
+  "119": {
+   "a": [
+    "art-46",
+    "art-45",
+    "art-2"
+   ],
+   "r": "Explains promotion of shared use of spectrum under appropriate authorisation regimes."
+  },
+  "120": {
+   "a": [
+    "art-46"
+   ],
+   "r": "Explains the choice between general authorisations and individual rights of use for spectrum."
+  },
+  "121": {
+   "a": [
+    "art-47"
+   ],
+   "r": "Explains establishing in advance criteria for assessing efficient use and the conditions attached to rights of use."
+  },
+  "122": {
+   "a": [
+    "art-47",
+    "art-30"
+   ],
+   "r": "Explains effective enforcement of spectrum conditions, including use-it-or-lose-it clauses and use thresholds set in advance."
+  },
+  "123": {
+   "a": [
+    "art-45",
+    "art-46"
+   ],
+   "r": "Explains Commission recommendations, based on RSPG opinions, on consistent authorisation regimes for harmonised bands."
+  },
+  "124": {
+   "a": [
+    "art-47"
+   ],
+   "r": "Explains infrastructure and spectrum sharing as conditions attached to rights of use, in Article 47(2)."
+  },
+  "125": {
+   "a": [
+    "art-48",
+    "art-45"
+   ],
+   "r": "Explains assignment of spectrum, including to broadcast content providers via specific procedures, and responsibility for compliance."
+  },
+  "126": {
+   "a": [
+    "art-48"
+   ],
+   "r": "Explains exceptions to open procedures for general interest objectives and eligibility criteria for applicants."
+  },
+  "127": {
+   "a": [
+    "art-48",
+    "art-49"
+   ],
+   "r": "Explains verification of applicants' ability to meet conditions and sufficiently long duration of spectrum rights."
+  },
+  "128": {
+   "a": [
+    "art-49"
+   ],
+   "r": "Explains rights of use for experimental purposes, reflected in the derogation in Article 49(3)."
+  },
+  "129": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Explains the criteria and procedure for renewing rights of use for harmonised spectrum."
+  },
+  "130": {
+   "a": [
+    "art-50",
+    "art-42"
+   ],
+   "r": "Explains review of fees upon renewal of rights of use, as in Article 50(4)."
+  },
+  "131": {
+   "a": [
+    "art-50"
+   ],
+   "r": "Explains timely consideration of renewal before expiry, at the authority's initiative or on request."
+  },
+  "132": {
+   "a": [
+    "art-51"
+   ],
+   "r": "Explains transfer and lease of spectrum rights by default under a simple procedure, including partitioning and disaggregation."
+  },
+  "133": {
+   "a": [
+    "art-52"
+   ],
+   "r": "Explains competition measures in spectrum assignment and the need for an objective competition assessment."
+  },
+  "134": {
+   "a": [
+    "art-53",
+    "art-28"
+   ],
+   "r": "Explains coordinated deadlines for allowing use of harmonised bands, grounds for delay and Union support on third-country coordination."
+  },
+  "135": {
+   "a": [
+    "art-54"
+   ],
+   "r": "Explains the requirement to make the 3.4-3.8 GHz and 26 GHz bands available for 5G by 31 December 2020."
+  },
+  "136": {
+   "a": [
+    "art-55",
+    "art-94"
+   ],
+   "r": "Explains limitation of the number of rights of use and competitive or comparative selection procedures, including for numbers of exceptional value."
+  },
+  "137": {
+   "a": [
+    "art-56"
+   ],
+   "r": "Explains removal of restrictions on RLANs and on end-users sharing access to their RLAN."
+  },
+  "138": {
+   "a": [
+    "art-56"
+   ],
+   "r": "Explains RLAN access by public authorities and ancillary non-commercial providers without general authorisation or end-user obligations."
+  },
+  "139": {
+   "a": [
+    "art-57"
+   ],
+   "r": "Explains facilitating small-area wireless access points without individual permits and Union-level specification of their characteristics."
+  },
+  "140": {
+   "a": [
+    "art-57"
+   ],
+   "r": "Explains operators' right of access to public buildings and infrastructure for deploying small cells, in Article 57(4)."
+  },
+  "141": {
+   "a": [
+    "art-59",
+    "art-60"
+   ],
+   "r": "Explains that access and interconnection provisions apply to public networks."
+  },
+  "142": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Explains the precise definition of access used in the Directive."
+  },
+  "143": {
+   "a": [
+    "art-59",
+    "art-60"
+   ],
+   "r": "Explains freedom to negotiate access and interconnection on a commercial basis and in good faith."
+  },
+  "144": {
+   "a": [
+    "art-61"
+   ],
+   "r": "Explains NRA powers to secure access, interconnection and end-to-end connectivity, including obligations on undertakings controlling access to end-users."
+  },
+  "145": {
+   "a": [
+    "art-61"
+   ],
+   "r": "Explains non-discriminatory interconnection on reasonable terms for end-to-end connectivity."
+  },
+  "146": {
+   "a": [
+    "art-59"
+   ],
+   "r": "Explains why access terms linked to the access seeker's activities rather than the services provided are prohibited, as in Article 59(2)."
+  },
+  "147": {
+   "a": [
+    "art-60"
+   ],
+   "r": "Explains the rights and obligations to negotiate interconnection."
+  },
+  "148": {
+   "a": [
+    "art-39",
+    "art-3"
+   ],
+   "r": "Explains interoperability and the use of published standards or specifications."
+  },
+  "149": {
+   "a": [
+    "art-61"
+   ],
+   "r": "Explains the risk to end-to-end connectivity from lack of interoperability of number-independent services, addressed in Article 61(2)(c)."
+  },
+  "150": {
+   "a": [
+    "art-61"
+   ],
+   "r": "Explains the Commission's role, after BEREC report, in adopting implementing measures for interoperability obligations."
+  },
+  "151": {
+   "a": [
+    "art-61"
+   ],
+   "r": "Explains interoperability obligations on number-independent providers with significant coverage and user uptake."
+  },
+  "152": {
+   "a": [
+    "art-61"
+   ],
+   "r": "Explains symmetric access obligations to in-building wiring and up to the first concentration or distribution point in Article 61(3)."
+  },
+  "153": {
+   "a": [
+    "art-61"
+   ],
+   "r": "Explains access obligations to APIs and EPGs for digital broadcasting and complementary services, in Article 61(2)(d)."
+  },
+  "154": {
+   "a": [
+    "art-61",
+    "art-33"
+   ],
+   "r": "Explains extension of access beyond the first concentration point, BEREC guidelines and Commission veto over such draft measures."
+  },
+  "155": {
+   "a": [
+    "art-61"
+   ],
+   "r": "Explains exemptions from extended access obligations for wholesale-only providers and small new projects, and the public-funding exception."
+  },
+  "156": {
+   "a": [
+    "art-61"
+   ],
+   "r": "Explains imposing passive or active infrastructure sharing and localised roaming in Article 61(4)."
+  },
+  "157": {
+   "a": [
+    "art-61"
+   ],
+   "r": "Explains that obligations irrespective of SMP must be justified, proportionate and notified, as in Article 61(5)."
+  },
+  "158": {
+   "a": [
+    "art-61"
+   ],
+   "r": "Explains closing mobile coverage gaps through infrastructure sharing or localised roaming while considering risks for market participants."
+  },
+  "159": {
+   "a": [
+    "art-62",
+    "art-61"
+   ],
+   "r": "Explains regular review of conditional access obligations and their extension to EPGs and APIs for digital broadcasting."
+  },
+  "160": {
+   "a": [
+    "art-62"
+   ],
+   "r": "Explains review of conditional access obligations through market analysis for undertakings without SMP."
+  },
+  "161": {
+   "a": [
+    "art-63"
+   ],
+   "r": "Explains the need for ex ante obligations and the equivalence of SMP with dominance."
+  },
+  "162": {
+   "a": [
+    "art-63"
+   ],
+   "r": "Explains joint dominance based on market structure conducive to coordinated effects."
+  },
+  "163": {
+   "a": [
+    "art-67",
+    "art-64"
+   ],
+   "r": "Explains imposing wholesale obligations only on SMP undertakings, the Commission SMP guidelines and forward-looking market analysis."
+  },
+  "164": {
+   "a": [
+    "art-63",
+    "art-64"
+   ],
+   "r": "Explains that SMP assessment follows Union law and the Commission SMP guidelines."
+  },
+  "165": {
+   "a": [
+    "art-64",
+    "art-67"
+   ],
+   "r": "Explains market definition taking utmost account of the Recommendation and which markets must be analysed."
+  },
+  "166": {
+   "a": [
+    "art-65"
+   ],
+   "r": "Explains identification of transnational markets by BEREC and coordinated regulation by NRAs."
+  },
+  "167": {
+   "a": [
+    "art-66"
+   ],
+   "r": "Explains BEREC guidelines to address transnational end-user demand."
+  },
+  "168": {
+   "a": [
+    "art-67"
+   ],
+   "r": "Explains that ex ante regulation aims at competitive retail markets, so that wholesale regulation may become unnecessary."
+  },
+  "169": {
+   "a": [
+    "art-67"
+   ],
+   "r": "Explains that market analysis starts from the retail market and is forward-looking."
+  },
+  "170": {
+   "a": [
+    "art-67",
+    "art-68"
+   ],
+   "r": "Explains taking commercial and co-investment agreements into account in market analysis and consistent timing of analyses."
+  },
+  "171": {
+   "a": [
+    "art-68",
+    "art-73",
+    "art-72"
+   ],
+   "r": "Explains the sequence of remedy assessment starting with civil infrastructure access and proportionality analysis of each remedy."
+  },
+  "172": {
+   "a": [
+    "art-68",
+    "art-73"
+   ],
+   "r": "Explains choosing the least intrusive remedies, taking account of other regulation and commercial arrangements, and differentiation of remedies."
+  },
+  "173": {
+   "a": [
+    "art-83",
+    "art-68"
+   ],
+   "r": "Explains the priority of wholesale over retail regulation, with retail controls only where wholesale remedies are insufficient."
+  },
+  "174": {
+   "a": [
+    "art-67"
+   ],
+   "r": "Explains the notice period on withdrawal of wholesale regulation, as in Article 67(3)."
+  },
+  "175": {
+   "a": [
+    "art-67"
+   ],
+   "r": "Explains time limits for market reviews and BEREC assistance where an NRA fails to complete an analysis, as in Article 67(5)-(6)."
+  },
+  "176": {
+   "a": [
+    "art-38"
+   ],
+   "r": "Explains the need for coordinated Union-level adaptation of regulation to avoid divergent implementation."
+  },
+  "177": {
+   "a": [
+    "art-67"
+   ],
+   "r": "Explains the five-year maximum period between market analyses in Article 67(5)."
+  },
+  "178": {
+   "a": [
+    "art-68"
+   ],
+   "r": "Explains that imposing a specific obligation requires justification of appropriateness and proportionality, not a new market analysis."
+  },
+  "179": {
+   "a": [
+    "art-68",
+    "art-22"
+   ],
+   "r": "Explains taking account of differing regional competitive conditions and geographical survey results when assessing proportionality."
+  },
+  "180": {
+   "a": [
+    "art-74"
+   ],
+   "r": "Explains allowing a fair return on new investment projects when imposing price controls."
+  },
+  "181": {
+   "a": [
+    "art-68",
+    "art-67"
+   ],
+   "r": "Explains reviewing SMP obligations during the market cycle in light of new developments such as co-investment agreements, in Article 68(6)."
+  },
+  "182": {
+   "a": [
+    "art-69"
+   ],
+   "r": "Explains transparency obligations on access and interconnection terms and the manner of publication."
+  },
+  "183": {
+   "a": [
+    "art-69"
+   ],
+   "r": "Explains replacing the former annex on reference offers with BEREC guidelines on minimum criteria, in Article 69(4)."
+  },
+  "184": {
+   "a": [
+    "art-70"
+   ],
+   "r": "Explains the principle of non-discrimination for SMP undertakings."
+  },
+  "185": {
+   "a": [
+    "art-70"
+   ],
+   "r": "Explains equivalence of inputs as a form of non-discrimination obligation and its proportionality."
+  },
+  "186": {
+   "a": [
+    "art-71"
+   ],
+   "r": "Explains accounting separation to make internal transfer prices visible."
+  },
+  "187": {
+   "a": [
+    "art-72"
+   ],
+   "r": "Explains access to civil engineering as a self-standing SMP remedy and valuation of legacy assets."
+  },
+  "188": {
+   "a": [
+    "art-74",
+    "art-73"
+   ],
+   "r": "Explains access conditions for new infrastructure reflecting investment circumstances, including volume and contract-length pricing."
+  },
+  "189": {
+   "a": [
+    "art-73"
+   ],
+   "r": "Explains balancing infrastructure owners' rights against access seekers' rights when mandating access."
+  },
+  "190": {
+   "a": [
+    "art-67",
+    "art-73"
+   ],
+   "r": "Explains assessing infrastructure-based competition and commercial wholesale access in deciding on regulatory intervention."
+  },
+  "191": {
+   "a": [
+    "art-73"
+   ],
+   "r": "Explains refusal of reasonable access requests only on objective grounds and technical and operational conditions on mandated access."
+  },
+  "192": {
+   "a": [
+    "art-74"
+   ],
+   "r": "Explains price control, avoidance of price squeeze, reasonable return on capital and stable wholesale prices."
+  },
+  "193": {
+   "a": [
+    "art-74"
+   ],
+   "r": "Explains pricing flexibility for next-generation networks where competition safeguards such as a retail price constraint exist."
+  },
+  "194": {
+   "a": [
+    "art-74"
+   ],
+   "r": "Explains the audit of compliance with a mandated cost-accounting system, as in Article 74(4)."
+  },
+  "195": {
+   "a": [
+    "art-75"
+   ],
+   "r": "Explains the competition problems on call termination markets justifying cost-oriented termination rates."
+  },
+  "196": {
+   "a": [
+    "art-75"
+   ],
+   "r": "Explains the Union-wide maximum mobile and fixed voice termination rates set by delegated act."
+  },
+  "197": {
+   "a": [
+    "art-75"
+   ],
+   "r": "Explains the criteria and parameters (Annex III) for setting termination rates and disregarding unjustified national deviations."
+  },
+  "198": {
+   "a": [
+    "art-76"
+   ],
+   "r": "Explains the benefits and concept of co-investment in very high capacity networks."
+  },
+  "199": {
+   "a": [
+    "art-76"
+   ],
+   "r": "Explains refraining from regulating new very high capacity networks subject to qualifying co-investment offers."
+  },
+  "200": {
+   "a": [
+    "art-76"
+   ],
+   "r": "Explains review of the regulatory treatment of co-investment, exceptional remedies and protection of non-participating access seekers."
+  },
+  "201": {
+   "a": [
+    "art-76",
+    "art-33"
+   ],
+   "r": "Explains the Commission's power to require withdrawal of co-investment draft measures and simplified notifications."
+  },
+  "202": {
+   "a": [
+    "art-77"
+   ],
+   "r": "Explains functional separation as an exceptional remedy subject to prior Commission approval."
+  },
+  "203": {
+   "a": [
+    "art-77"
+   ],
+   "r": "Explains that functional separation should not prevent coordination mechanisms protecting the parent company's supervision rights."
+  },
+  "204": {
+   "a": [
+    "art-78"
+   ],
+   "r": "Explains NRA assessment of voluntary separation of local access network assets and new market analysis."
+  },
+  "205": {
+   "a": [
+    "art-79"
+   ],
+   "r": "Explains the procedure for SMP undertakings to offer commitments, market testing and making them binding."
+  },
+  "206": {
+   "a": [
+    "art-79",
+    "art-78"
+   ],
+   "r": "Explains making commitments binding for a specific period after a market test, including commitments on voluntary separation."
+  },
+  "207": {
+   "a": [
+    "art-79"
+   ],
+   "r": "Explains that commitments may include a monitoring trustee and periodic implementation reports."
+  },
+  "208": {
+   "a": [
+    "art-80"
+   ],
+   "r": "Explains the lighter regulatory treatment of genuine wholesale-only undertakings with SMP."
+  },
+  "209": {
+   "a": [
+    "art-81"
+   ],
+   "r": "Explains conditions for migration from legacy copper networks and withdrawal of access obligations."
+  },
+  "210": {
+   "a": [
+    "art-84",
+    "art-122"
+   ],
+   "r": "Explains that universal service should be secured by a harmonised framework and evolve with technology and demand."
+  },
+  "211": {
+   "a": [],
+   "r": "Purely general statement of the Treaty basis for Union consumer protection (Article 169 TFEU), not tied to a specific article."
+  },
+  "212": {
+   "a": [
+    "art-84"
+   ],
+   "r": "Explains universal service as a safety net of minimum services available and affordable to all."
+  },
+  "213": {
+   "a": [
+    "art-84"
+   ],
+   "r": "Explains the importance of affordable adequate broadband internet access, justifying its inclusion in universal service."
+  },
+  "214": {
+   "a": [
+    "art-84"
+   ],
+   "r": "Explains universal service covering affordable broadband and voice at a fixed location, optional mobile affordability and technology neutrality."
+  },
+  "215": {
+   "a": [
+    "art-84"
+   ],
+   "r": "Explains national definition of adequate broadband internet access, BEREC best-practice report and the minimum set of services (Annex V)."
+  },
+  "216": {
+   "a": [
+    "art-84"
+   ],
+   "r": "Explains that consumers may restrict universal service to voice communications, as in Article 84(4)."
+  },
+  "217": {
+   "a": [
+    "art-84",
+    "art-85",
+    "art-88"
+   ],
+   "r": "Explains optional extension of affordability and expenditure-control measures to SMEs and not-for-profit organisations."
+  },
+  "218": {
+   "a": [
+    "art-85"
+   ],
+   "r": "Explains NRA monitoring of retail tariffs for universal services, in Article 85(1)."
+  },
+  "219": {
+   "a": [
+    "art-85"
+   ],
+   "r": "Explains measures for affordability for low-income or special-needs consumers, including direct support or social tariffs."
+  },
+  "220": {
+   "a": [
+    "art-85",
+    "art-88"
+   ],
+   "r": "Explains special tariff options and the basis of affordability, including number availability, continued connection and expenditure control."
+  },
+  "221": {
+   "a": [
+    "art-85"
+   ],
+   "r": "Explains that social tariffs should be offered by all providers, with designation only exceptionally and ensuring choice."
+  },
+  "222": {
+   "a": [
+    "art-85"
+   ],
+   "r": "Explains the right to contract for affordable services, including on pre-paid terms."
+  },
+  "223": {
+   "a": [
+    "art-85",
+    "art-88"
+   ],
+   "r": "Explains availability of a number during non-use and mechanisms to check continued interest."
+  },
+  "224": {
+   "a": [
+    "art-90",
+    "art-89"
+   ],
+   "r": "Explains compensation of the net cost of universal service in a competitively neutral way."
+  },
+  "225": {
+   "a": [
+    "art-85"
+   ],
+   "r": "Explains monitoring of social tariff offers, in Article 85(3)."
+  },
+  "226": {
+   "a": [
+    "art-85"
+   ],
+   "r": "Explains measures for affordable equipment and services for consumers with disabilities, including relay services, in Article 85(4)."
+  },
+  "227": {
+   "a": [
+    "art-85",
+    "art-2"
+   ],
+   "r": "Explains the concepts of relay services and real time text referred to in Article 85(4) and the definition of total conversation service."
+  },
+  "228": {
+   "a": [
+    "art-84",
+    "art-86"
+   ],
+   "r": "Gives background on availability and take-up of fixed broadband relevant to universal service availability."
+  },
+  "229": {
+   "a": [
+    "art-86"
+   ],
+   "r": "Explains that market and other public policy tools are preferable to universal service obligations for availability."
+  },
+  "230": {
+   "a": [
+    "art-86",
+    "art-22"
+   ],
+   "r": "Explains designation of universal service providers based on geographical survey results and other evidence."
+  },
+  "231": {
+   "a": [
+    "art-86"
+   ],
+   "r": "Explains Member States' choice of universal service providers on objective criteria and designation conditions."
+  },
+  "232": {
+   "a": [
+    "art-89"
+   ],
+   "r": "Explains estimating the costs of universal service obligations for providers and users."
+  },
+  "233": {
+   "a": [
+    "art-86",
+    "art-85"
+   ],
+   "r": "Explains avoiding designation requirements that exclude providers a priori and separate designation for affordability and availability."
+  },
+  "234": {
+   "a": [
+    "art-86"
+   ],
+   "r": "Explains notification and assessment when a designated provider disposes of its local access network, as in Article 86(5)."
+  },
+  "235": {
+   "a": [
+    "art-87"
+   ],
+   "r": "Explains continuation of existing universal services such as public payphones and directories where the need is demonstrated."
+  },
+  "236": {
+   "a": [
+    "art-88",
+    "art-85"
+   ],
+   "r": "Explains expenditure-control facilities such as itemised billing, call barring and pre-payment to ensure affordability."
+  },
+  "237": {
+   "a": [
+    "art-88"
+   ],
+   "r": "Explains protection against immediate disconnection for non-payment for consumers entitled to affordable tariffs (Annex VI Part A)."
+  },
+  "238": {
+   "a": [
+    "art-89"
+   ],
+   "r": "Explains that an unfair burden from universal service provision may be included in the net cost calculation."
+  },
+  "239": {
+   "a": [
+    "art-90"
+   ],
+   "r": "Explains mechanisms for financing the net cost of universal service with minimal market distortion."
+  },
+  "240": {
+   "a": [
+    "art-89"
+   ],
+   "r": "Explains net cost calculation taking account of costs, revenues and intangible benefits on transparent procedures."
+  },
+  "241": {
+   "a": [
+    "art-89"
+   ],
+   "r": "Explains deducting intangible benefits from the direct net cost of universal service."
+  },
+  "242": {
+   "a": [
+    "art-90"
+   ],
+   "r": "Explains recovery of net costs via public funds or sharing between providers."
+  },
+  "243": {
+   "a": [
+    "art-90"
+   ],
+   "r": "Explains principles for a sharing mechanism, including exemptions for new entrants and no cross-border contributions."
+  },
+  "244": {
+   "a": [
+    "art-91",
+    "art-89"
+   ],
+   "r": "Explains transparency of universal service costing and financing methodology."
+  },
+  "245": {
+   "a": [
+    "art-92",
+    "art-90"
+   ],
+   "r": "Explains that contributions from market participants may finance only universal service obligations, not additional services."
+  },
+  "246": {
+   "a": [
+    "art-93"
+   ],
+   "r": "Explains extraterritorial use of non-geographic numbers limited to non-interpersonal services and enforcement of national rules."
+  },
+  "247": {
+   "a": [
+    "art-94",
+    "art-93"
+   ],
+   "r": "Explains conditions attached to rights of extraterritorial use to protect end-users where the numbers are used."
+  },
+  "248": {
+   "a": [
+    "art-94",
+    "art-97"
+   ],
+   "r": "Explains enforcement assistance between authorities for extraterritorial numbers and the power to block numbers for fraud."
+  },
+  "249": {
+   "a": [
+    "art-93"
+   ],
+   "r": "Explains promotion of over-the-air provisioning to facilitate switching, especially for M2M services."
+  },
+  "250": {
+   "a": [
+    "art-93"
+   ],
+   "r": "Explains granting numbering resources on non-discriminatory criteria, including to non-ECS undertakings, and Union harmonisation of numbers."
+  },
+  "251": {
+   "a": [
+    "art-94"
+   ],
+   "r": "Explains that publication of decisions granting numbering rights can be done via a website, as required by Article 94(3)."
+  },
+  "252": {
+   "a": [
+    "art-96"
+   ],
+   "r": "Explains ensuring a functioning, quality missing-children hotline on 116000."
+  },
+  "253": {
+   "a": [
+    "art-96"
+   ],
+   "r": "Explains awareness-raising about the 116111 child helpline, as in Article 96(4)."
+  },
+  "254": {
+   "a": [
+    "art-97"
+   ],
+   "r": "Explains end-users' cross-border access to numbers and non-geographic services and blocking and withholding revenues for fraud or misuse."
+  },
+  "255": {
+   "a": [
+    "art-98"
+   ],
+   "r": "Explains the exemption of microenterprises providing only number-independent interpersonal services from certain end-user provisions."
+  },
+  "256": {
+   "a": [
+    "art-99"
+   ],
+   "r": "Explains the prohibition of discrimination of end-users based on nationality, residence or establishment."
+  },
+  "257": {
+   "a": [
+    "art-101"
+   ],
+   "r": "Explains calibrated full harmonisation of end-user rights and Member States' freedom on matters not covered."
+  },
+  "258": {
+   "a": [
+    "art-102"
+   ],
+   "r": "Explains the relationship of contract information requirements with Directive 2011/83/EU and avoidance of duplication."
+  },
+  "259": {
+   "a": [
+    "art-102",
+    "art-105",
+    "art-107"
+   ],
+   "r": "Explains extending contract information, maximum duration and bundle protections to microenterprises, small enterprises and not-for-profits unless waived."
+  },
+  "260": {
+   "a": [
+    "art-102"
+   ],
+   "r": "Explains sector-specific contract information requirements and the exception for providers receiving no remuneration."
+  },
+  "261": {
+   "a": [
+    "art-102"
+   ],
+   "r": "Explains pre-contractual information on a durable medium and the contract summary template."
+  },
+  "262": {
+   "a": [
+    "art-102",
+    "art-1"
+   ],
+   "r": "Explains that former information requirements on traffic management became obsolete because of Regulation (EU) 2015/2120, to which the contract summary now refers."
+  },
+  "263": {
+   "a": [
+    "art-105",
+    "art-102"
+   ],
+   "r": "Explains contract information on terminal equipment conditions and the cap on compensation for retained subsidised equipment in Article 105(6)."
+  },
+  "264": {
+   "a": [
+    "art-102"
+   ],
+   "r": "Explains contract information on provider actions and compensation regarding security incidents (Annex VIII)."
+  },
+  "265": {
+   "a": [
+    "art-103"
+   ],
+   "r": "Explains transparency and publication of comparable information on offers, and third-party reuse for comparison tools."
+  },
+  "266": {
+   "a": [
+    "art-102"
+   ],
+   "r": "Explains consumption-tracking facilities and national consumption limits against bill-shock in Article 102(5)-(6)."
+  },
+  "267": {
+   "a": [
+    "art-103"
+   ],
+   "r": "Explains free access to at least one independent comparison tool."
+  },
+  "268": {
+   "a": [
+    "art-103"
+   ],
+   "r": "Explains the quality criteria for independent comparison tools in Article 103(3)."
+  },
+  "269": {
+   "a": [
+    "art-103",
+    "art-24"
+   ],
+   "r": "Explains dissemination of public-interest information by providers, coordinated through the cooperation mechanism."
+  },
+  "270": {
+   "a": [
+    "art-103",
+    "art-1"
+   ],
+   "r": "Explains that Member States, not providers, decide lawfulness of content and that Directive 2000/31/EC is unaffected."
+  },
+  "271": {
+   "a": [
+    "art-104"
+   ],
+   "r": "Explains monitoring and publication of quality of service information by internet access and interpersonal service providers."
+  },
+  "272": {
+   "a": [
+    "art-104"
+   ],
+   "r": "Explains measurement methods and BEREC guidelines on quality of service parameters, in Article 104(2)."
+  },
+  "273": {
+   "a": [
+    "art-105"
+   ],
+   "r": "Explains the 24-month maximum commitment period and the exception for instalment contracts for physical connections."
+  },
+  "274": {
+   "a": [
+    "art-105"
+   ],
+   "r": "Explains termination without cost after automatic prolongation, in Article 105(3)."
+  },
+  "275": {
+   "a": [
+    "art-105"
+   ],
+   "r": "Explains the right to terminate upon non-beneficial contract changes, in Article 105(4)."
+  },
+  "276": {
+   "a": [
+    "art-105"
+   ],
+   "r": "Explains notification of contract changes on a durable medium and limitation of termination rights for M2M services to smaller end-users."
+  },
+  "277": {
+   "a": [
+    "art-106"
+   ],
+   "r": "Explains information and continuity of service when switching providers."
+  },
+  "278": {
+   "a": [
+    "art-106"
+   ],
+   "r": "Explains the right to number portability, in Article 106(2)."
+  },
+  "279": {
+   "a": [
+    "art-106"
+   ],
+   "r": "Explains tariff transparency in implementing number portability."
+  },
+  "280": {
+   "a": [
+    "art-106"
+   ],
+   "r": "Explains cost-oriented interconnection pricing for number portability, taking account of comparable markets (Article 106(4))."
+  },
+  "281": {
+   "a": [
+    "art-106"
+   ],
+   "r": "Explains porting within one working day, a process led by the receiving provider, over-the-air porting and protection against unconsented switching."
+  },
+  "282": {
+   "a": [
+    "art-106"
+   ],
+   "r": "Explains compensation of end-users for delays and missed appointments in switching and porting, in Article 106(8)."
+  },
+  "283": {
+   "a": [
+    "art-107"
+   ],
+   "r": "Explains application of contract summary, transparency, duration, termination and switching rules to all elements of bundles."
+  },
+  "284": {
+   "a": [
+    "art-102",
+    "art-109"
+   ],
+   "r": "Explains contract information on any limitations of access to emergency services or caller location (Annex VIII)."
+  },
+  "285": {
+   "a": [
+    "art-109"
+   ],
+   "r": "Explains free access to emergency services via all appropriate number-based interpersonal communications."
+  },
+  "286": {
+   "a": [
+    "art-109"
+   ],
+   "r": "Explains reliable access to emergency services and routing for network-independent providers, and information when 112 or location is not supported."
+  },
+  "287": {
+   "a": [
+    "art-109"
+   ],
+   "r": "Explains the biennial Commission report on implementation of 112, in Article 109(4)."
+  },
+  "288": {
+   "a": [
+    "art-109"
+   ],
+   "r": "Explains equivalent access to emergency services for end-users with disabilities, in Article 109(5)."
+  },
+  "289": {
+   "a": [
+    "art-109"
+   ],
+   "r": "Explains awareness-raising about 112, in Article 109(7)."
+  },
+  "290": {
+   "a": [
+    "art-109"
+   ],
+   "r": "Explains free provision of network-based and handset-derived caller location information to the PSAP, in Article 109(6)."
+  },
+  "291": {
+   "a": [
+    "art-109",
+    "art-117"
+   ],
+   "r": "Explains the delegated acts on caller location, accessibility and PSAP routing provided for in Article 109(8)."
+  },
+  "292": {
+   "a": [
+    "art-109"
+   ],
+   "r": "Explains the BEREC database of E.164 numbers of emergency services, in Article 109(8)."
+  },
+  "293": {
+   "a": [
+    "art-110"
+   ],
+   "r": "Explains transmission of public warnings by mobile number-based interpersonal communications providers, in Article 110(1)."
+  },
+  "294": {
+   "a": [
+    "art-110"
+   ],
+   "r": "Explains alternative public warning means of equivalent effectiveness, in Article 110(2)."
+  },
+  "295": {
+   "a": [
+    "art-110"
+   ],
+   "r": "Explains BEREC guidelines on assessing equivalence of alternative public warning systems."
+  },
+  "296": {
+   "a": [
+    "art-111",
+    "art-3"
+   ],
+   "r": "Explains equivalent access for end-users with disabilities and others with special needs in light of the Charter and the UN Convention."
+  },
+  "297": {
+   "a": [
+    "art-111"
+   ],
+   "r": "Explains requirements for equivalent access and choice for end-users with disabilities, specified by competent authorities."
+  },
+  "298": {
+   "a": [
+    "art-85",
+    "art-111"
+   ],
+   "r": "Explains that new affordability and availability requirements for equipment for end-users with disabilities replace the former encouragement obligation."
+  },
+  "299": {
+   "a": [
+    "art-112"
+   ],
+   "r": "Explains the obligation to make subscriber information available for directory services on fair, cost-oriented and non-discriminatory terms."
+  },
+  "300": {
+   "a": [
+    "art-112"
+   ],
+   "r": "Explains end-users' right to decide on inclusion in directories, subject to Directive 2002/58/EC as in Article 112(4)."
+  },
+  "301": {
+   "a": [
+    "art-112"
+   ],
+   "r": "Explains data protection safeguards and cost-oriented supply of end-user data to directory providers."
+  },
+  "302": {
+   "a": [
+    "art-112"
+   ],
+   "r": "Explains the NRA power to impose obligations on undertakings controlling access to end-users for directory enquiry services, in Article 112(2)."
+  },
+  "303": {
+   "a": [
+    "art-113"
+   ],
+   "r": "Explains interoperability of car radio receivers and digital television equipment (Annex XI)."
+  },
+  "304": {
+   "a": [
+    "art-113"
+   ],
+   "r": "Explains national measures on interoperability of consumer radio receivers, in Article 113(2)."
+  },
+  "305": {
+   "a": [
+    "art-113"
+   ],
+   "r": "Explains connectivity and connectors for digital television sets under the interoperability requirements (Annex XI)."
+  },
+  "306": {
+   "a": [
+    "art-113"
+   ],
+   "r": "Clarifies that interoperability provisions do not prevent reception of analogue radio by car and digital radio receivers."
+  },
+  "307": {
+   "a": [
+    "art-113"
+   ],
+   "r": "Clarifies that Member States may adopt technical regulations for digital terrestrial television equipment to prepare migration."
+  },
+  "308": {
+   "a": [
+    "art-114"
+   ],
+   "r": "Explains proportionate and transparent must-carry obligations for general interest objectives."
+  },
+  "309": {
+   "a": [
+    "art-114"
+   ],
+   "r": "Explains periodic review of must-carry obligations and proportionate remuneration, in Article 114(2)-(3)."
+  },
+  "310": {
+   "a": [
+    "art-114"
+   ],
+   "r": "Explains networks covered by must-carry and inclusion of accessibility services and programme-related data for connected TV and EPGs."
+  },
+  "311": {
+   "a": [
+    "art-115"
+   ],
+   "r": "Explains additional facilities such as calling line identification and e-mail forwarding after switching (Annex VI Part B)."
+  },
+  "312": {
+   "a": [
+    "art-120"
+   ],
+   "r": "Explains publication of information on the implementation of the Directive, including in the national gazette."
+  },
+  "313": {
+   "a": [
+    "art-120"
+   ],
+   "r": "Explains Commission monitoring and publication of information on charges affecting end-user prices."
+  },
+  "314": {
+   "a": [
+    "art-121",
+    "art-120"
+   ],
+   "r": "Explains notification to the Commission of SMP designations and obligations imposed."
+  },
+  "315": {
+   "a": [
+    "art-117",
+    "art-75",
+    "art-109"
+   ],
+   "r": "Explains the delegation of powers for termination rates, emergency communications and adapting the annexes."
+  },
+  "316": {
+   "a": [
+    "art-118",
+    "art-38",
+    "art-28"
+   ],
+   "r": "Explains conferral of implementing powers under the committee procedure across various provisions."
+  },
+  "317": {
+   "a": [
+    "art-64",
+    "art-34",
+    "art-38"
+   ],
+   "r": "Explains Commission recommendations on relevant markets, notifications and harmonised application."
+  },
+  "318": {
+   "a": [
+    "art-122"
+   ],
+   "r": "Explains periodic review of the functioning of the Directive."
+  },
+  "319": {
+   "a": [
+    "art-122"
+   ],
+   "r": "Explains assessment in the review of the need for ex ante regulation and of novel tools such as symmetric obligations and co-investment."
+  },
+  "320": {
+   "a": [
+    "art-123"
+   ],
+   "r": "Explains BEREC monitoring and opinions on end-user rights and the Commission report and possible proposal."
+  },
+  "321": {
+   "a": [
+    "art-125"
+   ],
+   "r": "States the repeal of the four 2002 Directives and Article 5 of Decision No 243/2012/EU."
+  },
+  "322": {
+   "a": [],
+   "r": "Purely general statement that the Commission should monitor the transition to the new framework, without a corresponding article."
+  },
+  "323": {
+   "a": [],
+   "r": "Purely general statement on subsidiarity and proportionality."
+  },
+  "324": {
+   "a": [
+    "art-124"
+   ],
+   "r": "Explains explanatory documents accompanying notification of transposition measures."
+  },
+  "325": {
+   "a": [
+    "art-124"
+   ],
+   "r": "Explains that transposition is confined to provisions substantively amended compared to the repealed Directives."
+  },
+  "326": {
+   "a": [
+    "art-125"
+   ],
+   "r": "Explains that the repeal is without prejudice to transposition time-limits of the repealed Directives (Annex XII Part B)."
+  }
+ }
+}

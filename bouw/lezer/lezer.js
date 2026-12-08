@@ -15,7 +15,7 @@ try { MARK = localStorage.getItem('markering') !== '0'; WIJZ = localStorage.getI
 const ALLEEN_NL = Array.isArray(W.talen) && W.talen.length === 1 && W.talen[0] === 'nl';
 if (ALLEEN_NL) { UI = 'nl'; TEKST = 'nl'; }
 const S = {
-  en: { art: 'Article', annex: 'Annex', tekst: 'Text', recitals: 'Recitals', contents: 'Contents', goto: 'Article…', top: 'Title and recitals',
+  en: { art: 'Article', annex: 'Annex', tekst: 'Text', recitals: 'Recitals', owNote: 'Recitals linked to this article by content, with the help of AI (Claude). Not official.', owOok: 'Also with', owBij: 'With', contents: 'Contents', goto: 'Article…', top: 'Title and recitals',
         oj: 'Text: Official Journal of the European Union', cons: 'Consolidated version of', nocons: 'There is no consolidated version yet.',
         eurlex: 'Open on EUR-Lex', notnl: 'This part is not in the Dutch version of the Official Journal. The English text is shown.',
         notnl2: 'Not in the Dutch version of the Official Journal.', defin: 'Definition in', all: 'whole act', checked: 'Texts checked on',
@@ -35,7 +35,7 @@ const S = {
         toelGeen: 'No explanation per article found. The explanation is in the document as a whole.', toelLees: 'Read on officielebekendmakingen.nl', toelFout: 'The explanatory notes could not be loaded.',
         meer: 'Show all', minder: 'Show less',
         via: { nummer: 'on this article', onderdeel: 'on the part of the amending act', artikel: 'on the amending article', vermeld: 'mentions this article', regeling: 'on the amendment of this regulation', doc: 'document' } },
-  nl: { art: 'Artikel', annex: 'Bijlage', tekst: 'Tekst', recitals: 'Overwegingen', contents: 'Inhoud', goto: 'Artikel…', top: 'Titel en overwegingen',
+  nl: { art: 'Artikel', annex: 'Bijlage', tekst: 'Tekst', recitals: 'Overwegingen', owNote: 'Overwegingen die op inhoud aan dit artikel zijn gekoppeld, met hulp van AI (Claude). Niet officieel.', owOok: 'Ook bij', owBij: 'Bij', contents: 'Inhoud', goto: 'Artikel…', top: 'Titel en overwegingen',
         oj: 'Tekst: Publicatieblad van de Europese Unie', cons: 'Geconsolideerde versie van', nocons: 'Er is nog geen geconsolideerde versie.',
         eurlex: 'Openen op EUR-Lex', notnl: 'Dit deel staat niet in de Nederlandse versie van het Publicatieblad. De Engelse tekst staat hieronder.',
         notnl2: 'Staat niet in de Nederlandse versie van het Publicatieblad.', defin: 'Definitie in', all: 'hele handeling', checked: 'Teksten gecontroleerd op',
@@ -298,7 +298,7 @@ function eenheidHtml(u, h) {
   let body;
   if (TEKST === 'nl' && !u.nl.length) body = `<div class="mist">${esc(S.nl.notnl)}</div><div class="txt">${kolom(u, h, 'en')}</div>`;
   else body = `<div class="txt">${kolom(u, h, TEKST)}</div>`;
-  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}" data-st="${u.st || 'B'}"><div class="ah"><div class="anum"><a class="self" href="#${h.id}/${u.id}" title="${esc(s('link'))}">${label}</a>${herkomst(u, lt)}</div><div class="abtns">${u.tl ? `<button type="button" class="abtn tlk" data-k="${h.id}/${u.id}" aria-expanded="false">${esc(S[UI].toel)} <b>${u.tl}</b></button>` : ''}</div>${titel ? `<h3 class="at">${titel}</h3>` : ''}</div>${opdrHtml(u, lt)}${body}</article>`;
+  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}" data-st="${u.st || 'B'}"><div class="ah"><div class="anum"><a class="self" href="#${h.id}/${u.id}" title="${esc(s('link'))}">${label}</a>${herkomst(u, lt)}</div><div class="abtns">${owKnop(u, h)}${u.tl ? `<button type="button" class="abtn tlk" data-k="${h.id}/${u.id}" aria-expanded="false">${esc(S[UI].toel)} <b>${u.tl}</b></button>` : ''}</div>${titel ? `<h3 class="at">${titel}</h3>` : ''}</div>${opdrHtml(u, lt)}${body}</article>`;
 }
 // EN+NL: twee gelijke kolommen in rijen, zodat elk lid in beide talen op dezelfde hoogte begint (zoals op de eIDAS-pagina)
 function eenheidDuo(u, h, ub) {
@@ -312,7 +312,7 @@ function eenheidDuo(u, h, ub) {
     const l = nl[i] ? parHtml(nl[i], u, h, 'nl') : (i === 0 && !nl.length ? `<div class="mist">${esc(S.nl.notnl2)}</div>` : '');
     rijen += `<div class="pr"><div class="txt" lang="en">${r}</div><div class="txt" lang="nl">${l}</div></div>`;
   }
-  return `<article class="u duo${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}" data-st="${u.st || 'B'}"><div class="pr kopr">${kop('en')}<div class="nlk">${kop('nl')}<div class="abtns"></div></div></div><div class="pr titr">${tit('en')}${tit('nl')}</div>${opdrHtml(u, UI)}${rijen}</article>`;
+  return `<article class="u duo${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}" data-st="${u.st || 'B'}"><div class="pr kopr">${kop('en')}<div class="nlk">${kop('nl')}<div class="abtns">${owKnop(u, h)}</div></div></div><div class="pr titr">${tit('en')}${tit('nl')}</div>${opdrHtml(u, UI)}${rijen}</article>`;
 }
 
 // ---------- indeling ----------
@@ -715,7 +715,7 @@ function vulOw(h, el) {
   const t = TEKST;
   el.innerHTML = h.overwegingen.map(o => {
     const tekst = t === 'both' ? `<div class="kol twee"><span>${fmt(o.en, h, 'en')}</span><span>${fmt(o.nl, h, 'nl')}</span></div>` : fmt(t === 'nl' && o.nl ? o.nl : o.en, h, t === 'nl' && o.nl ? 'nl' : 'en');
-    return `<div class="rij" id="${h.id}/rct-${o.n}"><b>(${esc(o.n)})</b><div>${tekst}</div></div>`;
+    return `<div class="rij" id="${h.id}/rct-${o.n}"><b>(${esc(o.n)})</b><div>${tekst}${owLinks(h, o.n, null, t === 'nl' ? 'nl' : 'en', S[UI].owBij)}</div></div>`;
   }).join('');
 }
 function render(h) {
@@ -823,7 +823,7 @@ const closePanel = () => RL.paneel.sluit();
 RL.paneel.naSluiten(() => document.querySelectorAll('.abtns button.aan, button.vwknop.aan').forEach(b => { b.classList.remove('aan'); b.setAttribute('aria-expanded', 'false'); }));
 function markeerPanelKnop() {
   const PANK = RL.paneel.sleutel; if (!PANK || PANK === 'hulp') return;
-  const v = PANK.startsWith('v:'), b = document.querySelector(`button.${v ? 'verw' : 'tlk'}[data-k="${CSS.escape(v ? PANK.slice(2) : PANK)}"]`);
+  const v = PANK.startsWith('v:'), b = document.querySelector(PANK.startsWith('o:') ? `button.owk[data-k="${CSS.escape(PANK)}"]` : `button.${v ? 'verw' : 'tlk'}[data-k="${CSS.escape(v ? PANK.slice(2) : PANK)}"]`);
   if (b) { b.classList.add('aan'); b.setAttribute('aria-expanded', 'true'); }
 }
 function toonToel(knop) {
@@ -846,6 +846,30 @@ function toonToel(knop) {
       }
     });
   }).catch(() => { TOEL = null; if (RL.paneel.sleutel === k) $('#pbody').innerHTML = `<p class="tln">${esc(S[UI].toelFout)}</p>`; });
+}
+// overwegingen bij een artikel (koppeling uit bouw/overwegingen/, zie naar_lezer.py)
+const owKnop = (u, h) => u.ow ? `<button type="button" class="abtn owk" data-k="o:${h.id}/${u.id}" aria-expanded="false">${esc(S[UI].recitals)} <b>${u.ow.length}</b></button>` : '';
+function owPer(h) {
+  if (!h._owPer) { h._owPer = {}; h.eenheden.forEach(u => (u.ow || []).forEach(n => (h._owPer[n] = h._owPer[n] || []).push(u))); }
+  return h._owPer;
+}
+const owLab = (u, t) => u.tekst ? S[t].tekst : `${u.annex ? S[t].annex : S[t].art} ${esc(u.num)}`;
+function owLinks(h, n, zelf, t, woord) {
+  const us = (owPer(h)[n] || []).filter(u => u !== zelf);
+  return us.length ? `<div class="owa">${esc(woord)} ${us.map(u => `<a href="#${h.id}/${u.id}">${owLab(u, t)}</a>`).join(', ')}</div>` : '';
+}
+function toonOw(knop) {
+  const k = knop.dataset.k;
+  if (RL.paneel.sleutel === k) { closePanel(); return; }
+  closePanel();
+  const [hid, uid] = k.slice(2).split('/'), h = ACTS[hid], u = h.eenheden.find(x => x.id === uid);
+  const lt = TEKST === 'nl' ? 'nl' : 'en', titel = L(u.titel, lt), per = {};
+  h.overwegingen.forEach(o => { per[o.n] = o; });
+  const tekst = o => TEKST === 'both' ? `<p>${fmt(o.en, h, 'en')}</p>${o.nl ? `<p class="owsec">${fmt(o.nl, h, 'nl')}</p>` : ''}` : `<p>${fmt(lt === 'nl' && o.nl ? o.nl : o.en, h, lt === 'nl' && o.nl ? 'nl' : 'en')}</p>`;
+  const b = `<p class="tln">${esc(S[UI].owNote)}</p>` + u.ow.filter(n => per[n]).map(n =>
+    `<div class="owr"><a class="own" href="#${h.id}/rct-${esc(n)}">(${esc(n)})</a>${tekst(per[n])}${owLinks(h, n, u, lt, S[UI].owOok)}</div>`).join('');
+  openPanel(S[UI].recitals, `${owLab(u, lt)}${titel ? ' · ' + zin(titel) : ''}`, b, k);
+  markeerPanelKnop();
 }
 function toonVerw(knop) {
   const k = knop.dataset.k, pk = 'v:' + k;
@@ -931,6 +955,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('#pbody a') && window.innerWidth <= 720) closePanel();
   const tk = e.target.closest('button.tlk');
   if (tk) { toonToel(tk); return; }
+  const ok = e.target.closest('button.owk');
+  if (ok) { toonOw(ok); return; }
   const tm = e.target.closest('button.tlmeer');
   if (tm) { const t = tm.previousElementSibling; const open = t.classList.toggle('clip'); tm.textContent = open ? S[UI].meer : S[UI].minder; return; }
   const vk = e.target.closest('button.verw');
