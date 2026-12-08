@@ -313,7 +313,7 @@ def verbanden(cfg, ls, themas):
 <p class="uitleg vb-smal"><span class="en">Most cited:</span><span class="nl">Meest genoemd:</span></p></div>
 <div class="leg">{leg}</div></div><div class="info" aria-live="polite"></div>
 <svg role="img" aria-label="Verwijzingen tussen de wetten / References between the laws"></svg><div class="vb-lijst"></div>
-<p class="vb-meer"><a href="verbanden/"><span class="en">All references in a table, down to the article</span><span class="nl">Alle verwijzingen in een tabel, tot op het artikel</span> →</a></p>
+<p class="vb-meer"><a href="verbanden/"><span class="en">All references in a table, down to the article</span><span class="nl">Alle verwijzingen in een tabel, tot op het artikel</span> →</a><br><a href="begrippen/"><span class="en">Which law borrows which defined term</span><span class="nl">Welke wet welk begrip overneemt</span> →</a></p>
 <script type="application/json" id="verbanden-data">{data}</script><script>{js}</script></section>"""
 
 def startpagina(cfg, bijgewerkt):
@@ -379,6 +379,84 @@ def verbandenpagina(cfg, bijgewerkt):
                  omschrijving="Which EU digital law refers to which: a table of all references between the GDPR, NIS2, DSA, AI Act, eIDAS and the other laws on Readable Law, down to the article.",
                  canonical="verbanden/", wortel="../", held=held, inhoud=inhoud, extra_kop=MATRIX_STIJL + "\n")
 
+KAART_STIJL = """<style>
+.kaart{margin-bottom:64px}
+.kbw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px;padding-top:22px;border-top:2px solid var(--ink)}
+.kbw h2,.klw h2{margin:0 0 6px;font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kbw .uitleg{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+#kb{display:flex;flex-direction:column;gap:2px}
+#kb button{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 28px;gap:12px;align-items:center;border:0;background:none;padding:5px 6px;border-radius:6px;font:14px var(--sans);color:var(--ink);cursor:pointer;text-align:left}
+#kb button:hover,#kb button.aan{background:var(--panel)}#kb button.aan{outline:1.5px solid var(--k)}
+.kbn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kbb{height:8px;background:var(--panel);border-radius:4px;overflow:hidden}.kbb i{display:block;height:100%;background:var(--k);border-radius:4px}
+#kb small{font:12px var(--mono);color:var(--muted);text-align:right}
+.kbr{margin:6px 6px 0;font-size:13px;color:var(--faint)}
+.klw{margin-top:44px}
+.kbalk{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 8px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+#kq{flex:1 1 220px;min-width:0;font:15px var(--sans);padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink)}
+#ks{display:flex;border:1px solid var(--rule);border-radius:999px;padding:3px;font-size:13px}
+#ks button{border:0;background:none;font:inherit;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer}
+#ks button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#kt{font:12px var(--mono);color:var(--muted)}.kfx{border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:99px;padding:2px 9px;font:12px var(--sans);cursor:pointer}
+details.kg{border-bottom:1px solid var(--rule)}
+details.kg summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 2px;cursor:pointer;list-style:none}
+details.kg summary::-webkit-details-marker{display:none}
+details.kg summary:hover .kn{color:var(--act)}
+.kn{font:600 17px var(--sans);overflow-wrap:break-word}
+.kd{display:flex;gap:3px}.kd i{width:9px;height:9px;border-radius:50%;background:var(--k)}
+details.kg summary small{font:12px var(--mono);color:var(--muted);min-width:15em;text-align:right}
+.kin{padding:0 0 14px 14px;border-left:2px solid var(--rule);margin:0 0 12px 3px}
+.kr{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:4px 18px;padding:10px 0;border-top:1px dashed var(--rule)}
+.kr:first-child{border-top:0}
+.kw{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);font-size:14.5px;flex-wrap:wrap}
+.kw i{width:9px;height:9px;border-radius:50%;background:var(--k);flex:none;transform:translateY(-1px)}
+.kw small{font:12px var(--mono);color:var(--muted)}.kw:hover b{color:var(--k);text-decoration:underline}
+.ks{font-size:13.5px;color:var(--muted)}.ks.eigen{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.ks.over{color:var(--ins)}.ks.over a{color:inherit;font-weight:600}.ks.verw{color:var(--act)}
+.kt{grid-column:1/-1;margin:2px 0 0;font:15px/1.55 var(--serif);color:var(--ink)}
+.kleeg{color:var(--muted);padding:20px 0}
+@media (max-width:760px){
+.kbw{grid-template-columns:1fr;gap:18px}
+#kb button{grid-template-columns:minmax(0,1fr) 24px;gap:3px 10px;padding:6px}#kb .kbn{grid-column:1/-1;white-space:normal}
+details.kg summary{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+details.kg summary small{grid-column:1/-1;min-width:0;text-align:left}
+.kr{grid-template-columns:1fr}
+.kin{padding-left:10px}
+}
+</style>"""
+
+def begrippenpagina(cfg, bijgewerkt):
+    """De begrippenkaart: welke wet neemt welk begrip over (bouw/begrippen.py, script bouw/kaart.js)."""
+    ls = openbaar(cfg)
+    themas = [t for t in cfg.get("themas", []) if any(l.get("thema") == t["id"] for l in ls)]
+    _, wetten = verbanden_gegevens(ls, themas)
+    b = json.load(open(os.path.join(SITE, "begrippen.json"), encoding="utf-8"))
+    data = json.dumps({"wetten": wetten, **b}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    js = open(os.path.join(HOOFD, "bouw", "kaart.js"), encoding="utf-8").read()
+    n = len(b["begrippen"])
+    over = sum(1 for g in b["begrippen"] for x in g["defs"] if x.get("van"))
+    eigen = sum(1 for g in b["begrippen"] if sum(1 for x in g["defs"] if not x.get("van")) > 1)
+    held = f"""<p class="boven en"><a href="../">All legislation</a> · terms across the laws</p><p class="boven nl"><a href="../">Alle wetgeving</a> · begrippen tussen de wetten</p>
+<h1 class="en">Which law borrows <em>which term</em>.</h1>
+<h1 class="nl">Welke wet leent <em>welk begrip</em>.</h1>
+<p class="sub en">{over} definitions in the laws on this site take their meaning from another act, and {eigen} terms are defined separately in more than one law. Open a term to compare the definitions.</p>
+<p class="sub nl">{over} definities in de wetten op deze site ontlenen hun betekenis aan een andere handeling, en {eigen} begrippen worden in meer dan één wet elk apart gedefinieerd. Open een begrip om de definities te vergelijken.</p>"""
+    inhoud = f"""<section class="wrap kaart">
+<div class="kbw"><div><h2><span class="en">Sources</span><span class="nl">Bronnen</span></h2>
+<p class="uitleg"><span class="en">The acts whose definitions other laws take over most often. Click one to see those terms.</span><span class="nl">De handelingen waarvan andere wetten het vaakst een definitie overnemen. Klik er een aan voor die begrippen.</span></p></div>
+<div id="kb"></div></div>
+<div class="klw"><h2><span class="en">Terms</span><span class="nl">Begrippen</span></h2>
+<div class="kbalk"><input id="kq" type="search" autocomplete="off" placeholder="Search a term or law / Zoek een begrip of wet" aria-label="Search / Zoeken">
+<div id="ks" role="group"><button type="button" data-s="alle" aria-pressed="true"><span class="en">All</span><span class="nl">Alle</span></button><button type="button" data-s="over" aria-pressed="false"><span class="en">Taken over</span><span class="nl">Overgenomen</span></button><button type="button" data-s="eigen" aria-pressed="false"><span class="en">Defined twice or more</span><span class="nl">Vaker gedefinieerd</span></button></div>
+<span id="kt" aria-live="polite"></span></div>
+<div id="kl"></div></div>
+<p class="vb-meer" style="margin-top:28px"><a href="../verbanden/"><span class="en">All references between the laws</span><span class="nl">Alle verwijzingen tussen de wetten</span> →</a></p>
+</section>
+<script type="application/json" id="kaart-data">{data}</script><script>{js}</script>"""
+    return kader(cfg, bijgewerkt, titel=f"{E(cfg['naam'])}: terms across the EU digital laws",
+                 omschrijving="Which EU digital law takes which defined term from another act, and which terms several laws define separately: personal data, consumer, cybersecurity and more, with the definitions side by side.",
+                 canonical="begrippen/", wortel="../", held=held, inhoud=inhoud, extra_kop=KAART_STIJL + "\n")
+
 def werksetpagina(cfg, bijgewerkt):
     """Het verborgen overzicht: alleen via de link, niet op de startpagina of in de sitemap, met noindex."""
     ws = cfg.get("werkset", {})
@@ -421,11 +499,15 @@ def main():
     lettertypen()
     import verwijzingen
     verwijzingen.main()   # site/verbanden.json: verwijzingen tussen de wetten, voor het chorddiagram
+    import begrippen
+    begrippen.main()      # site/begrippen.json: overgenomen en gedeelde begrippen, voor de begrippenkaart
     ws = os.path.join(SITE, cfg.get("werkset", {}).get("map", "werkset"))
     os.makedirs(ws, exist_ok=True)
     os.makedirs(os.path.join(SITE, "verbanden"), exist_ok=True)
+    os.makedirs(os.path.join(SITE, "begrippen"), exist_ok=True)
     for pad, inh in ((os.path.join(SITE, "index.html"), startpagina(cfg, bijgewerkt)),
                      (os.path.join(SITE, "verbanden", "index.html"), verbandenpagina(cfg, bijgewerkt)),
+                     (os.path.join(SITE, "begrippen", "index.html"), begrippenpagina(cfg, bijgewerkt)),
                      (os.path.join(ws, "index.html"), werksetpagina(cfg, bijgewerkt))):
         open(pad, "w", encoding="utf-8").write(inh)
         fouten = controle.controleer(pad)
@@ -433,7 +515,7 @@ def main():
             sys.exit("\n".join("FOUT " + f for f in fouten))
     d = cfg["domein"]
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: https://{d}/sitemap.xml\n")
-    urls = [f"https://{d}/", f"https://{d}/verbanden/"] + [f"https://{d}/{l['map']}/" for l in openbaar(cfg)]   # de werkset niet
+    urls = [f"https://{d}/", f"https://{d}/verbanden/", f"https://{d}/begrippen/"] + [f"https://{d}/{l['map']}/" for l in openbaar(cfg)]   # de werkset niet
     open(os.path.join(SITE, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{bijgewerkt}</lastmod></url>\n" for u in urls) + "</urlset>\n")

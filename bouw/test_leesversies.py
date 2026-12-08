@@ -18,6 +18,7 @@ LET OP (melden, de site gaat wel online):
   - Engels en Nederlands lopen uiteen: een artikel ontbreekt in een taal of is veel korter of langer
   - een artikel is veel korter dan in de bron (bouw/alle-*/): er is bij het omzetten tekst verloren gegaan
   - veel minder verwijzingen tussen de wetten dan verwacht (MIN_VERWIJZINGEN)
+  - veel minder overgenomen begrippen dan verwacht (MIN_OVERGENOMEN), of de begrippenkaart ontbreekt
 """
 import glob, html, json, os, re, sys, warnings
 from lxml import etree
@@ -45,6 +46,7 @@ MIN_BRON = 0.6          # artikel op de pagina minstens 60% van de tekst in de b
 TAAL = (0.55, 1.9)      # Nederlands tussen 55% en 190% van het Engels
 MIN_LENGTE = 400        # alleen artikelen met minstens zoveel tekens vergelijken
 MIN_VERWIJZINGEN = 400  # verwijzingen tussen de wetten vanuit de hoofdteksten (7 december 2026: 497)
+MIN_OVERGENOMEN = 120   # overgenomen definities op de begrippenkaart (8 december 2026: 160)
 
 def gegevens(pad):
     t = open(pad, encoding="utf-8").read()
@@ -200,6 +202,18 @@ def site_controle(cfg):
             let_op("verbanden.json", f"maar {n} verwijzingen tussen de wetten (verwacht minstens {MIN_VERWIJZINGEN}): herkenning stuk?")
     if not os.path.exists(os.path.join(SITE, "verbanden", "index.html")):
         fout("verbanden", "matrixpagina ontbreekt (site.py)")
+    bp = os.path.join(SITE, "begrippen.json")
+    if not os.path.exists(bp) or not os.path.exists(os.path.join(SITE, "begrippen", "index.html")):
+        fout("begrippen", "begrippenkaart ontbreekt (site.py, begrippen.py)")
+    else:
+        b = json.load(open(bp, encoding="utf-8"))
+        n = sum(1 for g in b["begrippen"] for x in g["defs"] if x.get("van"))
+        if n < MIN_OVERGENOMEN:
+            let_op("begrippen.json", f"maar {n} overgenomen definities (verwacht minstens {MIN_OVERGENOMEN}): herkenning stuk?")
+        for g in b["begrippen"]:
+            for x in g["defs"]:
+                if x["m"] in werkset_mappen:
+                    fout("begrippen.json", f"noemt de werkset ({x['m']})")
     start = os.path.join(SITE, "index.html")
     if os.path.exists(start):
         t = open(start, encoding="utf-8").read()
