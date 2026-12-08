@@ -113,10 +113,10 @@ article.u.weg{opacity:.6}
 .par.weg .gone{color:var(--muted);text-decoration:line-through}
 .par.weg .door{font-family:var(--sans);font-size:12px;color:var(--faint);font-style:italic;margin:2px 0 4px}
 /* artikelkop zoals op de eIDAS-pagina: nummer en labels boven, knoppen rechts, titel eronder */
-.ah{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:start;margin-bottom:10px}
+.ah{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start;margin-bottom:10px}
 .anum{font-family:var(--mono);font-size:12.5px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .anum a.self{text-decoration:none;color:var(--muted)}.anum a.self:hover{color:var(--ink)}
-h3.at{grid-column:1/-1;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;margin:0;text-wrap:pretty}
+h3.at{grid-column:1/-1;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;margin:0;text-wrap:pretty;overflow-wrap:break-word}
 /* EN+NL: rijen met twee gelijke kolommen, zodat elk lid in beide talen op dezelfde hoogte begint */
 .pr,.duo-kop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
 .pr.kopr{align-items:center;margin-bottom:4px}
@@ -251,7 +251,14 @@ a.afb img{display:block;max-width:100%;height:auto;background:#fff;border:1px so
 .tbl table{border-collapse:collapse;font-size:14px;line-height:1.4;min-width:50%}
 .tbl th,.tbl td{border:1px solid var(--rule);padding:5px 9px;text-align:left;vertical-align:top}
 .tbl th{background:var(--panel);font-weight:600}
-@media (max-width:720px){.tbl.d1,.tbl.d2{margin-left:0}}
+/* telefoon: kleinere letter, lange samengestelde woorden afbreken, en een schaduw aan de kant waar de tabel verder gaat */
+@media (max-width:720px){
+  .tbl.d1,.tbl.d2{margin-left:0}
+  h3.at{hyphens:auto}
+  .tbl{background:linear-gradient(to right,var(--paper) 40%,transparent) left/28px 100% no-repeat local,linear-gradient(to left,var(--paper) 40%,transparent) right/28px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,color-mix(in srgb,var(--ink) 18%,transparent),transparent) left/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,color-mix(in srgb,var(--ink) 18%,transparent),transparent) right/12px 100% no-repeat scroll}
+  .tbl table{font-size:12.5px;line-height:1.35;min-width:0;table-layout:fixed;width:max(100%,calc(var(--k,1)*6.5em))}
+  .tbl th,.tbl td{padding:4px 6px;hyphens:auto;overflow-wrap:break-word}
+}
 /* verbonden wetten: knop in de kop en paneel (lezer.js, toonVerbonden) */
 .vwknop{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--rule);background:var(--card);color:var(--muted);border-radius:99px;padding:3px 11px;font:12.5px/1.5 var(--sans);white-space:nowrap;cursor:pointer}
 .vwknop:hover{color:var(--ink);border-color:var(--faint)}

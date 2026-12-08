@@ -159,12 +159,46 @@ def kort_celex(c):
 
 NOOT = re.compile(r"^\( (\d+) \) ")
 
+def tabelnoten(s):
+    """Voetnoten onder een gegevenstabel (bijlage III, deel B, van 2017/1132): de platte tekst heeft
+    '... {fn:1} ( 1 ) Under Article 16(2) ...', maar in de tabel staat de noot in een cel zonder nummer.
+    Elke noot krijgt in die cel weer zijn nummer ({noot:1}) en de verwijzing {fn:1} in de cellen wordt
+    {noot:1}. Alleen noten die in de platte tekst én in een cel te vinden zijn."""
+    delen = re.split(r"\( (\d+) \) ", s.get("t", ""))
+    if len(delen) < 3:
+        return
+    gevonden = set()
+    for nr, tekst in zip(delen[1::2], delen[2::2]):
+        begin = re.sub(r"\s+", " ", tekst).strip()[:40]
+        if len(begin) < 12:
+            continue
+        for rij in s["tabel"]:
+            for j, cel in enumerate(rij):
+                plat = re.sub(r"\s+", " ", cel or "")
+                if begin in plat and "{noot:%s}" % nr not in cel:
+                    # het begin van de noot in de cel terugvinden, ook als er regeleinden in staan
+                    m = re.search(r"\s+".join(map(re.escape, begin.split(" "))), cel)
+                    if m:
+                        rij[j] = cel[:m.start()] + "{noot:%s} " % nr + cel[m.start():]
+                        gevonden.add(nr)
+                        break
+            else:
+                continue
+            break
+    if gevonden:
+        for rij in s["tabel"]:
+            for j, cel in enumerate(rij):
+                rij[j] = re.sub(r"\{fn:(\d+)\}", lambda m: "{noot:%s}" % m.group(1) if m.group(1) in gevonden else m.group(0), cel or "")
+
 def noten(ps):
     """Voetnoten die in de tekst zelf staan (bij tabellen in een bijlage: '( 3 ) Cardinality 0 ...'):
     de verwijzing {fn:3} en het begin van de noot worden {noot:3}, en de lezer toont daar een 3 in
     superscript. Een verwijzing naar een voetnoot die niet in de tekst staat, laat de lezer weg. Een
     noot waarvan de verwijzing in een tabelkop stond (die de lezer niet toont), krijgt alleen het nummer."""
     segs = [s for p in ps for b in p.get("b", []) for s in b]
+    for s in segs:
+        if s.get("tabel"):
+            tabelnoten(s)
     nrs = {m.group(1) for s in segs for m in [NOOT.match(s.get("t", ""))] if m}
     if not nrs:
         return

@@ -95,6 +95,31 @@ def gegevenstabel_in_bijlage():
     finally:
         omzetten.TABELLEN = oud
 
+@geval
+def voetnoten_onder_een_tabel():
+    """Richtlijn 2017/1132, bijlage III, deel B: de voetnoten onder de tabel stonden in de laatste cel zonder nummer,
+    en de verwijzingen in de cellen verdwenen (8 december 2026). naar_lezer.tabelnoten zet ze weer als {noot:n}."""
+    from naar_lezer import noten
+    sg = {"t": "Directive Date 89/666/EEC 1 January 1993 {fn:1} 2012/17/EU 7 July 2014 {fn:2} ( 1 ) Under Article 16(2) of Directive 89/666/EC, Member States apply. ( 2 ) Under Article 5(2) of Directive 2012/17/EU Member States are required to:",
+          "tabel": [["Directive", "Date"], ["89/666/EEC", "1 January 1993 {fn:1}"], ["2012/17/EU", "7 July 2014 {fn:2}"],
+                    ["Under Article 16(2) of Directive 89/666/EC, Member States apply.\nUnder Article 5(2) of Directive 2012/17/EU Member States are required to:\n— Article 1(3)"]]}
+    noten([{"b": [[sg]]}])
+    assert sg["tabel"][1][1] == "1 January 1993 {noot:1}", sg["tabel"][1]
+    assert sg["tabel"][3][0].startswith("{noot:1} Under Article 16(2)"), sg["tabel"][3]
+    assert "\n{noot:2} Under Article 5(2)" in sg["tabel"][3][0], sg["tabel"][3]
+
+@geval
+def overgenomen_begrip_herkennen():
+    """Begrippenkaart (bouw/begrippen.py, 8 december 2026): een definitie die naar een andere handeling verwijst, is
+    overgenomen, met artikel en punt; 'as defined in Article 3 of this Regulation' niet."""
+    from begrippen import overname
+    v = overname("‘consent’ means consent as defined in Article 4, point (11), of Regulation (EU) 2016/679;")
+    assert v and v["c"] == "32016R0679" and v["na"] == "4" and v["p"] == "11" and "s" not in v, v
+    v = overname("‘data subject’ means data subject as referred to in Article 4, point (1), of Regulation (EU) 2016/679;")
+    assert v and v.get("s") == "v", v
+    assert overname("‘provider’ means a provider as defined in Article 3 of this Regulation, other than Regulation (EU) 2016/679;") is None
+    assert overname("‘user’ means a natural or legal person;") is None
+
 # ---------- definities in de lezer ----------
 
 def termen(e, titel, taal="en"):

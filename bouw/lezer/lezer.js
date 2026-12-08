@@ -155,7 +155,7 @@ function veilig(html) {
   return String(html || '').replace(/\s*\{fn:[^}]*\}/g, '').split(/(<\/?(?:ins|del|b)>)/).map((x, i) => i % 2 ? x : esc(x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'))).join('').replace(/\s*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>').replace(AFB, ' ');
 }
 function fmt(t, h, taal, opts) {
-  let html = esc(String(t || '').replace(/\s*\{fn:[^}]*\}/g, '')).replace(/\s*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>');
+  let html = esc(String(t || '').replace(/\s*\{fn:[^}]*\}/g, '')).replace(/[^\S\n]*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>');   // een regeleinde vóór een noot blijft (noten onder een tabel)
   const tm = !(opts && opts.geenTermen) && termen(h, taal);
   if (tm) html = html.replace(tm.re, (m, voor, term) => {
     const i = tm.per[term.toLowerCase()];
@@ -173,7 +173,9 @@ function tabelHtml(rijen, spans, d, m, h, taal) {
   // geen links naar artikelen in een tabel: in een concordantietabel gaat de linkerkolom over een andere handeling
   const cel = (c, tag, sp) => `<${tag}${sp && sp[0] > 1 ? ` colspan="${sp[0]}"` : ''}${sp && sp[1] > 1 ? ` rowspan="${sp[1]}"` : ''}>${fmt(c, h, taal, { geenTermen: true, geenLinks: true }).replace(/\n/g, '<br>')}</${tag}>`;
   const rij = (r, i, tag) => `<tr>${r.map((c, j) => cel(c, tag, spans && spans[i] && spans[i][j])).join('')}</tr>`;
-  return `<div class="tbl d${d}${m}"><table>${rijen.length ? `<thead>${rij(rijen[0], 0, 'th')}</thead>` : ''}<tbody>${rijen.slice(1).map((r, i) => rij(r, i + 1, 'td')).join('')}</tbody></table></div>`;
+  // aantal kolommen (met colspan meegeteld), voor de verdeling op de telefoon (lezer.css)
+  const k = Math.max(1, ...rijen.map((r, i) => r.reduce((n, c, j) => n + ((spans && spans[i] && spans[i][j] && spans[i][j][0]) || 1), 0)));
+  return `<div class="tbl d${d}${m}"><table style="--k:${k}">${rijen.length ? `<thead>${rij(rijen[0], 0, 'th')}</thead>` : ''}<tbody>${rijen.slice(1).map((r, i) => rij(r, i + 1, 'td')).join('')}</tbody></table></div>`;
 }
 // ---------- tekst van een eenheid ----------
 function parHtml(p, u, h, taal) {
