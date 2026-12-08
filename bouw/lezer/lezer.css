@@ -273,3 +273,8 @@ a.afb img{display:block;max-width:100%;height:auto;background:#fff;border:1px so
 .vwdef{font:500 10.5px var(--mono);background:var(--ins-bg);color:var(--ins);border-radius:4px;padding:0 4px;margin-left:4px}
 .vwalle{margin:18px 0 4px;font-size:14px}
 .vwknop.aan{background:var(--act-bg);border-color:color-mix(in srgb,var(--act) 45%,transparent);color:var(--act);font-weight:600}
+/* definitiepopup: begrip overgenomen of ook elders gedefinieerd (lezer.js, elders) */
+.defpop .del{margin-top:8px;padding:7px 9px;border-radius:6px;background:var(--panel);font-size:12.5px;line-height:1.5}
+.defpop .del>div>span{color:var(--muted)}
+.defpop .del a{color:var(--act);text-decoration:none}.defpop .del a:hover{text-decoration:underline}
+.defpop .del a.delk{display:inline-block;margin-top:3px;font-size:12px}

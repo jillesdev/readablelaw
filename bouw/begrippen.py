@@ -4,7 +4,8 @@
 Gebruik: python3 bouw/begrippen.py   (na de leesversies, vóór site.py; site.py roept het aan)
 Leest de begrippen uit site/<map>/index.html van de openbare leesversies van de algemene lezer (alleen de hoofdtekst,
 de lijst "begrippen" die naar_lezer.begrippen_van maakt) en schrijft site/begrippen.json:
-  {"begrippen": [{"en", "nl", "defs": [{m, a, w, wn, t, tn, van}]}],   m = map van de wet, a = anker op die pagina,
+  {"wetten": [{m, afk, kleur}] (voor de definitiepopup in de lezer),
+   "begrippen": [{"en", "nl", "defs": [{m, a, w, wn, t, tn, van}]}],   m = map van de wet, a = anker op die pagina,
                                                                        w/wn = vindplaats (en/nl), t/tn = definitie (ingekort),
                                                                        van = overgenomen uit: {h (handeling zoals in de tekst),
                                                                        c (CELEX), m (map, als de wet op de site staat), na, p, a,
@@ -152,7 +153,9 @@ def main():
             if v:
                 bronnen[v["c"]] += 1
                 namen.setdefault(v["c"], (v["h"], v.get("m")))
-    data = {"begrippen": uit, "bronnen": [{"c": c, "h": namen[c][0], "m": namen[c][1], "n": n} for c, n in bronnen.most_common()]}
+    namen_wet = {l["map"]: {"m": l["map"], "afk": l.get("afk") or {"en": l["titel"], "nl": l.get("titel_nl", l["titel"])}, "kleur": l.get("kleur")}
+                 for l in cfg["leesversies"] if l["map"] in pages}
+    data = {"wetten": list(namen_wet.values()), "begrippen": uit, "bronnen": [{"c": c, "h": namen[c][0], "m": namen[c][1], "n": n} for c, n in bronnen.most_common()]}
     json.dump(data, open(os.path.join(SITE, "begrippen.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     over = sum(1 for g in uit for x in g["defs"] if x.get("van"))
     print(f"begrippen: {len(uit)} begrippen op de kaart, {over} overgenomen definities uit {len(bronnen)} handelingen, {len(defs)} definities gelezen")

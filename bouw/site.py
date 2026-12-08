@@ -431,7 +431,7 @@ def begrippenpagina(cfg, bijgewerkt):
     themas = [t for t in cfg.get("themas", []) if any(l.get("thema") == t["id"] for l in ls)]
     _, wetten = verbanden_gegevens(ls, themas)
     b = json.load(open(os.path.join(SITE, "begrippen.json"), encoding="utf-8"))
-    data = json.dumps({"wetten": wetten, **b}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps({**b, "wetten": wetten}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     js = open(os.path.join(HOOFD, "bouw", "kaart.js"), encoding="utf-8").read()
     n = len(b["begrippen"])
     over = sum(1 for g in b["begrippen"] for x in g["defs"] if x.get("van"))

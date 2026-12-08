@@ -922,7 +922,51 @@ function termHtml(el) {
   if (tekst.length > 700) tekst = tekst.slice(0, 700) + '…';
   const waar = defWaar(h, d, t, u);
   const dd = tekst ? esc(tekst).replace(/^(\s*(?:\([^)]*\)\s*)?)([‘„“"'])([^’”"']+)([’”"'])/, '$1$2<b>$3</b>$4') : `<b>${esc(d.term)}</b>`;
-  return `<div class="dk"><span>${esc(S[UI].defHier)} ${esc(h.kort)}</span><span style="color:var(--faint);font-weight:500">${t.toUpperCase()}</span></div><div class="dd">${dd}</div><div class="dsrc"><a href="#${defAnker(h, d)}">${esc(waar)} →</a></div>`;
+  return `<div class="dk"><span>${esc(S[UI].defHier)} ${esc(h.kort)}</span><span style="color:var(--faint);font-weight:500">${t.toUpperCase()}</span></div><div class="dd">${dd}</div>${elders(h, d, t)}<div class="dsrc"><a href="#${defAnker(h, d)}">${esc(waar)} →</a></div>`;
+}
+// ---------- begrip elders: overgenomen uit een andere wet, of ook elders gedefinieerd (site/begrippen.json, bouw/begrippen.py) ----------
+// Alleen in openbare leesversies en alleen voor definities in de hoofdtekst. begrippen.json laadt bij de eerste popup;
+// daarna tekent de open popup zich opnieuw.
+const BW = {
+  en: { van: 'Taken from', verw: 'Refers to', ook: 'Also defined in', meer: n => `+${n} more`, kaart: 'Compare on the terms map' },
+  nl: { van: 'Overgenomen uit', verw: 'Verwijst naar', ook: 'Ook gedefinieerd in', meer: n => `+${n} meer`, kaart: 'Vergelijk op de begrippenkaart' },
+};
+let BGR = null;   // null: niet geladen; 'laden'; of {idx, wetten}
+function laadBegrippen() {
+  if (BGR || !openbaar()) return;
+  BGR = 'laden';
+  fetch('../begrippen.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
+    const idx = {}, wetten = Object.fromEntries((j.wetten || []).map(w => [w.m, w]));
+    j.begrippen.forEach(g => g.defs.forEach(x => { idx[x.m + '|' + x.a] = { g, x }; }));
+    BGR = { idx, wetten };
+    if (DEFPOP.voor) DEFPOP.toon(DEFPOP.voor);
+  }).catch(() => { BGR = { idx: {}, wetten: {} }; });
+}
+function elders(h, d, t) {
+  if (!BGR) laadBegrippen();
+  if (!BGR || BGR === 'laden' || !h.hoofd) return '';
+  const hier = hierMap(), r = BGR.idx[hier + '|' + defAnker(h, d)];
+  if (!r) return '';
+  const nl = UI === 'nl', W = BW[UI];
+  const naam = m => { const w = BGR.wetten[m]; return w ? (w.afk[UI] || w.afk.en) : m; };
+  const pad = (m, a) => m === hier ? `#${a}` : `../${m}/#${a}`;
+  const regels = [];
+  const v = r.x.van;
+  if (v) {
+    const plek = v.na ? (nl ? ` art. ${v.na}${v.p ? `, punt ${v.p}` : ''}` : ` Art. ${v.na}${v.p ? `, point (${v.p})` : ''}`) : '';
+    const bron = v.m ? naam(v.m) : (nl ? v.h.replace(/^Regulation /, 'Verordening ').replace(/^Directive /, 'Richtlijn ').replace(/^Decision /, 'Besluit ').replace(/ No /, ' nr. ') : v.h);
+    const tekst = esc(bron + plek);
+    regels.push(`<div><span>${esc(v.s ? W.verw : W.van)}</span> ${v.m && v.a ? `<a href="${pad(v.m, v.a)}">${tekst}</a>` : tekst}</div>`);
+  }
+  // andere wetten met hetzelfde begrip (eigen definities eerst, de bron van een overname niet nog eens)
+  const ander = [...new Map(r.g.defs.filter(x => x.m !== hier && !(v && v.m === x.m)).map(x => [x.m, x])).values()];
+  if (ander.length) {
+    const max = 5, links = ander.slice(0, max).map(x => `<a href="${pad(x.m, x.a)}">${esc(naam(x.m))}</a>`).join(', ');
+    regels.push(`<div><span>${esc(W.ook)}</span> ${links}${ander.length > max ? ` ${esc(W.meer(ander.length - max))}` : ''}</div>`);
+  }
+  if (!regels.length) return '';
+  const sl = encodeURIComponent(r.g.en.toLowerCase().replace(/\s+/g, '-'));
+  return `<div class="del">${regels.join('')}<a class="delk" href="../begrippen/#${sl}">${esc(W.kaart)} →</a></div>`;
 }
 const DEFPOP = RL.definities({ kies: '.term', vul: termHtml, aan: () => DEFS, boven: () => { const f = $('#filterbar'); return f && f.offsetParent ? Math.max(RL.barOnder(), f.getBoundingClientRect().bottom) : RL.barOnder(); } });
 document.body.classList.toggle('nodefs', !DEFS);

@@ -80,7 +80,8 @@
   document.documentElement.lang = taal;
   new MutationObserver(() => { if (document.documentElement.lang !== taal) { taal = document.documentElement.lang; toon(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   // een begrip in de URL (#personal-data) opent dat begrip
-  const h = decodeURIComponent(location.hash.slice(1)).replace(/-/g, ' ').toLowerCase();
+  const slug = x => x.toLowerCase().replace(/\s+/g, '-');
+  const h = slug(decodeURIComponent(location.hash.slice(1)));
   toon();
-  if (h) { const d = [...L.querySelectorAll('details.kg')].find(x => x.querySelector('.kn .en').textContent.toLowerCase() === h); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }
+  if (h) { const d = [...L.querySelectorAll('details.kg')].find(x => slug(x.querySelector('.kn .en').textContent) === h); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }
 })();
