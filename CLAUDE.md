@@ -27,10 +27,12 @@ Leesbare versies van wetgeving op https://readablelaw.eu: de actuele tekst, wijz
 .venv/bin/python bouw/site.py                    # startpagina, robots.txt, sitemap, CNAME
 .venv/bin/python bouw/test_omzetten.py          # lastige gevallen van de omzetting (draait ook in bouw_alles.py)
 .venv/bin/python bouw/test_leesversies.py        # controle van de gebouwde site; --eidas OUD.html voor regel 4
+.venv/bin/python bouw/test_tekst.py              # tekst van elke leesversie woord voor woord tegen de bron
+.venv/bin/python bouw/test_browser.py [MAP]      # elke pagina in de browser (Playwright, lokaal met Chrome), 2 minuten
 python3 -m http.server 8765 -d site              # bekijken op http://localhost:8765
 ```
 
-- De bouw vraagt Python 3.12, net als de workflow. De systeem-`python3` van de Mac is 3.9 en werkt niet. `.venv` (niet in git) heeft Python 3.12 met lxml en beautifulsoup4. Ontbreekt die: `brew install python@3.12 && python3.12 -m venv .venv && .venv/bin/pip install lxml beautifulsoup4`.
+- De bouw vraagt Python 3.12, net als de workflow. De systeem-`python3` van de Mac is 3.9 en werkt niet. `.venv` (niet in git) heeft Python 3.12 met lxml, beautifulsoup4 en playwright. Ontbreekt die: `brew install python@3.12 && python3.12 -m venv .venv && .venv/bin/pip install lxml beautifulsoup4 playwright`.
 
 - De opgehaalde teksten staan in `bouw/alle/` en `bouw/alle-<naam>/` en zijn niet in git. Ontbreken ze, bouw dan één keer met `--ophalen`.
 - Elke bouw eindigt met `controle.py`. Een bouw die daar stopt, gaat niet online. Los de oorzaak op en zet de controle nooit uit.

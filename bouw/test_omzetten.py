@@ -236,6 +236,18 @@ def tekstverlies_gevonden_met_de_tekstvergelijking():
     assert tab.get("s") == "I" and tab["tabel"][0][0] == "Area", tab
 
 @geval
+def voetnoot_alleen_aan_het_begin_van_een_cel():
+    """NIS2 bijlage I: de titel van de richtlijn uit voetnoot 1 staat ook midden in een cel; tabelnoten zette daar een
+    tweede {noot:1} ("of¹ Directive (EU) 2019/944"). Gevonden met test_browser.py (8 december 2026)."""
+    from naar_lezer import tabelnoten
+    s = {"t": "Electricity undertakings ( 1 ) Directive (EU) 2019/944 of the European Parliament and of the Council",
+         "tabel": [["Sector", "Electricity undertakings as defined in Article 2 of Directive (EU) 2019/944 of the European Parliament and of the Council {fn:1}"],
+                   ["", "Directive (EU) 2019/944 of the European Parliament and of the Council"]]}
+    tabelnoten(s)
+    assert "{noot:1} Directive" not in s["tabel"][0][1], s["tabel"][0][1]
+    assert s["tabel"][1][1].startswith("{noot:1} Directive"), s["tabel"][1][1]
+
+@geval
 def meervoud_van_begrippen_in_de_lezer():
     """Lezer (8 december 2026): "consumers" en "bevoegde autoriteiten" horen bij hun begrip, "data" en "gegevens" krijgen
     geen vorm. De regels staan in lezer.js (termVormen); bouw/test_vormen.js test ze met node. Zonder node: overgeslagen."""

@@ -39,7 +39,9 @@ jobs:
           python-version: "3.12"
 
       - name: Afhankelijkheden
-        run: pip install lxml beautifulsoup4
+        run: |
+          pip install lxml beautifulsoup4 playwright
+          python -m playwright install --with-deps chromium
 
       # De teksten van de vorige run terugzetten. Ophalen slaat bestanden over die er al zijn, en als
       # Cellar onbereikbaar is, bouwt de site met deze teksten (zie "LET OP" in het verslag).
@@ -65,6 +67,8 @@ jobs:
           python3 bouw/test_leesversies.py 2>&1 | tee -a bouwlog.txt
           # tekstvergelijking: elk artikel en elke bijlage woord voor woord tegen de bron; een FOUT houdt de site offline
           python3 bouw/test_tekst.py 2>&1 | tee -a bouwlog.txt
+          # browsertest: elke pagina in Chromium op 1280 en 390 px, getoonde tekst tegen de gegevens; een FOUT houdt de site offline
+          python3 bouw/test_browser.py 2>&1 | tee -a bouwlog.txt
 
       - name: Verslag
         if: always()

@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Browsertest: laadt elke pagina van de gebouwde site in een echte browser (Chromium, via Playwright).
+
+Gebruik: python3 bouw/test_browser.py [MAP ...]   (zonder MAP: alle pagina's; nodig: pip install playwright, en
+         lokaal Chrome of `python -m playwright install chromium`)
+
+Per pagina, op desktop (1280 px, licht) en telefoon (390 px, donker):
+  - geen JavaScript-fout en geen foutmelding in de console;
+  - de pagina is niet breder dan het scherm (een tabel die binnen haar eigen kader scrolt, mag);
+  - in de lezer, per handeling en in het Engels, het Nederlands en EN+NL: alle eenheden uit het gegevensblok staan
+    als artikel op het scherm, en elk woord van de tekst in de gegevens staat ook in de getoonde tekst (de opmaak in
+    lezer.js verliest niets). Samen met test_tekst.py (bron -> gegevens) dekt dit bron -> scherm;
+  - de inhoudsopgave linkt alleen naar artikelen die bestaan;
+  - begrippenkaart en verbandenpagina: elke link naar een leesversie wijst naar een eenheid die bestaat.
+Verzoeken naar andere hosts (de bezoekersteller) worden geblokkeerd. Elke fout is een FOUT; de site gaat niet online.
+"""
+import functools, http.server, json, os, re, sys, threading
+from collections import Counter
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+HOOFD = os.path.dirname(HIER)
+SITE = os.path.join(HOOFD, "site")
+FOUTEN = []
+SCHERMEN = [("desktop", {"width": 1280, "height": 800}, "light"), ("telefoon", {"width": 390, "height": 844}, "dark")]
+
+def fout(waar, wat):
+    FOUTEN.append(f"FOUT {waar}: {wat}")
+    print(FOUTEN[-1], flush=True)
+
+class Stil(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+def server():
+    s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Stil, directory=SITE))
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    return s, f"http://127.0.0.1:{s.server_address[1]}"
+
+# te brede elementen: rechterrand buiten het scherm, niet binnen een eigen scrollkader
+BREEDTE_JS = """() => {
+  const w = document.documentElement.clientWidth;
+  if (document.documentElement.scrollWidth <= w + 1) return null;
+  const scrollt = el => { for (let p = el.parentElement; p; p = p.parentElement) {
+      const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll' || o === 'hidden') return true; } return false; };
+  const te = [...document.querySelectorAll('body *')].filter(el => { const r = el.getBoundingClientRect();
+      return r.width && r.right > w + 1 && !scrollt(el); }).slice(0, 3)
+      .map(el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : '')
+           + ' (' + Math.round(el.getBoundingClientRect().right) + ' px): ' + (el.textContent || '').trim().slice(0, 50));
+  return {breed: document.documentElement.scrollWidth, scherm: w, te};
+}"""
+
+# getoonde tekst tegen het gegevensblok, voor de handeling die nu op het scherm staat
+TEKST_JS = r"""(taal) => {
+  const d = JSON.parse(document.getElementById('wet').textContent);
+  const arts = [...document.querySelectorAll('article.u')];
+  if (!arts.length) return {fout: 'geen artikelen op het scherm'};
+  const hid = arts[0].id.split('/')[0];
+  const h = d.handelingen.find(x => x.id === hid);
+  if (!h) return {fout: 'handeling ' + hid + ' niet in de gegevens'};
+  // weg: voetnoottekens, afbeeldingen, en bij een link (Basiswettenbestand) het doel tussen \ue000 en \ue001
+  const woorden = s => (s || '').replace(/\{(fn|noot):[^}]*\}/g, ' ').replace(/\ue010[^\ue011]*\ue011/g, ' ')
+      .replace(/\ue000[^\ue001]*\ue001/g, ' ')
+      .toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+  // een voetnootcijfer staat tegen het woord ervoor ("Council1"): spatie ervoor, alleen voor het lezen
+  document.querySelectorAll('article.u sup').forEach(s => { if (!s.dataset.tt) { s.dataset.tt = 1; s.before(' '); s.after(' '); } });
+  const getoond = new Map(arts.map(a => [a.id.slice(hid.length + 1), a]));
+  const uit = {hid, eenheden: h.eenheden.length, getoond: arts.length, ontbreekt: [], mist: []};
+  for (const u of h.eenheden) {
+    if (u.weg) continue;   // geschrapt: geen tekst, de lezer toont het alleen in de inhoudsopgave
+    const a = getoond.get(u.id);
+    if (!a) { uit.ontbreekt.push(u.id); continue; }
+    const scherm = new Counter(woorden(a.innerText));
+    const talen = taal === 'ennl' ? ['en', 'nl'] : [taal];
+    for (const t of talen) {
+      if (!(u[t] || []).length) continue;
+      const nodig = new Counter([]);
+      for (const p of u[t]) for (const b of p.b || []) for (const sg of b) {
+        if (sg.del) continue;
+        nodig.add(woorden(sg.tabel ? sg.tabel.map(r => r.join(' ')).join(' ') : sg.t));
+      }
+      const mist = [];
+      for (const [w, n] of nodig.m) if ((scherm.m.get(w) || 0) < (talen.length > 1 ? 1 : n)) mist.push(w);
+      if (mist.length) uit.mist.push(u.id + ' (' + t + '): ' + mist.slice(0, 12).join(' '));
+    }
+  }
+  return uit;
+  function Counter(ws) { const m = new Map(); const c = {m, add(l) { for (const w of l) m.set(w, (m.get(w) || 0) + 1); }}; c.add(ws); return c; }
+}"""
+
+def kies_taal(page, taal):
+    """Taalknop (data-t: en, nl, both), via JavaScript. Op de telefoon schakelt een klik door naar de volgende taal
+    (en, nl, both), dus klikken tot de gevraagde knop ingedrukt is."""
+    t = "both" if taal == "ennl" else taal
+    for _ in range(4):
+        if page.evaluate("t => document.querySelector(`button[data-t='${t}']`).getAttribute('aria-pressed') === 'true'", t):
+            break
+        page.evaluate("t => document.querySelector(`button[data-t='${t}']`).click()", t)
+        page.wait_for_timeout(100)
+    else:
+        fout(page.url, f"taal {taal} niet te kiezen")
+
+def lezer_controle(page, waar, d, scherm):
+    hids = [h["id"] for h in d["handelingen"]]
+    # desktop: elke handeling in alle drie de talen; telefoon: hoofdtekst in alle talen (breedte), de rest in het Engels
+    for i, hid in enumerate(hids):
+        if not next(h for h in d["handelingen"] if h["id"] == hid)["eenheden"]:
+            if scherm == "desktop":
+                print(f"LET OP test_browser: {waar} {hid}: handeling zonder artikelen of bijlagen, de pagina toont geen tekst", flush=True)
+            continue
+        page.evaluate("h => { location.hash = '#' + h; }", hid)
+        try:
+            page.wait_for_function("h => { const a = document.querySelector('article.u'); return a && a.id.startsWith(h + '/'); }", arg=hid, timeout=15000)
+        except Exception:
+            eerste = page.evaluate("() => (document.querySelector('article.u') || {}).id")
+            fout(f"{waar} {hid} {scherm}", f"handeling opent niet via #{hid} (eerste artikel op het scherm: {eerste})")
+            continue
+        talen = ("en", "nl", "ennl") if scherm == "desktop" or i == 0 else ("en",)
+        for taal in talen:
+            kies_taal(page, taal)
+            for _ in range(15):   # het opnieuw tekenen kan even duren (telefoon, grote handeling)
+                r = page.evaluate(TEKST_JS, taal)
+                if r.get("fout") or not (r["mist"] or r["ontbreekt"]):
+                    break
+                page.wait_for_timeout(200)
+            if r.get("fout"):
+                fout(f"{waar} {hid} {scherm} {taal}", r["fout"]); continue
+            if r["ontbreekt"]:
+                fout(f"{waar} {hid} {scherm} {taal}", f"{len(r['ontbreekt'])} eenheden niet op het scherm: {' '.join(r['ontbreekt'][:8])}")
+            for m in r["mist"][:5]:
+                fout(f"{waar} {hid} {scherm} {taal}", f"woorden uit de gegevens niet op het scherm: {m}")
+            if scherm == "telefoon":
+                b = page.evaluate(BREEDTE_JS)
+                if b:
+                    fout(f"{waar} {hid} {scherm} {taal}", f"pagina {b['breed']} px breed op een scherm van {b['scherm']} px: {'; '.join(b['te'])}")
+        kies_taal(page, "en")
+    # inhoudsopgave: elke link naar een artikel van deze pagina bestaat in de gegevens
+    ids = {f"{h['id']}/{u['id']}" for h in d["handelingen"] for u in h["eenheden"]} | set(hids)
+    dood = sorted({h for h in page.eval_on_selector_all("a[href^='#']", "as => as.map(a => a.getAttribute('href').slice(1).replace(/\\/$/, ''))")   # '#h/' is de hele handeling
+                   if h and "/" in h and h not in ids and not any(h.startswith(i + "-") for i in ids)})
+    if dood:
+        fout(f"{waar} {scherm}", f"{len(dood)} links in de inhoudsopgave zonder artikel: {' '.join(dood[:6])}")
+
+def gegevens_ids(map_):
+    pad = os.path.join(SITE, map_, "index.html")
+    if not os.path.exists(pad):
+        return None
+    m = re.search(r'<script id="wet" type="application/json">(.*?)</script>', open(pad, encoding="utf-8").read(), re.S)
+    if not m:
+        return None
+    d = json.loads(m.group(1))
+    return {f"{h['id']}/{u['id']}" for h in d["handelingen"] for u in h["eenheden"]} | {h["id"] for h in d["handelingen"]}
+
+def bestaat(doel, ids):
+    """Een anker is een eenheid of een deel ervan (lid, definitie: '<eenheid>-1', '<eenheid>-def-3')."""
+    return doel in ids or any(doel.startswith(i + "-") for i in ids if "/" in i)
+
+def links_naar_leesversies(page, waar):
+    """Links op de begrippenkaart en de verbandenpagina naar ../<map>/#<handeling>/<eenheid>: het doel bestaat."""
+    hrefs = page.eval_on_selector_all("a[href^='../']", "as => as.map(a => a.getAttribute('href'))")
+    cache, dood = {}, []
+    for h in sorted(set(hrefs)):
+        m = re.match(r"\.\./([^/#]+)/(?:index\.html)?(?:#(.*))?$", h)
+        if not m:
+            continue
+        if m.group(1) not in cache:
+            cache[m.group(1)] = gegevens_ids(m.group(1))
+        ids = cache[m.group(1)]
+        if not os.path.exists(os.path.join(SITE, m.group(1), "index.html")):
+            dood.append(h)
+        elif ids is not None and m.group(2) and not bestaat(m.group(2), ids):
+            dood.append(h)
+    if dood:
+        fout(waar, f"{len(dood)} van {len(set(hrefs))} links wijzen naar een artikel dat niet bestaat: {' '.join(dood[:6])}")
+    return len(set(hrefs))
+
+def main():
+    from playwright.sync_api import sync_playwright
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    cfg = json.load(open(os.path.join(HOOFD, "site.json"), encoding="utf-8"))
+    paginas = [("start", ""), ("begrippen", "begrippen/"), ("verbanden", "verbanden/")] + \
+              [(l["map"], l["map"] + "/") for l in cfg["leesversies"]]
+    if args:
+        paginas = [p for p in paginas if p[0] in args]
+    srv, basis = server()
+    n = 0
+    with sync_playwright() as p:
+        try:
+            browser = p.chromium.launch()
+        except Exception:
+            browser = p.chromium.launch(channel="chrome")   # lokaal: de geïnstalleerde Chrome
+        for naam, pad in paginas:
+            if not os.path.exists(os.path.join(SITE, pad, "index.html")):
+                fout(naam, "pagina niet gebouwd"); continue
+            for scherm, maat, schema in SCHERMEN:
+                ctx = browser.new_context(viewport=maat, color_scheme=schema, locale="en-GB")
+                ctx.route(re.compile(r"^https?://(?!127\.0\.0\.1)"), lambda r: r.abort())
+                page = ctx.new_page()
+                meldingen = []
+                page.on("pageerror", lambda e: meldingen.append(f"JavaScript-fout: {e}"))
+                page.on("console", lambda m: m.type == "error" and "net::ERR_FAILED" not in m.text
+                        and "Failed to load resource" not in m.text and meldingen.append(f"console: {m.text[:200]}"))
+                page.goto(f"{basis}/{pad}", wait_until="load")
+                page.wait_for_timeout(300)
+                waar = f"{naam} {scherm}"
+                is_lezer = page.locator("script#wet").count() > 0 and page.locator("article.u").count() > 0
+                if is_lezer:
+                    d = json.loads(page.locator("script#wet").text_content())
+                    lezer_controle(page, naam, d, scherm)
+                elif naam in ("begrippen", "verbanden") and scherm == "desktop":
+                    if naam == "begrippen":
+                        page.locator("details").evaluate_all("ds => ds.forEach(d => d.open = true)")
+                    links_naar_leesversies(page, waar)
+                b = page.evaluate(BREEDTE_JS)
+                if b and scherm == "telefoon":
+                    fout(waar, f"pagina {b['breed']} px breed op een scherm van {b['scherm']} px: {'; '.join(b['te'])}")
+                for m in dict.fromkeys(meldingen):
+                    fout(waar, m)
+                ctx.close()
+                n += 1
+            print(f"  {naam}", flush=True)
+        browser.close()
+    srv.shutdown()
+    print(f"test_browser: {n} pagina's geladen (desktop en telefoon), {len(FOUTEN)} fout(en)")
+    return 1 if FOUTEN else 0
+
+if __name__ == "__main__":
+    sys.exit(main())

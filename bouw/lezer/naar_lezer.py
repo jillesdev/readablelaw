@@ -176,10 +176,12 @@ def tabelnoten(s):
             for j, cel in enumerate(rij):
                 plat = re.sub(r"\s+", " ", cel or "")
                 if begin in plat and "{noot:%s}" % nr not in cel:
-                    # het begin van de noot in de cel terugvinden, ook als er regeleinden in staan
-                    m = re.search(r"\s+".join(map(re.escape, begin.split(" "))), cel)
+                    # het begin van de noot in de cel terugvinden, ook als er regeleinden in staan; alleen aan het begin
+                    # van de cel of van een regel (NIS2 bijlage I: de titel van de richtlijn uit de noot staat ook midden
+                    # in een cel, en kreeg daar het nummer)
+                    m = re.search(r"(?:^|\n)[^\S\n]*(" + r"\s+".join(map(re.escape, begin.split(" "))) + ")", cel)
                     if m:
-                        rij[j] = cel[:m.start()] + "{noot:%s} " % nr + cel[m.start():]
+                        rij[j] = cel[:m.start(1)] + "{noot:%s} " % nr + cel[m.start(1):]
                         gevonden.add(nr)
                         break
             else:
