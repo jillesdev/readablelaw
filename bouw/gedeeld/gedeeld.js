@@ -133,12 +133,14 @@ window.addEventListener('scroll', () => {
 // ctx(knop) geeft { kop, notaties: [[sleutel, label]], onderdelen: ['a', 'b'], heel, ptLabel(f, x),
 //   heeftTekst(f), str(f, onderdeel), txt(f, onderdeel) }. woorden() geeft de teksten van het venster.
 const CITEER_ICOON = '<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M3 4.5h4v4.2c0 2.3-1.2 3.6-3.4 4.1l-.5-1.2c1.2-.4 1.8-1.1 1.9-2.2H3V4.5Zm6 0h4v4.2c0 2.3-1.2 3.6-3.4 4.1l-.5-1.2c1.2-.4 1.8-1.1 1.9-2.2H9V4.5Z"/></svg>';
-const citeKnop = (attrs, titel) => `<button class="citeb" type="button" ${attrs} title="${esc(titel)}" aria-label="${esc(titel)}">${CITEER_ICOON}</button>`;
+// Met feedback aan (site.json, "feedback") staat onder de citeerknop een vlag met dezelfde gegevens (zie feedback hieronder).
+const citeKnop = (attrs, titel) => `<button class="citeb" type="button" ${attrs} title="${esc(titel)}" aria-label="${esc(titel)}">${CITEER_ICOON}</button>` + (FB ? vlagKnop(attrs) : '');
 async function kopieer(s) {
   try { await navigator.clipboard.writeText(s); return true; } catch (e) {}
   try { const ta = document.createElement('textarea'); ta.value = s; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; }
 }
 function citeer({ ctx, woorden, boven = barOnder, voorOpenen = () => {} }) {
+  VINDPLAATS = ctx;   // de feedbackvlag gebruikt dezelfde vindplaats
   const CS = { f: 'kort', tx: 0, pt: '' };
   try { Object.assign(CS, JSON.parse(localStorage.getItem('eidas-cite') || '{}')); } catch (e) {}
   CS.pt = '';
@@ -193,6 +195,151 @@ function citeer({ ctx, woorden, boven = barOnder, voorOpenen = () => {} }) {
   return { verberg, get open() { return !!voor; } };
 }
 
+// ---------- feedback: vlag per bepaling en knop in de kopbalk, formulier in het zijpaneel ----------
+// Alleen als site.json een adres heeft ("feedback": {"url", "sleutel", "dienst"}). Het formulier stuurt JSON naar dat adres:
+// Forminit (https://forminit.com/f/<id>, velden als "blocks"), Web3Forms ("sleutel" als access_key) of Formspree (losse velden). Meegestuurd: leesversie, bepaling, taal, pagina en
+// wat de bezoeker invult; het e-mailadres alleen als de bezoeker het zelf invult.
+const FB = SITE.feedback && SITE.feedback.url ? SITE.feedback : null;
+let VINDPLAATS = null;
+const VLAG = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 3 1.8 3h-8"/></svg>';
+const BALLON = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 3.5h11v7.5H7l-3 2.5V11H2.5z"/></svg>';
+const isNl = () => (root.lang || '').startsWith('nl');
+const FW = {
+  en: { knop: 'Feedback', vlag: 'Report something about this provision', kop: 'Feedback', titel: 'What could be better?', titelVlag: 'Report something about this provision',
+        over: 'About', inBeeld: 'in view', wat: 'What is it about?',
+        soorten: [['tekst', 'Error in the text'], ['vertaling', 'Translation'], ['werking', 'Something does not work'], ['idee', 'Idea']],
+        toel: 'Your message', mail: 'Email', optioneel: '(optional, only if you want a reply)', verstuur: 'Send', bezig: 'Sending…',
+        priv: d => `Your message goes${d ? ' via ' + d : ''} to the maker of Readable Law, with the page, the provision and the language, and your email address only if you fill it in.${d ? ' ' + d + ' also records your IP address and the country and city it points to.' : ''}`,
+        leeg: 'Please write a few words first.', wacht: 'Please wait a few seconds and try again.', fout: 'Sending failed. Please try again later.', bedankt: 'Thank you, your message has been sent.', nog: 'Send another message',
+        hulp: 'Spotted something that is not right, or have an idea?', hulpKnop: 'Give feedback' },
+  nl: { knop: 'Feedback', vlag: 'Meld iets over deze bepaling', kop: 'Feedback', titel: 'Wat kan beter?', titelVlag: 'Meld iets over deze bepaling',
+        over: 'Over', inBeeld: 'in beeld', wat: 'Waar gaat het over?',
+        soorten: [['tekst', 'Fout in de tekst'], ['vertaling', 'Vertaling'], ['werking', 'Werkt niet goed'], ['idee', 'Idee']],
+        toel: 'Je bericht', mail: 'E-mail', optioneel: '(optioneel, alleen als je antwoord wilt)', verstuur: 'Versturen', bezig: 'Versturen…',
+        priv: d => `Je bericht gaat${d ? ' via ' + d : ''} naar de maker van Readable Law, met de pagina, de bepaling en de taal, en je e-mailadres alleen als je het invult.${d ? ' ' + d + ' legt ook je IP-adres vast, en het land en de plaats die daarbij horen.' : ''}`,
+        leeg: 'Schrijf eerst een paar woorden.', wacht: 'Wacht een paar seconden en probeer het opnieuw.', fout: 'Versturen lukte niet. Probeer het later opnieuw.', bedankt: 'Bedankt, je bericht is verstuurd.', nog: 'Nog een bericht sturen',
+        hulp: 'Iets gezien dat niet klopt, of een idee?', hulpKnop: 'Geef feedback' }
+};
+const fw = () => FW[isNl() ? 'nl' : 'en'];
+function vlagKnop(attrs) { const t = fw().vlag; return `<button class="fbflag" type="button" ${attrs} title="${esc(t)}" aria-label="${esc(t)}">${VLAG}</button>`; }
+// de leesversie: titel uit het wisselmenu, anders de titel van de pagina
+function wetNaam() {
+  const l = (SITE.leesversies || []).find(x => x.hier);
+  return l ? (isNl() && l.titel_nl ? l.titel_nl : l.titel) : document.title.split(' · ')[0];
+}
+// vindplaats en tekst van een knop met citeergegevens (citeerknop of vlag), in de eerste notatie van de pagina
+function plekVan(knop) {
+  if (!VINDPLAATS || !knop) return null;
+  let C = null; try { C = VINDPLAATS(knop); } catch (e) {}
+  if (!C) return null;
+  // Engelse interface: de Engelse notatie als de bepaling die kent
+  const f = (!isNl() && C.notaties.find(n => n[0] === 'en') || C.notaties[0])[0]; let tekst = '';
+  try { tekst = C.heeftTekst(f) ? C.txt(f, '') : ''; } catch (e) {}
+  return { plek: C.str(f, ''), kop: C.kop, tekst: tekst.replace(/\s+/g, ' ').trim() };
+}
+// de bepaling bovenin beeld: de eerste zichtbare citeerknop onder de kopbalk en de vaste knoppenbalk
+function plekInBeeld() {
+  const fb = document.querySelector('.filterbar');
+  const top = Math.max(barOnder(), fb && fb.offsetParent ? fb.getBoundingClientRect().bottom : 0), vh = window.innerHeight;
+  for (const b of document.querySelectorAll('.citeb')) {
+    if (!b.offsetParent) continue;
+    const r = b.getBoundingClientRect();
+    if (r.top >= top && r.top < vh) return plekVan(b);
+  }
+  return null;
+}
+const FBS = { soort: '', bericht: '', email: '' };   // wat de bezoeker al typte, ook na sluiten van het paneel
+let FBP = null;                                      // de bepaling waar het formulier nu over gaat
+function fbForm(p, vlag) {
+  const w = fw(), d = FB.dienst || '';
+  const kort = t => t.length > 220 ? t.slice(0, 220).replace(/\s+\S*$/, '') + ' …' : t;
+  const over = p ? `<label class="fbctx"><input type="checkbox" id="fbOver" checked><span><b>${esc(w.over)}: ${esc(p.plek)}</b>${vlag ? '' : `<small>${esc(w.inBeeld)}</small>`}${p.tekst && vlag ? `<q>${esc(kort(p.tekst))}</q>` : ''}</span></label>`
+                 : `<div class="fbctx"><span><b>${esc(w.over)}: ${esc(wetNaam())}</b></span></div>`;
+  return `<form class="fbf" id="fbf" novalidate>${over}
+  <span class="fbl" id="fbWat">${esc(w.wat)}</span>
+  <div class="fbsoort" role="group" aria-labelledby="fbWat">${w.soorten.map(([k, l]) => `<button type="button" data-fs="${k}" aria-pressed="${FBS.soort === k}">${esc(l)}</button>`).join('')}</div>
+  <label class="fbl" for="fbTxt">${esc(w.toel)}</label>
+  <textarea id="fbTxt" rows="5">${esc(FBS.bericht)}</textarea>
+  <label class="fbl" for="fbMail">${esc(w.mail)} <span>${esc(w.optioneel)}</span></label>
+  <input id="fbMail" type="email" autocomplete="email" value="${esc(FBS.email)}">
+  <input class="fbhp" name="botcheck" id="fbHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="fbpriv">${esc(w.priv(d))}</p>
+  <div class="fbact"><button type="submit" id="fbSend">${esc(w.verstuur)}</button><span id="fbMsg" role="status"></span></div></form>`;
+}
+function openFeedback(p, vlag) {
+  const w = fw();
+  FBP = p; if (vlag && !FBS.soort) FBS.soort = 'tekst';
+  paneel.open(w.kop, vlag ? w.titelVlag : w.titel, fbForm(p, vlag), 'feedback');
+  const kb = $('#fbBtn'); if (kb) kb.classList.add('on');
+}
+paneel.naSluiten(() => { const kb = $('#fbBtn'); if (kb) kb.classList.remove('on'); document.querySelectorAll('.fbflag.on').forEach(b => b.classList.remove('on')); });
+async function verstuur() {
+  const w = fw(), msg = $('#fbMsg'), knop = $('#fbSend');
+  FBS.bericht = $('#fbTxt').value; FBS.email = $('#fbMail').value.trim();
+  if (FBS.bericht.trim().length < 3) { msg.textContent = w.leeg; $('#fbTxt').focus(); return; }
+  if (FBS.email && !$('#fbMail').checkValidity()) { $('#fbMail').reportValidity(); return; }
+  const over = FBP && $('#fbOver') && $('#fbOver').checked ? FBP : null;
+  const soort = (w.soorten.find(s => s[0] === FBS.soort) || [, ''])[1];
+  // verborgen veld ingevuld: een robot. Doen alsof het gelukt is, niets versturen.
+  if ($('#fbHp').value) { $('#pbody').innerHTML = `<div class="fbklaar"><p>${esc(w.bedankt)}</p></div>`; return; }
+  let data = {
+    subject: `Readable Law · ${wetNaam()}${over ? ' · ' + over.plek : ''}${soort ? ' · ' + soort : ''}`,
+    from_name: 'Readable Law',
+    leesversie: wetNaam(), bepaling: over ? over.plek : '', tekst: over ? over.tekst.slice(0, 1500) : '',
+    soort, bericht: FBS.bericht.trim(), email: FBS.email,
+    taal: tekstTaal('en'), pagina: location.href
+  };
+  if (FB.sleutel) data.access_key = FB.sleutel;
+  const forminit = /(^|\.)forminit\.com$/.test(new URL(FB.url).hostname);
+  if (forminit) {
+    // Forminit: een blok per veld, de afzender alleen met e-mailadres (https://forminit.com/docs/submit-form-api/)
+    const blocks = ['leesversie', 'bepaling', 'soort', 'bericht', 'taal', 'pagina', 'tekst'].filter(k => data[k]).map(k => ({ type: 'text', name: k, value: data[k] }));
+    if (FBS.email) blocks.unshift({ type: 'sender', properties: { email: FBS.email } });
+    data = { blocks };
+  }
+  knop.disabled = true; knop.textContent = w.bezig; msg.textContent = '';
+  let ok = false, fout = w.fout;
+  try {
+    const r = await fetch(FB.url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+    let j = null; try { j = await r.json(); } catch (e) {}
+    ok = r.ok && !(j && j.success === false);
+    if (r.status === 429) fout = w.wacht;
+  } catch (e) {}
+  if (!$('#fbf')) return;   // paneel intussen gesloten of iets anders geopend
+  if (ok) {
+    FBS.bericht = ''; FBS.soort = '';
+    $('#pbody').innerHTML = `<div class="fbklaar"><p>${esc(w.bedankt)}</p><button type="button" class="fbopen">${esc(w.nog)}</button></div>`;
+  } else { knop.disabled = false; knop.textContent = w.verstuur; msg.textContent = fout; }
+}
+// knop in de kopbalk, vóór de hulpknop (op de telefoon staat hij in de hulp, zie feedbackHulp)
+function zetKopKnop() {
+  const h = $('#helpBtn'); if (!FB || !h || $('#fbBtn')) return;
+  const b = document.createElement('button'); b.className = 'iconbtn'; b.id = 'fbBtn'; b.type = 'button';
+  b.title = fw().knop; b.setAttribute('aria-label', fw().knop); b.innerHTML = BALLON; h.before(b);
+}
+if (FB) {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zetKopKnop); else zetKopKnop();
+  document.addEventListener('click', e => {
+    const t = e.target.closest && e.target;
+    if (!t) return;
+    const v = t.closest('.fbflag');
+    if (v) {
+      e.preventDefault(); e.stopPropagation();
+      if (paneel.sleutel === 'feedback' && v.classList.contains('on')) { paneel.sluit(); return; }
+      document.querySelectorAll('.fbflag.on').forEach(b => b.classList.remove('on'));
+      openFeedback(plekVan(v), true); v.classList.add('on'); return;
+    }
+    if (t.closest('#fbBtn')) { e.stopPropagation(); if (paneel.sleutel === 'feedback') paneel.sluit(); else openFeedback(plekInBeeld(), false); return; }
+    if (t.closest('.fbopen')) { e.stopPropagation(); openFeedback(plekInBeeld(), false); return; }
+    const s = t.closest('[data-fs]');
+    if (s && t.closest('#fbf')) { FBS.soort = FBS.soort === s.dataset.fs ? '' : s.dataset.fs; document.querySelectorAll('#fbf [data-fs]').forEach(x => x.setAttribute('aria-pressed', x.dataset.fs === FBS.soort)); }
+  }, true);
+  document.addEventListener('submit', e => { if (e.target.id === 'fbf') { e.preventDefault(); verstuur(); } });
+  document.addEventListener('input', e => { if (e.target.id === 'fbTxt') FBS.bericht = e.target.value; if (e.target.id === 'fbMail') FBS.email = e.target.value; });
+}
+// regel voor het hulppaneel van een pagina (leeg zonder feedback)
+const feedbackHulp = () => FB ? `<p class="fbhulp">${esc(fw().hulp)} <button type="button" class="fbopen">${BALLON}${esc(fw().hulpKnop)}</button></p>` : '';
+
 // ---------- sneltoets: / gaat naar het zoekveld ----------
 // zoekveld(): het invoerveld dat de toets krijgt, of leeg als er nu geen is.
 function sneltoets(zoekveld) {
@@ -204,5 +351,5 @@ function sneltoets(zoekveld) {
   });
 }
 
-return { esc, SITE, barOnder, wisselThema, tekstTaal, bewaarTekstTaal, volgendeTaal, paneel, definities, sluitMenu, sneltoets, citeer, citeKnop, kopieer };
+return { esc, SITE, barOnder, wisselThema, tekstTaal, bewaarTekstTaal, volgendeTaal, paneel, definities, sluitMenu, sneltoets, citeer, citeKnop, kopieer, feedbackHulp };
 })();

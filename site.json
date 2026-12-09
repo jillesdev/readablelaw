@@ -3,6 +3,11 @@
   "naam": "Readable Law",
   "maker": "Jilles Verweij",
   "goatcounter": "readablelaw",
+  "feedback": {
+    "dienst": "Forminit",
+    "url": "https://forminit.com/f/3nypz43w99w",
+    "sleutel": ""
+  },
   "leesversies": [
     {
       "map": "gdpr",

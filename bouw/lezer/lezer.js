@@ -1020,7 +1020,7 @@ function hulpHtml() {
   if (H.some(h => h.gewijzigd)) r.push(nl ? li('Wijzigingen', '"Markering" zet een streep bij ingevoegde (groenblauw) en gewijzigde (oranje) tekst. "Wijzigingen tonen" laat ook geschrapte tekst zien, doorgehaald. "Alleen gewijzigd" toont alleen ingevoegde en gewijzigde artikelen.') : li('Amendments', '"Marking" puts a bar next to inserted (teal) and amended (orange) text. "Show changes" also shows deleted text, struck through. "Amended only" shows only inserted and amended articles.'));
   if (H.some(h => h.eigen && h.eigen.length)) r.push(nl ? li('Eigen consolidatie', 'Een blauwe melding zegt welke wijzigingen deze leesversie zelf heeft verwerkt. Dat is geen officiële tekst. Met de knop "Alleen officiële tekst" zie je alleen de officiële consolidatie.') : li('Own consolidation', 'A blue notice says which amendments this reading version has incorporated itself. That is not an official text. The "Official text only" button shows the official consolidated version only.'));
   r.push(nl ? li('Andere wetgeving', 'De naam van de wet in de kopbalk opent een menu met alle leesversies van de site.') : li('Other legislation', 'The name of the law in the top bar opens a menu with every reading version on the site.'));
-  return `<ul class="helpl">${r.join('')}</ul>`;
+  return `<ul class="helpl">${r.join('')}</ul>` + RL.feedbackHulp();
 }
 
 // ---------- begrip tonen ----------

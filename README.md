@@ -101,11 +101,28 @@ Sinds 7 december 2026. `bouw/gedeeld/` bevat wat de eIDAS-pagina en de algemene 
 - **Kopbalk op smalle schermen.** Onder 1000 px staat een pijltje naar de startpagina in plaats van "Readable Law". Onder 720 px blijft de kopbalk op één regel en scrollen de tabbladen opzij.
 - **Knoppenbalk en opbouwbalk.** De opmaak van de vaste balk onder de kop (`.filterbar`, `label.chip`), het schaduwrandje zodra hij vastzit, en de opbouwbalk (`.sbar`).
 - **Citeervenster.** `RL.citeer` tekent het venster, onthoudt de keuze (`eidas-cite`) en kopieert; `RL.citeKnop` maakt de knop. Elke pagina levert zelf de vindplaats (notaties, onderdelen, tekst).
+- **Feedback.** Sinds 9 december 2026, staat pas aan als `site.json` een adres heeft (zie *Feedback*). Een vlag onder de citeerknop bij elk lid en elke definitie (zichtbaar bij aanwijzen, op een aanraakscherm half doorzichtig) en een tekstballon in de kopbalk vóór (?). Op de telefoon (onder 720 px) staat de tekstballon niet in de kopbalk maar onderaan het hulppaneel ("Geef feedback", `RL.feedbackHulp()`). Beide openen een formulier in het zijpaneel. De vlag gebruikt dezelfde vindplaats als het citeervenster (`citeer` geeft de functie door), dus elke pagina krijgt hem zonder eigen code.
 - **Sneltoets.** `/` zet de cursor in het zoekveld (in de lezer het zoekveld in de kopbalk, bij eIDAS het veld "Ga naar" in de inhoudsopgave).
 - **Opmaak.** Merknaam, knoppen, taalknoppen, wisselmenu, zijpaneel, definitiepopup, hulptekst en printen.
 - **Kleuren en lettertypen.** Eén palet voor licht en donker, met `color-scheme`, zodat schuifbalken en invoervelden in donker meekleuren. Ook de startpagina neemt het over: `site.py` leest het uit `gedeeld.css`. Sinds 7 december 2026; daarvoor was het oranje op de eIDAS-pagina iets lichter (#a5560c) dan op de rest van de site (#8a4709).
 
 Wat niet gedeeld is: de kopbalk zelf en alle overige opmaak.
+
+## Feedback
+
+Sinds 9 december 2026. Bezoekers kunnen iets melden over een bepaling of over de site, zonder account en zonder dat er een e-mailadres op de site staat. Een statische site kan zelf niets ontvangen, dus het formulier stuurt naar een formulierdienst die het doorstuurt naar de mailbox van de maker.
+
+**Instellen** in `site.json`:
+
+```
+"feedback": {"dienst": "Forminit", "url": "https://forminit.com/f/3nypz43w99w"}
+```
+
+Gekozen op 9 december 2026: Forminit (gratis plan: 250 berichten per maand, één formulier; opslag bij AWS in Ierland; verwerkersovereenkomst op aanvraag, ook bij gratis). Bij een adres op forminit.com stuurt de lezer de velden als `blocks` (een tekstblok per veld, het e-mailadres als blok `sender`), zonder sleutel. In Forminit staat readablelaw.eu bij *Authorized domains*: berichten van een andere herkomst (ook localhost) komen bij spam terecht. Meldingen gaan per e-mail naar het adres van het account. Forminit legt zelf ook IP-adres, land en plaats van de afzender vast; de privacyzin onder het formulier zegt dat (met de naam uit `dienst`). Ook mogelijk: Web3Forms (`"url": "https://api.web3forms.com/submit"`, `"sleutel": "<access key>"`) of Formspree (`"url": "https://formspree.io/f/<id>"`), met losse velden. `dienst` is de naam in de privacyzin onder het formulier. De sleutel van Web3Forms mag openbaar zijn: hij kan alleen naar het ingestelde adres sturen. Is `url` leeg, dan staan er geen knoppen op de site. `gedeeld.py` zet het adres in het gegevensblok `#rl-site` en stopt de bouw als het niet met `https://` begint.
+
+**Wat er wordt verstuurd** (JSON): `leesversie`, `bepaling` (in de korte notatie van het citeervenster, in de Engelse interface de Engelse), `tekst` (de bepaling, hoogstens 1500 tekens), `soort` (Fout in de tekst, Vertaling, Werkt niet goed, Idee), `bericht`, `email` (alleen als de bezoeker het invult), `taal` (EN, NL of EN+NL), `pagina` (de URL), en bij Web3Forms en Formspree ook `subject`. Een verborgen veld vangt robots: is het ingevuld, dan toont de lezer "Bedankt" en verstuurt niets. Bij de knop in de kopbalk gaat het om de bepaling bovenin beeld; de bezoeker kan dat uitvinken. Geen cookies; het formulier laadt geen script van derden en er gaat pas iets weg na "Versturen".
+
+**Gedrag.** Een bericht van minder dan drie tekens wordt niet verstuurd. Lukt versturen niet, dan blijft de tekst staan met een melding; bij te snel opnieuw versturen (Forminit: één bericht per 5 seconden per IP-adres) vraagt de melding even te wachten. Wat de bezoeker typte, blijft bewaard als het paneel dicht gaat, tot de pagina opnieuw laadt.
 
 ## Controle en tests
 

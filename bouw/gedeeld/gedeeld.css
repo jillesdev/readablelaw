@@ -128,8 +128,40 @@ label.chip .lgi i{display:block;width:3px;height:11px;border-radius:2px}
 .citepop .cact { display: flex; gap: 10px; align-items: center; }
 .citepop .cact button { border: 0; background: var(--ink); color: var(--paper); border-radius: 6px; padding: 6px 14px; font-size: 13px; cursor: pointer; font-weight: 500; }
 .citepop .cact .ok { color: var(--ins); font-size: 12.5px; }
+/* feedback: vlag onder de citeerknop, knop in de kopbalk (op de telefoon in de hulp), formulier in het zijpaneel */
+.fbflag { display: block; margin: 2px 0 0 -3px; border: 0; background: none; color: var(--faint); opacity: 0; cursor: pointer; padding: 2px 3px; border-radius: 4px; line-height: 0; }
+.pp:hover .fbflag, .par:hover .fbflag, .fbflag:focus-visible, .fbflag.on { opacity: 1; }
+.fbflag:hover, .fbflag.on { color: var(--red); background: var(--red-bg); }
+@media (hover: none) { .fbflag { opacity: .5; } }
+.oldrow .fbflag { display: none; }
+#fbBtn.on { color: var(--act); background: var(--act-bg); }
+@media (max-width:720px) { #fbBtn { display: none; } }
+.fbf { font: 14px/1.45 var(--f-ui); }
+.fbctx { display: flex; gap: 9px; align-items: flex-start; background: var(--panel); border-radius: 6px; padding: 9px 11px; margin: 0 0 14px; cursor: pointer; }
+.fbctx input { margin: 3px 0 0; flex: none; }
+.fbctx b { display: block; font-size: 13px; }
+.fbctx small { display: block; color: var(--muted); font-size: 12.5px; }
+.fbctx q { display: block; font-family: var(--f-text); font-size: 13.5px; margin-top: 6px; quotes: none; border-left: 2px solid var(--rule); padding-left: 8px; }
+.fbl { display: block; font-weight: 600; font-size: 13px; margin: 12px 0 6px; }
+.fbl span { font-weight: 400; color: var(--muted); }
+.fbsoort { display: flex; flex-wrap: wrap; gap: 6px; }
+.fbsoort button { border: 1px solid var(--rule); background: var(--card); border-radius: 99px; padding: 5px 12px; font: 13px var(--f-ui); color: var(--muted); cursor: pointer; }
+.fbsoort button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.fbf textarea, .fbf input[type=email] { width: 100%; box-sizing: border-box; font: 16px var(--f-ui); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; background: var(--card); color: var(--ink); }
+.fbf textarea { min-height: 120px; resize: vertical; }
+.fbf textarea:focus, .fbf input[type=email]:focus { outline: 2px solid var(--act); outline-offset: 0; border-color: transparent; }
+.fbhp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.fbpriv { font-size: 12px; color: var(--muted); margin: 10px 0 14px; }
+.fbact { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.fbact button { border: 0; background: var(--ink); color: var(--paper); border-radius: 6px; padding: 9px 18px; font: 500 14px var(--f-ui); cursor: pointer; }
+.fbact button:disabled { opacity: .6; cursor: default; }
+#fbMsg { font-size: 13px; color: var(--red); }
+.fbklaar p { font: 15px/1.5 var(--f-ui); margin: 0 0 12px; }
+.fbhulp { font-family: var(--f-ui); border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 16px; }
+.fbopen { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--rule); background: var(--card); color: var(--ink); border-radius: 6px; padding: 6px 12px; font: 500 13.5px var(--f-ui); cursor: pointer; }
+.fbopen:hover { border-color: var(--faint); }
 @media print{
-  .homebtn,.bar,nav.toc,aside.panel,.defpop,.rl-menu,.abtns,.filterbar,.sbar,.citeb,.citepop{display:none!important}
+  .homebtn,.bar,nav.toc,aside.panel,.defpop,.rl-menu,.abtns,.filterbar,.sbar,.citeb,.citepop,.fbflag,#fbBtn{display:none!important}
   .layout{display:block}
   body.panel-open main{margin-right:0}
 }

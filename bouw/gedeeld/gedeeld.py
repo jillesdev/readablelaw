@@ -2,7 +2,8 @@
 
 opmaak(eigen)   gedeeld.css vóór de eigen opmaak van de pagina
 script(eigen)   gedeeld.js vóór het eigen script van de pagina
-site(hier)      gegevensblok #rl-site: de leesversies van het eigen onderdeel voor het wisselmenu, en het overzicht om naar terug te gaan
+site(hier)      gegevensblok #rl-site: de leesversies van het eigen onderdeel voor het wisselmenu, het overzicht om naar terug te gaan,
+                en het adres voor feedback (site.json, "feedback")
 """
 import json, os
 HIER = os.path.dirname(os.path.abspath(__file__))
@@ -31,7 +32,14 @@ def site(hier):
     ws = s.get("werkset", {})
     alle = ({"href": f"../{ws.get('map', 'werkset')}/", "en": ws.get("knop", {}).get("en", "Work set"), "nl": ws.get("knop", {}).get("nl", "Werkset")}
             if eigen == "werkset" else {"href": "../", "en": "All legislation", "nl": "Alle wetgeving"})
-    blok = json.dumps({"leesversies": lijst, "alle": alle}, ensure_ascii=False, separators=(",", ":"))
+    blok = {"leesversies": lijst, "alle": alle}
+    # feedback: alleen als er een adres is ingesteld; zonder adres geen knoppen
+    fb = s.get("feedback") or {}
+    if fb.get("url"):
+        if not fb["url"].startswith("https://"):
+            raise SystemExit("Fout: feedback.url in site.json moet met https:// beginnen.")
+        blok["feedback"] = {k: fb[k] for k in ("url", "sleutel", "dienst") if fb.get(k)}
+    blok = json.dumps(blok, ensure_ascii=False, separators=(",", ":"))
     if "</script" in blok.lower():
         raise SystemExit("Fout: site.json bevat '</script'.")
     return blok

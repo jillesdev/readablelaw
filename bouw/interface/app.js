@@ -307,7 +307,7 @@ function panelSync() {}
 function openPanel(kind, title, body) { PKIND = kind; RL.paneel.open(kind, title, body, null, true); panelSync(); }
 function closePanel() { RL.paneel.sluit(); }
 RL.paneel.naSluiten(panelSync);
-$('#helpBtn').onclick = () => openPanel('Hulp', 'Zo werkt de leesversie', document.getElementById('helptxt').innerHTML);
+$('#helpBtn').onclick = () => openPanel('Hulp', 'Zo werkt de leesversie', document.getElementById('helptxt').innerHTML + RL.feedbackHulp());
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('toc-open'); });
 
 function refLink(r) {
