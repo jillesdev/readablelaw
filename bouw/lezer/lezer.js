@@ -416,7 +416,7 @@ function toc(h) {
     const tgm = mark && (nI || nR || nC) ? `<span class="tgm">${nI ? `<i class="I">${nI}</i>` : ''}${nR ? `<i class="R">${nR}</i>` : ''}${nC ? `<i class="C">${nC}</i>` : ''}</span>` : '';
     return `<div class="tg ${cls} closed"><button type="button" class="tgh">${CHEV}<span class="tgt">${tgt}</span>${tgm}<span class="tgc">${us.length}</span></button><div class="tgb">`;
   };
-  let out = `<div class="toctools">${mark ? `<span class="tleg"><i class="I"></i>${esc(UI === 'nl' ? 'ingevoegd' : 'inserted')}<i class="R"></i>${esc(UI === 'nl' ? 'gewijzigd' : 'amended')}${h.eenheden.some(u => u.st === 'C') ? `<i class="C"></i>${esc(S[UI].corKort)}` : ''}</span>` : ''}<button type="button" data-tt="dicht">${esc(UI === 'nl' ? 'Alles dicht' : 'Collapse all')}</button><button type="button" data-tt="open">${esc(UI === 'nl' ? 'Alles open' : 'Expand all')}</button></div>`;
+  let out = `<div class="toctools">${mark ? `<span class="tleg"><span><i class="I"></i>${esc(UI === 'nl' ? 'ingevoegd' : 'inserted')}</span><span><i class="R"></i>${esc(UI === 'nl' ? 'gewijzigd' : 'amended')}</span>${h.eenheden.some(u => u.st === 'C') ? `<span><i class="C"></i>${esc(S[UI].corKort)}</span>` : ''}</span>` : ''}<button type="button" data-tt="dicht">${esc(UI === 'nl' ? 'Alles dicht' : 'Collapse all')}</button><button type="button" data-tt="open">${esc(UI === 'nl' ? 'Alles open' : 'Expand all')}</button></div>`;
   out += `<a class="top" href="#${h.id}">${esc(h.overwegingen.length ? s('top') : L(h.naam, t))}</a>`;
   const stapel = [], gehad = new Set();
   ind.forEach(k => {

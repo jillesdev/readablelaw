@@ -25,9 +25,9 @@ nav.toc{position:sticky;top:var(--bar-h);height:calc(100vh - var(--bar-h));overf
 .toctools{display:flex;gap:4px;align-items:center;justify-content:flex-end;margin:0 0 8px}
 .toctools button{border:0;background:none;font:11.5px var(--sans);color:var(--faint);cursor:pointer;padding:2px 6px;border-radius:4px;white-space:nowrap}
 .toctools button:hover{color:var(--ink);background:var(--panel)}
-.toctools .tleg{margin-right:auto;font-size:10.5px;color:var(--faint);white-space:nowrap}
-.toctools .tleg i{display:inline-block;width:3px;height:11px;border-radius:2px;margin:0 3px 0 6px;vertical-align:-1px}
-.toctools .tleg i:first-child{margin-left:0}
+.toctools .tleg{margin-right:auto;font-size:10.5px;color:var(--faint);min-width:0}
+.toctools .tleg>span{white-space:nowrap;margin-right:6px;display:inline-block}
+.toctools .tleg i{display:inline-block;width:3px;height:11px;border-radius:2px;margin:0 3px 0 0;vertical-align:-1px}
 .toctools .tleg i.I,.toc .tgm i.I,nav.toc a.ua .dot.I{background:var(--ins)}.toctools .tleg i.R,.toc .tgm i.R,nav.toc a.ua .dot.R{background:var(--rep)}.toctools .tleg i.C,.toc .tgm i.C,nav.toc a.ua .dot.C{background:var(--cor)}
 nav.toc .top{display:block;padding:4px 6px;margin:0 0 6px;border-radius:5px;font-weight:600;color:var(--ink);text-decoration:none}
 nav.toc .top:hover{background:var(--panel)}
