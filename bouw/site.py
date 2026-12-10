@@ -485,12 +485,18 @@ def werksetpagina(cfg, bijgewerkt):
 <h1 class="nl">eIDAS en het <em>handelsregister</em>.</h1>
 <p class="sub en">The extended eIDAS reading version and the legislation around the business register. This page is not on the start page and not in search engines.</p>
 <p class="sub nl">De uitgebreide eIDAS-leesversie en de wetgeving rond het handelsregister. Deze pagina staat niet op de startpagina en niet in zoekmachines.</p>"""
-    inhoud = (f'<section class="wrap ix"><h2><span class="en">Contents</span><span class="nl">Inhoud</span></h2>\n{regels}\n'
-              '<p style="margin-top:26px;color:var(--muted)"><span class="en">Also available: <a href="../">all EU digital legislation</a> →</span>'
-              '<span class="nl">Ook beschikbaar: <a href="../">alle digitale EU-wetgeving</a> →</span></p></section>')
+    # onder de lijst: de openbare site, in de vorm van 'En verder' op de startpagina (.meer), buiten .ix zodat de links niet als regel worden opgemaakt
+    n = sum(1 for l in cfg["leesversies"] if l.get("onderdeel", "digitaal") == "digitaal")
+    meer = ('<section class="wrap"><div class="meer ws-meer"><h3 class="en">Also on Readable Law</h3><h3 class="nl">Ook op Readable Law</h3>\n'
+            f'<div><a href="../"><b class="en">All EU digital legislation</b><b class="nl">Alle digitale EU-wetgeving</b> →</a><br><span class="en">{n} reading versions on the public start page: GDPR, AI Act, NIS2, DSA and more.</span>'
+            f'<span class="nl">{n} leesversies op de openbare startpagina: AVG, AI-verordening, NIS2, DSA en meer.</span></div>\n'
+            '<div><a href="../begrippen/"><b class="en">Defined terms map</b><b class="nl">Begrippenkaart</b> →</a><br><span class="en">Which law borrows which defined term from another.</span>'
+            '<span class="nl">Welke wet welk begrip uit een andere wet overneemt.</span></div>\n</div></section>')
+    inhoud = (f'<section class="wrap ix"><h2><span class="en">Contents</span><span class="nl">Inhoud</span></h2>\n{regels}\n</section>\n'
+              + meer)
     return kader(cfg, bijgewerkt, titel=f"{E(cfg['naam'])}: work set", omschrijving="Work set.",
                  canonical=f"{E(ws.get('map', 'werkset'))}/", wortel="../", held=held, inhoud=inhoud,
-                 extra_kop=NOINDEX + "\n", nl_erbij=any(l.get("label") == "NL" for l in ls))
+                 extra_kop=NOINDEX + "\n<style>.meer.ws-meer{border-top:0;margin-top:0;padding-top:0}</style>\n", nl_erbij=any(l.get("label") == "NL" for l in ls))
 
 def main():
     cfg = json.load(open(os.path.join(HOOFD, "site.json"), encoding="utf-8"))

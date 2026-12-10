@@ -26,7 +26,7 @@ Sinds 7 december 2026 heeft de site twee onderdelen. Elke leesversie in `site.js
 | | Digitale EU-wetgeving (`"digitaal"`, standaard) | Werkset (`"werkset"`) |
 |---|---|---|
 | Voor wie | Iedereen | Collega's, alleen via de link |
-| Overzicht | De startpagina: thema's (veld `thema`, lijst `themas` in `site.json`) met per thema de wetten | `site/werkset/`: groepen (veld `groep`, lijst `werkset.groepen`) als genummerde lijst |
+| Overzicht | De startpagina: thema's (veld `thema`, lijst `themas` in `site.json`) met per thema de wetten | `site/werkset/`: groepen (veld `groep`, lijst `werkset.groepen`) als genummerde lijst, onderaan het blok "Ook op Readable Law" met links naar de startpagina en de begrippenkaart |
 | Vindbaar | In de sitemap | Niet op de startpagina, niet in de sitemap, `noindex` op het overzicht en op elke leesversie |
 | Leesversies | AVG, Data Act, DGA, EHDS, AI-verordening, NIS2, CRA, Cybersecurity Act, DORA, DSA, DMA, EMFA, Toegankelijkheidsrichtlijn, eIDAS (algemene lezer, map `eidas-regulation`) | eIDAS uitgebreid (`eidas`), Handelsregister, Antiwitwas, Vennootschapsrecht |
 
