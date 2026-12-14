@@ -57,8 +57,8 @@
  ],
  "hoofdtekst": {
   "bestanden": {
-   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/02018R1724-20260520_eng.xhtml",
-   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/02018R1724-20260520_nld.xhtml"
+   "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/02018R1724-20291126_eng.xhtml",
+   "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/02018R1724-20291126_nld.xhtml"
   },
   "celex": "32018R1724",
   "consolidaties": [
@@ -67,14 +67,15 @@
    "02018R1724-20240523",
    "02018R1724-20240629",
    "02018R1724-20250119",
-   "02018R1724-20260520"
+   "02018R1724-20260520",
+   "02018R1724-20291126"
   ],
-  "geldt_vanaf": null,
+  "geldt_vanaf": "2029-11-26",
   "ontbreekt": [],
   "origineel": {
    "eng": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/32018R1724_eng.xhtml",
    "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-single-digital-gateway/32018R1724_nld.xhtml"
   },
-  "tekst": "02018R1724-20260520"
+  "tekst": "02018R1724-20291126"
  }
 }

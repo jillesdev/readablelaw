@@ -294,10 +294,13 @@
     "nld": "/home/runner/work/readablelaw/readablelaw/bouw/alle-eidas-regulation/32025R0847_nld.xhtml"
    },
    "celex": "32025R0847",
-   "consolidaties": [],
+   "consolidaties": [
+    "02025R0847-20250507"
+   ],
    "datum": "2025-05-06",
    "geldig": true,
    "geldt_vanaf": null,
+   "melding": "02025R0847-20250507 staat in de metadata maar heeft geen tekst; Publicatieblad gebruikt",
    "ontbreekt": [],
    "tekst": "32025R0847",
    "titel": "Commission Implementing Regulation (EU) 2025/847 of 6 May 2025 laying down rules for the application of Regulation (EU) No 910/2014 of the European Parliament and of the Council as regards reactions to security breaches of European Digital Identity Wallets"
