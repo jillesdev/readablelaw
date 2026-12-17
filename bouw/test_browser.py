@@ -10,7 +10,7 @@ Per pagina, op desktop (1280 px, licht) en telefoon (390 px, donker):
   - in de lezer, per handeling en in het Engels, het Nederlands en EN+NL: alle eenheden uit het gegevensblok staan
     als artikel op het scherm, en elk woord van de tekst in de gegevens staat ook in de getoonde tekst (de opmaak in
     lezer.js verliest niets). Samen met test_tekst.py (bron -> gegevens) dekt dit bron -> scherm;
-  - de inhoudsopgave linkt alleen naar artikelen die bestaan;
+  - de inhoudsopgave linkt alleen naar artikelen die bestaan, en elke tussenkop van een bijlage daarin naar een kop in de tekst;
   - begrippenkaart en verbandenpagina: elke link naar een leesversie wijst naar een eenheid die bestaat.
 Verzoeken naar andere hosts (de bezoekersteller) worden geblokkeerd. Elke fout is een FOUT; de site gaat niet online.
 """
@@ -128,6 +128,10 @@ def lezer_controle(page, waar, d, scherm):
                 fout(f"{waar} {hid} {scherm} {taal}", f"{len(r['ontbreekt'])} eenheden niet op het scherm: {' '.join(r['ontbreekt'][:8])}")
             for m in r["mist"][:5]:
                 fout(f"{waar} {hid} {scherm} {taal}", f"woorden uit de gegevens niet op het scherm: {m}")
+            # tussenkoppen van een bijlage in de inhoudsopgave: elk wijst naar een kop in de getoonde tekst
+            kd = page.evaluate("() => [...document.querySelectorAll('#toc a.uk')].map(a => decodeURIComponent(a.getAttribute('href').slice(1))).filter(id => !document.getElementById(id))")
+            if kd:
+                fout(f"{waar} {hid} {scherm} {taal}", f"{len(kd)} tussenkoppen in de inhoudsopgave zonder anker in de tekst: {' '.join(kd[:6])}")
             if scherm == "telefoon":
                 b = page.evaluate(BREEDTE_JS)
                 if b:

@@ -251,13 +251,17 @@ function parHtml(p, u, h, taal) {
     const inhoud = WIJZ && sg.hd ? veilig(sg.hd) : fmt(sg.t, h, taal, { geenTermen: def });
     // label: (a), (1), (iv); een meerdelig nummer (6.7.3) als 6.7.3. in een bredere kolom
     const lb = !sg.l ? '' : /^\d+(\.\d+)+$/.test(sg.l) ? `<span class="lb lang">${esc(sg.l)}.</span>` : `<span class="lb">(${esc(sg.l)})</span>`;
-    binnen += `<p class="d${d}${m}${sg.kop ? ' kop' : ''}"${m && sg.door ? ` title="${esc((sg.s === 'I' ? S[UI].ins : S[UI].gew) + ' ' + sg.door)}"` : m && sg.s === 'C' ? ` title="${esc(S[UI].cor)}"` : ''}>${lb}${inhoud}</p>`;
+    const kid = sg.kop && KOPT && KOPT.u === u.id && KOPT.taal === taal ? ` id="${h.id}/${u.id}-kop${KOPT.n++}"` : '';
+    binnen += `<p class="d${d}${m}${sg.kop ? ' kop' : ''}"${kid}${m && sg.door ? ` title="${esc((sg.s === 'I' ? S[UI].ins : S[UI].gew) + ' ' + sg.door)}"` : m && sg.s === 'C' ? ` title="${esc(S[UI].cor)}"` : ''}>${lb}${inhoud}</p>`;
   }));
   const ci = (u[taal] || []).indexOf(p);
   const knop = ci < 0 ? '' : RL.citeKnop(`data-ch="${h.id}" data-cu="${u.id}" data-ct="${taal}" data-ci="${ci}"`, CW[UI].knop);
   return `<div class="par${def ? ' d' : ''}"${id && taal === TEKST1() ? ` id="${h.id}/${id}"` : ''}><span class="pn">${nr}${knop}</span><div>${binnen}</div></div>`;
 }
 const TEKST1 = () => (TEKST === 'nl' ? 'nl' : 'en');   // de taal die de ankers draagt
+// tussenkoppen in een bijlage krijgen een anker (u.id-kop0, -kop1, ...) in de taal die de inhoudsopgave toont; zie tussenkoppen()
+let KOPT = null;
+const kopTaal = u => (TEKST === 'nl' && u.nl && u.nl.length ? 'nl' : 'en');
 function kolom(u, h, taal) {
   const ps = u[taal];
   if (!ps || !ps.length) return `<div class="mist">${esc(taal === 'nl' ? S.nl.notnl2 : 'Not in the English version.')}</div>`;
@@ -289,6 +293,7 @@ function eenheidHtml(u, h) {
     return `<article class="u weg" id="${h.id}/${u.id}"><div class="ah"><div class="anum"><span>${S[lt0].art} ${esc(u.num)}</span><span class="pill B">${esc(S[UI].weg)} ${esc((u.door || []).join(', '))}</span></div><h3 class="at">${esc(L(u.titel, lt0))}</h3></div></article>`;
   }
   const ub = IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id);
+  KOPT = u.annex ? { u: u.id, taal: kopTaal(u), n: 0 } : null;
   if (TEKST === 'both') return eenheidDuo(u, h, ub);
   const lt = TEKST === 'nl' ? 'nl' : 'en';   // label in de taal van de tekst
   const lab = t => u.tekst ? S[t].tekst : `${u.annex ? S[t].annex : S[t].art} ${esc(u.num)}`;
@@ -327,6 +332,51 @@ function voorproef(u, t) {
   const p = (u[t] && u[t].length ? u[t] : u.en || []).find(x => x.b);
   const z = p && p.b[0] && p.b[0][0] ? String(p.b[0][0].t).replace(/\uE000[^\uE001]*\uE001([^\uE002]*)\uE002/g, '$1') : '';
   return z.length > 60 ? z.slice(0, 60).replace(/\s\S*$/, '') + '…' : z;
+}
+// Tussenkoppen van een bijlage voor de inhoudsopgave, in dezelfde volgorde als de ankers in de tekst (parHtml).
+// Een los label en de titel erna worden één regel ("Clause 1 · Purpose and scope"); tabeltitels ("Table 3" met
+// omschrijving) vallen weg. Niveau naar de soort kop: een soort die al eerder voorkwam krijgt hetzelfde niveau terug,
+// een nieuwe soort komt een niveau dieper (zoals PART > SECTION > Clause, of 1. > 1.1.).
+const KOP_LABEL = /^[“‘"']?(?:PART|Part|SECTION|Section|CHAPTER|Chapter|TITLE|Title|Clause|DEEL|Deel|AFDELING|Afdeling|HOOFDSTUK|Hoofdstuk|TITEL|Titel|Clausule|Bepaling|ANNEX|Annex|BIJLAGE|BĲLAGE|Bijlage|APPENDIX|Appendix|AANHANGSEL|Aanhangsel)(?:\s+[0-9IVXLC]+[a-z]?\.?)?$/;
+const KOP_TABEL = /^(?:Table|Tabel|TABLE|TABEL|Figure|Figuur)\s+[0-9]+[a-z]?\.?$/;
+function kopSoort(t) {
+  const m = t.match(/^(\d+(?:\.\d+)*)\.?\s/); if (m) return 'n' + m[1].split('.').length;
+  if (/^[“‘"']?(PART|DEEL|TITLE|TITEL)\b/i.test(t)) return 'deel';
+  if (/^[“‘"']?(SECTION|AFDELING)\b/i.test(t)) return 'afd';
+  if (/^[“‘"']?(CHAPTER|HOOFDSTUK)\b/i.test(t)) return 'hst';
+  if (/^[“‘"']?(ANNEX|BIJLAGE|BĲLAGE|APPENDIX|AANHANGSEL)\b/i.test(t)) return 'bijl';
+  if (/^(Clause|Clausule|Bepaling)\b/.test(t)) return 'clause';
+  if (/^[IVXL]+\.\s/.test(t)) return 'rom';
+  if (/^[A-Z]\.\s/.test(t)) return 'ABC';
+  if (/^[a-z]\.\s/.test(t)) return 'abc';
+  if (/^\(\d+\)\s/.test(t)) return 'haak';
+  return /[a-zà-ÿ]/.test(t) ? 'gewoon' : 'kapitaal';
+}
+function tussenkoppen(u, taal) {
+  const ps = u[taal] || [], lijst = [];
+  let volg = 0;
+  ps.forEach(p => {
+    if (p.k === 'x' || !p.b) { volg += 2; return; }
+    p.b.forEach((blok, bi) => blok.forEach((sg, si) => {
+      volg++;
+      if (!sg.kop || (sg.tabel && !(WIJZ && sg.hd))) return;
+      let t = String(sg.t || '').replace(/\uE000[^\uE001]*\uE001([^\uE002]*)\uE002/g, '$1').replace(/\{fn:[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
+      if (p.n && bi === 0 && si === 0) t = `${p.n}. ${t}`;   // een genummerd deel van de bijlage: het nummer staat als lidnummer
+      lijst.push({ k: lijst.length, volg, t });
+    }));
+  });
+  const uit = [], stapel = [];
+  for (let i = 0; i < lijst.length; i++) {
+    const x = lijst[i], vlg = lijst[i + 1], naast = vlg && vlg.volg === x.volg + 1;
+    if (KOP_TABEL.test(x.t)) { if (naast) i++; continue; }
+    if (!x.t) continue;
+    let t = x.t;
+    if (KOP_LABEL.test(x.t) && naast && !KOP_LABEL.test(vlg.t)) { t = `${x.t} · ${vlg.t}`; i++; }
+    const soort = kopSoort(t), j = stapel.indexOf(soort);
+    if (j >= 0) stapel.length = j + 1; else stapel.push(soort);
+    uit.push({ k: x.k, t, niv: Math.min(stapel.length, 3) });
+  }
+  return uit;
 }
 const topNiveau = ind => ind.length ? Math.min(...ind.map(k => k.niveau)) : 0;
 
@@ -409,7 +459,16 @@ function toc(h) {
   const ind = indeling(h), t = TEKST === 'nl' ? 'nl' : 'en', top = topNiveau(ind);
   const per = {}; h.eenheden.forEach(u => { const z = zichtbaar(u); if (z) per[u.id] = z; });
   const mark = MARK && h.gewijzigd;
-  const lnk = u => `<a class="ua${u.annex ? ' bijl' : ''}${IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id) ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" href="#${h.id}/${u.id}"><span class="dot${mark && /^[IRC]$/.test(u.st || '') ? ' ' + u.st : ''}"></span><span class="n">${u.annex ? esc(s('annex').slice(0, 3) + '. ' + u.num) : esc(u.num)}</span><span class="t${L(u.titel, t) ? '' : ' voorproef'}">${esc(zin(L(u.titel, t)) || voorproef(u, t))}</span></a>`;
+  const lnk = u => { const sb = subs(u); return lnk1(u, !!sb) + sb; };
+  const subs = u => {
+    if (!u.annex) return '';
+    const kt = t === 'nl' && u.nl && u.nl.length ? 'nl' : 'en', ks = tussenkoppen(u, kt);
+    if (ks.length < 2) return '';
+    const zk = x => x.split(' · ').map(d => d.replace(/^((?:\d+\.)+\s+|[IVXL]+\.\s+|[A-Z]\.\s+)?(.*)$/, (m, nr, r) => (nr || '') + zin(r).replace(/^([“‘"']?)(\p{Ll})/u, (x, q, l) => q + l.toUpperCase()))).join(' · ');   // "1. GEOSPATIAL" als "1. Geospatial"
+    return `<div class="uks">${ks.map(x => { const z = zk(x.t); return `<a class="uk n${x.niv}" href="#${h.id}/${u.id}-kop${x.k}" title="${esc(z)}"><span class="t">${esc(z)}</span></a>`; }).join('')}</div>`;
+  };
+  // een bijlage zonder titel maar met tussenkoppen (kaal): voluit "Bijlage", zonder voorproef (dat zou de eerste kop zijn)
+  const lnk1 = (u, kaal) => `<a class="ua${u.annex ? ' bijl' : ''}${IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id) ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" href="#${h.id}/${u.id}"><span class="dot${mark && /^[IRC]$/.test(u.st || '') ? ' ' + u.st : ''}"></span><span class="n">${u.annex ? esc(kaal && !L(u.titel, t) ? (s('annex') + ' ' + u.num).trim() : s('annex').slice(0, 3) + '. ' + u.num) : esc(u.num)}</span><span class="t${L(u.titel, t) || kaal ? '' : ' voorproef'}">${esc(zin(L(u.titel, t)) || (kaal ? '' : voorproef(u, t)))}</span></a>`;
   const kop = (cls, tgt, ids) => {
     const us = ids.map(id => per[id]).filter(u => u && !u.weg);
     const nI = us.filter(u => u.st === 'I').length, nR = us.filter(u => u.st === 'R').length, nC = us.filter(u => u.st === 'C').length;
@@ -979,10 +1038,10 @@ $('#ga').addEventListener('input', e => { clearTimeout(ZKT); const v = e.target.
 // artikelen in de inhoudsopgave die passen bij wat in het zoekveld staat: op nummer of op een woord uit de titel (zoals op de eIDAS-pagina)
 function tocZoek(v) {
   const nav = $('#toc'); if (!nav) return;
-  nav.querySelectorAll('a.ua.match, a.ua.exact').forEach(a => a.classList.remove('match', 'exact'));
+  nav.querySelectorAll('a.ua.match, a.ua.exact, a.uk.match').forEach(a => a.classList.remove('match', 'exact'));
   const doel = v ? artikelDoel(v) : null, q = v.toLowerCase();
   const ms = doel ? [...nav.querySelectorAll(`a.ua[href="#${CSS.escape(HUIDIG.id + '/' + doel)}"]`)]
-    : q.length >= 3 ? [...nav.querySelectorAll('a.ua')].filter(a => { const t = a.querySelector('.t'); return t && t.textContent.toLowerCase().includes(q); }) : [];
+    : q.length >= 3 ? [...nav.querySelectorAll('a.ua, a.uk')].filter(a => { const t = a.querySelector('.t'); return t && t.textContent.toLowerCase().includes(q); }) : [];
   ms.forEach(a => { a.classList.add(doel ? 'exact' : 'match'); for (let g = a.closest('.tg'); g; g = g.parentElement.closest('.tg')) g.classList.remove('closed'); });
   const a = ms[0]; if (a && nav.offsetParent) nav.scrollTop = a.offsetTop - nav.clientHeight / 3;
 }
