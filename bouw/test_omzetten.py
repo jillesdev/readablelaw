@@ -11,7 +11,7 @@ sys.path.insert(0, HIER)
 sys.path.insert(0, os.path.join(HIER, "lezer"))
 warnings.filterwarnings("ignore")
 import omzetten
-from naar_lezer import begrippen_van
+from naar_lezer import begrippen_van, kop_als_punt
 
 GEVALLEN = []
 def geval(f):
@@ -305,6 +305,24 @@ def meervoud_van_begrippen_in_de_lezer():
         return
     r = subprocess.run(["node", os.path.join(HIER, "test_vormen.js")], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+
+@geval
+def tussenkoppen_in_een_bijlage():
+    """Inhoudsopgave van bijlagen (17 december 2026). (1) Geconsolideerde tekst, 2015/1502: "2.1. Enrolment" staat als
+    title-gr-seq-level-N en werd gewone tekst; nu een kop, en een gewone alinea niet. (2) Lezer, 2024/2982 bijlage II:
+    "2.1 Normative references" staat als genummerd punt met de eisen eronder; kop_als_punt maakt er een kop van, maar
+    niet van een punt dat een zin is of waar niets onder staat."""
+    u = next(e for e in bron("kop_cons_bijlage.xhtml") if e["id"] == "annex")
+    segs = [sg for p in u["paras"] for b in p["b"] for sg in b]
+    koppen = [sg["t"] for sg in segs if sg.get("kop")]
+    assert koppen == ["1. Applicable definitions", "2.1. Enrolment"], segs
+    assert u["title"] == "Technical specifications and procedures", u["title"]
+    ps = [{"b": [[{"t": "Scope", "d": 1, "l": "1"}, {"t": "The present document specifies.", "d": 2, "l": "—"}],
+                 [{"t": "Normative references", "d": 1, "l": "2.1"}, {"t": "[15] ISO 639", "d": 2, "l": "—"}],
+                 [{"t": "The provider shall register.", "d": 1, "l": "3"}, {"t": "Details", "d": 2, "l": "a"}],
+                 [{"t": "Surname", "d": 1, "l": "4"}, {"t": "Given name", "d": 1, "l": "5"}]]}]
+    kop_als_punt(ps)
+    assert [sg["t"] for b in ps[0]["b"] for sg in b if sg.get("kop")] == ["Scope", "Normative references"], ps
 
 def main():
     fout = 0

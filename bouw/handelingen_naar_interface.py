@@ -173,7 +173,8 @@ def bijlage_html(did, u, link, taal, met_st=False, amrows=None):
                     rijen = "".join("<tr>" + "".join(f"<td>{link(esc(c), taal)}</td>" for c in r) + "</tr>" for r in s["tabel"])
                     h += f'<table><tbody>{rijen}</tbody></table>'
                 elif s.get("kop"):
-                    h += f'<h4>{t}</h4>'
+                    num = f'{esc(p["n"])}. ' if (eerste and p.get("n")) else ""   # kop als eerste regel van een genummerd lid (2015/1501)
+                    h += f'<h4>{num}{t}</h4>'
                 elif s.get("l"):
                     l = (s.get("lnl") or s["l"]) if taal == "nl" else s["l"]
                     lab = l if (l in ("—", "–", "-") or l.startswith("[")) else (f"{l})" if taal == "nl" else f"({l})")

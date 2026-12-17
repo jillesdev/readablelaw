@@ -315,7 +315,11 @@ def bijlage(div):
         elif k.name == "table" and not is_lijst(k):
             tabel_seg(lid, k, 0)
         else:
-            lid.seg(tekst(k), 0, None)
+            t = tekst(k)
+            lid.seg(t, 0, None)
+            # tussenkop in de geconsolideerde tekst ("2.1. Enrolment" in 2015/1502): kop, zoals oj-ti-grseq-1 in bijlage_oj
+            if any(x.startswith("title-gr-seq-level") for x in c) and kaal(t).strip() and lid.b and lid.b[-1]:
+                lid.b[-1][-1]["kop"] = 1
     u["paras"] = [l.json() for l in leden if l.b]
     return u
 

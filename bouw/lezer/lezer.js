@@ -250,7 +250,7 @@ function parHtml(p, u, h, taal) {
     if (sg.tabel && !(WIJZ && sg.hd)) { binnen += tabelHtml(sg.tabel, sg.spans, d, m, h, taal); return; }
     const inhoud = WIJZ && sg.hd ? veilig(sg.hd) : fmt(sg.t, h, taal, { geenTermen: def });
     // label: (a), (1), (iv); een meerdelig nummer (6.7.3) als 6.7.3. in een bredere kolom
-    const lb = !sg.l ? '' : /^\d+(\.\d+)+$/.test(sg.l) ? `<span class="lb lang">${esc(sg.l)}.</span>` : `<span class="lb">(${esc(sg.l)})</span>`;
+    const lb = !sg.l ? '' : /^\d+(\.\d+)+$/.test(sg.l) || (sg.kop && /^\d+$/.test(sg.l)) ? `<span class="lb lang">${esc(sg.l)}.</span>` : `<span class="lb">(${esc(sg.l)})</span>`;
     const kid = sg.kop && KOPT && KOPT.u === u.id && KOPT.taal === taal ? ` id="${h.id}/${u.id}-kop${KOPT.n++}"` : '';
     binnen += `<p class="d${d}${m}${sg.kop ? ' kop' : ''}"${kid}${m && sg.door ? ` title="${esc((sg.s === 'I' ? S[UI].ins : S[UI].gew) + ' ' + sg.door)}"` : m && sg.s === 'C' ? ` title="${esc(S[UI].cor)}"` : ''}>${lb}${inhoud}</p>`;
   }));
@@ -361,21 +361,30 @@ function tussenkoppen(u, taal) {
       volg++;
       if (!sg.kop || (sg.tabel && !(WIJZ && sg.hd))) return;
       let t = String(sg.t || '').replace(/\uE000[^\uE001]*\uE001([^\uE002]*)\uE002/g, '$1').replace(/\{fn:[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
-      if (p.n && bi === 0 && si === 0) t = `${p.n}. ${t}`;   // een genummerd deel van de bijlage: het nummer staat als lidnummer
+      if (sg.l) t = `${sg.l} ${t}`;   // kop als genummerd punt ("2.1 Normative references", zie kop_als_punt in naar_lezer.py)
+      else if (p.n && bi === 0 && si === 0) t = `${p.n}. ${t}`;   // een genummerd deel van de bijlage: het nummer staat als lidnummer
       lijst.push({ k: lijst.length, volg, t });
     }));
   });
-  const uit = [], stapel = [];
+  const ks = [];
   for (let i = 0; i < lijst.length; i++) {
     const x = lijst[i], vlg = lijst[i + 1], naast = vlg && vlg.volg === x.volg + 1;
     if (KOP_TABEL.test(x.t)) { if (naast) i++; continue; }
     if (!x.t) continue;
     let t = x.t;
     if (KOP_LABEL.test(x.t) && naast && !KOP_LABEL.test(vlg.t)) { t = `${x.t} · ${vlg.t}`; i++; }
-    const soort = kopSoort(t), j = stapel.indexOf(soort);
-    if (j >= 0) stapel.length = j + 1; else stapel.push(soort);
-    uit.push({ k: x.k, t, niv: Math.min(stapel.length, 3) });
+    ks.push({ k: x.k, t, soort: kopSoort(t) });
   }
+  // genummerde koppen (1., 2.1, 4.2.13) krijgen hun niveau uit de diepte van het nummer, gerekend vanaf het kortste
+  // nummer in de bijlage, onder de andere soorten koppen die erboven staan
+  const diepte = x => (/^n(\d)$/.exec(x) || [])[1] | 0, minN = Math.min(9, ...ks.map(x => diepte(x.soort) || 9));
+  const uit = [], stapel = [];
+  ks.forEach(x => {
+    const n = diepte(x.soort), soort = n ? 'n' : x.soort, j = stapel.indexOf(soort);
+    if (j >= 0) stapel.length = j + 1; else stapel.push(soort);
+    const niv = n ? stapel.length + n - minN : stapel.length;
+    uit.push({ k: x.k, t: x.t, niv: Math.min(niv, 3) });
+  });
   return uit;
 }
 const topNiveau = ind => ind.length ? Math.min(...ind.map(k => k.niveau)) : 0;

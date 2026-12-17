@@ -255,6 +255,20 @@ def paras(eenheid):
         uit.append(rec)
     return uit
 
+def kop_als_punt(ps):
+    """Een kop die de bron als genummerd punt geeft, in bijlagen in ETSI-stijl (2024/2982 bijlage II: "(2) 2.1 Normative
+    references", daaronder de eisen): label alleen cijfers (1, 2.1, 4.2.13), korte tekst met een hoofdletter en zonder
+    leesteken aan het eind, en het volgende segment staat dieper. Wordt een kop (zie tussenkoppen() in lezer.js); het
+    label blijft staan. Alleen in de lezer: de eIDAS-pagina toont bij een kop geen label."""
+    for p in ps:
+        segs = [s for blok in p.get("b", []) for s in blok]
+        for s, na in zip(segs, segs[1:]):
+            t = str(s.get("t", "")).strip()
+            if (not s.get("kop") and not s.get("tabel") and re.fullmatch(r"\d+(?:\.\d+)*", str(s.get("l") or ""))
+                    and t and len(t) <= 100 and t[-1] not in ".;:," and t[0].isupper() and na.get("d", 0) > s.get("d", 0)):
+                s["kop"] = 1
+    return ps
+
 # kort onderwerp uit de titel, voor het menu met uitvoeringshandelingen: het deel na "as regards", "wat betreft" enz.
 ONDERWERP = {
     "en": [r"\bsupplementing .*? by (?:specifying|determining|laying down|establishing|setting out) (.*)$",
@@ -344,6 +358,9 @@ def main():
             e = {"id": u["id"], "num": u.get("num", ""), "annex": bool(u.get("annex")), "st": u.get("st") or "B",
                  "titel": {"en": u.get("title", ""), "nl": (v or {}).get("title", "")},
                  "en": paras(u), "nl": paras(v) if v else []}
+            if e["annex"]:
+                for taal in ("en", "nl"):
+                    kop_als_punt(e[taal])
             if u.get("tekst"):
                 e["tekst"] = True   # een besluit zonder artikelen als één eenheid (2022/480)
             # alleen gerectificeerd (geen wijziging): eigen kleur, zoals op de eIDAS-pagina
