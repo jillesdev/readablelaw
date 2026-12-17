@@ -16,6 +16,7 @@ Leesbare versies van Europese wetgeving, met alle uitvoeringshandelingen, Engels
 | `bouw/controle.py` | Laatste controle: stopt de bouw als er ETSI-tekst, een verwijzing naar een werkgever of een eigen pad in de pagina staat. |
 | `bouw/site.py` | Startpagina (digitale EU-wetgeving per thema), werkset (`site/werkset/`), `robots.txt`, `sitemap.xml`, `CNAME` (eigen domein), de bezoekersteller en `noindex` voor de werkset. |
 | `site.json` | Domeinnaam, naam van de site, maker, GoatCounter-code, de thema's, de werkset en de lijst leesversies (zie *Onderdelen van de site*). |
+| `PRODUCT.md` | Voor wie de site is, wat haar onderscheidt, de vaste grenzen en de norm voor toegankelijkheid (WCAG 2.2 AA). Uitgangspunt bij ontwerpkeuzes. |
 | `stand/` | Welke teksten en consolidaties de laatste bouw gebruikte: `register.json` voor eIDAS, `<naam>.json` voor de andere leesversies. De workflow werkt dit bij; de geschiedenis in git laat zien wanneer er bij de bron iets veranderde. |
 | `.github/workflows/bijwerken.yml` | Wekelijks ophalen, bouwen en publiceren op GitHub Pages. |
 
