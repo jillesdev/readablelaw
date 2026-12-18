@@ -14,6 +14,42 @@ const zetAlle = () => document.querySelectorAll('.homebtn, .brand > a').forEach(
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zetAlle); else zetAlle();
 const barOnder = () => { const b = $('.bar'); return b ? Math.max(0, b.getBoundingClientRect().bottom) : 0; };
 
+// ---------- toetsenbord: de focus gaat mee naar wat opengaat, en terug naar de knop ----------
+// TOETS: de laatste bediening was het toetsenbord. Alleen dan verplaatst een paneel, menu of venster de focus;
+// wie met de muis of de vinger werkt, merkt er niets van.
+let TOETS = false;
+document.addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey) TOETS = true; }, true);
+document.addEventListener('pointerdown', () => { TOETS = false; }, true);
+const FOCUSBAAR = 'a[href],button:not([disabled]),input:not([type=hidden]):not([tabindex="-1"]),select:not([disabled]),textarea,summary,[tabindex="0"]';
+const focusbaar = el => [...el.querySelectorAll(FOCUSBAAR)].filter(x => x.checkVisibility ? x.checkVisibility({ visibilityProperty: true }) : !!x.offsetParent);
+// Een los venster (menu, popup) staat achteraan in de pagina. Tab na het laatste element of Shift+Tab vóór het eerste
+// gaat daarom terug naar de knop die het opende; de browser gaat daarna gewoon verder vanaf die knop.
+function tabRond(e, venster, knop, sluit) {
+  if (e.key !== 'Tab' || !knop || !venster.contains(document.activeElement)) return false;
+  const f = focusbaar(venster); if (!f.length) return false;
+  if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); sluit(); knop.focus(); return true; }
+  if (!e.shiftKey && document.activeElement === f[f.length - 1]) { sluit(); knop.focus(); return true; }
+  return false;
+}
+// Menu (role="menu"): pijltjes, Home en End tussen de items, pijl omhoog vanaf het eerste item naar het zoekveld van het
+// menu, Escape en Tab terug naar de knop. Ook voor het menu met handelingen in de lezer.
+function menuToetsen(e, menu, knop, sluit) {
+  const a = document.activeElement;
+  if (!menu || !menu.contains(a)) return false;
+  const items = [...menu.querySelectorAll('a')].filter(x => !x.closest('[hidden]'));
+  const i = items.indexOf(a);
+  let n = -1;
+  if (e.key === 'ArrowDown') n = i < 0 ? 0 : Math.min(items.length - 1, i + 1);
+  else if (e.key === 'ArrowUp' && i > 0) n = i - 1;
+  else if (e.key === 'ArrowUp' && i === 0) { const z = menu.querySelector('input'); if (z) { e.preventDefault(); z.focus(); return true; } }
+  else if (i >= 0 && e.key === 'Home') n = 0;
+  else if (i >= 0 && e.key === 'End') n = items.length - 1;
+  if (n >= 0 && items[n]) { e.preventDefault(); items[n].focus(); return true; }
+  if (e.key === 'Escape') { e.preventDefault(); sluit(); if (knop) knop.focus(); return true; }
+  if (e.key === 'Tab') { if (e.shiftKey) e.preventDefault(); sluit(); if (knop) knop.focus(); return true; }
+  return false;
+}
+
 // ---------- thema: licht of donker, één keuze voor de hele site ----------
 try { const t = localStorage.getItem('eidas-theme'); if (t) root.dataset.theme = t; } catch (e) {}
 function wisselThema() {
@@ -37,21 +73,31 @@ const volgendeTaal = t => TALEN[(TALEN.indexOf(t) + 1) % TALEN.length];
 
 // ---------- zijpaneel rechts ----------
 const paneel = (() => {
-  let sleutel = null; const naSluiten = [];
+  let sleutel = null, terug = null; const naSluiten = [];
   const el = () => $('#panel');
+  // de knop die het paneel opende: daar gaat de focus heen na sluiten met het kruisje of Escape
   function open(kop, titel, body, k, titelHtml) {
+    const a = document.activeElement;
+    if (a && a !== document.body && !el().contains(a)) terug = a;
     $('#pk').textContent = kop;
     if (titelHtml) $('#ptitle').innerHTML = titel; else $('#ptitle').textContent = titel;
     $('#pbody').innerHTML = body; $('#pbody').scrollTop = 0; sleutel = k == null ? null : k;
     el().style.top = barOnder() + 'px';
-    document.body.classList.add('panel-open'); el().setAttribute('aria-hidden', 'false');
+    document.body.classList.add('panel-open'); el().setAttribute('aria-hidden', 'false'); el().setAttribute('aria-labelledby', 'ptitle');
+    // met het toetsenbord geopend: de focus naar de titel, zodat Tab verder gaat in het paneel
+    if (TOETS) { const t = $('#ptitle'); t.tabIndex = -1; t.focus({ preventScroll: true }); }
   }
-  function sluit() {
-    document.body.classList.remove('panel-open'); if (el()) el().setAttribute('aria-hidden', 'true'); sleutel = null;
+  // focusTerug: sluiten met het kruisje of Escape, dan gaat de focus terug naar de knop die het paneel opende
+  function sluit(focusTerug) {
+    const p = el(), binnen = p && p.contains(document.activeElement);
+    document.body.classList.remove('panel-open'); if (p) p.setAttribute('aria-hidden', 'true'); sleutel = null;
     naSluiten.forEach(f => f());
+    if (focusTerug === true && terug && terug.isConnected) terug.focus({ preventScroll: true });
+    else if (binnen) document.activeElement.blur();
+    if (focusTerug === true || binnen) terug = null;
   }
-  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#pclose')) sluit(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('panel-open')) sluit(); });
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#pclose')) sluit(true); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('panel-open')) sluit(true); });
   return { open, sluit, naSluiten: f => naSluiten.push(f), get sleutel() { return sleutel; }, isOpen: () => document.body.classList.contains('panel-open') };
 })();
 
@@ -59,7 +105,8 @@ const paneel = (() => {
 // kies: selector van een begrip; vul(el): html van de popup of leeg; aan(): staan definities aan;
 // boven(): onderkant van wat bovenin vast staat (kopbalk, eventueel een vaste balk eronder).
 function definities({ kies, vul, aan = () => true, boven = barOnder }) {
-  const pop = document.createElement('div'); pop.className = 'defpop'; pop.id = 'defpop'; pop.setAttribute('role', 'tooltip'); document.body.appendChild(pop);
+  // geen role="tooltip": de popup heeft links, en die moeten met Tab bereikbaar zijn
+  const pop = document.createElement('div'); pop.className = 'defpop'; pop.id = 'defpop'; pop.setAttribute('role', 'dialog'); document.body.appendChild(pop);
   let t = null, voor = null;
   const kanHover = matchMedia('(hover: hover)').matches;
   function toon(el) {
@@ -67,7 +114,7 @@ function definities({ kies, vul, aan = () => true, boven = barOnder }) {
     sluitMenu();
     pop.innerHTML = html;
     if (voor) voor.classList.remove('on');
-    voor = el; el.classList.add('on');
+    voor = el; el.classList.add('on'); pop.setAttribute('aria-label', el.textContent.trim());
     pop.style.left = '0px'; pop.style.top = '0px'; pop.classList.add('show');
     const rs = el.getClientRects(), r = rs[0] || el.getBoundingClientRect(), rl = rs.length ? rs[rs.length - 1] : r;
     const pw = pop.offsetWidth, ph = pop.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
@@ -92,9 +139,16 @@ function definities({ kies, vul, aan = () => true, boven = barOnder }) {
     if (!e.target.closest('#defpop')) verberg();
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') verberg();
+    if (e.key === 'Escape') { const v = voor, binnen = pop.contains(document.activeElement); verberg(); if (binnen && v) v.focus(); }
     if (e.key === 'Enter' && aan() && e.target.matches && e.target.matches(kies)) toon(e.target);
+    // Tab vanaf het begrip terwijl de popup open is: naar de links in de popup; na de laatste link verder in de tekst
+    if (e.key === 'Tab' && voor && pop.classList.contains('show')) {
+      if (!e.shiftKey && e.target === voor) { const f = focusbaar(pop); if (f.length) { e.preventDefault(); f[0].focus(); } }
+      else tabRond(e, pop, voor, verberg);
+    }
   });
+  // de focus gaat met het toetsenbord ergens anders heen: popup dicht
+  document.addEventListener('focusin', e => { if (voor && TOETS && e.target !== voor && !pop.contains(e.target)) verberg(); });
   window.addEventListener('scroll', () => { if (voor) verberg(); }, { passive: true });
   window.addEventListener('resize', () => { if (voor) verberg(); });
   return { toon, verberg, get voor() { return voor; } };
@@ -114,13 +168,14 @@ function toonMenu(knop) {
   const x = Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - MENU.offsetWidth - 12);
   MENU.style.left = Math.max(8, x) + 'px'; MENU.style.top = (window.scrollY + r.bottom + 6) + 'px';
   knop.setAttribute('aria-expanded', 'true');
+  if (TOETS) (MENU.querySelector('[aria-current]') || MENU.querySelector('a')).focus({ preventScroll: true });
 }
 document.addEventListener('click', e => {
   const k = e.target.closest && e.target.closest('#wissel');
   if (k) { if (MENU) sluitMenu(); else toonMenu(k); return; }
   if (MENU && !e.target.closest('.rl-menu')) sluitMenu();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') sluitMenu(); });
+document.addEventListener('keydown', e => { if (MENU && menuToetsen(e, MENU, $('#wissel'), sluitMenu)) return; if (e.key === 'Escape') sluitMenu(); });
 window.addEventListener('resize', sluitMenu);
 
 // ---------- vaste balk met knoppen: schaduw zodra hij onder de kopbalk vastzit ----------
@@ -144,7 +199,7 @@ function citeer({ ctx, woorden, boven = barOnder, voorOpenen = () => {} }) {
   const CS = { f: 'kort', tx: 0, pt: '' };
   try { Object.assign(CS, JSON.parse(localStorage.getItem('eidas-cite') || '{}')); } catch (e) {}
   CS.pt = '';
-  const pop = document.createElement('div'); pop.className = 'citepop'; pop.id = 'citepop'; document.body.appendChild(pop);
+  const pop = document.createElement('div'); pop.className = 'citepop'; pop.id = 'citepop'; pop.setAttribute('role', 'dialog'); document.body.appendChild(pop);
   let voor = null;
   const bewaar = () => { try { localStorage.setItem('eidas-cite', JSON.stringify({ f: CS.f, tx: CS.tx })); } catch (e) {} };
   // een notatie die deze bepaling niet kent (Engels bij Nederlandse wetgeving): de eerste, zonder de keuze te overschrijven
@@ -157,6 +212,9 @@ function citeer({ ctx, woorden, boven = barOnder, voorOpenen = () => {} }) {
   }
   function teken() {
     const C = voor.ctx, f = vorm(C), w = woorden(), heeft = C.heeftTekst(f);
+    // het venster wordt opnieuw getekend: de focus blijft op dezelfde knop
+    const a = document.activeElement, zelfde = a && pop.contains(a) ? (a.dataset.cf != null ? `[data-cf="${a.dataset.cf}"]` : a.dataset.ct != null ? `[data-ct="${a.dataset.ct}"]` : a.id ? '#' + a.id : null) : null;
+    pop.setAttribute('aria-label', w.titel);
     const fb = (k, l) => `<button type="button" data-cf="${k}" aria-pressed="${f === k}">${esc(l)}</button>`;
     const pl = C.ptLabel || ((g, x) => g === 'en' ? '(' + x + ')' : x + ')');
     pop.innerHTML = `<div class="ck"><span>${esc(w.titel)}</span><span style="font-weight:500">${esc(C.kop)}</span></div>
@@ -164,8 +222,9 @@ function citeer({ ctx, woorden, boven = barOnder, voorOpenen = () => {} }) {
     ${C.onderdelen.length ? `<div class="crow"><span>${esc(w.onderdeel)}</span><select id="cpt"><option value="">${esc(C.heel)}</option>${C.onderdelen.map(x => `<option value="${esc(x)}"${CS.pt === x ? ' selected' : ''}>${esc(pl(f, x))}</option>`).join('')}</select></div>` : ''}
     <div class="crow"><span>${esc(w.tekst)}</span><button type="button" data-ct="0" aria-pressed="${!CS.tx}">${esc(w.alleen)}</button><button type="button" data-ct="1" aria-pressed="${!!CS.tx}"${heeft ? '' : ` disabled title="${esc(w.geenTekst)}"`}>${esc(w.met)}</button></div>
     <div class="cprev" id="cprev"></div>
-    <div class="cact"><button type="button" id="ccopy">${esc(w.kopieer)}</button><span class="ok" id="cok"></span></div>`;
+    <div class="cact"><button type="button" id="ccopy">${esc(w.kopieer)}</button><span class="ok" id="cok" role="status"></span></div>`;
     pop.querySelector('#cprev').textContent = uit();
+    if (zelfde) { const n = pop.querySelector(zelfde); if (n) n.focus({ preventScroll: true }); }
   }
   function plaats(knop) {
     const r = knop.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
@@ -178,6 +237,7 @@ function citeer({ ctx, woorden, boven = barOnder, voorOpenen = () => {} }) {
     const C = ctx(knop); if (!C) return;
     voor = { knop, ctx: C }; CS.pt = ''; knop.classList.add('on');
     voorOpenen(); teken(); pop.classList.add('show'); plaats(knop);
+    if (TOETS) { const b = pop.querySelector('[aria-pressed="true"]') || pop.querySelector('button'); if (b) b.focus({ preventScroll: true }); }
   }
   function verberg() { pop.classList.remove('show'); if (voor && voor.knop) voor.knop.classList.remove('on'); voor = null; }
   document.addEventListener('click', async e => {
@@ -190,7 +250,11 @@ function citeer({ ctx, woorden, boven = barOnder, voorOpenen = () => {} }) {
     if (e.target.closest('#ccopy')) { const ok = await kopieer(uit()); const w = woorden(); pop.querySelector('#cok').textContent = ok ? w.ok : w.mislukt; }
   }, true);
   document.addEventListener('change', e => { if (e.target.id === 'cpt' && voor) { CS.pt = e.target.value; pop.querySelector('#cprev').textContent = uit(); } });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && voor) verberg(); });
+  document.addEventListener('keydown', e => {
+    if (!voor) return;
+    if (e.key === 'Escape') { const k = voor.knop, binnen = pop.contains(document.activeElement); verberg(); if (binnen && k) k.focus(); return; }
+    tabRond(e, pop, voor.knop, verberg);
+  });
   window.addEventListener('scroll', () => { if (voor && voor.knop) { const r = voor.knop.getBoundingClientRect(); if (!voor.knop.isConnected || r.bottom < 0 || r.top > window.innerHeight) verberg(); else plaats(voor.knop); } }, { passive: true });
   return { verberg, get open() { return !!voor; } };
 }
@@ -340,6 +404,17 @@ if (FB) {
 // regel voor het hulppaneel van een pagina (leeg zonder feedback)
 const feedbackHulp = () => FB ? `<p class="fbhulp">${esc(fw().hulp)} <button type="button" class="fbopen">${BALLON}${esc(fw().hulpKnop)}</button></p>` : '';
 
+// ---------- link naar de tekst: het eerste waar Tab op komt, alleen zichtbaar met focus ----------
+function zetSprong() {
+  const main = document.querySelector('main'); if (!main || $('.rl-sprong')) return;
+  if (!main.id) main.id = 'rl-tekst';
+  const a = document.createElement('a'); a.className = 'rl-sprong'; a.href = '#' + main.id;
+  a.textContent = isNl() ? 'Naar de tekst' : 'Skip to the text';
+  a.addEventListener('click', e => { e.preventDefault(); main.tabIndex = -1; main.focus(); });
+  document.body.prepend(a);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zetSprong); else zetSprong();
+
 // ---------- sneltoets: / gaat naar het zoekveld ----------
 // zoekveld(): het invoerveld dat de toets krijgt, of leeg als er nu geen is.
 function sneltoets(zoekveld) {
@@ -351,5 +426,5 @@ function sneltoets(zoekveld) {
   });
 }
 
-return { esc, SITE, barOnder, wisselThema, tekstTaal, bewaarTekstTaal, volgendeTaal, paneel, definities, sluitMenu, sneltoets, citeer, citeKnop, kopieer, feedbackHulp };
+return { esc, SITE, barOnder, get toets() { return TOETS; }, focusbaar, tabRond, menuToetsen, wisselThema, tekstTaal, bewaarTekstTaal, volgendeTaal, paneel, definities, sluitMenu, sneltoets, citeer, citeKnop, kopieer, feedbackHulp };
 })();

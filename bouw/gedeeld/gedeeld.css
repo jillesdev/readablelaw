@@ -13,6 +13,12 @@ color-scheme:light}
 --act:#94b3ef;--act-bg:#1f2b44;--ins:#5fc6bd;--ins-bg:#173532;--cor:#e09ad0;--cor-bg:#3a2133;--rep:#f0a868;--rep-bg:#3b2a18;--rec:#e3c766;--rec-bg:#36301a;--red:#f08a9c;--red-bg:#3b1d24;--hl:#5a4a12;color-scheme:dark}
 .k-blauw{--acc:var(--act);--acc-bg:var(--act-bg)}.k-paars{--acc:var(--cor);--acc-bg:var(--cor-bg)}.k-oranje{--acc:var(--rep);--acc-bg:var(--rep-bg)}.k-groen{--acc:var(--ins);--acc-bg:var(--ins-bg)}.k-rood{--acc:var(--red);--acc-bg:var(--red-bg)}.k-geel{--acc:var(--rec);--acc-bg:var(--rec-bg)}
 
+/* toetsenbord: zichtbare focus overal (op de eIDAS-pagina stond dit al), en de link naar de tekst (gedeeld.js, zetSprong) */
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+main:focus,#ptitle:focus{outline:none}
+.rl-sprong{position:fixed;left:8px;top:8px;z-index:100;padding:8px 14px;border-radius:6px;background:var(--ink);color:var(--paper);font:600 14px var(--f-ui);text-decoration:none;transform:translateY(calc(-100% - 16px))}
+.rl-sprong:focus{transform:none}
+
 /* kopbalk */
 .iconbtn{border:1px solid var(--rule);background:var(--paper);border-radius:6px;height:31px;min-width:31px;padding:0 8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none}
 .iconbtn:hover{color:var(--ink)}
@@ -38,7 +44,8 @@ color-scheme:light}
 
 /* zijpaneel rechts */
 aside.panel{position:fixed;top:var(--bar-h);right:0;bottom:0;width:var(--panel-w);background:var(--card);border-left:1px solid var(--rule);z-index:25;transform:translateX(100%);visibility:hidden;transition:transform .2s,visibility .2s;display:flex;flex-direction:column;box-shadow:-8px 0 24px rgb(0 0 0/.06)}
-body.panel-open aside.panel{transform:none;visibility:visible}
+/* bij openen meteen zichtbaar (anders kan de focus er niet heen), bij sluiten pas na het wegschuiven onzichtbaar */
+body.panel-open aside.panel{transform:none;visibility:visible;transition:transform .2s,visibility 0s}
 .ph{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--rule)}
 .ph .pk{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .ph h3{margin:2px 0 0;font-family:var(--f-text);font-size:19px;line-height:1.25;font-weight:600}
