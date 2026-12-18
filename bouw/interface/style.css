@@ -1083,8 +1083,10 @@ body.lang-both .chap .v .nl { display: block; font-size: 16px; font-weight: 400;
 .keten .ka { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; }
 .keten .ks { color: var(--ink); }
 .keten .kam { color: var(--muted); font-size: 12px; }
-.keten .kam a, .keten .kmore { color: var(--act); text-decoration: none; }
-.keten .kam a:hover, .keten .kmore:hover { text-decoration: underline; }
+.keten .kmore { color: var(--act); text-decoration: none; }
+.keten .kmore:hover { text-decoration: underline; }
+/* links tussen grijze tekst: onderstreept, want de kleur alleen verschilt te weinig (WCAG 1.4.1) */
+.keten .kam a { color: var(--act); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .keten .kn { display: flex; flex-basis: 100%; flex-wrap: wrap; align-items: baseline; gap: 3px 5px; padding-left: 20px; }
 .keten .kmd { font-size: 11.5px; color: var(--muted); cursor: help; margin-right: 2px; white-space: nowrap; }
 .keten .kmd i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }

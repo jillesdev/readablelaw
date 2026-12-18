@@ -984,7 +984,7 @@ function zoek(q, spring) {
   wisZoek(); if (q.length < 3) return;
   const ow = $('details.ow:not(.begr)'); if (ow && !ow.dataset.vol) { vulOw(HUIDIG, $('.owin', ow)); ow.dataset.vol = 1; }
   const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
-  const w = document.createTreeWalker($('#main'), NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.pop,button,summary') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const w = document.createTreeWalker($('#main'), NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.pop,button,summary,.sbar') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   const knopen = []; while (w.nextNode()) if (re.test(w.currentNode.data)) knopen.push(w.currentNode);
   knopen.forEach(n => {
     const frag = document.createDocumentFragment(); let laatst = 0; re.lastIndex = 0; let m;
@@ -998,8 +998,14 @@ function volgende(r) {
   if (ZK.i >= 0) ZK.treffers[ZK.i].classList.remove('nu');
   ZK.i = (ZK.i + r + ZK.treffers.length) % ZK.treffers.length;
   const mk = ZK.treffers[ZK.i]; mk.classList.add('nu');
-  const d = mk.closest('details'); if (d && !d.open) d.open = true;
-  mk.scrollIntoView({ block: 'center' }); tel();
+  for (let d = mk.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+  naarMidden(mk); tel();
+}
+// midden in het zichtbare deel onder de kopbalk (en onder het zoekveld op de telefoon)
+function naarMidden(el) {
+  const zk = document.body.classList.contains('zoek-open') ? $('#zoekbalk').getBoundingClientRect().bottom : RL.barOnder();
+  const r = el.getBoundingClientRect();
+  window.scrollTo(0, Math.max(0, scrollY + r.top - zk - (innerHeight - zk - r.height) / 2));
 }
 
 // ---------- navigatie ----------
@@ -1021,6 +1027,8 @@ function ga(hash, schuif) {
   document.body.classList.remove('toc-open');
 }
 window.addEventListener('hashchange', () => ga(location.hash));
+function sluitToc(focus) { document.body.classList.remove('toc-open'); $('#tocBtn').setAttribute('aria-expanded', 'false'); if (focus) $('#tocBtn').focus({ preventScroll: true }); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('toc-open')) sluitToc($('#toc').contains(document.activeElement)); });
 document.addEventListener('click', e => {
   const vk0 = e.target.closest('button.vwknop');
   if (vk0) { toonVerbonden(vk0); return; }
@@ -1045,7 +1053,9 @@ document.addEventListener('click', e => {
   const tt = e.target.closest('#toc .toctools button');
   if (tt) { document.querySelectorAll('#toc .tg').forEach(g => g.classList.toggle('closed', tt.dataset.tt === 'dicht')); TOC_AUTO = new Set(); TOC_DICHT = new Set(); return; }
   if (e.target.closest('#helpBtn')) { if (RL.paneel.sleutel === 'hulp') closePanel(); else { closePanel(); openPanel(S[UI].hulpKop, S[UI].hulpTitel, hulpHtml(), 'hulp'); } return; }
-  if (e.target.closest('#tocBtn')) { const open = document.body.classList.toggle('toc-open'); $('#tocBtn').setAttribute('aria-expanded', open); }
+  if (e.target.closest('#tocBtn')) { const open = document.body.classList.toggle('toc-open'); $('#tocBtn').setAttribute('aria-expanded', open); if (open && RL.toets) { const a = $('#toc a.ua.on') || $('#toc a, #toc button'); if (a) a.focus({ preventScroll: true }); } return; }
+  // de lade met de inhoudsopgave (onder 1000 px): een tik ernaast sluit hem
+  if (document.body.classList.contains('toc-open') && !e.target.closest('#toc')) sluitToc();
 });
 function herteken() { const y = window.scrollY, h = HUIDIG; HUIDIG = null; render(h); window.scrollTo(0, y); }
 function zetTekst(t) {
@@ -1071,8 +1081,20 @@ function artikelDoel(v) {
   if (!/^[0-9]+[a-z]{0,3}$|^[IVXL]+[A-Z]?$/i.test(k)) return null;
   return [`art-${k.toLowerCase()}`, `annex-${k.toUpperCase()}`].find(id => HUIDIG.eenheden.some(u => u.id === id && !u.weg)) || null;
 }
+// zoeken op de telefoon: het vergrootglas opent het zoekveld onder de kopbalk; Sluiten of Escape wist en sluit
+function zoekBalk(open) {
+  document.body.classList.toggle('zoek-open', open);
+  $('#zkBtn').setAttribute('aria-expanded', open);
+  if (open) { document.documentElement.style.setProperty('--zk-top', RL.barOnder() + 'px'); $('#ga').focus(); }
+}
+function sluitZoekBalk() {
+  const i = $('#ga'); i.value = ''; wisZoek(); tocZoek('');
+  if (document.body.classList.contains('zoek-open')) { zoekBalk(false); $('#zkBtn').focus({ preventScroll: true }); }
+}
+$('#zkBtn').addEventListener('click', () => { if (document.body.classList.contains('zoek-open')) sluitZoekBalk(); else zoekBalk(true); });
+$('#zkSluit').addEventListener('click', sluitZoekBalk);
 $('#ga').addEventListener('keydown', e => {
-  if (e.key === 'Escape') { e.target.value = ''; wisZoek(); tocZoek(''); e.target.blur(); e.stopPropagation(); return; }
+  if (e.key === 'Escape') { const open = document.body.classList.contains('zoek-open'); if (open) sluitZoekBalk(); else { e.target.value = ''; wisZoek(); tocZoek(''); e.target.blur(); } e.stopPropagation(); return; }
   if (e.key !== 'Enter') return;
   const v = e.target.value.trim(); if (!v) return;
   const id = artikelDoel(v);
@@ -1261,7 +1283,8 @@ $('#ga').placeholder = s('zoek');
 $('#toc').setAttribute('aria-label', s('contents'));
 { const nl = UI === 'nl', zet = (sel, en, n) => { const e = $(sel); if (e) e.setAttribute('aria-label', nl ? n : en); };
   zet('#ga', 'Search or go to article', 'Zoeken of naar een artikel'); zet('#tocBtn', 'Contents', 'Inhoud');
-  zet('#acts', 'Acts', 'Handelingen'); zet('#talen', 'Language of the text', 'Taal van de tekst'); }
+  zet('#acts', 'Acts', 'Handelingen'); zet('#talen', 'Language of the text', 'Taal van de tekst'); zet('#zkBtn', 'Search', 'Zoeken');
+  $('#zkSluit').textContent = nl ? 'Sluiten' : 'Close'; }
 $('#themeBtn').setAttribute('aria-label', UI === 'nl' ? 'Licht of donker' : 'Light or dark');
 { const hb = $('#helpBtn'); if (hb) { hb.setAttribute('aria-label', S[UI].hulpTitel); hb.title = S[UI].hulpTitel; } }
 { const hb = $('.homebtn'); if (hb) { const t = UI === 'nl' ? 'Readable Law: alle wetgeving' : 'Readable Law: all legislation'; hb.title = t; hb.setAttribute('aria-label', t); } }

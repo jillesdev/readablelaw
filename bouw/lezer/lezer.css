@@ -53,7 +53,7 @@ nav.toc a.ua{display:grid;grid-template-columns:var(--tocn,26px) minmax(0,1fr);g
 nav.toc a.ua:hover{background:var(--panel);color:var(--ink)}
 nav.toc a.ua.on{background:var(--acc-bg);color:var(--ink)}
 nav.toc a.ua.ub{box-shadow:inset 2px 0 var(--acc)}
-nav.toc a.ua.verv{opacity:.55}
+nav.toc a.ua.verv,nav.toc a.ua.verv .n{color:var(--faint)}
 nav.toc a.ua.match{box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
 nav.toc a.ua.exact{box-shadow:0 0 0 2px var(--acc)}
 nav.toc a.ua.hit{box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
@@ -115,8 +115,8 @@ details.ow .rij b{font-family:var(--mono);font-size:12px;color:var(--muted);font
 article.u{margin:26px 0 0;padding:18px 0 8px;border-top:1px solid var(--rule);position:relative}
 .hst+article.u,.sct+article.u{border-top:0;margin-top:10px}
 article.u.ub::before{content:"";position:absolute;left:-24px;top:18px;bottom:8px;width:3px;border-radius:2px;background:var(--acc)}
-article.u.verv{opacity:.55}
-article.u.weg{opacity:.6}
+/* vervallen of geschrapt: grijze tekst in plaats van doorzichtig (doorzichtig haalde het contrast niet) */
+article.u.verv .txt,article.u.verv h3.at,article.u.weg h3.at{color:var(--muted)}
 .txt p.m-I,.txt p.m-R,.txt p.m-D,.txt p.m-C{position:relative}
 .txt p.m-I::before,.txt p.m-R::before,.txt p.m-C::before{content:"";position:absolute;left:calc(-2.4em - 12px);top:3px;bottom:3px;width:3px;border-radius:2px;background:var(--ins)}
 .txt p.m-R::before{background:var(--rep)}.txt p.m-C::before{background:var(--cor)}
@@ -204,13 +204,16 @@ footer.voet{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);fo
 @media (max-width:1000px){
   .layout{grid-template-columns:minmax(0,1fr)}
   nav.toc{position:fixed;left:0;top:var(--bar-h);bottom:0;width:min(330px,88vw);height:auto;background:var(--card);z-index:28;transform:translateX(-100%);transition:transform .2s;box-shadow:8px 0 24px rgb(0 0 0/.1)}
-  body.toc-open nav.toc{transform:none}
+  /* dicht: onzichtbaar, zodat Tab er niet in komt; de schaduw alleen als de lade open is */
+  nav.toc{visibility:hidden;box-shadow:none;transition:transform .2s,visibility 0s .2s}
+  body.toc-open nav.toc{transform:none;visibility:visible;box-shadow:8px 0 24px rgb(0 0 0/.1);transition:transform .2s,visibility 0s}
 }
 @media (max-width:720px){
   /* kopbalk op één regel, zoals op de eIDAS-pagina: de tabbladen scrollen opzij */
   .bar{gap:8px;padding:6px 10px;flex-wrap:nowrap}
   .bar .sp{display:none}
   #acts{min-width:0;flex:0 1 auto}
+  #talen{flex:none}
   #acts button{flex:none}
   #themeBtn{margin-left:auto}
   .tabs button{padding:6px 8px;font-size:12.5px}
@@ -218,7 +221,6 @@ footer.voet{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);fo
   .pr,.duo-kop{grid-template-columns:minmax(0,1fr)}
   .pr>.txt+.txt,.pr.titr>*+*,.duo-kop>*+*{border-top:1px dashed var(--rule);padding-top:6px;margin-top:2px}
   .pr.kopr .nlk{margin-top:4px}
-  .ga{display:none}
   .txt{font-size:16px}
   .ah{grid-template-columns:minmax(0,1fr)}.abtns{grid-row:auto;grid-column:1;justify-content:flex-start}
   .par{grid-template-columns:2em minmax(0,1fr)}
@@ -293,3 +295,27 @@ a.afb img{display:block;max-width:100%;height:auto;background:#fff;border:1px so
 .defpop .del>div>span{color:var(--muted)}
 .defpop .del a{color:var(--act);text-decoration:none}.defpop .del a:hover{text-decoration:underline}
 .defpop .del a.delk{display:inline-block;margin-top:3px;font-size:12px}
+/* zoeken: op de computer staat het zoekveld in de kopbalk (.zoekbalk met display:contents). Onder 720 px (ook bij 200% zoom)
+   opent het vergrootglas (#zkBtn) het veld over de volle breedte onder de kopbalk, met Sluiten (gekozen 18 december 2026). */
+.zoekbalk{display:contents}
+#zkBtn,#zkSluit{display:none}
+@media (max-width:720px){
+  #zkBtn{display:inline-flex}
+  .zoekbalk{display:none}
+  body.zoek-open .zoekbalk{display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;top:var(--zk-top,52px);z-index:29;padding:7px 12px;background:var(--card);border-bottom:1px solid var(--rule);box-shadow:0 8px 16px -12px rgb(0 0 0/.35)}
+  body.zoek-open .ga{display:flex;flex:1;min-width:0;height:38px}
+  body.zoek-open .ga input{flex:1;width:auto;min-width:0;font-size:16px}
+  body.zoek-open #zkSluit{display:inline-flex;border:0;background:none;color:var(--act);font:500 14px var(--sans);padding:8px 4px;cursor:pointer}
+  body.zoek-open #zkBtn{color:var(--act);background:var(--act-bg)}
+}
+/* een lange naam van een open uitvoeringshandeling duwt de kopbalk niet naar een tweede regel */
+@media (max-width:1400px){#hknop{max-width:250px}}
+/* tussen telefoon en breed scherm blijft de kopbalk één regel: de handelingen krimpen (naam met beletselteken) en scrollen opzij */
+@media (min-width:721px) and (max-width:1240px){
+  .bar{flex-wrap:nowrap;gap:10px}
+  .brand{flex:none}
+  #acts{min-width:0;flex:0 50 auto}
+  #acts button,#talen,.bar .iconbtn,.ga{flex:none}
+  #acts #hknop{flex:0 1 auto;min-width:60px}
+  .ga input{width:110px}
+}
