@@ -833,9 +833,14 @@ function render(h) {
   markeerPanelKnop();
   (window.requestIdleCallback || (f => setTimeout(f, 50)))(() => verwijsKnoppen(h));
   // een tabel die breder is dan de kolom scrollt opzij: met het toetsenbord bereikbaar maken (WCAG 2.1.1), dan schuiven de pijltjes hem
-  (window.requestIdleCallback || (f => setTimeout(f, 50)))(() => document.querySelectorAll('#main .tbl').forEach(t => {
-    if (t.scrollWidth > t.clientWidth + 1) { t.tabIndex = 0; t.setAttribute('role', 'region'); t.setAttribute('aria-label', UI === 'nl' ? 'Tabel, schuift opzij' : 'Table, scrolls sideways'); }
-  }));
+  // het label noemt het artikel en een volgnummer: elke regio een eigen naam, ook bij EN+NL (twee kolommen)
+  (window.requestIdleCallback || (f => setTimeout(f, 50)))(() => { const tel = new Map(); document.querySelectorAll('#main .tbl').forEach(t => {
+    if (t.scrollWidth <= t.clientWidth + 1) return;
+    const art = t.closest('article.u'), k = (tel.get(art) || 0) + 1; tel.set(art, k);
+    const waar = art ? ((art.querySelector('.anum a.self, .anum span') || {}).textContent || '').trim() : '';
+    t.tabIndex = 0; t.setAttribute('role', 'region');
+    t.setAttribute('aria-label', (UI === 'nl' ? `Tabel ${k}` : `Table ${k}`) + (waar ? (UI === 'nl' ? ` in ${waar}` : ` in ${waar}`) : '') + (UI === 'nl' ? ', schuift opzij' : ', scrolls sideways'));
+  }); });
   if ($('#ga').value.trim().length >= 3) zoek($('#ga').value.trim(), false); else pasFilters();
   document.title = `${h.kort} · ${document.title.split(' · ').slice(-2).join(' · ')}`;
 }
