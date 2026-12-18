@@ -79,7 +79,8 @@ nav.toc a.ua.hide+.uks{display:none}
 .toc .tg.ch>.tgh .tgt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 main{min-width:0;padding:28px clamp(16px,4vw,56px) 80px}
 /* tekstkolom zoals op de eIDAS-pagina: 780 px, bij EN+NL breder */
-.col{max-width:780px;margin:0 auto}
+/* 690 px: ongeveer 73 tekens per regel bij 16,5 px (gekozen 18 december 2026; was 780 px, 81 tekens) */
+.col{max-width:690px;margin:0 auto}
 body.lang-both .col{max-width:1280px}
 /* kop van de handeling */
 .hkop{margin:0}

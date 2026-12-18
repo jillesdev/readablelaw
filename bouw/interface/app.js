@@ -136,7 +136,7 @@ function wrapDefs(root, ctx, langOf) {
       if (prot.some(r => a < r[1] && b > r[0])) continue;
       let gi = 1; while (m[gi] === undefined) gi++;
       if (a > last) frag.appendChild(document.createTextNode(s.slice(last, a)));
-      const sp = document.createElement('span'); sp.className = 'dft'; sp.dataset.dc = ctx; sp.dataset.dl = lang; sp.dataset.di = gi - 1;
+      const sp = document.createElement('span'); sp.className = 'dft'; sp.dataset.dc = ctx; sp.dataset.dl = lang; sp.dataset.di = gi - 1; sp.tabIndex = 0;
       sp.textContent = m[0]; frag.appendChild(sp); last = b; any = true; cnt++;
     }
     if (!any) return;
@@ -146,6 +146,14 @@ function wrapDefs(root, ctx, langOf) {
   return cnt;
 }
 const langOfText = n => n.parentElement.closest('.nl') ? 'nl' : 'en';
+/* taal van de tekst: de pagina is Nederlands (html lang="nl"), de wettekst staat in elementen met klasse en of nl.
+   Ook voor alles wat later wordt toegevoegd, zodat een schermlezer de tekst in de goede taal uitspreekt. Gelijk aan de lezer. */
+const zetTaal = root => {
+  if (root.nodeType !== 1) return;
+  const els = root.matches('.en,.nl') ? [root, ...root.querySelectorAll('.en,.nl')] : root.querySelectorAll('.en,.nl');
+  els.forEach(e => { const t = e.classList.contains('nl') ? 'nl' : 'en'; if (e.lang !== t) e.lang = t; });
+};
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(zetTaal))).observe(document.documentElement, {childList: true, subtree: true});
 window.__defs = {defSet, wrapDefs, langOfText};
 
 /* ---------- render text ---------- */
@@ -1008,6 +1016,10 @@ function renderDoc(id) {
   }
   if (d.kind !== 'etsi') {
     const hasNl = !!dn;
+    // taal van de handeling: Engels, of Nederlands als die er is en gekozen; bij EN+NL de rechterkolom Nederlands
+    const dl = !hasNl || LANG === 'en' ? 'en' : (LANG === 'nl' ? 'nl' : 'en');
+    $('#docbody').querySelectorAll(':scope > :not(p.note)').forEach(e => { if (!e.lang) e.lang = dl; });
+    if (hasNl && LANG === 'both') $('#docbody').querySelectorAll('.dpair > div:nth-child(2)').forEach(e => { e.lang = 'nl'; });
     wrapDefs($('#docbody'), id, n => !hasNl || LANG === 'en' ? 'en' : (LANG === 'nl' ? 'nl' : (n.parentElement.closest('.dpair > div:nth-child(2), .nl') ? 'nl' : 'en')));
     const o2 = $('#optDefs2'); if (o2) { o2.checked = DEFS_ON; o2.onchange = ev => setDefs(ev.target.checked); }
   }
