@@ -28,7 +28,7 @@ nav.toc{position:sticky;top:var(--bar-h);height:calc(100vh - var(--bar-h));overf
 .toctools{display:flex;gap:4px;align-items:center;justify-content:flex-end;margin:0 0 8px}
 .toctools button{border:0;background:none;font:11.5px var(--sans);color:var(--faint);cursor:pointer;padding:2px 6px;border-radius:4px;white-space:nowrap}
 .toctools button:hover{color:var(--ink);background:var(--panel)}
-.toctools .tleg{margin-right:auto;font-size:10.5px;color:var(--faint);min-width:0}
+.toctools .tleg{margin-right:auto;font-size:11px;color:var(--faint);min-width:0}
 .toctools .tleg>span{white-space:nowrap;margin-right:6px;display:inline-block}
 .toctools .tleg i{display:inline-block;width:3px;height:11px;border-radius:2px;margin:0 3px 0 0;vertical-align:-1px}
 .toctools .tleg i.I,.toc .tgm i.I,nav.toc a.ua .dot.I{background:var(--ins)}.toctools .tleg i.R,.toc .tgm i.R,nav.toc a.ua .dot.R{background:var(--rep)}.toctools .tleg i.C,.toc .tgm i.C,nav.toc a.ua .dot.C{background:var(--cor)}
@@ -41,9 +41,9 @@ nav.toc .top:hover{background:var(--panel)}
 .toc .tg.sec>.tgh{font-size:12px;color:var(--muted);margin-top:2px}
 .toc .tgh .chev{flex:none;width:9px;height:9px;align-self:center;transition:transform .15s;opacity:.8}
 .toc .tgh .tgt{flex:1;min-width:0;line-height:1.35}
-.toc .tgh .tgc{flex:none;font-family:var(--mono);font-size:10px;font-weight:400;color:var(--faint)}
+.toc .tgh .tgc{flex:none;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--faint)}
 .toc .tgm{flex:none;display:flex;gap:3px}
-.toc .tgm i{font-style:normal;font-family:var(--mono);font-size:9.5px;font-weight:500;line-height:1.5;color:var(--paper);padding:0 4px;border-radius:3px}
+.toc .tgm i{font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:500;line-height:1.5;color:var(--paper);padding:0 4px;border-radius:3px}
 .toc .tg:not(.closed)>.tgh .tgm{display:none}
 .toc .tg.closed>.tgb{display:none}
 .toc .tg.closed>.tgh .chev{transform:rotate(-90deg)}
@@ -166,7 +166,7 @@ h3.at{grid-column:1/-1;font-family:var(--serif);font-size:21px;font-weight:600;l
 .tlh .cite{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 .tlti{font-size:12.5px;color:var(--muted);margin:2px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tlk2{font-size:13px;font-weight:600;margin:10px 0 4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.tlk2 .via{font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
+.tlk2 .via{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
 .tlt{font-family:var(--serif);font-size:15px;line-height:1.58;color:var(--ink)}
 .tlt p{margin:0 0 8px}
 .tlt h5{font-family:var(--sans);font-size:13px;font-weight:600;margin:12px 0 4px}
@@ -295,7 +295,7 @@ a.afb img{display:block;max-width:100%;height:auto;background:#fff;border:1px so
 .vw summary b{flex:1}.vw summary small{font:12px var(--mono);color:var(--muted)}
 .vwr{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1.3fr);gap:6px;font-size:13.5px;padding:3px 0 3px 17px}
 .vwr>span[aria-hidden]{color:var(--faint);text-align:center}
-.vwdef{font:500 10.5px var(--mono);background:var(--ins-bg);color:var(--ins);border-radius:4px;padding:0 4px;margin-left:4px}
+.vwdef{font:500 11px var(--mono);background:var(--ins-bg);color:var(--ins);border-radius:4px;padding:0 4px;margin-left:4px}
 .vwalle{margin:18px 0 4px;font-size:14px}
 .vwknop.aan{background:var(--act-bg);border-color:color-mix(in srgb,var(--act) 45%,transparent);color:var(--act);font-weight:600}
 /* definitiepopup: begrip overgenomen of ook elders gedefinieerd (lezer.js, elders) */

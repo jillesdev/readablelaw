@@ -692,7 +692,7 @@ function pasFilters() {
     if (l) { l.classList.toggle('hide', !ok); if (ok && hit) { l.classList.add('hit'); for (let g = l.closest('.tg'); g; g = g.parentElement.closest('.tg')) g.classList.remove('closed'); } }
   });
   // koppen: verborgen als tot de volgende kop van hetzelfde of hoger niveau geen zichtbaar artikel staat
-  const rang = el => el.matches('h2.hst') ? 0 : el.matches('h4.sct') ? +((el.className.match(/\bn(\d)/) || [0, 1])[1]) : el.matches('.duo-kop') ? rang(el.firstElementChild) : -1;
+  const rang = el => el.matches('h2.hst') ? 0 : el.matches('h3.sct') ? +((el.className.match(/\bn(\d)/) || [0, 1])[1]) : el.matches('.duo-kop') ? rang(el.firstElementChild) : -1;
   const kids = [...main.querySelector('.col').children];
   kids.forEach((el, i) => {
     const r = rang(el); if (r < 0) return;
@@ -806,7 +806,7 @@ function render(h) {
     const eerste = k.items[0] || k.direct[0]; if (!eerste) return;
     const kopEen = (x, lg) => x.niveau === top
       ? `<h2 class="hst" lang="${lg}"><span class="k">${esc(x.label)}</span><span class="v">${esc(zin(kopTitel(x)))}</span></h2>`
-      : `<h4 class="sct n${Math.min(x.niveau - top, 3)}" lang="${lg}">${esc(x.label)}<span>${esc(zin(kopTitel(x)))}</span></h4>`;
+      : `<h3 class="sct n${Math.min(x.niveau - top, 3)}" lang="${lg}">${esc(x.label)}<span>${esc(zin(kopTitel(x)))}</span></h3>`;
     const kn = TEKST === 'both' && indNl.length === ind.length ? indNl[i] : null;
     kopVoor[eerste] = (kopVoor[eerste] || '') + (TEKST === 'both' ? `<div class="duo-kop">${kopEen(k, 'en')}${kn ? kopEen(kn, 'nl') : '<div></div>'}</div>` : kopEen(k, kopLg));
   });
