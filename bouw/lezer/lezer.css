@@ -31,7 +31,7 @@ nav.toc{position:sticky;top:var(--bar-h);height:calc(100vh - var(--bar-h));overf
 .toctools .tleg{margin-right:auto;font-size:11px;color:var(--faint);min-width:0}
 .toctools .tleg>span{white-space:nowrap;margin-right:6px;display:inline-block}
 .toctools .tleg i{display:inline-block;width:3px;height:11px;border-radius:2px;margin:0 3px 0 0;vertical-align:-1px}
-.toctools .tleg i.I,.toc .tgm i.I,nav.toc a.ua .dot.I{background:var(--ins)}.toctools .tleg i.R,.toc .tgm i.R,nav.toc a.ua .dot.R{background:var(--rep)}.toctools .tleg i.C,.toc .tgm i.C,nav.toc a.ua .dot.C{background:var(--cor)}
+.toctools .tleg i.I,.toc .tgm i.I,nav.toc a.ua .dot.I{background:var(--ins)}.toc .tgm i.R,nav.toc a.ua .dot.R{background:var(--rep)}.toc .tgm i.C,nav.toc a.ua .dot.C{background:var(--cor)}.toctools .tleg i.R{background:var(--streep-R-klein)}.toctools .tleg i.C{background:var(--streep-C-klein)}
 nav.toc .top{display:block;padding:4px 6px;margin:0 0 6px;border-radius:5px;font-weight:600;color:var(--ink);text-decoration:none}
 nav.toc .top:hover{background:var(--panel)}
 .toc .tgh{display:flex;align-items:baseline;gap:6px;width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:4px 6px;border-radius:5px;color:var(--faint);font:inherit}
@@ -126,7 +126,7 @@ article.u.ub::before{content:"";position:absolute;left:calc(var(--ul) - 24px);to
 article.u.verv .txt,article.u.verv h3.at,article.u.weg h3.at{color:var(--muted)}
 .txt p.m-I,.txt p.m-R,.txt p.m-D,.txt p.m-C{position:relative}
 .txt p.m-I::before,.txt p.m-R::before,.txt p.m-C::before{content:"";position:absolute;left:calc(-2.4em - 12px);top:3px;bottom:3px;width:3px;border-radius:2px;background:var(--ins)}
-.txt p.m-R::before{background:var(--rep)}.txt p.m-C::before{background:var(--cor)}
+.txt p.m-R::before{background:var(--streep-R)}.txt p.m-C::before{background:var(--streep-C)}
 .txt ins{color:var(--ins);background:var(--ins-bg);text-decoration:none;border-bottom:1.5px solid var(--ins)}
 .txt del{color:var(--rep);background:var(--rep-bg)}
 .txt sup.noot{font-size:.7em;line-height:0;color:var(--muted);margin:0 .25em 0 .1em}

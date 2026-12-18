@@ -91,6 +91,8 @@ Toegevoegd op 3 december 2026. Alles zit in `bouw/lezer/lezer.js` en `lezer.css`
 
 **Klikvlakken en structuur (18 december 2026, lezer en eIDAS).** Op een aanraakscherm zijn de citeerknop en de vlag 24 bij 24 px (WCAG 2.5.8). De opbouwbalk is een overzicht voor het oog: de links staan niet in de Tab-volgorde en de balk is verborgen voor schermlezers, omdat de inhoudsopgave dezelfde links heeft. De kopbalk is een `header`. Afdelingskoppen zijn `h3`, zodat de koppen geen niveau overslaan.
 
+**Wijzigingsstreep (18 december 2026, lezer en eIDAS).** Niet alleen kleur: ingevoegd is een doorgetrokken streep, gewijzigd een gestreepte, gerectificeerd een gestippelde (`--streep-I/R/C` in `bouw/gedeeld/gedeeld.css`, met `-klein` voor de legenda). De tellers in de inhoudsopgave hebben een label ("25 ingevoegd"). Een tabel die breder is dan de kolom, is met Tab bereikbaar en schuift met de pijltjes.
+
 **Regellengte (18 december 2026).** De tekstkolom is in EN en NL hoogstens 690 px: ongeveer 73 tekens per regel bij 16,5 px. EN+NL houdt de brede kolom.
 
 **Snelheid (18 december 2026).** Artikelen hebben `content-visibility:auto`: de browser meet en tekent alleen wat in beeld is. Wisselen naar EN+NL op een trage telefoon ging van 430 tot 680 ms naar 125 tot 155 ms. Daardoor knipt de browser af wat buiten het artikelvak valt; het vak loopt daarom links en rechts door (`--ul`), en artikelen met een tabel doen niet mee. Zoeken op de pagina, selecteren, kopiëren en schermlezers zien alle tekst. `test_browser.py` tekent eerst alle artikelen, omdat `innerText` van een artikel buiten beeld leeg is.

@@ -62,7 +62,7 @@ h1 { font-family: var(--f-text); font-weight: 600; font-size: clamp(26px, 3.4vw,
 .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); align-items: center; margin-bottom: 12px; }
 .lg { display: inline-flex; align-items: center; gap: 7px; }
 .lg i { width: 4px; height: 16px; border-radius: 2px; display: inline-block; }
-.lg i.I { background: var(--ins); } .lg i.R { background: var(--rep); } .lg i.C { background: var(--cor); }
+.lg i.I { background: var(--ins); } .lg i.R { background: var(--streep-R-klein); } .lg i.C { background: var(--streep-C-klein); }
 .chipdemo { font-family: var(--f-mono); font-size: 11.5px; padding: 1px 7px; border-radius: 4px; background: var(--act-bg); color: var(--act); }
 details.about { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; font-size: 13.5px; line-height: 1.55; background: var(--card); }
 details.about summary { cursor: pointer; font-weight: 600; }
@@ -119,11 +119,13 @@ h2.at { grid-column: 1 / -1; font-family: var(--f-text); font-size: 21px; font-w
 .m-I, .m-R, .m-C { box-shadow: -14px 0 0 -11px var(--bc); }
 .par > .pb > .blk > .m-I:first-child, .pt.m-I, .pt.m-R, .pt.m-C { }
 .m-I { --bc: var(--ins); } .m-R { --bc: var(--rep); } .m-C { --bc: var(--cor); }
+/* streep met patroon (gedeeld.css): gewijzigd gestreept, gerectificeerd gestippeld */
+.m-I { --bs: var(--streep-I); } .m-R { --bs: var(--streep-R); } .m-C { --bs: var(--streep-C); }
 .par .pb { padding-left: 2px; }
 .par .pb .m-I, .par .pb .m-R, .par .pb .m-C { box-shadow: none; }
-.par .pb .m-I::before, .par .pb .m-R::before, .par .pb .m-C::before { content: ""; position: absolute; left: calc(-2.4em - 12px); top: 3px; bottom: 3px; width: 3px; border-radius: 2px; background: var(--bc); }
+.par .pb .m-I::before, .par .pb .m-R::before, .par .pb .m-C::before { content: ""; position: absolute; left: calc(-2.4em - 12px); top: 3px; bottom: 3px; width: 3px; border-radius: 2px; background: var(--bs); }
 .pt { position: relative; }
-.pt.m-I::before, .pt.m-R::before, .pt.m-C::before { content: ""; position: absolute; left: calc(-2.4em - 12px); top: 3px; bottom: 3px; width: 3px; border-radius: 2px; background: var(--bc); }
+.pt.m-I::before, .pt.m-R::before, .pt.m-C::before { content: ""; position: absolute; left: calc(-2.4em - 12px); top: 3px; bottom: 3px; width: 3px; border-radius: 2px; background: var(--bs); }
 .pt.d2.m-I::before, .pt.d2.m-R::before, .pt.d2.m-C::before { left: calc(-4.7em - 12px); }
 .pt.d3::before { left: calc(-7em - 12px) !important; }
 body.nomark .m-I::before, body.nomark .m-R::before, body.nomark .m-C::before, body.nomark .pill.R, body.nomark .pill.I, body.nomark .delnote { display: none; }
@@ -1168,7 +1170,7 @@ body.lang-both #tcrumb .nl { display: none !important; }
 .toctools .tleg { margin-right: auto; font-size: 10.5px; color: var(--faint); white-space: nowrap; }
 .toctools .tleg i { display: inline-block; width: 3px; height: 11px; border-radius: 2px; margin: 0 3px 0 6px; vertical-align: -1px; }
 .toctools .tleg i:first-child { margin-left: 0; }
-.toctools .tleg i.I, .toc .tgm i.I { background: var(--ins); } .toctools .tleg i.R, .toc .tgm i.R { background: var(--rep); }
+.toctools .tleg i.I, .toc .tgm i.I { background: var(--ins); } .toc .tgm i.R { background: var(--rep); } .toctools .tleg i.R { background: var(--streep-R-klein); }
 .toc .tgm { flex: none; display: flex; gap: 3px; }
 .toc .tgm i { font-style: normal; font-family: var(--f-mono); font-size: 9.5px; font-weight: 500; line-height: 1.5; color: var(--paper); padding: 0 4px; border-radius: 3px; text-transform: none; letter-spacing: 0; }
 .toc .tg:not(.closed) > .tgh .tgm { display: none; }

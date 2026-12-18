@@ -86,7 +86,11 @@ label.chip:has(input:focus-visible){outline:2px solid var(--act);outline-offset:
 label.chip[hidden]{display:none}
 label.chip .lgi{display:inline-flex;gap:2px}
 label.chip .lgi i{display:block;width:3px;height:11px;border-radius:2px}
-.lgi i.I{background:var(--ins)}.lgi i.R{background:var(--rep)}
+/* wijzigingsstreep: niet alleen kleur (WCAG 1.4.1, gekozen 18 december 2026): ingevoegd doorgetrokken, gewijzigd gestreept,
+   gerectificeerd gestippeld. -klein voor de legenda. Staat op :root, dus de kleuren volgen licht en donker. */
+:root{--streep-I:var(--ins);--streep-R:repeating-linear-gradient(to bottom,var(--rep) 0 5px,transparent 5px 8px);--streep-C:repeating-linear-gradient(to bottom,var(--cor) 0 2px,transparent 2px 5px);
+--streep-R-klein:repeating-linear-gradient(to bottom,var(--rep) 0 3px,transparent 3px 5px);--streep-C-klein:repeating-linear-gradient(to bottom,var(--cor) 0 1.5px,transparent 1.5px 3.5px)}
+.lgi i.I{background:var(--ins)}.lgi i.R{background:var(--streep-R-klein)}.lgi i.C{background:var(--streep-C-klein)}
 
 /* opbouwbalk: een vak per hoofdstuk (breedte naar het aantal artikelen), daaronder een streepje per artikel */
 .sbar{margin:16px 0 0}
