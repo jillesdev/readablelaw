@@ -824,7 +824,8 @@ function render(h) {
   const oa = $('#optAlleen'); if (oa) oa.addEventListener('change', () => { ALLEEN = oa.checked; pasFilters(); });
   const oh = $('#optHits'); if (oh) oh.addEventListener('change', () => { HITS = oh.checked; if (ZK.q) zoek(ZK.q, false); else pasFilters(); });
   { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); const art = el && el.closest('article.u'); if (art) tocActief(art.id); }
-  tocVolgen();
+  // na de eerste weergave: tocVolgen meet de filterbalk en zou anders midden in de opbouw een volledige layout afdwingen
+  requestAnimationFrame(() => setTimeout(tocVolgen, 0));
   zetPad();
   markeerPanelKnop();
   (window.requestIdleCallback || (f => setTimeout(f, 50)))(() => verwijsKnoppen(h));

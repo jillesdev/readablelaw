@@ -61,6 +61,9 @@ TEKST_JS = r"""(taal) => {
   const woorden = s => (s || '').replace(/\{(fn|noot):[^}]*\}/g, ' ').replace(/\ue010[^\ue011]*\ue011/g, ' ')
       .replace(/\ue000[^\ue001]*\ue001/g, ' ')
       .toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+  // de lezer tekent artikelen buiten beeld pas als ze in beeld komen (content-visibility:auto in lezer.css); innerText per
+  // artikel is dan leeg. De DOM is dezelfde, dus voor het lezen hier alles tekenen.
+  if (!document.getElementById('tt-cv')) { const st = document.createElement('style'); st.id = 'tt-cv'; st.textContent = 'article.u{content-visibility:visible!important}'; document.head.append(st); }
   // een voetnootcijfer staat tegen het woord ervoor ("Council1"): spatie ervoor, alleen voor het lezen
   document.querySelectorAll('article.u sup').forEach(s => { if (!s.dataset.tt) { s.dataset.tt = 1; s.before(' '); s.after(' '); } });
   const getoond = new Map(arts.map(a => [a.id.slice(hid.length + 1), a]));

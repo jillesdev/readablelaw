@@ -112,9 +112,15 @@ details.ow .rij b{font-family:var(--mono);font-size:12px;color:var(--muted);font
 .sct span{text-transform:none;font-family:var(--serif);font-size:15px;letter-spacing:0;color:var(--ink);font-style:italic;margin-left:6px}
 .let{margin-top:12px;background:var(--rep-bg);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:14px}
 .let a{color:var(--rep)}
-article.u{margin:26px 0 0;padding:18px 0 8px;border-top:1px solid var(--rule);position:relative}
-.hst+article.u,.sct+article.u{border-top:0;margin-top:10px}
-article.u.ub::before{content:"";position:absolute;left:-24px;top:18px;bottom:8px;width:3px;border-radius:2px;background:var(--acc)}
+/* content-visibility: de browser meet en tekent alleen de artikelen in beeld (wisselen naar EN+NL ruim drie keer zo snel).
+   Dat knipt af wat buiten het vak valt, dus het vak loopt links (strepen, citeerknop) en rechts (focusring) door
+   en de lijn bovenaan is een ::after die op de oude plek blijft. Artikelen met een tabel niet: brede tabellen steken uit. */
+article.u{--ul:28px;margin:26px -8px 0 calc(-1 * var(--ul));padding:19px 8px 8px var(--ul);position:relative;content-visibility:auto;contain-intrinsic-size:auto 500px}
+article.u:has(table){content-visibility:visible}
+article.u::after{content:"";position:absolute;top:0;left:var(--ul);right:8px;border-top:1px solid var(--rule)}
+.hst+article.u,.sct+article.u{margin-top:10px}
+.hst+article.u::after,.sct+article.u::after,.duo-kop+article.u::after{content:none}
+article.u.ub::before{content:"";position:absolute;left:calc(var(--ul) - 24px);top:18px;bottom:8px;width:3px;border-radius:2px;background:var(--acc)}
 /* vervallen of geschrapt: grijze tekst in plaats van doorzichtig (doorzichtig haalde het contrast niet) */
 article.u.verv .txt,article.u.verv h3.at,article.u.weg h3.at{color:var(--muted)}
 .txt p.m-I,.txt p.m-R,.txt p.m-D,.txt p.m-C{position:relative}
@@ -137,7 +143,7 @@ h3.at{grid-column:1/-1;font-family:var(--serif);font-size:21px;font-weight:600;l
 .pr .nlk .abtns{margin-left:auto}
 .pr.titr{margin-bottom:10px}
 .pr h3.at{grid-column:auto;font-size:19px;margin:0}
-.duo-kop+article.u{border-top:0;margin-top:10px}
+.duo-kop+article.u{margin-top:10px}
 .pill{font-family:var(--sans);font-size:11.5px;font-weight:500;padding:1px 8px;border-radius:99px;white-space:nowrap}
 .pill.I{background:var(--ins-bg);color:var(--ins)}.pill.R{background:var(--rep-bg);color:var(--rep)}.pill.B{background:var(--panel);color:var(--muted)}.pill.C{background:var(--cor-bg);color:var(--cor)}
 .pill a{color:inherit}
@@ -225,7 +231,8 @@ footer.voet{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);fo
   .ah{grid-template-columns:minmax(0,1fr)}.abtns{grid-row:auto;grid-column:1;justify-content:flex-start}
   .par{grid-template-columns:2em minmax(0,1fr)}
   .txt p.m-I::before,.txt p.m-R::before,.txt p.m-C::before{left:calc(-2em - 8px)}
-  article.u.ub::before{left:-12px}
+  article.u{--ul:16px}
+  article.u.ub::before{left:calc(var(--ul) - 12px)}
   main{padding-top:18px}
 }
 /* 6 december 2026: gelijk aan eIDAS: maten in de kopbalk, Verwezen vanuit in het zijpaneel, definitie bij aanwijzen */
@@ -240,7 +247,8 @@ footer.voet{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);fo
 .rfs{font-family:var(--serif);font-size:14.5px;line-height:1.5;color:var(--muted)}
 @media print{.ingang,details.ow,.toctools{display:none!important}}
 /* telefoon: een lang label (Gewijzigd bij ...) mag over twee regels */
-@media (max-width:720px){.pill{white-space:normal}}
+/* een label dat niet in de kolom past, loopt door op de volgende regel (EN+NL: NL-kolom smaller) */
+.pill{white-space:normal}
 /* handelingen: menu met uitvoeringshandelingen (knop #hknop in de balk bovenin, menu .hmenu los op de pagina) */
 #hknop{display:inline-flex;align-items:center;gap:6px;max-width:360px}
 #hknop .hond{overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:inherit}
