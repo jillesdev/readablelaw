@@ -2216,8 +2216,8 @@ function renderStart() {
     const na = ax ? 0 : nActs(g.k);
     const meta = ax ? `${n} bijlagen` : `${n} ${n === 1 ? 'artikel' : 'artikelen'}${na ? ` · ${na} ${na === 1 ? 'handeling' : 'handelingen'}` : ''}`;
     const tip = (ax ? 'Bijlagen' : `${chNl(g.k)} · ${name}`) + ` · ${ulab(g.units[0])}${n > 1 ? ' tot en met ' + ulab(g.units[n - 1]).replace(/^(Art\.|Bijlage) /, '') : ''} · ${meta}`;
-    top += `<a class="sbseg${n < 3 ? ' xs' : n < 10 ? ' sm' : ''}" style="flex:${n}" href="#${g.units[0].id}" title="${esc(tip)}"><b>${esc(rom || 'Bijl.')}</b><span>${esc(rom ? name : '')}</span><small>${esc(meta)}</small></a>`;
-    cells += `<span class="sbg" style="flex:${n}">${g.units.map(u => `<a class="sbc ${u.st}" href="#${u.id}" title="${esc(ulab(u) + ' · ' + ttl(u) + ' · ' + STL[u.st])}"></a>`).join('')}</span>`;
+    top += `<a tabindex="-1" class="sbseg${n < 3 ? ' xs' : n < 10 ? ' sm' : ''}" style="flex:${n}" href="#${g.units[0].id}" title="${esc(tip)}"><b>${esc(rom || 'Bijl.')}</b><span>${esc(rom ? name : '')}</span><small>${esc(meta)}</small></a>`;
+    cells += `<span class="sbg" style="flex:${n}">${g.units.map(u => `<a tabindex="-1" class="sbc ${u.st}" href="#${u.id}" title="${esc(ulab(u) + ' · ' + ttl(u) + ' · ' + STL[u.st])}"></a>`).join('')}</span>`;
   });
   $('#sbar').innerHTML = `<div class="sbtop">${top}</div><div class="sbcells">${cells}</div>`;
   // eerstvolgende termijnen, uit dezelfde gegevens als de tijdlijn

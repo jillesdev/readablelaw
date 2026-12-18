@@ -29,7 +29,7 @@ const S = {
         hulpKop: 'Help', hulpTitel: 'How this reading version works',
         kMark: 'Marking', kWijz: 'Show changes', kDefs: 'Definitions', kAlleen: 'Amended only', kOff: 'Official text only', kHits: 'Only articles with a hit',
         tDefs: 'Underline defined terms; point at a term or tap it to see the definition', tAlleen: 'Show only articles that have been inserted or amended', tHits: 'Show only articles that contain the search term',
-        treffer: 'hit', treffers: 'hits', artikel1: 'article', artikelen: 'articles', van: 'of', balk: 'View and filters', sbar: 'Structure of the act',
+        treffer: 'hit', treffers: 'hits', artikel1: 'article', artikelen: 'articles', van: 'of', balk: 'View and filters',
         begr: 'Definitions', verw: 'Referred to from', verwUitleg: 'Places where the text links to this article. References within the same article are not counted. A reference that was not recognised as a link is not included.', hierH: 'In this act', hierR: 'In this regulation', defHier: 'Definition in', zoek: 'Search or article…', alle: 'All legislation', geen: 'No results',
         toel: 'Explanatory notes', toelUitleg: 'Newest first. Linked automatically: for the original act by article number, for an amendment through the part of the amending act that changes this article. An explanation of an amendment covers that amendment, not the whole article. Article numbers in an explanatory memorandum follow the bill.',
         toelGeen: 'No explanation per article found. The explanation is in the document as a whole.', toelLees: 'Read on officielebekendmakingen.nl', toelFout: 'The explanatory notes could not be loaded. Reload the page or try again later.',
@@ -49,7 +49,7 @@ const S = {
         hulpKop: 'Hulp', hulpTitel: 'Zo werkt de leesversie',
         kMark: 'Markering', kWijz: 'Wijzigingen tonen', kDefs: 'Definities', kAlleen: 'Alleen gewijzigd', kOff: 'Alleen officiële tekst', kHits: 'Alleen artikelen met treffer',
         tDefs: 'Onderstreep begrippen die zijn gedefinieerd; wijs een begrip aan of tik erop voor de definitie', tAlleen: 'Toon alleen artikelen die zijn ingevoegd of gewijzigd', tHits: 'Toon alleen artikelen waarin het zoekwoord staat',
-        treffer: 'treffer', treffers: 'treffers', artikel1: 'artikel', artikelen: 'artikelen', van: 'van', balk: 'Weergave en filters', sbar: 'Opbouw van de handeling',
+        treffer: 'treffer', treffers: 'treffers', artikel1: 'artikel', artikelen: 'artikelen', van: 'van', balk: 'Weergave en filters',
         begr: 'Begrippen', verw: 'Verwezen vanuit', verwUitleg: 'Plaatsen waar de tekst met een link naar dit artikel verwijst. Verwijzingen binnen hetzelfde artikel tellen niet mee. Een verwijzing die niet als link is herkend, staat er niet bij.', hierH: 'In deze handeling', hierR: 'In deze regeling', defHier: 'Definitie in', zoek: 'Zoeken of artikel…', alle: 'Alle wetgeving', geen: 'Geen treffers',
         toel: 'Toelichting', toelUitleg: 'Nieuwste eerst. De koppeling is automatisch gemaakt: bij de oorspronkelijke regeling op artikelnummer, bij een wijziging via het onderdeel van de wijzigingswet dat dit artikel wijzigt. De toelichting bij een wijziging gaat over die wijziging, niet over het hele artikel. Artikelnummers in een memorie van toelichting volgen het wetsvoorstel.',
         toelGeen: 'Geen toelichting per artikel gevonden. De toelichting staat in het document als geheel.', toelLees: 'Lees op officielebekendmakingen.nl', toelFout: 'De toelichtingen konden niet worden geladen. Laad de pagina opnieuw of probeer het later nog eens.',
@@ -665,10 +665,11 @@ function sbarHtml(h) {
     const naam = k ? (zin(kopTitel(k)) || kopLabel(k.label)) : (r.g === 'B' ? (t === 'nl' ? 'Bijlagen' : 'Annexes') : '');
     const meta = `${n} ${n === 1 ? s('artikel1') : s('artikelen')}`;
     const tip = `${k ? kopLabel(k.label) + (naam ? ' · ' + naam : '') : naam} · ${lab(r.us[0])}${n > 1 ? ' – ' + r.us[n - 1].num : ''} · ${meta}`;
-    top += `<a class="sbseg${n < 3 ? ' xs' : n < 10 ? ' sm' : ''}" style="flex:${n}" href="#${h.id}/${r.us[0].id}" title="${esc(tip)}"><b>${esc(nr)}</b><span>${esc(naam)}</span><small>${esc(meta)}</small></a>`;
-    cells += `<span class="sbg" style="flex:${n}">${r.us.map(u => `<a class="sbc${mark && /^[IRC]$/.test(u.st || '') ? ' ' + u.st : ''}" href="#${h.id}/${u.id}" title="${esc(lab(u) + (L(u.titel, t) ? ' · ' + zin(L(u.titel, t)) : ''))}"></a>`).join('')}</span>`;
+    top += `<a tabindex="-1" class="sbseg${n < 3 ? ' xs' : n < 10 ? ' sm' : ''}" style="flex:${n}" href="#${h.id}/${r.us[0].id}" title="${esc(tip)}"><b>${esc(nr)}</b><span>${esc(naam)}</span><small>${esc(meta)}</small></a>`;
+    cells += `<span class="sbg" style="flex:${n}">${r.us.map(u => `<a tabindex="-1" class="sbc${mark && /^[IRC]$/.test(u.st || '') ? ' ' + u.st : ''}" href="#${h.id}/${u.id}" title="${esc(lab(u) + (L(u.titel, t) ? ' · ' + zin(L(u.titel, t)) : ''))}"></a>`).join('')}</span>`;
   });
-  return `<div class="sbar" aria-label="${esc(s('sbar'))}"><div class="sbtop">${top}</div><div class="sbcells">${cells}</div></div>`;
+  // een overzicht voor het oog: de inhoudsopgave heeft dezelfde links in een bruikbare maat (WCAG 2.5.8), dus niet in de Tab-volgorde en niet voor schermlezers
+  return `<div class="sbar" aria-hidden="true"><div class="sbtop">${top}</div><div class="sbcells">${cells}</div></div>`;
 }
 // ruimte boven een artikel bij springen: kopbalk plus de vaste balk met knoppen (zoals syncPad op de eIDAS-pagina)
 function zetPad() { const b = $('.bar'), f = $('#filterbar'); document.documentElement.style.scrollPaddingTop = ((b ? b.offsetHeight : 52) + (f && f.offsetParent ? f.offsetHeight : 0) + 16) + 'px'; }
