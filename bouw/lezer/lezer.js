@@ -214,12 +214,22 @@ const afb = (html, taal) => html.replace(AFB, (m, n, b) => `<a class="afb" href=
 function veilig(html) {
   return String(html || '').replace(/\s*\{fn:[^}]*\}/g, '').split(/(<\/?(?:ins|del|b)>)/).map((x, i) => i % 2 ? x : esc(x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'))).join('').replace(/\s*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>').replace(AFB, ' ');
 }
+// een gewoon woord dat er net zo uitziet als een begrip: "derde land" en "een derde deel" zijn geen derde in de zin van de AVG,
+// en "subject to", "subject-matter" en "data subjects" geen proefpersoon (subject) in de zin van de AI-verordening.
+// Per taal en begrip: wat erna (na) of ervoor (voor) staat als het woord niet het begrip is
+const GEEN_BEGRIP = { nl: { derde: { na: /^\s+(land|landen|deel|lid|alinea|streepje|zin|punt|keer|jaar)(?!\p{L})/iu } },
+  en: { subject: { na: /^(\s+(to|matter|high|of the proceedings)|-matter)(?!\p{L})/iu, voor: /data\s$/i }, subjects: { voor: /data\s$/i } } };
+const geenBegrip = (term, taal, voor, na) => { const x = (GEEN_BEGRIP[taal] || {})[term.toLowerCase()]; return !!x && ((x.na && x.na.test(na)) || (x.voor && x.voor.test(voor))) || false; };
+// opts.gezien: begrippen die in dit lid al zijn onderstreept; alleen de eerste keer krijgt een streep (besluit 19 december 2026)
 function fmt(t, h, taal, opts) {
   let html = esc(String(t || '').replace(/\s*\{fn:[^}]*\}/g, '')).replace(/[^\S\n]*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>');   // een regeleinde vóór een noot blijft (noten onder een tabel)
   const tm = !(opts && opts.geenTermen) && termen(h, taal);
-  if (tm) html = html.replace(tm.re, (m, voor, term) => {
+  const gezien = (opts && opts.gezien) || new Set();
+  if (tm) html = html.replace(tm.re, (m, voor, term, waar, heel) => {
     const i = tm.per[term.toLowerCase()];
-    return i === undefined ? m : `${voor}<span class="term" data-h="${h.id}" data-t="${taal}" data-i="${i}" tabindex="0">${term}</span>`;
+    if (i === undefined || gezien.has(i) || geenBegrip(term, taal, heel.slice(0, waar) + voor, heel.slice(waar + m.length))) return m;
+    gezien.add(i);
+    return `${voor}<span class="term" data-h="${h.id}" data-t="${taal}" data-i="${i}" tabindex="0">${term}</span>`;
   });
   html = afb(html, taal);
   if (opts && opts.geenLinks) return html;
@@ -243,12 +253,12 @@ function parHtml(p, u, h, taal) {
   const def = p.k === 'd';
   const id = p.n ? (def ? `${u.id}-def-${p.n}` : `${u.id}-${p.n}`) : '';
   const nr = p.n ? (def && !h.bwb ? `(${esc(p.n)})` : `${esc(p.n)}.`) : '';
-  let binnen = '';
+  let binnen = ''; const gezien = new Set();
   p.b.forEach(blok => blok.forEach(sg => {
     const d = Math.min(sg.d || 0, 3);
     const m = MARK && sg.s ? ` m-${sg.s}` : '';
     if (sg.tabel && !(WIJZ && sg.hd)) { binnen += tabelHtml(sg.tabel, sg.spans, d, m, h, taal); return; }
-    const inhoud = WIJZ && sg.hd ? veilig(sg.hd) : fmt(sg.t, h, taal, { geenTermen: def });
+    const inhoud = WIJZ && sg.hd ? veilig(sg.hd) : fmt(sg.t, h, taal, { geenTermen: def, gezien });
     // label: (a), (1), (iv); een meerdelig nummer (6.7.3) als 6.7.3. in een bredere kolom
     const lb = !sg.l ? '' : /^\d+(\.\d+)+$/.test(sg.l) || (sg.kop && /^\d+$/.test(sg.l)) ? `<span class="lb lang">${esc(sg.l)}.</span>` : `<span class="lb">(${esc(sg.l)})</span>`;
     const kid = sg.kop && KOPT && KOPT.u === u.id && KOPT.taal === taal ? ` id="${h.id}/${u.id}-kop${KOPT.n++}"` : '';
@@ -258,6 +268,8 @@ function parHtml(p, u, h, taal) {
   const knop = ci < 0 ? '' : RL.citeKnop(`data-ch="${h.id}" data-cu="${u.id}" data-ct="${taal}" data-ci="${ci}"`, CW[UI].knop);
   return `<div class="par${def ? ' d' : ''}"${id && taal === TEKST1() ? ` id="${h.id}/${id}"` : ''}><span class="pn">${nr}${knop}</span><div>${binnen}</div></div>`;
 }
+// de korte naam in de taal van de interface; in een Nederlandse citatie altijd de Nederlandse (AVG, niet GDPR; kort_nl in bouw/wetten)
+const kortVan = (h, t) => ((t || UI) === 'nl' && h.kort_nl) || h.kort;
 const TEKST1 = () => (TEKST === 'nl' ? 'nl' : 'en');   // de taal die de ankers draagt
 // tussenkoppen in een bijlage krijgen een anker (u.id-kop0, -kop1, ...) in de taal die de inhoudsopgave toont; zie tussenkoppen()
 let KOPT = null;
@@ -411,7 +423,7 @@ const overige = () => W.handelingen.filter(h => !h.hoofd);
 const onderwerpVan = h => (h.onderwerp && (h.onderwerp[UI] || h.onderwerp.en)) || '';
 function tabs() {
   // een groep knoppen (aria-pressed), geen tabbladen: elke knop opent een andere handeling op dezelfde pagina
-  const knop = h => `<button type="button" data-h="${h.id}" aria-pressed="${h === HUIDIG}">${esc(h.kort)}</button>`;
+  const knop = h => `<button type="button" data-h="${h.id}" aria-pressed="${h === HUIDIG}" title="${esc(kortVan(h))}">${esc(kortVan(h))}</button>`;
   const a = document.activeElement, vorige = a && a.closest && a.closest('#acts') ? (a.id === 'hknop' ? '#hknop' : `[data-h="${CSS.escape(a.dataset.h || '')}"]`) : (HK_FOCUS ? '#hknop' : null);
   HK_FOCUS = false;
   const rest = overige(), w = HW[UI];
@@ -420,7 +432,7 @@ function tabs() {
   else if (rest.length > 1) {
     const open = rest.includes(HUIDIG);
     const naam = rest.every(h => h.wijzigt) ? w.wijz : w.uitv;
-    const lab = open ? `${esc(HUIDIG.kort)}<span class="hond"> · ${esc(onderwerpVan(HUIDIG))}</span>` : esc(naam);
+    const lab = open ? `${esc(kortVan(HUIDIG))}<span class="hond"> · ${esc(onderwerpVan(HUIDIG))}</span>` : esc(naam);
     html += `<button type="button" id="hknop"${open ? ' class="op"' : ''} aria-haspopup="true" aria-expanded="${!!HMENU}" title="${esc(naam)}">${lab}<span class="hc">${rest.length}</span><span class="hpijl" aria-hidden="true">▾</span></button>`;
   }
   $('#acts').innerHTML = html;
@@ -494,9 +506,9 @@ function toc(h) {
     // het getal met een label: de kleur alleen zegt niet welke soort wijziging het is (WCAG 1.4.1)
     const tl = (n, k) => { const w = { I: ['inserted', 'ingevoegd'], R: ['amended', 'gewijzigd'], C: ['corrected', 'gerectificeerd'] }[k][UI === 'nl' ? 1 : 0]; return `<i class="${k}" title="${n} ${w}" aria-label="${n} ${w}">${n}</i>`; };
     const tgm = mark && (nI || nR || nC) ? `<span class="tgm">${nI ? tl(nI, 'I') : ''}${nR ? tl(nR, 'R') : ''}${nC ? tl(nC, 'C') : ''}</span>` : '';
-    return `<div class="tg ${cls} closed"><button type="button" class="tgh">${CHEV}<span class="tgt">${tgt}</span>${tgm}<span class="tgc">${us.length}</span></button><div class="tgb">`;
+    return `<div class="tg ${cls} closed"><button type="button" class="tgh">${CHEV}<span class="tgt">${tgt}</span>${tgm}<span class="tgc" title="${us.length} ${us.length === 1 ? s('artikel1') : s('artikelen')}">${us.length}</span></button><div class="tgb">`;
   };
-  let out = `<div class="toctools" lang="${UI}">${mark ? `<span class="tleg"><span><i class="I"></i>${esc(UI === 'nl' ? 'ingevoegd' : 'inserted')}</span><span><i class="R"></i>${esc(UI === 'nl' ? 'gewijzigd' : 'amended')}</span>${h.eenheden.some(u => u.st === 'C') ? `<span><i class="C"></i>${esc(S[UI].corKort)}</span>` : ''}</span>` : ''}<button type="button" data-tt="dicht">${esc(UI === 'nl' ? 'Alles dicht' : 'Collapse all')}</button><button type="button" data-tt="open">${esc(UI === 'nl' ? 'Alles open' : 'Expand all')}</button></div>`;
+  let out = `<div class="toctools" lang="${UI}">${mark ? `<span class="tleg">${h.eenheden.some(u => u.st === 'I') ? `<span><i class="I"></i>${esc(UI === 'nl' ? 'ingevoegd' : 'inserted')}</span>` : ''}${h.eenheden.some(u => u.st === 'R') ? `<span><i class="R"></i>${esc(UI === 'nl' ? 'gewijzigd' : 'amended')}</span>` : ''}${h.eenheden.some(u => u.st === 'C') ? `<span><i class="C"></i>${esc(S[UI].corKort)}</span>` : ''}</span>` : ''}<button type="button" data-tt="dicht">${esc(UI === 'nl' ? 'Alles dicht' : 'Collapse all')}</button><button type="button" data-tt="open">${esc(UI === 'nl' ? 'Alles open' : 'Expand all')}</button></div>`;
   out += `<a class="top" href="#${h.id}">${esc(h.overwegingen.length ? s('top') : L(h.naam, t))}</a>`;
   const stapel = [], gehad = new Set();
   ind.forEach(k => {
@@ -554,7 +566,7 @@ function ingangHtml(h) {
       const a = ACTS[d.h]; if (!a) return '';
       const u1 = a.eenheden.find(u => u.id === d.van), u2 = a.eenheden.find(u => u.id === d.tot);
       const bereik = d.van ? `${s('art')} ${u1 ? u1.num : ''}–${u2 ? u2.num : ''}` : s('all');
-      return `<li><a href="#${a.id}/${d.van || ''}"><b>${esc(a.kort)}</b>${esc(bereik)}</a></li>`;
+      return `<li><a href="#${a.id}/${d.van || ''}"><b>${esc(kortVan(a))}</b>${esc(bereik)}</a></li>`;
     }).join('');
     return `<section class="ingang"><div><h2>${esc(L(ing.titel, UI))}</h2><p>${esc(L(ing.uitleg, UI))}</p><ul>${items}</ul></div></section>`;
   }).join('');
@@ -566,7 +578,7 @@ function kopHtml(h) {
   const eur = `https://eur-lex.europa.eu/legal-content/${UI === 'nl' ? 'NL' : 'EN'}/TXT/?uri=CELEX:${h.celex}`;
   const bronTekst = h.bron ? `${esc(L(h.bron, UI))} <a href="${h.link}" target="_blank" rel="noopener">${UI === 'nl' ? 'Openen op wetten.overheid.nl' : 'Open on wetten.overheid.nl'}</a>`
                            : `${bron} <a href="${eur}" target="_blank" rel="noopener">${esc(s('eurlex'))}</a>`;
-  return `<header class="hkop" id="${h.id}/top"><div class="soort"><span class="tag">${esc(h.label || 'EU')}</span><span>${esc(h.kort)}</span></div>
+  return `<header class="hkop" id="${h.id}/top"><div class="soort"><span class="tag">${esc(h.label || 'EU')}</span><span>${esc(kortVan(h))}</span></div>
 <h1 lang="${t}">${esc(L(h.naam, t))} <span style="font-weight:400;color:var(--muted)">${esc(L(h.datum, t))}</span></h1>
 <p class="ond" lang="${t}">${esc(L(h.titel, t))}</p>
 <div class="bron">${bronTekst}</div>${eigenHtml(h)}${ontbreektHtml(h)}${sbarHtml(h)}</header>${balkHtml(h)}`;
@@ -611,14 +623,14 @@ function toonVerbonden(knop) {
   const k = 'verbonden', v = VW[UI];
   if (RL.paneel.sleutel === k) { closePanel(); return; }
   const h = W.handelingen.find(x => x.id === knop.dataset.h);
-  openPanel(v.titel, h ? h.kort : '', `<p class="tln">…</p>`, k);
+  openPanel(v.titel, h ? kortVan(h) : '', `<p class="tln">…</p>`, k);
   knop.classList.add('aan'); knop.setAttribute('aria-expanded', 'true');
   laadVerbanden().then(d => {
     if (RL.paneel.sleutel !== k) return;
     const m = hierMap(), wetten = Object.fromEntries(d.wetten.map(w => [w.map, w]));
     const uit = d.verwijzingen.filter(r => r.hoofd && r.van === m), inn = d.verwijzingen.filter(r => r.hoofd && r.naar === m && r.van !== m);
     $('#pbody').innerHTML = !uit.length && !inn.length ? `<p class="tln">${esc(v.geen)}</p>` : `<div class="vw"><p class="tln">${esc(v.uitleg)}</p>`
-      + (uit.length ? `<h4>${esc(h ? h.kort : '')} ${esc(v.uit)} · ${uit.length}</h4>${vwLijst(uit, 'uit', wetten, v)}` : '')
+      + (uit.length ? `<h4>${esc(h ? kortVan(h) : '')} ${esc(v.uit)} · ${uit.length}</h4>${vwLijst(uit, 'uit', wetten, v)}` : '')
       + (inn.length ? `<h4>${esc(v.in)} · ${inn.length}</h4>${vwLijst(inn, 'in', wetten, v)}` : '')
       + `<p class="vwalle"><a href="../verbanden/">${esc(v.alle)} →</a></p></div>`;
   }).catch(() => { VBD = null; if (RL.paneel.sleutel === k) $('#pbody').innerHTML = `<p class="tln">${esc(v.fout)}</p>`; });
@@ -713,7 +725,12 @@ function pasFilters() {
   });
   if (q) ZK.treffers = ZK.treffers.filter(m => !m.closest('.verborgen'));
   const filt = alleen || opHits, n = ZK.treffers.length, c = $('#count');
-  if (c) c.innerHTML = q ? `<b>${n} ${n === 1 ? s('treffer') : s('treffers')}</b> · ${nArt} ${nArt === 1 ? s('artikel1') : s('artikelen')}${filt ? ` · ${zicht} ${s('van')} ${arts.length}` : ''}`
+  if (c && q && !n && !filt) {
+    // geen treffers: zeg of het woord wel in de andere taal staat, anders waar er is gezocht
+    const at = TEKST === 'nl' ? 'en' : 'nl', x = anderTreffers(q, at), nl = UI === 'nl';
+    c.innerHTML = `<b>0 ${s('treffers')}</b> · ` + (x ? `<button type="button" class="andertaal" data-t="${at}">${x} ${nl ? `in de ${at === 'nl' ? 'Nederlandse' : 'Engelse'} tekst` : `in the ${at === 'nl' ? 'Dutch' : 'English'} text`}</button>`
+      : esc(W.handelingen.length > 1 ? (nl ? `gezocht in ${kortVan(HUIDIG)}, niet in de andere handelingen` : `searched ${kortVan(HUIDIG)}, not the other acts`) : (nl ? 'probeer een ander of korter woord' : 'try another or shorter word')));
+  } else if (c) c.innerHTML = q ? `<b>${n} ${n === 1 ? s('treffer') : s('treffers')}</b> · ${nArt} ${nArt === 1 ? s('artikel1') : s('artikelen')}${filt ? ` · ${zicht} ${s('van')} ${arts.length}` : ''}`
     : filt ? `${zicht} ${s('van')} ${arts.length}` : '';
   tel();
 }
@@ -824,7 +841,7 @@ function render(h) {
   const oo = $('#optOff'); if (oo) oo.addEventListener('change', () => { OFF = oo.checked; try { localStorage.setItem('officieel', OFF ? '1' : '0'); } catch (e) {} herteken(); });
   const ow2 = $('#optWijz'); if (ow2) ow2.addEventListener('change', () => { WIJZ = ow2.checked; try { localStorage.setItem('wijzigingen', WIJZ ? '1' : '0'); } catch (e) {} herteken(); });
   const od = $('#optDefs'); if (od) od.addEventListener('change', () => { DEFS = od.checked; try { localStorage.setItem('eidas-defs', DEFS ? '1' : '0'); } catch (e) {} document.body.classList.toggle('nodefs', !DEFS); if (!DEFS) DEFPOP.verberg(); });
-  const oa = $('#optAlleen'); if (oa) oa.addEventListener('change', () => { ALLEEN = oa.checked; pasFilters(); });
+  const oa = $('#optAlleen'); if (oa) oa.addEventListener('change', () => { const plek = RL.plekHouden(); ALLEEN = oa.checked; pasFilters(); plek(); });
   const oh = $('#optHits'); if (oh) oh.addEventListener('change', () => { HITS = oh.checked; if (ZK.q) zoek(ZK.q, false); else pasFilters(); });
   { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); const art = el && el.closest('article.u'); if (art) tocActief(art.id); }
   // na de eerste weergave: tocVolgen meet de filterbalk en zou anders midden in de opbouw een volledige layout afdwingen
@@ -842,12 +859,13 @@ function render(h) {
     t.setAttribute('aria-label', (UI === 'nl' ? `Tabel ${k}` : `Table ${k}`) + (waar ? (UI === 'nl' ? ` in ${waar}` : ` in ${waar}`) : '') + (UI === 'nl' ? ', schuift opzij' : ', scrolls sideways'));
   }); });
   if ($('#ga').value.trim().length >= 3) zoek($('#ga').value.trim(), false); else pasFilters();
-  document.title = `${h.kort} · ${document.title.split(' · ').slice(-2).join(' · ')}`;
+  document.title = `${kortVan(h)} · ${L(W.titel, UI) || kortVan(h)} · Readable Law`;
 }
 
 // platte tekst van een segment, voor het fragment in het paneel
+const plat = t => String(t || '').replace(/\uE000[^\uE001]*\uE001([^\uE002]*)\uE002/g, '$1').replace(AFB, ' ').replace(/\s*\{(fn|noot):[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
 function kaal(t) {
-  const z = String(t || '').replace(/\uE000[^\uE001]*\uE001([^\uE002]*)\uE002/g, '$1').replace(AFB, ' ').replace(/\s*\{(fn|noot):[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
+  const z = plat(t);
   return z.length > 240 ? z.slice(0, 240).replace(/\s\S*$/, '') + '…' : z;
 }
 // ---------- verwezen vanuit: welke artikelen verwijzen naar dit artikel (ook vanuit de andere handelingen) ----------
@@ -976,7 +994,7 @@ function toonVerw(knop) {
   let b = `<p class="note">${esc(S[UI].verwUitleg)}</p>`;
   volg.forEach(aid => {
     const a = ACTS[aid];
-    b += `<div class="rgrp">${esc(a === doel ? (a.bwb ? S[UI].hierR : S[UI].hierH) : a.kort)} · ${groep[aid].length}</div>`;
+    b += `<div class="rgrp">${esc(a === doel ? (a.bwb ? S[UI].hierR : S[UI].hierH) : kortVan(a))} · ${groep[aid].length}</div>`;
     groep[aid].forEach(bron => {
       const u = a.eenheden.find(x => x.id === bron.split('/')[1]), ti = L(u.titel, lt);
       b += `<div class="rf"><div class="rfh"><a href="#${bron}">${esc(lab(a, u))}</a>${ti ? `<span class="rft">${esc(zin(ti))}</span>` : ''}</div>${m.get(bron) ? `<div class="rfs">${esc(m.get(bron))}</div>` : ''}</div>`;
@@ -991,6 +1009,15 @@ const ZK = { treffers: [], i: -1, q: '' };
 function wisZoek() {
   document.querySelectorAll('#main mark.zk').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
   $('#main').normalize(); ZK.treffers = []; ZK.i = -1; ZK.q = ''; pasFilters();
+}
+// treffers in de taal die nu niet in beeld is, geteld in de gegevens (dus zonder die tekst op te bouwen)
+function anderTreffers(q, t) {
+  if (TEKST === 'both' || ALLEEN_NL || HUIDIG.bwb) return 0;
+  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), tel1 = x => (plat(x).match(re) || []).length;
+  let n = 0;
+  HUIDIG.eenheden.forEach(u => { if (u.weg) return; n += tel1((u.titel || {})[t]); (u[t] || []).forEach(p => (p.b || []).flat().forEach(sg => { n += sg.tabel ? sg.tabel.flat(2).reduce((k, c) => k + (typeof c === 'string' ? tel1(c) : 0), 0) : tel1(sg.t); })); });
+  HUIDIG.overwegingen.forEach(o => { n += tel1(o[t]); });
+  return n;
 }
 function tel() { const el = $('#zkTel'); if (el) el.textContent = ZK.q ? (ZK.treffers.length ? `${ZK.i + 1}/${ZK.treffers.length}` : S[UI].geen) : ''; }
 function zoek(q, spring) {
@@ -1022,6 +1049,14 @@ function naarMidden(el) {
 }
 
 // ---------- navigatie ----------
+// een link naar een bepaling die hier niet (meer) staat: zeg dat bovenaan in plaats van stil naar het begin te gaan
+function nietGevonden(h, anker) {
+  const a = /^(art|annex|rct)-([0-9a-z]+)/i.exec(anker), nl = UI === 'nl'; document.querySelectorAll('.nietgev').forEach(x => x.remove());
+  const wat = a ? `${{ art: nl ? 'Artikel' : 'Article', annex: nl ? 'Bijlage' : 'Annex', rct: nl ? 'Overweging' : 'Recital' }[a[1].toLowerCase()]} ${a[2]}` : (nl ? 'De bepaling uit de link' : 'The provision in the link');
+  const p = document.createElement('p'); p.className = 'let nietgev'; p.setAttribute('role', 'status');
+  p.textContent = nl ? `${wat} staat niet in deze tekst van de ${kortVan(h)}. Zoek het artikel in de inhoudsopgave of met het zoekveld.` : `${wat} is not in this text of the ${kortVan(h)}. Find the article in the contents or with the search box.`;
+  const b = $('#main .hkop .bron'); if (b) b.after(p);
+}
 function ga(hash, schuif) {
   const m = /^#?([^/]+)(?:\/(.+))?$/.exec(decodeURIComponent(hash || ''));
   const h = (m && ACTS[m[1]]) || HUIDIG || W.handelingen[0];
@@ -1034,8 +1069,10 @@ function ga(hash, schuif) {
       const art = doel.closest('article.u') || doel;
       tocActief(art.id);
       if (schuif !== false) doel.scrollIntoView({ block: 'start' });
+      // een letter uit het zoekveld (6(1)(f)): dat onderdeel in het midden en even gemarkeerd
+      if (PUNT) { const l = [...doel.querySelectorAll('.lb')].find(x => x.textContent.trim().toLowerCase() === `(${PUNT})`); PUNT = null; if (l) { const q = l.closest('p') || l; naarMidden(q); q.classList.remove('flits'); void q.offsetWidth; q.classList.add('flits'); return void document.body.classList.remove('toc-open'); } }
       art.classList.remove('flits'); void art.offsetWidth; art.classList.add('flits');
-    }
+    } else if (schuif !== false) { nietGevonden(h, m[2]); window.scrollTo(0, 0); }
   } else if (schuif !== false) window.scrollTo(0, 0);
   document.body.classList.remove('toc-open');
 }
@@ -1053,6 +1090,8 @@ document.addEventListener('click', e => {
   const tl = e.target.closest('#talen button');
   if (tl) { if (window.innerWidth <= 720) { zetTekst(RL.volgendeTaal(TEKST)); } else zetTekst(tl.dataset.t); return; }
   if (e.target.closest('#pbody a') && window.innerWidth <= 720) closePanel();
+  const an = e.target.closest('button.andertaal');
+  if (an) { zetTekst(an.dataset.t); RL.plekLos(); volgende(1); return; }
   const tk = e.target.closest('button.tlk');
   if (tk) { toonToel(tk); return; }
   const ok = e.target.closest('button.owk');
@@ -1070,11 +1109,19 @@ document.addEventListener('click', e => {
   // de lade met de inhoudsopgave (onder 1000 px): een tik ernaast sluit hem
   if (document.body.classList.contains('toc-open') && !e.target.closest('#toc')) sluitToc();
 });
-function herteken() { const y = window.scrollY, h = HUIDIG; HUIDIG = null; render(h); window.scrollTo(0, y); }
+// opnieuw opbouwen op dezelfde leesplek: dezelfde bepaling blijft op dezelfde hoogte (niet dezelfde scrollhoogte, want EN, NL en
+// EN+NL zijn niet even lang); overwegingen en begrippen die open stonden, blijven open
+function herteken() {
+  const open = [...document.querySelectorAll('#main details[open][id]')].map(d => d.id), plek = RL.plekHouden(), h = HUIDIG;
+  HUIDIG = null; render(h);
+  open.forEach(id => { const d = document.getElementById(id); if (!d) return; const begr = d.classList.contains('begr');
+    if (d.classList.contains('ow') && !d.dataset.vol) { (begr ? vulBegr : vulOw)(h, $(begr ? '.begrin' : '.owin', d)); d.dataset.vol = 1; } d.open = true; });
+  plek();
+}
 function zetTekst(t) {
   TEKST = t; RL.bewaarTekstTaal(t);
   document.querySelectorAll('#talen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
-  const y = window.scrollY, h = HUIDIG; HUIDIG = null; render(h); window.scrollTo(0, y);
+  herteken();
 }
 let ZKT = null;
 $('#ga').addEventListener('input', e => { clearTimeout(ZKT); const v = e.target.value.trim(); ZKT = setTimeout(() => { tocZoek(v); (v.length >= 3 && !artikelDoel(v) ? zoek(v, false) : wisZoek()); }, 250); });
@@ -1089,11 +1136,21 @@ function tocZoek(v) {
   const a = ms[0]; if (a && nav.offsetParent) nav.scrollTop = a.offsetTop - nav.clientHeight / 3;
 }
 RL.sneltoets(() => { const i = $('#ga'); return i && i.offsetParent ? i : null; });
-function artikelDoel(v) {
+// "6", "art. 6", "6(1)(f)", "artikel 6, lid 1, onder f", "4(10)", "bijlage II", "recital 47", "overweging 47"
+// -> { art: eenheid in de inhoudsopgave, id: anker, punt: letter binnen het lid }
+let PUNT = null;
+function plekDoel(v) {
+  const ov = /^(?:overweging|ov\.?|recital|rec\.?)\s*\(?(\d+[a-z]?)\)?$/i.exec(v.trim());
+  if (ov) return HUIDIG.overwegingen.some(o => String(o.n) === ov[1]) ? { art: null, id: `rct-${ov[1]}` } : null;
   const k = v.replace(/^(art(ikel|icle)?\.?|annex|bijlage)\s*/i, '').trim();
-  if (!/^[0-9]+[a-z]{0,3}$|^[IVXL]+[A-Z]?$/i.test(k)) return null;
-  return [`art-${k.toLowerCase()}`, `annex-${k.toUpperCase()}`].find(id => HUIDIG.eenheden.some(u => u.id === id && !u.weg)) || null;
+  const m = /^([0-9]+[a-z]{0,3}|[IVXL]+[A-Z]?)(?:\s*,?\s*(?:(?:lid|para(?:graph)?\.?|punt|point)\s*|\()(\d+[a-z]{0,3})\)?)?(?:\s*,?\s*(?:(?:onderdeel|onder|sub|punt|point)\s*\(?|\()([a-z]{1,4})\)?)?$/i.exec(k);
+  if (!m) return null;
+  const u = [`art-${m[1].toLowerCase()}`, `annex-${m[1].toUpperCase()}`].map(id => HUIDIG.eenheden.find(x => x.id === id && !x.weg)).find(Boolean);
+  if (!u) return null;
+  const p = m[2] && [...(u.en || []), ...(u.nl || [])].find(x => x.k !== 'x' && String(x.n || '').toLowerCase() === m[2].toLowerCase());
+  return { art: u.id, id: p ? `${u.id}-${p.k === 'd' ? 'def-' : ''}${p.n}` : u.id, punt: m[3] ? m[3].toLowerCase() : null };
 }
+const artikelDoel = v => { const d = plekDoel(v); return d && (d.art || d.id); };
 // zoeken op de telefoon: het vergrootglas opent het zoekveld onder de kopbalk; Sluiten of Escape wist en sluit
 function zoekBalk(open) {
   document.body.classList.toggle('zoek-open', open);
@@ -1110,8 +1167,8 @@ $('#ga').addEventListener('keydown', e => {
   if (e.key === 'Escape') { const open = document.body.classList.contains('zoek-open'); if (open) sluitZoekBalk(); else { e.target.value = ''; wisZoek(); tocZoek(''); e.target.blur(); } e.stopPropagation(); return; }
   if (e.key !== 'Enter') return;
   const v = e.target.value.trim(); if (!v) return;
-  const id = artikelDoel(v);
-  if (id) { location.hash = `${HUIDIG.id}/${id}`; e.target.value = ''; wisZoek(); tocZoek(''); return; }
+  const d = plekDoel(v);
+  if (d) { PUNT = d.punt || null; const hs = `#${HUIDIG.id}/${d.id}`; if (decodeURIComponent(location.hash) === hs) ga(hs); else location.hash = hs; e.target.value = ''; wisZoek(); tocZoek(''); return; }
   if (ZK.q === v && ZK.treffers.length) volgende(e.shiftKey ? -1 : 1); else zoek(v);
 });
 
@@ -1119,23 +1176,27 @@ $('#ga').addEventListener('keydown', e => {
 function hulpHtml() {
   const nl = UI === 'nl', H = W.handelingen;
   const li = (k, t) => `<li><b>${k}.</b> ${t}</li>`;
-  const r = [];
+  const r = [], snel = [
+    nl ? li('Een bepaling vinden', `Druk op <kbd>/</kbd> of tik op het zoekveld en typ een artikel, zoals 6 of ${HUIDIG && HUIDIG.bwb ? '18 lid 1' : '6 lid 1 onder f'}, of een woord. Enter gaat erheen.`) : li('Find a provision', 'Press <kbd>/</kbd> or tap the search box and type an article, such as 6 or 6(1)(f), a recital (recital 47), or a word. Press Enter to go there.'),
+    nl ? li('De context bekijken', 'De knoppen rechts boven een artikel openen ernaast wat erbij hoort, zoals overwegingen of verwijzingen. Een begrip met een stippellijn toont zijn definitie.') : li('See the context', 'The buttons at the top right of an article open what belongs to it alongside, such as recitals or references. A term with a dotted underline shows its definition.'),
+    nl ? li('Citeren', 'Klik op het aanhalingsteken onder het nummer van een lid en kopieer de vindplaats, met of zonder tekst.') : li('Cite', 'Click the quotation mark below a paragraph number and copy the reference, with or without the text.'),
+  ];
   if (H.length > 1) r.push(nl ? li('Handelingen', 'De knoppen bovenin wisselen tussen de handelingen van deze leesversie. Zijn er meer uitvoeringshandelingen, dan staan die in een menu, ingedeeld naar soort, met een kort onderwerp en (vanaf elf) een zoekveld.') : li('Acts', 'The buttons at the top switch between the acts in this reading version. If there are several implementing acts, they are in a menu, grouped by type, with a short subject and (from eleven) a search field.'));
   if (!ALLEEN_NL) r.push(nl ? li('Taal', 'Met EN, NL en EN+NL kies je de taal van de wettekst. EN+NL zet beide talen naast elkaar, elk lid op dezelfde hoogte. De keuze geldt voor alle leesversies op de site.') : li('Language', 'EN, NL and EN+NL choose the language of the legal text. EN+NL puts both side by side, each paragraph at the same height. The choice applies to every reading version on the site.'));
   r.push(nl ? li('Citeren', HUIDIG && HUIDIG.bwb ? 'Wijs een lid of onderdeel aan en klik op het aanhalingsteken onder het nummer. Je kiest de korte notatie (art. 18 lid 1 onderdeel a Hrw) of de officiële (artikel 18, eerste lid, onderdeel a, van de Handelsregisterwet 2007), eventueel een onderdeel, en of de tekst erbij moet.' : 'Wijs een lid of definitie aan en klik op het aanhalingsteken onder het nummer. Je kiest de korte, de officiële Nederlandse of de Engelse notatie, eventueel een onderdeel, en of de tekst erbij moet.')
     : li('Citing', 'Point at a paragraph or definition and click the quotation mark below its number. Choose the short or official Dutch notation' + (HUIDIG && HUIDIG.bwb ? '' : ' or the English one') + ', optionally a point, and whether to include the text.'));
-  r.push(nl ? li('Zoeken', 'Het zoekveld zoekt in de tekst van het open tabblad en telt de treffers. Enter gaat naar de volgende treffer, Shift+Enter naar de vorige, Esc wist. Artikelen met een treffer of met het woord in de titel krijgen een rand in de inhoudsopgave. Met de knop "Alleen artikelen met treffer" verdwijnen de andere artikelen. Met <kbd>/</kbd> sta je direct in het zoekveld. Op een smal scherm opent het vergrootglas bovenin het zoekveld.') : li('Search', 'The search box searches the text of the open tab and counts the hits. Enter goes to the next hit, Shift+Enter to the previous one, Esc clears. Articles with a hit, or with the word in their title, get a border in the contents. "Only articles with a hit" hides the other articles. Press <kbd>/</kbd> to jump to the search box. On a narrow screen the magnifier at the top opens the search box.'));
-  r.push(nl ? li('Naar een artikel', 'Typ een artikelnummer (bijvoorbeeld 13a) of een bijlage (II) in het zoekveld en druk op Enter.') : li('Go to an article', 'Type an article number (for example 13a) or an annex (II) in the search box and press Enter.'));
+  r.push(nl ? li('Zoeken', 'Het zoekveld zoekt in de tekst van het open tabblad en telt de treffers. Enter gaat naar de volgende treffer, Shift+Enter naar de vorige, Esc wist. Artikelen met een treffer of met het woord in de titel krijgen een rand in de inhoudsopgave. Staat het woord alleen in de andere taal, dan zegt de knoppenbalk dat. Met de knop "Alleen artikelen met treffer" verdwijnen de andere artikelen. Met <kbd>/</kbd> sta je direct in het zoekveld. Op een smal scherm opent het vergrootglas bovenin het zoekveld.') : li('Search', 'The search box searches the text of the open tab and counts the hits. Enter goes to the next hit, Shift+Enter to the previous one, Esc clears. Articles with a hit, or with the word in their title, get a border in the contents. If the word occurs only in the other language, the button bar says so. "Only articles with a hit" hides the other articles. Press <kbd>/</kbd> to jump to the search box. On a narrow screen the magnifier at the top opens the search box.'));
+  r.push(nl ? li('Naar een artikel', 'Typ een artikel (13a, 6 lid 1 onder f), een overweging (overweging 47) of een bijlage (bijlage II) in het zoekveld en druk op Enter.') : li('Go to an article', 'Type an article (13a, 6(1)(f)), a recital (recital 47) or an annex (Annex II) in the search box and press Enter.'));
   r.push(nl ? li('Knoppenbalk', 'De balk onder de kop blijft staan tijdens het lezen. Een knop met een vinkje staat aan. "Definities" zet de onderstreping van begrippen aan of uit. Daarboven staat de opbouw van de handeling: een vak per hoofdstuk en een streepje per artikel; een klik gaat erheen.') : li('Button bar', 'The bar below the heading stays in place while you read. A button with a tick is on. "Definitions" turns the underlining of defined terms on or off. Above it is the structure of the act: a box per chapter and a stripe per article; click to go there.'));
   r.push(nl ? li('Inhoudsopgave', 'Klik op een hoofdstuk of afdeling om die in of uit te klappen, of gebruik Alles dicht en Alles open. Op een smal scherm opent de knop linksboven de inhoudsopgave; Escape of een tik ernaast sluit hem.') : li('Contents', 'Click a chapter or section to fold it in or out, or use Collapse all and Expand all. On a narrow screen the button at the top left opens the contents; Escape or a tap outside closes them.'));
-  if (H.some(h => h.begrippen && h.begrippen.length)) r.push(nl ? li('Begrippen', 'Een gedefinieerd begrip heeft een stippellijn. Wijs het aan (op een telefoon: tik erop, met het toetsenbord: Enter) voor de definitie. De lijst van alle begrippen staat boven de tekst.') : li('Definitions', 'A defined term has a dotted underline. Point at it (on a phone: tap it; with the keyboard: press Enter) to see the definition. The list of all definitions is above the text.'));
+  if (H.some(h => h.begrippen && h.begrippen.length)) r.push(nl ? li('Begrippen', 'Een gedefinieerd begrip heeft een stippellijn, de eerste keer in elk lid. Wijs het aan (op een telefoon: tik erop, met het toetsenbord: Enter) voor de definitie. De lijst van alle begrippen staat boven de tekst.') : li('Definitions', 'A defined term has a dotted underline the first time it appears in a paragraph. Point at it (on a phone: tap it; with the keyboard: press Enter) to see the definition. The list of all definitions is above the text.'));
   r.push(nl ? li('Verwezen vanuit', 'De knop bij een artikel toont rechts waar de tekst naar dat artikel verwijst, ook vanuit de andere handelingen.') : li('Referred to from', 'The button at an article shows on the right where the text refers to that article, also from the other acts.'));
   if (W.toel) r.push(li(nl ? 'Toelichting' : 'Explanatory notes', nl ? 'De knop bij een artikel toont rechts de passages uit de toelichting bij dat artikel, nieuwste eerst, met een link naar officielebekendmakingen.nl.' : 'The button at an article shows on the right the passages from the explanatory notes on that article, newest first, with a link to officielebekendmakingen.nl.'));
   if (H.some(h => h.gewijzigd)) r.push(nl ? li('Wijzigingen', '"Markering" zet een streep bij ingevoegde (doorgetrokken, groenblauw), gewijzigde (gestreept, oranje) en gerectificeerde (gestippeld, paars) tekst; het label boven het artikel zegt welke wijziging het is. "Wijzigingen tonen" laat ook geschrapte tekst zien, doorgehaald. "Alleen gewijzigd" toont alleen ingevoegde en gewijzigde artikelen.') : li('Amendments', '"Marking" puts a bar next to inserted (solid, teal), amended (dashed, orange) and corrected (dotted, purple) text; the label above the article names the amendment. "Show changes" also shows deleted text, struck through. "Amended only" shows only inserted and amended articles.'));
   if (H.some(h => h.eigen && h.eigen.length)) r.push(nl ? li('Eigen consolidatie', 'Een blauwe melding zegt welke wijzigingen deze leesversie zelf heeft verwerkt. Dat is geen officiële tekst. Met de knop "Alleen officiële tekst" zie je alleen de officiële consolidatie.') : li('Own consolidation', 'A blue notice says which amendments this reading version has incorporated itself. That is not an official text. The "Official text only" button shows the official consolidated version only.'));
   r.push(nl ? li('Toetsenbord', 'De eerste Tab gaat naar "Naar de tekst". Een paneel, menu of popup dat je met het toetsenbord opent, krijgt de focus. In een menu werken de pijltjes; Escape sluit en zet je terug op de knop.') : li('Keyboard', 'The first Tab goes to "Skip to the text". A panel, menu or popup opened with the keyboard receives focus. Arrow keys move through a menu; Escape closes it and returns you to the button.'));
   r.push(nl ? li('Andere wetgeving', 'De naam van de wet in de kopbalk opent een menu met alle leesversies van de site.') : li('Other legislation', 'The name of the law in the top bar opens a menu with every reading version on the site.'));
-  return `<ul class="helpl">${r.join('')}</ul>` + RL.feedbackHulp();
+  return `<ul class="helpl">${snel.join('')}</ul><details class="helpm"><summary>${nl ? 'Alle functies' : 'All features'}</summary><ul class="helpl">${r.join('')}</ul></details>` + RL.feedbackHulp();
 }
 
 // ---------- begrip tonen ----------
@@ -1148,7 +1209,7 @@ function termHtml(el) {
   if (tekst.length > 700) tekst = tekst.slice(0, 700) + '…';
   const waar = defWaar(h, d, t, u);
   const dd = tekst ? esc(tekst).replace(/^(\s*(?:\([^)]*\)\s*)?)([‘„“"'])([^’”"']+)([’”"'])/, '$1$2<b>$3</b>$4') : `<b>${esc(d.term)}</b>`;
-  return `<div class="dk"><span>${esc(S[UI].defHier)} ${esc(h.kort)}</span><span style="color:var(--faint);font-weight:500">${t.toUpperCase()}</span></div><div class="dd" lang="${t}">${dd}</div>${elders(h, d, t)}<div class="dsrc"><a href="#${defAnker(h, d)}">${esc(waar)} →</a></div>`;
+  return `<div class="dk"><span>${esc(S[UI].defHier)} ${esc(kortVan(h))}</span><span style="color:var(--faint);font-weight:500">${t.toUpperCase()}</span></div><div class="dd" lang="${t}">${dd}</div>${elders(h, d, t)}<div class="dsrc"><a href="#${defAnker(h, d)}">${esc(waar)} →</a></div>`;
 }
 // ---------- begrip elders: overgenomen uit een andere wet, of ook elders gedefinieerd (site/begrippen.json, bouw/begrippen.py) ----------
 // Alleen in openbare leesversies en alleen voor definities in de hoofdtekst. begrippen.json laadt bij de eerste popup;
@@ -1260,7 +1321,7 @@ function citeCtx(b) {
       return (u.annex ? bijl('bijlage', ' ') : 'art. ' + num) + (lid ? ' lid ' + lid : '') + (od ? ' onderdeel ' + od : '') + (sub ? ', onder ' + sub : '') + ' ' + kortNaam;
     };
   } else {
-    const kortNaam = /^\d/.test(h.kort || '') ? nlNaam.replace(/\s*\((?:EU|EG|EEG|Euratom)\)/, '').replace(/^./, c => c.toLowerCase()) : h.kort;
+    const kortNaam = /^\d/.test(h.kort || '') ? nlNaam.replace(/\s*\((?:EU|EG|EEG|Euratom)\)/, '').replace(/^./, c => c.toLowerCase()) : kortVan(h, 'nl');
     str = (f, pt) => {
       const { n, lid } = nrs(f);
       if (f === 'en') {
@@ -1278,7 +1339,7 @@ function citeCtx(b) {
       return `artikel ${num}` + (lid ? ` lid ${lid}` : '') + (def ? ` punt ${n}` : '') + (pt ? ` onder ${pt}` : '') + ' ' + kortNaam;
     };
   }
-  const kop = `${h.kort} · ${u.annex ? S[UI].annex : S[UI].art} ${num}` + (p.n ? `, ${def ? (bwb ? w.ond : w.punt) : w.lid} ${p.n}` : '');
+  const kop = `${kortVan(h)} · ${u.annex ? S[UI].annex : S[UI].art} ${num}` + (p.n ? `, ${def ? (bwb ? w.ond : w.punt) : w.lid} ${p.n}` : '');
   return {
     kop, onderdelen, str,
     heel: def ? w.heelPunt : p.n ? w.heelLid : w.heelArt,
@@ -1302,7 +1363,7 @@ $('#toc').setAttribute('aria-label', s('contents'));
 $('#themeBtn').setAttribute('aria-label', UI === 'nl' ? 'Licht of donker' : 'Light or dark');
 { const hb = $('#helpBtn'); if (hb) { hb.setAttribute('aria-label', S[UI].hulpTitel); hb.title = S[UI].hulpTitel; } }
 { const hb = $('.homebtn'); if (hb) { const t = UI === 'nl' ? 'Readable Law: alle wetgeving' : 'Readable Law: all legislation'; hb.title = t; hb.setAttribute('aria-label', t); } }
-{ const wk = $('#wissel'); if (wk) wk.title = UI === 'nl' ? 'Andere wetgeving' : 'Other legislation'; } $('#pclose').setAttribute('aria-label', UI === 'nl' ? 'Sluiten' : 'Close');
+{ const wk = $('#wissel'); if (wk && L(W.titel, UI)) wk.querySelector('b').textContent = L(W.titel, UI); if (wk) wk.title = UI === 'nl' ? 'Andere wetgeving' : 'Other legislation'; } $('#pclose').setAttribute('aria-label', UI === 'nl' ? 'Sluiten' : 'Close');
 document.querySelectorAll('#talen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === TEKST));
 ga(location.hash || '#' + W.handelingen[0].id, !!location.hash);
 })();

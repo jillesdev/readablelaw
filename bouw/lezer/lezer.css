@@ -185,7 +185,7 @@ h3.at{grid-column:1/-1;font-family:var(--serif);font-size:21px;font-weight:600;l
 .pop ul.vl li{padding:3px 0}.pop ul.vl li span{color:var(--muted);font-size:13px}
 details.begr .rij{grid-template-columns:minmax(140px,240px) minmax(0,1fr);font-family:var(--sans);font-size:14px}
 details.begr .rij b a{color:var(--ink);text-decoration:none}details.begr .rij b a:hover{color:var(--acc);text-decoration:underline}
-article.u.flits{animation:flits 1.6s ease}
+article.u.flits,.txt p.flits{animation:flits 1.6s ease}
 @keyframes flits{0%{background:var(--hl)}100%{background:transparent}}
 .kol{display:grid;gap:28px}
 .kol.twee{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -251,6 +251,9 @@ footer.voet{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);fo
 /* een label dat niet in de kolom past, loopt door op de volgende regel (EN+NL: NL-kolom smaller) */
 .pill{white-space:normal}
 /* handelingen: menu met uitvoeringshandelingen (knop #hknop in de balk bovenin, menu .hmenu los op de pagina) */
+/* een lange Nederlandse naam (Verordening vrij verkeer van niet-persoonsgebonden gegevens) mag de kopbalk niet in twee rijen duwen */
+#acts>button:not(#hknop){max-width:min(15vw,260px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wissel b{display:inline-block;max-width:min(20vw,420px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 #hknop{display:inline-flex;align-items:center;gap:6px;max-width:360px}
 #hknop .hond{overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:inherit}
 #hknop .hc{font:600 11px var(--mono);background:var(--panel);border-radius:9px;padding:1px 6px;color:var(--muted)}
@@ -319,6 +322,8 @@ a.afb img{display:block;max-width:100%;height:auto;background:#fff;border:1px so
 }
 /* een lange naam van een open uitvoeringshandeling duwt de kopbalk niet naar een tweede regel */
 @media (max-width:1400px){#hknop{max-width:250px}}
+@media (max-width:1320px){#acts>button:not(#hknop){max-width:12vw}#wissel b{max-width:17vw}}
+@media (max-width:720px){#acts>button:not(#hknop){max-width:none}}
 /* tussen telefoon en breed scherm blijft de kopbalk één regel: de handelingen krimpen (naam met beletselteken) en scrollen opzij */
 @media (min-width:721px) and (max-width:1240px){
   .bar{flex-wrap:nowrap;gap:10px}

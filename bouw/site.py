@@ -173,7 +173,7 @@ a.proef:hover{border-color:var(--act)}
 .vb .band{opacity:.5;transition:opacity .15s}.vb .wet{cursor:pointer;transition:opacity .15s}.vb .wet:focus{outline:none}.vb .wet:focus path{stroke:var(--ink);stroke-width:2px}
 .vb .wet text{font:600 12.5px var(--sans);fill:var(--ink)}
 .vb.dim .band{opacity:.05}.vb.dim .wet{opacity:.3}.vb.dim .band.aan{opacity:.75}.vb.dim .wet.aan{opacity:1}
-.vb .vb-lijst,.vb .vb-smal{display:none}.vb .vb-meer{margin:18px 0 0;font-size:15px}
+.vb .vb-lijst,.vb .vb-smal{display:none}.vb .vb-meer{margin:18px 0 0;font-size:15px}.vb-meer a{display:inline-block;padding:3px 0}
 @media (max-width:640px){.vb svg,.vb .info,.vb .leg,.vb .vb-wijs{display:none}.vb .vb-smal{display:block;margin-top:14px}.vb .vb-lijst{display:grid;gap:8px;margin-top:8px}
 .vb .vb-lijst a{display:grid;grid-template-columns:minmax(0,9em) 1fr 2.5em;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:14px}
 .vb .vb-lijst a>span{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vb .vb-lijst i{display:block;height:10px;border-radius:5px}.vb .vb-lijst small{font:12px var(--mono);color:var(--muted);text-align:right}}
@@ -322,7 +322,7 @@ def verbanden(cfg, ls, themas):
 <p class="uitleg"><span class="en">{n} references between the laws on this site, counted in their articles and annexes. Each band runs from the law that refers to the law it cites.<span class="vb-wijs"> Hover over a law to see its connections; click to read it.</span></span><span class="nl">{n} verwijzingen tussen de wetten op deze site, geteld in de artikelen en bijlagen. Elke band loopt van de wet die verwijst naar de wet die genoemd wordt.<span class="vb-wijs"> Wijs een wet aan om de verbanden te zien; klik om hem te lezen.</span></span></p>
 <p class="uitleg vb-smal"><span class="en">Most cited:</span><span class="nl">Meest genoemd:</span></p></div>
 <div class="leg">{leg}</div></div><div class="info" aria-live="polite"></div>
-<svg role="img" aria-label="Verwijzingen tussen de wetten / References between the laws"></svg><div class="vb-lijst"></div>
+<svg role="group" aria-label="Verwijzingen tussen de wetten / References between the laws"></svg><div class="vb-lijst"></div>
 <p class="vb-meer"><a href="verbanden/"><span class="en">All references in a table, down to the article</span><span class="nl">Alle verwijzingen in een tabel, tot op het artikel</span> →</a><br><a href="begrippen/"><span class="en">Which law borrows which defined term</span><span class="nl">Welke wet welk begrip overneemt</span> →</a></p>
 <script type="application/json" id="verbanden-data">{data}</script><script>{js}</script></section>"""
 
@@ -343,7 +343,7 @@ def startpagina(cfg, bijgewerkt):
     return kader(cfg, bijgewerkt, titel=f"{E(cfg['naam'])}: EU digital legislation you can actually read",
                  omschrijving="Readable versions of EU digital legislation (GDPR, AI Act, NIS2, DSA, DMA, Data Act, eIDAS and more): the current text with every amendment marked, implementing acts next to the article, English and Dutch side by side. Updated weekly from the official sources.",
                  canonical="", wortel="", held=held,
-                 inhoud=f'{verbanden(cfg, ls, themas)}\n<section class="wrap"><div class="themas">{blokken}</div></section>\n{kenmerken}')
+                 inhoud=f'<section class="wrap"><div class="themas">{blokken}</div></section>\n{verbanden(cfg, ls, themas)}\n{kenmerken}')
 
 MATRIX_STIJL = """<style>
 .mx{margin-bottom:56px}.mxw{overflow-x:auto;padding-bottom:6px}

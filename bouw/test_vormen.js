@@ -4,6 +4,13 @@ const fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, 'lezer', 'lezer.js'), 'utf8');
 const begin = src.indexOf('const VZ = '), eind = src.indexOf('const TERMEN = {}');
 const termVormen = new Function(src.slice(begin, eind) + '; return termVormen;')();
+// gewone woorden die er net zo uitzien als een begrip (19 december 2026: "derde land" kreeg de definitie van "derde")
+const b2 = src.indexOf('const GEEN_BEGRIP = '), e2 = src.indexOf('// opts.gezien:');
+const geenBegrip = new Function(src.slice(b2, e2) + '; return geenBegrip;')();
+const context = [   // term, taal, tekst ervoor, tekst erna, is het een gewoon woord?
+  ['derde', 'nl', 'doorgifte aan een ', ' land', true], ['derde', 'nl', 'naar ', ' landen of', true], ['derde', 'nl', 'van een ', ', behalve', false],
+  ['subject', 'en', 'shall be ', ' to the', true], ['Subject', 'en', '', ' matter', true], ['subjects', 'en', 'of data ', ', as', true], ['subjects', 'en', 'the ', ' of testing', false],
+];
 const moet = [
   ['consumer', 'en', 'consumers'], ['entity', 'en', 'entities'], ['personal data breach', 'en', 'personal data breaches'],
   ['provider of trust services', 'en', 'providers of trust services'], ['small enterprises', 'en', 'small enterprise'],
@@ -17,5 +24,7 @@ const niet = [['data', 'en', 'datas'], ['means', 'en', 'mean'], ['access', 'en',
 let fout = 0;
 for (const [t, l, v] of moet) if (!termVormen(t, l).includes(v)) { fout++; console.log(`  FOUT  ${t} (${l}) mist ${v}: ${termVormen(t, l).join(' | ')}`); }
 for (const [t, l, v] of niet) if (termVormen(t, l).includes(v)) { fout++; console.log(`  FOUT  ${t} (${l}) geeft ten onrechte ${v}`); }
-console.log(`test_vormen: ${moet.length + niet.length - fout} van ${moet.length + niet.length} gevallen in orde`);
+for (const [t, l, v, n, ja] of context) if (geenBegrip(t, l, v, n) !== ja) { fout++; console.log(`  FOUT  ${v}[${t}]${n} (${l}) ${ja ? 'is hier geen' : 'is hier wel een'} begrip`); }
+const alle = moet.length + niet.length + context.length;
+console.log(`test_vormen: ${alle - fout} van ${alle} gevallen in orde`);
 process.exit(fout ? 1 : 0);

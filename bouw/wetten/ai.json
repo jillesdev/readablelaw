@@ -3,5 +3,6 @@
   "hoofdtekst": "32024R1689",
   "talen": ["eng", "nld"],
   "titel": {"en": "Artificial intelligence", "nl": "Artificiële intelligentie"},
-  "kort": {"32024R1689": "AI Act"}
+  "kort": {"32024R1689": "AI Act"},
+  "kort_nl": {"32024R1689": "AI-verordening"}
 }

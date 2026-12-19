@@ -71,6 +71,42 @@ function tekstTaal(standaard) {
 function bewaarTekstTaal(t) { try { localStorage.setItem('rl-tekst', t); } catch (e) {} }
 const volgendeTaal = t => TALEN[(TALEN.indexOf(t) + 1) % TALEN.length];
 
+// ---------- leesplek vasthouden ----------
+// plekHouden(bij) onthoudt wat nu in beeld staat en geeft een functie terug die dat na een wijziging in de opmaak op dezelfde
+// hoogte zet: de knop waarop net is geklikt (bij), anders de eerste bepaling met een anker in beeld, anders de plek binnen de
+// bepaling die het beeld vult. Artikelen buiten beeld hebben een geschatte hoogte (content-visibility) en het paneel schuift in
+// 0,2 s open; daarom volgt de functie de plek nog even, tot de lezer zelf scrolt, typt of ergens op klikt.
+let KLIK = null, VOLG = 0;
+document.addEventListener('click', e => { KLIK = e.target.closest ? e.target.closest('button,a,label,[tabindex]') : null; }, true);
+['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange'].forEach(n => window.addEventListener(n, () => { VOLG++; }, { capture: true, passive: true }));
+function plekHouden(bij) {
+  const niets = () => {}; if (window.scrollY < 8) return niets;
+  const fb = document.querySelector('.filterbar');
+  const lijn = Math.max(barOnder(), fb && fb.offsetParent ? fb.getBoundingClientRect().bottom : 0), vh = window.innerHeight;
+  let el = null, hoogte = 0, deel = 0;
+  if (bij && bij.isConnected && bij.closest('article')) { const r = bij.getBoundingClientRect(); if (r.height && r.top >= 0 && r.bottom <= vh) { el = bij; hoogte = r.top; } }
+  if (!el) {
+    const blok = [...document.querySelectorAll('main article[id], main details[id]')].filter(a => { const r = a.getBoundingClientRect(); return r.height && r.bottom > lijn && r.top < vh; });
+    const ids = blok.flatMap(a => [a, ...a.querySelectorAll('[id]')]).map(x => [x, x.getBoundingClientRect()]).filter(x => x[1].height);
+    const eerste = ids.filter(([, r]) => r.top >= lijn - 2 && r.top < lijn + (vh - lijn) * .5).sort((a, b) => a[1].top - b[1].top)[0];
+    const vol = eerste ? null : ids.filter(([, r]) => r.top < lijn && r.bottom > lijn).sort((a, b) => a[1].height - b[1].height)[0];
+    if (eerste) { el = eerste[0]; hoogte = eerste[1].top; } else if (vol) { el = vol[0]; hoogte = lijn; deel = (lijn - vol[1].top) / vol[1].height; }
+  }
+  if (!el) return niets;
+  const id = el.id;
+  const zet = () => {
+    const x = el.isConnected ? el : id && document.getElementById(id); if (!x) return;
+    const r = x.getBoundingClientRect(); if (!r.height) return;
+    const d = r.top + deel * r.height - hoogte; if (Math.abs(d) > 1) window.scrollTo({ top: window.scrollY + d, behavior: 'instant' });
+  };
+  return () => {
+    const nu = ++VOLG, tot = performance.now() + 400;
+    zet(); zet();
+    const stap = () => { if (nu !== VOLG) return; zet(); if (performance.now() < tot) requestAnimationFrame(stap); };
+    requestAnimationFrame(stap);
+  };
+}
+
 // ---------- zijpaneel rechts ----------
 const paneel = (() => {
   let sleutel = null, terug = null; const naSluiten = [];
@@ -83,14 +119,16 @@ const paneel = (() => {
     if (titelHtml) $('#ptitle').innerHTML = titel; else $('#ptitle').textContent = titel;
     $('#pbody').innerHTML = body; $('#pbody').scrollTop = 0; sleutel = k == null ? null : k;
     el().style.top = barOnder() + 'px';
-    document.body.classList.add('panel-open'); el().setAttribute('aria-hidden', 'false'); el().setAttribute('aria-labelledby', 'ptitle');
+    const plek = document.body.classList.contains('panel-open') ? null : plekHouden(KLIK);
+    document.body.classList.add('panel-open'); if (plek) plek(); el().setAttribute('aria-hidden', 'false'); el().setAttribute('aria-labelledby', 'ptitle');
     // met het toetsenbord geopend: de focus naar de titel, zodat Tab verder gaat in het paneel
     if (TOETS) { const t = $('#ptitle'); t.tabIndex = -1; t.focus({ preventScroll: true }); }
   }
   // focusTerug: sluiten met het kruisje of Escape, dan gaat de focus terug naar de knop die het paneel opende
   function sluit(focusTerug) {
     const p = el(), binnen = p && p.contains(document.activeElement);
-    document.body.classList.remove('panel-open'); if (p) p.setAttribute('aria-hidden', 'true'); sleutel = null;
+    const plek = document.body.classList.contains('panel-open') ? plekHouden() : null;
+    document.body.classList.remove('panel-open'); if (plek) plek(); if (p) p.setAttribute('aria-hidden', 'true'); sleutel = null;
     naSluiten.forEach(f => f());
     if (focusTerug === true && terug && terug.isConnected) terug.focus({ preventScroll: true });
     else if (binnen) document.activeElement.blur();
@@ -426,5 +464,5 @@ function sneltoets(zoekveld) {
   });
 }
 
-return { esc, SITE, barOnder, get toets() { return TOETS; }, focusbaar, tabRond, menuToetsen, wisselThema, tekstTaal, bewaarTekstTaal, volgendeTaal, paneel, definities, sluitMenu, sneltoets, citeer, citeKnop, kopieer, feedbackHulp };
+return { esc, SITE, barOnder, plekHouden, plekLos: () => { VOLG++; }, get toets() { return TOETS; }, focusbaar, tabRond, menuToetsen, wisselThema, tekstTaal, bewaarTekstTaal, volgendeTaal, paneel, definities, sluitMenu, sneltoets, citeer, citeKnop, kopieer, feedbackHulp };
 })();

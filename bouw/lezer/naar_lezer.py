@@ -404,6 +404,7 @@ def main():
                     e["ow"] = sorted(per[e["id"]], key=lambda n: (int(re.sub(r"\D", "", n) or 0), n))
         handelingen.append({
             "id": sleutel, "celex": h["celex"], "kort": kort.get(h["celex"]) or f"{jaar}/{int(nr)}",
+            **({"kort_nl": cfg["kort_nl"][h["celex"]]} if h["celex"] in cfg.get("kort_nl", {}) else {}),
             "hoofd": h["celex"] in volgorde,
             "wijzigt": titel["en"].lower().startswith("amending"),
             "naam": naam, "titel": titel, "datum": datum,

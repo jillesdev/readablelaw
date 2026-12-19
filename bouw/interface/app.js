@@ -124,17 +124,24 @@ function wrapDefs(root, ctx, langOf) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => (n.nodeValue.length < 3 || n.parentElement.closest(DEF_SKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
   const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
   let cnt = 0;
+  // alleen de eerste keer in elk lid krijgt een begrip een stippellijn (besluit 19 december 2026). De tekst met en zonder
+  // wijzigingen (.vd en .vc) staat allebei in de pagina en telt apart: wat nu niet te zien is, telt niet mee.
+  const gezien = new Map();
+  const lidVan = n => { const e = n.parentElement, k = e.closest('.par') || e.closest('p,li,td,.pp') || e; if (!gezien.has(k)) gezien.set(k, {beide: new Set(), vc: new Set(), vd: new Set()}); return gezien.get(k); };
   nodes.forEach(n => {
     const lang = langOf(n), S = defSet(ctx, lang), s = n.nodeValue;
     S.re.lastIndex = 0; if (!S.re.test(s)) return; S.re.lastIndex = 0;
     const prot = []; for (const q of s.matchAll(QUOTED)) prot.push([q.index, q.index + q[0].length]);
     for (const q of s.matchAll(ACTTITLE)) prot.push([q.index, q.index + q[0].length]);
     for (const q of s.matchAll(/(^|\s)'([^'\n]{1,120})'(?=\s+means\b)/g)) prot.push([q.index, q.index + q[0].length]);
+    const lid = lidVan(n), soort = n.parentElement.closest('.vd') ? 'vd' : n.parentElement.closest('.vc') ? 'vc' : 'beide';
     const frag = document.createDocumentFragment(); let last = 0, m, any = false;
     while ((m = S.re.exec(s))) {
       const a = m.index, b = a + m[0].length;
       if (prot.some(r => a < r[1] && b > r[0])) continue;
       let gi = 1; while (m[gi] === undefined) gi++;
+      if (lid.beide.has(gi) || (soort === 'beide' ? lid.vc.has(gi) && lid.vd.has(gi) : lid[soort].has(gi))) continue;
+      lid[soort].add(gi);
       if (a > last) frag.appendChild(document.createTextNode(s.slice(last, a)));
       const sp = document.createElement('span'); sp.className = 'dft'; sp.dataset.dc = ctx; sp.dataset.dl = lang; sp.dataset.di = gi - 1; sp.tabIndex = 0;
       sp.textContent = m[0]; frag.appendChild(sp); last = b; any = true; cnt++;
@@ -433,8 +440,11 @@ function gtParse(v) {
   v = gtNorm(v).replace(/^(artikel|article|art\.?)\s*/, '');
   const an = v.match(/^(?:bijlage|annex)\s*([ivx]+)?$/);
   if (an) return {annex: true, rom: an[1] ? an[1].toUpperCase() : null};
-  const m = v.match(/^(\d+[a-z]{0,2})(?:\s*(?:lid\s*|paragraph\s*|[.,:]\s*|\s)(\d+))?$/);
-  if (m) return {nr: m[1], lid: m[2] || null};
+  const ov = v.match(/^(?:overweging|ov\.?|recital|rec\.?)\s*\(?(\d+)\)?$/);
+  if (ov) return {ov: ov[1]};
+  // 5a, 45e lid 2, 5a(4), 5a(4)(f), 5a lid 4 onder f
+  const m = v.match(/^(\d+[a-z]{0,2})(?:\s*(?:lid\s*|paragraph\s*|[.,:]\s*|\s|\()\s*(\d+[a-z]?)\)?)?(?:\s*(?:(?:onderdeel|onder|punt|point)\s*\(?|\()([a-z]{1,4})\)?)?$/);
+  if (m) return {nr: m[1], lid: m[2] || null, punt: m[3] || null};
   return {txt: v.length >= 2 ? v : null};
 }
 const gotoNr = a => a.dataset.u.replace(/^art-/, '');
@@ -451,11 +461,19 @@ function gotoOpen(a) {
   let g = a.closest('.tg');
   while (g) { if (g.classList.contains('closed')) { g.classList.remove('closed'); const b = g.querySelector(':scope > .tgh'); if (b) b.setAttribute('aria-expanded', 'true'); } g = g.parentElement.closest('.tg'); }
 }
+// een overweging: eerst in de set die openstaat (2024 of 2014), anders in de andere; dan ook van set wisselen
+function ovSet(n) { const src = x => x === 'N' ? D.recN : D.recO, ander = rset === 'N' ? 'O' : 'N'; return src(rset)[n] ? rset : src(ander)[n] ? ander : null; }
+function gotoOv(n) {
+  const x = ovSet(n); if (!x) return;
+  if (x !== rset) { const b = document.querySelector(`#rtabs button[data-r="${x}"]`); if (b) b.click(); }
+  const h = `view/recs/rec-${x}-${n}`; if (location.hash === '#' + h) route(); else location.hash = h;
+}
 function gotoUpdate() {
   const inp = $('#goto'), hint = $('#gotohint'); if (!inp || !hint) return;
   document.querySelectorAll('#toc a.match, #toc a.exact').forEach(a => a.classList.remove('match', 'exact'));
   const v = inp.value.trim(); if (!v) { hint.innerHTML = ''; return; }
   const q = gtParse(v), ms = gotoMatches(q);
+  if (q.ov) { const x = ovSet(q.ov); hint.textContent = x ? `Enter: overweging ${q.ov} (${x === 'N' ? '2024/1183' : '910/2014'})` : 'Niet gevonden'; return; }
   if (q.txt) hint.innerHTML = ms.length ? ms.slice(0, 8).map((a, i) => `<a href="#${a.dataset.u}"${i ? '' : ' class="first"'}><b>${esc(gotoLabel(a))}</b> ${esc(gotoTitle(a))}</a>`).join('') + (ms.length > 8 ? `<span>en nog ${ms.length - 8}</span>` : '') : 'Geen titel gevonden';
   else hint.textContent = ms.length ? '' : 'Niet gevonden';
   const exact = q.nr ? ms.find(a => gotoNr(a) === q.nr) : q.annex && q.rom ? ms[0] : null;
@@ -470,10 +488,12 @@ document.addEventListener('keydown', e => {
     if (e.key !== 'Enter') return;
     e.preventDefault();
     const q = gtParse(e.target.value), ms = gotoMatches(q);
+    if (q.ov) { gotoOv(q.ov); return; }
     const t = (q.nr && ms.find(x => gotoNr(x) === q.nr)) || ms[0]; if (!t) return;
     let id = t.dataset.u;
     if (q.lid && document.getElementById(id + '-' + q.lid)) id += '-' + q.lid;
     if (t.classList.contains('hide')) resetFilters();
+    PUNT = q.punt;
     if (location.hash === '#' + id) route(); else location.hash = id;
     e.target.select();
     if (window.innerWidth <= 1000) document.body.classList.remove('toc-open');
@@ -523,18 +543,22 @@ function applyFilters() {
   const only = $('#optOnly').checked, onlyActs = $('#optActs').checked, onlyHits = $('#optHits').checked;
   const re = q.length > 1 ? new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi') : null;
   $('#hitsChip').hidden = !re;
-  let shown = 0, firstHit = null, nArt = 0;
+  let shown = 0, firstHit = null, nArt = 0; const elders = [], ziet = m => m.checkVisibility ? m.checkVisibility() : !!m.offsetParent;
   document.querySelectorAll('#toc a.hit').forEach(l => l.classList.remove('hit'));
   arts.forEach(a => {
     clearMarks(a);
     let ok = true, hit = false;
     if (only && a.dataset.st === 'B') ok = false;
     if (onlyActs && a.dataset.acts === '0') ok = false;
-    if (re) { const tx = a.textContent; re.lastIndex = 0; hit = re.test(tx); re.lastIndex = 0; }
+    // beide talen staan in de pagina: alleen treffers die de lezer kan zien, tellen mee
+    if (re) {
+      a.classList.remove('hit-hide'); re.lastIndex = 0; const kan = re.test(a.textContent); re.lastIndex = 0;
+      if (kan) { markText(a, re); a.dataset.marked = 1; hit = [...a.querySelectorAll('mark')].some(ziet); if (!hit) elders.push(a); }
+    }
     if (re && onlyHits && !hit) ok = false;
     a.classList.toggle('hit-hide', !ok);
     const l = tocLinks[a.id]; if (l) { l.classList.toggle('hide', !ok); if (ok && hit) { l.classList.add('hit'); gotoOpen(l); } }
-    if (ok) { shown++; if (hit) { markText(a, re); a.dataset.marked = 1; nArt++; if (!firstHit) firstHit = a; } }
+    if (ok) { shown++; if (hit) { nArt++; if (!firstHit) firstHit = a; } }
   });
   document.querySelectorAll('.chap, .secth').forEach(h => {
     let n = h.nextElementSibling, any = false;
@@ -548,10 +572,15 @@ function applyFilters() {
   });
   $('#toc').classList.toggle('searching', !!re && onlyHits);
   TOCNAV.counts();
-  HITS = [...document.querySelectorAll('#text mark')]; HITI = -1;
+  HITS = [...document.querySelectorAll('#text mark')].filter(ziet); HITI = -1;
   const filt = only || onlyActs || (re && onlyHits);
   $('#count').innerHTML = re ? `<b>${HITS.length} ${HITS.length === 1 ? 'treffer' : 'treffers'}</b> · ${nArt} ${nArt === 1 ? 'artikel' : 'artikelen'}${filt ? ` · ${shown} van ${arts.length}` : ''}`
     : filt ? `${shown} van ${arts.length}` : '';
+  if (re && !HITS.length && !filt) {
+    // geen treffers: zeg of het woord wel in de andere taal staat, net als in de lezer
+    const t = LANG === 'nl' ? 'en' : 'nl', n = LANG === 'both' ? 0 : elders.reduce((k, a) => k + [...a.querySelectorAll('mark')].filter(m => m.closest('.' + t) && (DIFF || !m.closest('.vd,.gone,.gonearts,.oldblk'))).length, 0);
+    $('#count').innerHTML = '<b>0 treffers</b> · ' + (n ? `<button type="button" class="andertaal" data-t="${t}">${n} in de ${t === 'nl' ? 'Nederlandse' : 'Engelse'} tekst</button>` : 'gezocht in de verordening, niet in de andere handelingen');
+  }
   return firstHit;
 }
 function nextHit(r) {
@@ -573,6 +602,7 @@ $('#optHits').onchange = applyFilters;
   if (e.key === 'Enter') { e.preventDefault(); if (!$('#v-text').hidden) nextHit(e.shiftKey ? -1 : 1); }
   else if (e.key === 'Escape') { $('#q').value = ''; $('#q2').value = ''; applyFilters(); e.target.blur(); }
 }));
+$('#count').addEventListener('click', e => { const b = e.target.closest('.andertaal'); if (b) { setLang(b.dataset.t); nextHit(1); } });
 $('#optMark').onchange = e => document.body.classList.toggle('nomark', !e.target.checked);
 applyFilters();
 
@@ -1011,7 +1041,7 @@ function renderDoc(id) {
   const noNl = !dn && LANG !== 'en' ? `<p class="note">Van dit document is geen Nederlandse versie beschikbaar${d.kind === 'etsi' ? ': ETSI-normen verschijnen alleen in het Engels' : ''}.</p>` : '';
   $('#docbody').innerHTML = noNl + (d.pre ? `<details class="preface"><summary>Bron</summary>${d.pre}</details>` : '') + bodyH;
   if ($('#optCons')) {
-    $('#optCons').onchange = ev => { CONSON = ev.target.checked; try { localStorage.setItem('eidas-cons', CONSON ? '1' : '0'); } catch (e) {} const y = scrollY; renderDoc(id); scrollTo(0, y); };
+    $('#optCons').onchange = ev => { CONSON = ev.target.checked; try { localStorage.setItem('eidas-cons', CONSON ? '1' : '0'); } catch (e) {} const plek = RL.plekHouden(); renderDoc(id); plek(); };
     $('#optDiff2').onchange = ev => setDiff(ev.target.checked);
   }
   if (d.kind !== 'etsi') {
@@ -1864,6 +1894,7 @@ function setLang(l) {
   renderRecs();
   if (curView === 'doc' && curDoc) { const c = curDoc; curDoc = null; renderDoc(c); }
   if (document.body.classList.contains('panel-open') && lastPanel && ['Overwegingen', 'Verwezen vanuit'].includes($('#pk').textContent)) lastPanel();
+  if (($('#q').value || $('#q2').value || '').trim().length > 1) applyFilters();
   renderGloss(); renderDl(); renderLayers(); if (window.DKREADY) renderDek(); CITE.verberg(); if (typeof renderStart === 'function') renderStart();
   restoreAnchor(keep);
   if (curView === 'map') drawLines();
@@ -2265,7 +2296,9 @@ function rebindToc() {
 function syncPad() { document.documentElement.style.scrollPaddingTop = (headerH() + 16) + 'px'; }
 window.addEventListener('resize', syncPad);
 function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+let PUNT = null;   // letter uit "Ga naar"
 function route() {
+  document.querySelectorAll('.nietgev').forEach(x => x.remove());
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('doc/')) {
     const [, id, anc] = h.split('/');
@@ -2273,7 +2306,7 @@ function route() {
     showView('doc');
     let el = anc && document.getElementById(anc);
     if (anc && (!el || !el.offsetParent)) { const alt = [...document.querySelectorAll('[data-aid="' + anc + '"]')].find(x => x.offsetParent); if (alt) el = alt; }
-    if (el) { el.scrollIntoView({block: 'start'}); flash(el); } else window.scrollTo(0, 0);
+    if (el) { el.scrollIntoView({block: 'start'}); flash(el); } else { window.scrollTo(0, 0); if (anc) nietGevonden(anc, $('#docbody')); }
     if (window.innerWidth <= 1340) closePanel();
     return;
   }
@@ -2284,8 +2317,16 @@ function route() {
   if (el) {
     const art = el.closest('article'); if (art && art.classList.contains('hit-hide')) resetFilters();
     if (!el.offsetParent && art) el = art;
-    requestAnimationFrame(() => { el.scrollIntoView({block: 'start'}); flash(el); });
-  }
+    // een letter uit "Ga naar" (5a(4)(f)): dat onderdeel in het midden en gemarkeerd
+    const pt = PUNT && [...el.querySelectorAll('.pt > .pl')].find(x => x.textContent.replace(/[()]/g, '') === PUNT && x.offsetParent); PUNT = null;
+    requestAnimationFrame(() => { if (pt) { pt.parentElement.scrollIntoView({block: 'center'}); flash(pt.parentElement); } else { el.scrollIntoView({block: 'start'}); flash(el); } });
+  } else nietGevonden(h, $('#text'));
+}
+/* een link naar een bepaling die hier niet (meer) staat: zeg dat bovenaan, net als in de lezer */
+function nietGevonden(h, bij) {
+  const a = /^(art|annex|rct)-([0-9a-z]+)/i.exec(h), p = document.createElement('p'); p.className = 'statusnote nietgev'; p.setAttribute('role', 'status');
+  p.textContent = `${a ? ({art: 'Artikel', annex: 'Bijlage', rct: 'Overweging'})[a[1].toLowerCase()] + ' ' + a[2] : 'De bepaling uit de link'} staat niet in deze tekst. Zoek het artikel in de inhoudsopgave of met "Ga naar".`;
+  bij.before(p); p.scrollIntoView({block: 'center'});
 }
 document.querySelectorAll('.bar .tabs:not(.langsw) button').forEach(b => b.onclick = () => { location.hash = 'view/' + b.dataset.view; });
 $('#panel').addEventListener('click', e => { if (!e.target.closest('[data-dkopen]')) return; closePanel(); setMapMode('dek'); location.hash = 'view/map'; scrollTo(0, 0); });
