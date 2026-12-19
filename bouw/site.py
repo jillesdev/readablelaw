@@ -111,6 +111,18 @@ header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 .boven{margin:0 0 18px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 h1{margin:0;max-width:820px;font-family:var(--serif);font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1.04;letter-spacing:-.02em}
 h1 em{color:var(--act)}
+/* startpagina: de kop als wetswijziging (gekozen 19 december 2026), met dezelfde tekens als in de lezer: oude tekst doorgehaald,
+   nieuwe tekst groen met een lijn eronder, gestreepte streep in de kantlijn */
+h1.wijz{position:relative;max-width:none;font-size:clamp(34px,11.4vw,92px);font-weight:500;line-height:1.1;letter-spacing:-.03em}
+h1.wijz::before{content:"";position:absolute;left:-20px;top:.1em;bottom:.08em;width:5px;background:repeating-linear-gradient(to bottom,var(--rep) 0 18px,transparent 18px 28px)}
+h1.wijz del,h1.wijz ins{display:block;width:fit-content;white-space:nowrap;text-decoration:none}
+h1.wijz del{color:var(--rep);font-weight:400;text-decoration:line-through;text-decoration-thickness:.055em}
+h1.wijz ins{color:var(--ins);margin-left:-.06em;padding:0 .06em}
+h1.wijz ins span{color:var(--ink)}
+h1.wijz ins b{font-weight:inherit;padding:0 .06em;margin:0 -.06em;background:linear-gradient(var(--ins),var(--ins)) 0 96%/100% .05em no-repeat,linear-gradient(var(--ins-bg),var(--ins-bg)) 0 100%/100% 74% no-repeat}
+h1.wijz~.sub{margin-top:36px;max-width:800px;font-size:20px;color:var(--ink);text-wrap:pretty}
+@media (min-width:1200px){h1.wijz::before{left:-28px;width:6px}}
+@media (max-width:600px){h1.wijz::before{left:-14px;width:4px}h1.wijz~.sub{margin-top:24px;font-size:17px}.held:has(h1.wijz){padding-top:20px;padding-bottom:40px}}
 .sub{margin:24px 0 0;max-width:640px;font-size:19px;color:var(--muted)}
 .themas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px;padding-bottom:80px;border-top:2px solid var(--ink)}
 .themas section{padding-top:22px;min-width:0}
@@ -334,11 +346,11 @@ def startpagina(cfg, bijgewerkt):
     if zonder:
         sys.exit("Fout: leesversie zonder bekend thema: " + ", ".join(l["map"] for l in zonder))
     blokken = "\n".join(thema_blok(t, i, [l for l in ls if l.get("thema") == t["id"]]) for i, t in enumerate(themas, 1))
-    held = """<p class="boven en">EU digital legislation · updated weekly</p><p class="boven nl">Europese digitale wetgeving · wekelijks bijgewerkt</p>
-<h1 class="en">Legislation you can actually <em>read</em>.</h1>
-<h1 class="nl">Wetgeving die je echt kunt <em>lezen</em>.</h1>
-<p class="sub en">The current text of the EU digital laws, every amendment marked, implementing acts one click away and references between the laws as links. English and Dutch side by side, straight from the official sources.</p>
-<p class="sub nl">De actuele tekst van de Europese digitale wetten, elke wijziging gemarkeerd, uitvoeringshandelingen op één klik en verwijzingen tussen de wetten als link. Engels en Nederlands naast elkaar, rechtstreeks uit de officiële bronnen.</p>"""
+    # aria-label: een schermlezer leest anders de doorgehaalde en de nieuwe tekst achter elkaar als één zin
+    held = """<h1 class="wijz en" aria-label="Legislation you can actually read.">Legislation you <del>have to decipher</del> <ins><b>can actually read</b><span>.</span></ins></h1>
+<h1 class="wijz nl" aria-label="Wetgeving die je echt kunt lezen.">Wetgeving die je <del>moet ontcijferen</del> <ins><b>echt kunt lezen</b><span>.</span></ins></h1>
+<p class="sub en">The current text of the EU digital laws, every amendment marked, implementing acts one click away and references between the laws as links. English and Dutch side by side, straight from the official sources and updated weekly.</p>
+<p class="sub nl">De actuele tekst van de Europese digitale wetten, elke wijziging gemarkeerd, uitvoeringshandelingen op één klik en verwijzingen tussen de wetten als link. Engels en Nederlands naast elkaar, rechtstreeks uit de officiële bronnen en wekelijks bijgewerkt.</p>"""
     kenmerken = KENMERKEN if any(l["map"] == "eidas-regulation" for l in ls) else ""
     return kader(cfg, bijgewerkt, titel=f"{E(cfg['naam'])}: EU digital legislation you can actually read",
                  omschrijving="Readable versions of EU digital legislation (GDPR, AI Act, NIS2, DSA, DMA, Data Act, eIDAS and more): the current text with every amendment marked, implementing acts next to the article, English and Dutch side by side. Updated weekly from the official sources.",
