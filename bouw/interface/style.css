@@ -1232,3 +1232,8 @@ body.lang-both .secth .sg.nl { padding-left: 15px; }
 
 /* links onder elkaar bij de eerstvolgende termijnen: klikvlak minstens 24 px hoog (WCAG 2.5.8) */
 #startdl li a { display: inline-block; padding: 4px 0; }
+
+/* de taalknop krimpt niet (was afgekapt: "EN+N"); de tabbladen geven ruimte en scrollen opzij */
+.bar .langsw { flex: none; }
+.bar .tabs:not(.langsw) { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+#standline a { display: inline-block; padding: 3px 0; }

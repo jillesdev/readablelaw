@@ -267,6 +267,14 @@ footer.voet{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);fo
 .hmenu a:hover,.hmenu a:focus-visible,.hmenu a[aria-current]{background:var(--act-bg);outline:none}
 .hmenu .hgeen{margin:12px 14px;color:var(--muted);font-size:13.5px}
 .hmenu [hidden]{display:none}
+#hmob{display:none}
+.hmenu .hhoofd a{grid-template-columns:minmax(0,1fr);gap:1px}.hmenu .hhoofd a b{font-family:var(--sans);font-size:14px;color:var(--ink)}.hmenu .hhoofd a span{font-size:12.5px;color:var(--muted)}
+@media (max-width:720px){
+  #acts.metmenu>button:not(#hmob){display:none}
+  #acts #hmob{display:flex;align-items:center;gap:6px;min-width:0;width:100%;color:var(--ink);font-weight:600}
+  #hmob .hmn{overflow:hidden;text-overflow:ellipsis;min-width:0}
+  #hmob .hc{font:500 11px var(--mono);color:var(--muted)}#hmob .hpijl{font-size:10px;color:var(--muted)}
+}
 @media (max-width:720px){#hknop .hond{display:none}.hmenu{left:8px!important;right:8px;width:auto}}
 @media print{.hmenu{display:none}}
 /* afbeeldingen uit het Publicatieblad (omzetten.py, bouwen.py --afbeeldingen) */

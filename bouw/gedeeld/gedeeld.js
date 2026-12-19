@@ -192,6 +192,32 @@ function definities({ kies, vul, aan = () => true, boven = barOnder }) {
   return { toon, verberg, get voor() { return voor; } };
 }
 
+// ---------- menu Wijzigingen in de knoppenbalk ----------
+// Een knop die een lijstje gewone vinkjes opent. De vinkjes staan altijd in de pagina, dus de pagina zelf luistert gewoon naar hun
+// change. Het menu blijft open na een keuze, ook als de lezer de balk daarbij opnieuw opbouwt (dan roept die wijzMenu.herstel aan).
+const wijzMenu = (() => {
+  let open = false;
+  const el = () => $('.wmenu'), kn = () => $('.wmbtn');
+  function plaats() {
+    const m = el(), k = kn(); if (!m || !k || m.hidden) return;
+    const r = k.getBoundingClientRect(), br = document.documentElement.clientWidth;
+    m.style.left = Math.max(8, Math.min(r.left, br - m.offsetWidth - 8)) + 'px'; m.style.top = (r.bottom + 6) + 'px';
+    m.style.maxHeight = Math.max(120, window.innerHeight - r.bottom - 18) + 'px';
+  }
+  function zet(aan) { open = aan; const m = el(), k = kn(); if (!m || !k) return; m.hidden = !aan; k.setAttribute('aria-expanded', String(aan)); plaats(); }
+  document.addEventListener('click', e => {
+    if (e.target.closest('.wmbtn')) { zet(!open); if (open && TOETS) { const i = el().querySelector('input'); if (i) i.focus({ preventScroll: true }); } }
+    else if (open && !e.target.closest(".wijzm")) zet(false);
+  });
+  document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { zet(false); const k = kn(); if (k) k.focus({ preventScroll: true }); e.stopPropagation(); } }, true);
+  document.addEventListener('focusin', e => { if (open && !e.target.closest(".wijzm")) zet(false); });
+  window.addEventListener('scroll', plaats, { passive: true }); window.addEventListener('resize', plaats);
+  // rijen: [{ id, aan, tekst, uitleg, streep, filter }]; filter: beperkt de tekst, de knop zegt dat er dan bij (extra)
+  const html = (knop, extra, rijen) => `<span class="wijzm"><button type="button" class="wmbtn" aria-expanded="false" aria-controls="wmenu">${esc(knop)}<span class="wmx">: ${esc(extra)}</span><svg class="wmp" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg></button>`
+    + `<span class="wmenu" id="wmenu" role="group" aria-label="${esc(knop)}" hidden>${rijen.map(r => `<label><input type="checkbox" id="${r.id}"${r.aan ? ' checked' : ''}${r.filter ? ' data-filter' : ''} aria-describedby="${r.id}-u"><span>${esc(r.tekst)}${r.streep ? '<span class="lgi" aria-hidden="true"><i class="I"></i><i class="R"></i></span>' : ''}</span><small id="${r.id}-u">${esc(r.uitleg)}</small></label>`).join('')}</span></span>`;
+  return { html, herstel: () => { if (open) zet(true); }, sluit: () => zet(false) };
+})();
+
 // ---------- wisselmenu: de naam van de wet in de kopbalk opent alle leesversies ----------
 let MENU = null;
 function sluitMenu() { if (MENU) { MENU.remove(); MENU = null; const k = $('#wissel'); if (k) k.setAttribute('aria-expanded', 'false'); } }
@@ -464,5 +490,5 @@ function sneltoets(zoekveld) {
   });
 }
 
-return { esc, SITE, barOnder, plekHouden, plekLos: () => { VOLG++; }, get toets() { return TOETS; }, focusbaar, tabRond, menuToetsen, wisselThema, tekstTaal, bewaarTekstTaal, volgendeTaal, paneel, definities, sluitMenu, sneltoets, citeer, citeKnop, kopieer, feedbackHulp };
+return { esc, SITE, wijzMenu, barOnder, plekHouden, plekLos: () => { VOLG++; }, get toets() { return TOETS; }, focusbaar, tabRond, menuToetsen, wisselThema, tekstTaal, bewaarTekstTaal, volgendeTaal, paneel, definities, sluitMenu, sneltoets, citeer, citeKnop, kopieer, feedbackHulp };
 })();

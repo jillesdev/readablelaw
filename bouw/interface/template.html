@@ -59,11 +59,11 @@
               <li><b>Taal.</b> Met EN, NL en EN+NL bovenin wissel je van taal.</li>
               <li><b>Inhoudsopgave.</b> Klik op een hoofdstuk of afdeling om die in of uit te klappen. Alt-klik klapt alle andere dicht. Artikelen met een zoektreffer krijgen een rand.</li>
               <li><b>Zoeken.</b> Het zoekveld bovenin markeert alle treffers en telt ze. Enter gaat naar de volgende treffer, Shift+Enter naar de vorige, Esc wist. Alleen treffers in de gekozen taal tellen mee; staat het woord alleen in de andere taal, dan zegt de knoppenbalk dat. Met de knop "Alleen artikelen met treffer" verdwijnen de andere artikelen.</li>
-              <li><b>Knoppenbalk.</b> De balk onder de kop blijft staan tijdens het lezen; een knop met een vinkje staat aan. "Markering" toont een balk bij wat 2024/1183 heeft ingevoegd (doorgetrokken) of gewijzigd (gestreept). "Wijzigingen t.o.v. 2014" toont nieuwe woorden groen en vervallen woorden doorgehaald, met geschrapte leden en artikelen. Bij een lid dat in zijn geheel is vervangen staat de tekst van 2014 links en de geldende tekst rechts. "Definities" zet de onderstreping van begrippen aan of uit. "Alleen gewijzigd" en "Alleen met uitvoering" beperken de tekst.</li>
+              <li><b>Knoppenbalk.</b> De balk onder de kop blijft staan tijdens het lezen; een knop met een vinkje staat aan. "Wijzigingen" opent drie vinkjes. "Gewijzigde tekst markeren" toont een balk bij wat 2024/1183 heeft ingevoegd (doorgetrokken) of gewijzigd (gestreept). "Vergelijken met 2014" toont nieuwe woorden groen en vervallen woorden doorgehaald, met geschrapte leden en artikelen. Bij een lid dat in zijn geheel is vervangen staat de tekst van 2014 links en de geldende tekst rechts. "Definities" zet de onderstreping van begrippen aan of uit. "Alleen gewijzigde artikelen" en "Alleen met uitvoering" beperken de tekst.</li>
               <li><b>Definities.</b> Begrippen met een stippellijn zijn gedefinieerd; de lijn staat bij de eerste keer in elk lid. Wijs ze aan, tik erop of druk op Enter voor de definitie. In een handeling gaat een eigen definitie voor die van artikel 3.</li>
               <li><b>Knoppen bij een artikel.</b> "Overwegingen" toont de overwegingen die erbij horen, "Verwezen vanuit" waar naar het artikel wordt verwezen, "ARF" de gekoppelde eisen uit de ARF. Een knop staat er alleen als er iets achter zit.</li>
               <li><b>Keten.</b> Onder de titel van een artikel met uitvoeringshandelingen staat de keten: de handelingen op grond van het artikel, met wat ze later heeft gewijzigd, en daaronder de ETSI-normen waarnaar ze verwijzen en hoe die doorwerken. Klik op "Uitvoering" voor de toelichting per handeling.</li>
-              <li><b>Citeren.</b> Wijs een lid of definitie aan en klik op het aanhalingsteken onder het nummer. Je kiest de korte, de officiële Nederlandse of de Engelse notatie, eventueel een onderdeel, en of de tekst erbij moet.</li>
+              <li><b>Citeren.</b> Klik op het aanhalingsteken onder het nummer van een lid of definitie. Je kiest de korte, de officiële Nederlandse of de Engelse notatie, eventueel een onderdeel, en of de tekst erbij moet.</li>
               <li><b>Gewijzigde handelingen.</b> Bij een gewijzigde handeling staan bovenin twee vinkjes. "Wijzigingen tonen" zet de oude tekst bij elk gewijzigd onderdeel. "Geconsolideerd" uitzetten toont de tekst zoals oorspronkelijk vastgesteld.</li>
               <li><b>Toetsenbord.</b> De eerste Tab gaat naar "Naar de tekst". Een paneel, menu of popup dat je met het toetsenbord opent, krijgt de focus. In een menu werken de pijltjes; Escape sluit en zet je terug op de knop. Met <kbd>/</kbd> sta je in "Ga naar".</li>
               <li><b>Termijnen.</b> Het tabblad Termijnen begint met een tijdlijn: sleuteldata per onderwerp, een stippellijn voor vandaag en onderaan alle overige data als streepjes. Wijs een punt aan voor de uitleg of klik erop voor de bepaling. Daaronder staan alle data als lijst, met komende data bovenaan. Bij een lid met een afgeleide termijn staat de datum ook onder het lid.</li>
@@ -72,11 +72,9 @@
           <div class="mobsearch"><input id="q2" type="search" placeholder="Zoeken in tekst…" autocomplete="off"></div>
         </div>
         <div class="filterbar" id="filterbar" role="toolbar" aria-label="Weergave en filters">
-          <label class="chip" title="Toon de balk bij bepalingen die 2024/1183 heeft ingevoegd (doorgetrokken, groenblauw) of gewijzigd (gestreept, oranje)"><input type="checkbox" id="optMark" checked><span class="lgi" aria-hidden="true"><i class="I"></i><i class="R"></i></span>Markering</label>
-          <label class="chip" title="Toon wat 2024/1183 heeft veranderd ten opzichte van de tekst van 2014"><input type="checkbox" id="optDiff">Wijzigingen t.o.v. 2014</label>
+          <span id="wmplek" style="display:contents"></span>
           <label class="chip" title="Onderstreep begrippen die in de definities zijn omschreven; wijs een begrip aan of tik erop voor de definitie"><input type="checkbox" id="optDefs" checked>Definities</label>
           <span class="fsep" aria-hidden="true"></span>
-          <label class="chip" title="Toon alleen artikelen die 2024/1183 heeft ingevoegd of gewijzigd"><input type="checkbox" id="optOnly">Alleen gewijzigd</label>
           <label class="chip" title="Toon alleen artikelen met een uitvoeringshandeling"><input type="checkbox" id="optActs">Alleen met uitvoering</label>
           <label class="chip" id="hitsChip" title="Toon alleen artikelen waarin het zoekwoord staat" hidden><input type="checkbox" id="optHits">Alleen artikelen met treffer</label>
           <span class="count" id="count"></span>
@@ -112,7 +110,7 @@
         <div class="legend">
           <span class="lg"><i class="I"></i>Ingevoegd bij 2024/1183</span>
           <span class="lg"><i class="R"></i>Gewijzigd (vervangen) bij 2024/1183</span>
-          <span class="lg"><ins>nieuwe tekst</ins><del>vervallen tekst</del> (met "Wijzigingen t.o.v. 2014" aan)</span>
+          <span class="lg"><ins>nieuwe tekst</ins><del>vervallen tekst</del> (met "Vergelijken met 2014" aan, onder de knop Wijzigingen)</span>
           <span class="lg"><i class="C"></i>Gerectificeerd (corrigendum)</span>
           <span class="lg"><span class="chipdemo">CIR 2024/2977</span>uitvoeringshandeling</span>
         </div>

@@ -293,6 +293,12 @@ U.forEach(u => {
   tocH += `<a href="#${u.id}" data-u="${u.id}"><span class="dot ${u.st}" title="${STL[u.st]}"></span><span class="n">${nNl !== n ? `<span class="en">${esc(n)}</span><span class="nl">${esc(nNl.replace(/\s.*$/, ''))}<small>${esc(nNl.replace(/^\S+\s*/, ''))}</small></span>` : esc(n)}</span><span class="t"><span class="en" title="${esc(u.title)}">${esc(u.title)}</span>${NLD.cons[u.id] ? `<span class="nl" title="${esc(nlTocTitle(u.id))}">${esc(nlTocTitle(u.id))}</span>` : ''}</span><span class="c">${u.acts.length ? u.acts.length : ''}</span></a>`;
 });
 if (tocSec) tocH += '</div></div>'; if (tocCh) tocH += '</div></div>';
+// de drie keuzes over wijzigingen achter een knop, gelijk aan de lezer (RL.wijzMenu in bouw/gedeeld/gedeeld.js)
+$('#wmplek').outerHTML = RL.wijzMenu.html('Wijzigingen', 'alleen gewijzigd', [
+  {id: 'optMark', aan: true, streep: true, tekst: 'Gewijzigde tekst markeren', uitleg: 'Streep bij wat 2024/1183 heeft ingevoegd of gewijzigd'},
+  {id: 'optDiff', tekst: 'Vergelijken met 2014', uitleg: 'Nieuwe woorden groen, vervallen woorden doorgehaald'},
+  {id: 'optOnly', filter: true, tekst: 'Alleen gewijzigde artikelen', uitleg: 'Verbergt artikelen die 2024/1183 niet heeft geraakt'},
+]);
 $('#text').innerHTML = html;
 wrapDefs($('#text'), 'reg', langOfText);
 $('#toc').innerHTML = tocH;
@@ -596,14 +602,14 @@ function resetFilters() { $('#q').value = ''; $('#q2').value = ''; $('#optOnly')
   if ($('#v-text').hidden) showView('text');
   clearTimeout(qTimer); qTimer = setTimeout(() => { const f = applyFilters(); if (f && e.target.value.trim().length > 1) f.scrollIntoView({block: 'start'}); }, 220);
 }));
-$('#optOnly').onchange = applyFilters; $('#optActs').onchange = applyFilters;
+['#optOnly', '#optActs'].forEach(x => { $(x).onchange = () => { const plek = RL.plekHouden(); applyFilters(); plek(); }; });
 $('#optHits').onchange = applyFilters;
 ['#q', '#q2'].forEach(s => $(s).addEventListener('keydown', e => {
   if (e.key === 'Enter') { e.preventDefault(); if (!$('#v-text').hidden) nextHit(e.shiftKey ? -1 : 1); }
   else if (e.key === 'Escape') { $('#q').value = ''; $('#q2').value = ''; applyFilters(); e.target.blur(); }
 }));
 $('#count').addEventListener('click', e => { const b = e.target.closest('.andertaal'); if (b) { setLang(b.dataset.t); nextHit(1); } });
-$('#optMark').onchange = e => document.body.classList.toggle('nomark', !e.target.checked);
+$('#optMark').onchange = e => { const plek = RL.plekHouden(); document.body.classList.toggle('nomark', !e.target.checked); plek(); };
 applyFilters();
 
 /* ---------- acts view ---------- */

@@ -22,13 +22,13 @@ const S = {
         foot: 'Texts: Publications Office of the European Union (Cellar), © European Union, reused under Decision 2011/833/EU.',
         part: 'Part of', link: 'Link to this article', notfound: 'Not found:',
         ontbreekt: 'The Publications Office has not yet included these amendments in a consolidated text. Read them separately:',
-        mark: 'Mark amendments', wijz: 'Show changes (old text struck through)', ins: 'Inserted by', gew: 'Amended by', weg: 'Deleted by', cor: 'Corrected by corrigendum', corKort: 'corrected',
+        ins: 'Inserted by', gew: 'Amended by', weg: 'Deleted by', cor: 'Corrected by corrigendum', corKort: 'corrected',
         eigen: 'Own consolidation. This text also incorporates {w}, which the Publications Office has not yet included in the consolidated version. This is not an official text; check the amending act on EUR-Lex.',
         eigenOff: 'Official consolidated version only (without {w})', vanaf: 'applies from', deels: 'partly from', eigenTip: 'Incorporated by Readable Law; not yet in the official consolidated text',
         opdr: 'Amendment not incorporated automatically', en_: 'and',
         hulpKop: 'Help', hulpTitel: 'How this reading version works',
-        kMark: 'Marking', kWijz: 'Show changes', kDefs: 'Definitions', kAlleen: 'Amended only', kOff: 'Official text only', kHits: 'Only articles with a hit',
-        tDefs: 'Underline defined terms; point at a term or tap it to see the definition', tAlleen: 'Show only articles that have been inserted or amended', tHits: 'Show only articles that contain the search term',
+        kDefs: 'Definitions', kOff: 'Official text only', kHits: 'Only articles with a hit',
+        tDefs: 'Underline defined terms; point at a term or tap it to see the definition', tHits: 'Show only articles that contain the search term',
         treffer: 'hit', treffers: 'hits', artikel1: 'article', artikelen: 'articles', van: 'of', balk: 'View and filters',
         begr: 'Definitions', verw: 'Referred to from', verwUitleg: 'Places where the text links to this article. References within the same article are not counted. A reference that was not recognised as a link is not included.', hierH: 'In this act', hierR: 'In this regulation', defHier: 'Definition in', zoek: 'Search or article…', alle: 'All legislation', geen: 'No results',
         toel: 'Explanatory notes', toelUitleg: 'Newest first. Linked automatically: for the original act by article number, for an amendment through the part of the amending act that changes this article. An explanation of an amendment covers that amendment, not the whole article. Article numbers in an explanatory memorandum follow the bill.',
@@ -42,13 +42,13 @@ const S = {
         foot: 'Teksten: Publicatiebureau van de Europese Unie (Cellar), © Europese Unie, hergebruikt volgens Besluit 2011/833/EU.',
         part: 'Onderdeel van', link: 'Link naar dit artikel', notfound: 'Niet gevonden:',
         ontbreekt: 'Het Publicatiebureau heeft deze wijzigingen nog niet in een geconsolideerde tekst verwerkt. Lees ze apart:',
-        mark: 'Wijzigingen markeren', wijz: 'Wijzigingen tonen (oude tekst doorgestreept)', ins: 'Ingevoegd bij', gew: 'Gewijzigd bij', weg: 'Geschrapt bij', cor: 'Gerectificeerd', corKort: 'gerectificeerd',
+        ins: 'Ingevoegd bij', gew: 'Gewijzigd bij', weg: 'Geschrapt bij', cor: 'Gerectificeerd', corKort: 'gerectificeerd',
         eigen: 'Eigen consolidatie. Deze tekst verwerkt ook {w}, die het Publicatiebureau nog niet in de geconsolideerde versie heeft opgenomen. Dit is geen officiële tekst; controleer bij twijfel het wijzigingsbesluit op EUR-Lex.',
         eigenOff: 'Alleen de officiële geconsolideerde versie (zonder {w})', vanaf: 'toe te passen vanaf', deels: 'deels vanaf', eigenTip: 'Verwerkt door Readable Law; nog niet in de officiële geconsolideerde tekst',
         opdr: 'Wijziging niet automatisch verwerkt', en_: 'en',
         hulpKop: 'Hulp', hulpTitel: 'Zo werkt de leesversie',
-        kMark: 'Markering', kWijz: 'Wijzigingen tonen', kDefs: 'Definities', kAlleen: 'Alleen gewijzigd', kOff: 'Alleen officiële tekst', kHits: 'Alleen artikelen met treffer',
-        tDefs: 'Onderstreep begrippen die zijn gedefinieerd; wijs een begrip aan of tik erop voor de definitie', tAlleen: 'Toon alleen artikelen die zijn ingevoegd of gewijzigd', tHits: 'Toon alleen artikelen waarin het zoekwoord staat',
+        kDefs: 'Definities', kOff: 'Alleen officiële tekst', kHits: 'Alleen artikelen met treffer',
+        tDefs: 'Onderstreep begrippen die zijn gedefinieerd; wijs een begrip aan of tik erop voor de definitie', tHits: 'Toon alleen artikelen waarin het zoekwoord staat',
         treffer: 'treffer', treffers: 'treffers', artikel1: 'artikel', artikelen: 'artikelen', van: 'van', balk: 'Weergave en filters',
         begr: 'Begrippen', verw: 'Verwezen vanuit', verwUitleg: 'Plaatsen waar de tekst met een link naar dit artikel verwijst. Verwijzingen binnen hetzelfde artikel tellen niet mee. Een verwijzing die niet als link is herkend, staat er niet bij.', hierH: 'In deze handeling', hierR: 'In deze regeling', defHier: 'Definitie in', zoek: 'Zoeken of artikel…', alle: 'Alle wetgeving', geen: 'Geen treffers',
         toel: 'Toelichting', toelUitleg: 'Nieuwste eerst. De koppeling is automatisch gemaakt: bij de oorspronkelijke regeling op artikelnummer, bij een wijziging via het onderdeel van de wijzigingswet dat dit artikel wijzigt. De toelichting bij een wijziging gaat over die wijziging, niet over het hele artikel. Artikelnummers in een memorie van toelichting volgen het wetsvoorstel.',
@@ -405,9 +405,9 @@ const topNiveau = ind => ind.length ? Math.min(...ind.map(k => k.niveau)) : 0;
 let HUIDIG = null;
 // handelingen bovenin: een knop per hoofdtekst; de overige handelingen in een menu als het er meer dan één zijn
 const HW = {
-  en: { uitv: 'Implementing acts', wijz: 'Amending acts', zoek: 'Search by number or subject…', geen: 'Nothing found',
+  en: { kies: 'choose an act', wet: 'Law', wetten: 'Laws', uitv: 'Implementing acts', wijz: 'Amending acts', zoek: 'Search by number or subject…', geen: 'Nothing found',
         g: { uvo: 'Implementing regulations', ub: 'Implementing decisions', gedel: 'Delegated acts', wijz: 'Amending acts', overig: 'Other acts' } },
-  nl: { uitv: 'Uitvoeringshandelingen', wijz: 'Wijzigingen', zoek: 'Zoek op nummer of onderwerp…', geen: 'Niets gevonden',
+  nl: { kies: 'kies een handeling', wet: 'Wet', wetten: 'Wetten', uitv: 'Uitvoeringshandelingen', wijz: 'Wijzigingen', zoek: 'Zoek op nummer of onderwerp…', geen: 'Niets gevonden',
         g: { uvo: 'Uitvoeringsverordeningen', ub: 'Uitvoeringsbesluiten', gedel: 'Gedelegeerde handelingen', wijz: 'Wijzigingen', overig: 'Overige handelingen' } },
 };
 const GROEPEN = ['uvo', 'ub', 'gedel', 'wijz', 'overig'];
@@ -424,7 +424,7 @@ const onderwerpVan = h => (h.onderwerp && (h.onderwerp[UI] || h.onderwerp.en)) |
 function tabs() {
   // een groep knoppen (aria-pressed), geen tabbladen: elke knop opent een andere handeling op dezelfde pagina
   const knop = h => `<button type="button" data-h="${h.id}" aria-pressed="${h === HUIDIG}" title="${esc(kortVan(h))}">${esc(kortVan(h))}</button>`;
-  const a = document.activeElement, vorige = a && a.closest && a.closest('#acts') ? (a.id === 'hknop' ? '#hknop' : `[data-h="${CSS.escape(a.dataset.h || '')}"]`) : (HK_FOCUS ? '#hknop' : null);
+  const a = document.activeElement, vorige = a && a.closest && a.closest('#acts') ? (a.id === 'hknop' || a.id === 'hmob' ? '#' + a.id : `[data-h="${CSS.escape(a.dataset.h || '')}"]`) : (HK_FOCUS ? '#' + (hKnop() || {}).id : null);
   HK_FOCUS = false;
   const rest = overige(), w = HW[UI];
   let html = W.handelingen.filter(h => h.hoofd).map(knop).join('');
@@ -435,20 +435,25 @@ function tabs() {
     const lab = open ? `${esc(kortVan(HUIDIG))}<span class="hond"> · ${esc(onderwerpVan(HUIDIG))}</span>` : esc(naam);
     html += `<button type="button" id="hknop"${open ? ' class="op"' : ''} aria-haspopup="true" aria-expanded="${!!HMENU}" title="${esc(naam)}">${lab}<span class="hc">${rest.length}</span><span class="hpijl" aria-hidden="true">▾</span></button>`;
   }
-  $('#acts').innerHTML = html;
+  // telefoon: een knop met de naam van de open handeling en het aantal andere; het menu heeft dan ook de wet zelf (gekozen 19 december 2026)
+  const n = W.handelingen.length - 1;
+  if (n > 0) html += `<button type="button" id="hmob" aria-haspopup="true" aria-expanded="${!!HMENU}" title="${esc(w.kies)}" aria-label="${esc(`${kortVan(HUIDIG)} +${n}: ${w.kies}`)}"><span class="hmn">${esc(kortVan(HUIDIG))}</span><span class="hc">+${n}</span><span class="hpijl" aria-hidden="true">▾</span></button>`;
+  $('#acts').innerHTML = html; $('#acts').classList.toggle('metmenu', n > 0);
   // de knoppen zijn opnieuw getekend: de focus blijft op dezelfde knop
   if (vorige) { const n = $('#acts').querySelector(vorige); if (n) n.focus({ preventScroll: true }); }
 }
 let HMENU = null, HK_FOCUS = false;
-function sluitHmenu() { if (HMENU) { HMENU.remove(); HMENU = null; const k = $('#hknop'); if (k) k.setAttribute('aria-expanded', 'false'); } }
+const hKnop = () => ['#hmob', '#hknop'].map(x => $(x)).find(k => k && k.offsetParent) || null;   // de menuknop die nu te zien is
+function sluitHmenu() { if (HMENU) { HMENU.remove(); HMENU = null; document.querySelectorAll('#hknop,#hmob').forEach(k => k.setAttribute('aria-expanded', 'false')); } }
 function toonHmenu(knop) {
   sluitHmenu();
-  const rest = overige(), w = HW[UI];
-  const rij = h => `<a role="menuitem" href="#${esc(h.id)}"${h === HUIDIG ? ' aria-current="true"' : ''} data-z="${esc((h.kort + ' ' + onderwerpVan(h) + ' ' + (h.titel && h.titel[UI] || '')).toLowerCase())}"><b>${esc(h.kort)}</b><span>${esc(onderwerpVan(h))}</span></a>`;
+  const rest = overige(), w = HW[UI], hoofd = knop.id === 'hmob' ? W.handelingen.filter(h => h.hoofd) : [];
+  const rij = h => `<a role="menuitem" href="#${esc(h.id)}"${h === HUIDIG ? ' aria-current="true"' : ''} data-z="${esc((h.kort + ' ' + kortVan(h) + ' ' + onderwerpVan(h) + ' ' + (h.titel && h.titel[UI] || '')).toLowerCase())}"><b>${esc(kortVan(h))}</b><span>${esc(onderwerpVan(h))}</span></a>`;
   const groepen = GROEPEN.map(g => [g, rest.filter(h => soortVan(h) === g)]).filter(([, l]) => l.length);
-  const kop = groepen.length > 1 || rest.length > 6;
+  const kop = groepen.length > 1 || rest.length > 6 || hoofd.length;
   HMENU = document.createElement('div'); HMENU.className = 'hmenu'; HMENU.setAttribute('role', 'menu');
   HMENU.innerHTML = (rest.length > 10 ? `<input class="hzk" type="search" placeholder="${esc(w.zoek)}" aria-label="${esc(w.zoek)}">` : '')
+    + (hoofd.length ? `<div class="hgr hhoofd"><div class="hgk">${esc(hoofd.length > 1 ? w.wetten : w.wet)}</div>${hoofd.map(rij).join('')}</div>` : '')
     + groepen.map(([g, l]) => `<div class="hgr">${kop ? `<div class="hgk">${esc(w.g[g])} (${l.length})</div>` : ''}${l.map(rij).join('')}</div>`).join('')
     + `<p class="hgeen" hidden>${esc(w.geen)}</p>`;
   document.body.appendChild(HMENU);
@@ -475,8 +480,8 @@ function toonHmenu(knop) {
 }
 window.addEventListener('resize', sluitHmenu);
 document.addEventListener('keydown', e => {
-  if (HMENU && RL.menuToetsen(e, HMENU, $('#hknop'), sluitHmenu)) return;
-  if (e.key === 'Escape' && HMENU) { sluitHmenu(); const k = $('#hknop'); if (k) k.focus(); }
+  if (HMENU && RL.menuToetsen(e, HMENU, hKnop(), sluitHmenu)) return;
+  if (e.key === 'Escape' && HMENU) { sluitHmenu(); const k = hKnop(); if (k) k.focus(); }
 });
 // koppen in hoofdletters ("GENERAL PROVISIONS", "CHAPTER II") als zin, zoals op de eIDAS-pagina
 function zin(t) {
@@ -641,11 +646,14 @@ function balkHtml(h) {
   const heeftDefs = h.begrippen && h.begrippen.length, eigen = h.eigen && h.eigen.length;
   const links = [], rechts = [];
   if (h.gewijzigd) {
-    links.push(chip('optMark', MARK, `<span class="lgi" aria-hidden="true"><i class="I"></i><i class="R"></i></span>${esc(s('kMark'))}`, s('mark')));
-    links.push(chip('optWijz', WIJZ, esc(s('kWijz')), s('wijz')));
+    const nl = UI === 'nl';
+    links.push(RL.wijzMenu.html(nl ? 'Wijzigingen' : 'Amendments', nl ? 'alleen gewijzigd' : 'amended only', [
+      { id: 'optMark', aan: MARK, streep: true, tekst: nl ? 'Gewijzigde tekst markeren' : 'Mark amended text', uitleg: nl ? 'Streep in de kantlijn en een label met de wijziging' : 'Bar in the margin and a label with the amendment' },
+      { id: 'optWijz', aan: WIJZ, tekst: nl ? 'Geschrapte tekst tonen' : 'Show deleted text', uitleg: nl ? 'Oude tekst doorgehaald bij het artikel' : 'Old text struck through at the article' },
+      { id: 'optAlleen', aan: ALLEEN, filter: true, tekst: nl ? 'Alleen gewijzigde artikelen' : 'Amended articles only', uitleg: nl ? 'Verbergt artikelen zonder wijziging' : 'Hides articles without an amendment' },
+    ]));
   }
   if (heeftDefs) links.push(chip('optDefs', DEFS, esc(s('kDefs')), s('tDefs')));
-  if (h.gewijzigd) rechts.push(chip('optAlleen', ALLEEN, esc(s('kAlleen')), s('tAlleen')));
   if (eigen) rechts.push(chip('optOff', OFF, esc(s('kOff')), s('eigenOff').replace('{w}', eigenNamen(h).replace(/<[^>]+>/g, ''))));
   rechts.push(chip('optHits', HITS, esc(s('kHits')), s('tHits'), ' id="hitsChip" hidden'));
   // verbonden wetten: opent het zijpaneel voor de hele leesversie (niet in de werkset)
@@ -1082,7 +1090,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.b
 document.addEventListener('click', e => {
   const vk0 = e.target.closest('button.vwknop');
   if (vk0) { toonVerbonden(vk0); return; }
-  const hk = e.target.closest('#hknop');
+  const hk = e.target.closest('#hknop,#hmob');
   if (hk) { if (HMENU) sluitHmenu(); else toonHmenu(hk); return; }
   if (HMENU) { const a = e.target.closest('.hmenu a'); if (a && RL.toets) HK_FOCUS = true; if (a || !e.target.closest('.hmenu')) sluitHmenu(); if (a) return; if (e.target.closest('.hmenu')) return; }
   const tab = e.target.closest('#acts button');
@@ -1113,7 +1121,9 @@ document.addEventListener('click', e => {
 // EN+NL zijn niet even lang); overwegingen en begrippen die open stonden, blijven open
 function herteken() {
   const open = [...document.querySelectorAll('#main details[open][id]')].map(d => d.id), plek = RL.plekHouden(), h = HUIDIG;
-  HUIDIG = null; render(h);
+  const f = document.activeElement, fid = f && f.id && f.closest('#filterbar') ? f.id : null;   // de balk wordt opnieuw opgebouwd: de focus blijft op hetzelfde vinkje
+  HUIDIG = null; render(h); RL.wijzMenu.herstel();
+  if (fid) { const n = document.getElementById(fid); if (n) n.focus({ preventScroll: true }); }
   open.forEach(id => { const d = document.getElementById(id); if (!d) return; const begr = d.classList.contains('begr');
     if (d.classList.contains('ow') && !d.dataset.vol) { (begr ? vulBegr : vulOw)(h, $(begr ? '.begrin' : '.owin', d)); d.dataset.vol = 1; } d.open = true; });
   plek();
@@ -1181,10 +1191,10 @@ function hulpHtml() {
     nl ? li('De context bekijken', 'De knoppen rechts boven een artikel openen ernaast wat erbij hoort, zoals overwegingen of verwijzingen. Een begrip met een stippellijn toont zijn definitie.') : li('See the context', 'The buttons at the top right of an article open what belongs to it alongside, such as recitals or references. A term with a dotted underline shows its definition.'),
     nl ? li('Citeren', 'Klik op het aanhalingsteken onder het nummer van een lid en kopieer de vindplaats, met of zonder tekst.') : li('Cite', 'Click the quotation mark below a paragraph number and copy the reference, with or without the text.'),
   ];
-  if (H.length > 1) r.push(nl ? li('Handelingen', 'De knoppen bovenin wisselen tussen de handelingen van deze leesversie. Zijn er meer uitvoeringshandelingen, dan staan die in een menu, ingedeeld naar soort, met een kort onderwerp en (vanaf elf) een zoekveld.') : li('Acts', 'The buttons at the top switch between the acts in this reading version. If there are several implementing acts, they are in a menu, grouped by type, with a short subject and (from eleven) a search field.'));
+  if (H.length > 1) r.push(nl ? li('Handelingen', 'De knoppen bovenin wisselen tussen de handelingen van deze leesversie. Zijn er meer uitvoeringshandelingen, dan staan die in een menu, ingedeeld naar soort, met een kort onderwerp en (vanaf elf) een zoekveld. Op een telefoon staat alles achter één knop met de naam en het aantal andere handelingen.') : li('Acts', 'The buttons at the top switch between the acts in this reading version. If there are several implementing acts, they are in a menu, grouped by type, with a short subject and (from eleven) a search field. On a phone they are behind one button with the name and the number of other acts.'));
   if (!ALLEEN_NL) r.push(nl ? li('Taal', 'Met EN, NL en EN+NL kies je de taal van de wettekst. EN+NL zet beide talen naast elkaar, elk lid op dezelfde hoogte. De keuze geldt voor alle leesversies op de site.') : li('Language', 'EN, NL and EN+NL choose the language of the legal text. EN+NL puts both side by side, each paragraph at the same height. The choice applies to every reading version on the site.'));
-  r.push(nl ? li('Citeren', HUIDIG && HUIDIG.bwb ? 'Wijs een lid of onderdeel aan en klik op het aanhalingsteken onder het nummer. Je kiest de korte notatie (art. 18 lid 1 onderdeel a Hrw) of de officiële (artikel 18, eerste lid, onderdeel a, van de Handelsregisterwet 2007), eventueel een onderdeel, en of de tekst erbij moet.' : 'Wijs een lid of definitie aan en klik op het aanhalingsteken onder het nummer. Je kiest de korte, de officiële Nederlandse of de Engelse notatie, eventueel een onderdeel, en of de tekst erbij moet.')
-    : li('Citing', 'Point at a paragraph or definition and click the quotation mark below its number. Choose the short or official Dutch notation' + (HUIDIG && HUIDIG.bwb ? '' : ' or the English one') + ', optionally a point, and whether to include the text.'));
+  r.push(nl ? li('Citeren', HUIDIG && HUIDIG.bwb ? 'Klik op het aanhalingsteken onder het nummer van een lid of onderdeel. Je kiest de korte notatie (art. 18 lid 1 onderdeel a Hrw) of de officiële (artikel 18, eerste lid, onderdeel a, van de Handelsregisterwet 2007), eventueel een onderdeel, en of de tekst erbij moet.' : 'Klik op het aanhalingsteken onder het nummer van een lid of definitie. Je kiest de korte, de officiële Nederlandse of de Engelse notatie, eventueel een onderdeel, en of de tekst erbij moet.')
+    : li('Citing', 'Click the quotation mark below the number of a paragraph or definition. Choose the short or official Dutch notation' + (HUIDIG && HUIDIG.bwb ? '' : ' or the English one') + ', optionally a point, and whether to include the text.'));
   r.push(nl ? li('Zoeken', 'Het zoekveld zoekt in de tekst van het open tabblad en telt de treffers. Enter gaat naar de volgende treffer, Shift+Enter naar de vorige, Esc wist. Artikelen met een treffer of met het woord in de titel krijgen een rand in de inhoudsopgave. Staat het woord alleen in de andere taal, dan zegt de knoppenbalk dat. Met de knop "Alleen artikelen met treffer" verdwijnen de andere artikelen. Met <kbd>/</kbd> sta je direct in het zoekveld. Op een smal scherm opent het vergrootglas bovenin het zoekveld.') : li('Search', 'The search box searches the text of the open tab and counts the hits. Enter goes to the next hit, Shift+Enter to the previous one, Esc clears. Articles with a hit, or with the word in their title, get a border in the contents. If the word occurs only in the other language, the button bar says so. "Only articles with a hit" hides the other articles. Press <kbd>/</kbd> to jump to the search box. On a narrow screen the magnifier at the top opens the search box.'));
   r.push(nl ? li('Naar een artikel', 'Typ een artikel (13a, 6 lid 1 onder f), een overweging (overweging 47) of een bijlage (bijlage II) in het zoekveld en druk op Enter.') : li('Go to an article', 'Type an article (13a, 6(1)(f)), a recital (recital 47) or an annex (Annex II) in the search box and press Enter.'));
   r.push(nl ? li('Knoppenbalk', 'De balk onder de kop blijft staan tijdens het lezen. Een knop met een vinkje staat aan. "Definities" zet de onderstreping van begrippen aan of uit. Daarboven staat de opbouw van de handeling: een vak per hoofdstuk en een streepje per artikel; een klik gaat erheen.') : li('Button bar', 'The bar below the heading stays in place while you read. A button with a tick is on. "Definitions" turns the underlining of defined terms on or off. Above it is the structure of the act: a box per chapter and a stripe per article; click to go there.'));
@@ -1192,7 +1202,7 @@ function hulpHtml() {
   if (H.some(h => h.begrippen && h.begrippen.length)) r.push(nl ? li('Begrippen', 'Een gedefinieerd begrip heeft een stippellijn, de eerste keer in elk lid. Wijs het aan (op een telefoon: tik erop, met het toetsenbord: Enter) voor de definitie. De lijst van alle begrippen staat boven de tekst.') : li('Definitions', 'A defined term has a dotted underline the first time it appears in a paragraph. Point at it (on a phone: tap it; with the keyboard: press Enter) to see the definition. The list of all definitions is above the text.'));
   r.push(nl ? li('Verwezen vanuit', 'De knop bij een artikel toont rechts waar de tekst naar dat artikel verwijst, ook vanuit de andere handelingen.') : li('Referred to from', 'The button at an article shows on the right where the text refers to that article, also from the other acts.'));
   if (W.toel) r.push(li(nl ? 'Toelichting' : 'Explanatory notes', nl ? 'De knop bij een artikel toont rechts de passages uit de toelichting bij dat artikel, nieuwste eerst, met een link naar officielebekendmakingen.nl.' : 'The button at an article shows on the right the passages from the explanatory notes on that article, newest first, with a link to officielebekendmakingen.nl.'));
-  if (H.some(h => h.gewijzigd)) r.push(nl ? li('Wijzigingen', '"Markering" zet een streep bij ingevoegde (doorgetrokken, groenblauw), gewijzigde (gestreept, oranje) en gerectificeerde (gestippeld, paars) tekst; het label boven het artikel zegt welke wijziging het is. "Wijzigingen tonen" laat ook geschrapte tekst zien, doorgehaald. "Alleen gewijzigd" toont alleen ingevoegde en gewijzigde artikelen.') : li('Amendments', '"Marking" puts a bar next to inserted (solid, teal), amended (dashed, orange) and corrected (dotted, purple) text; the label above the article names the amendment. "Show changes" also shows deleted text, struck through. "Amended only" shows only inserted and amended articles.'));
+  if (H.some(h => h.gewijzigd)) r.push(nl ? li('Wijzigingen', 'De knop "Wijzigingen" opent drie vinkjes. "Gewijzigde tekst markeren" zet een streep bij ingevoegde (doorgetrokken, groenblauw), gewijzigde (gestreept, oranje) en gerectificeerde (gestippeld, paars) tekst; het label boven het artikel zegt welke wijziging het is. "Geschrapte tekst tonen" laat de oude tekst zien, doorgehaald. "Alleen gewijzigde artikelen" toont alleen ingevoegde en gewijzigde artikelen.') : li('Amendments', 'The "Amendments" button opens three tick boxes. "Mark amended text" puts a bar next to inserted (solid, teal), amended (dashed, orange) and corrected (dotted, purple) text; the label above the article names the amendment. "Show deleted text" shows the old text, struck through. "Amended articles only" shows only inserted and amended articles.'));
   if (H.some(h => h.eigen && h.eigen.length)) r.push(nl ? li('Eigen consolidatie', 'Een blauwe melding zegt welke wijzigingen deze leesversie zelf heeft verwerkt. Dat is geen officiële tekst. Met de knop "Alleen officiële tekst" zie je alleen de officiële consolidatie.') : li('Own consolidation', 'A blue notice says which amendments this reading version has incorporated itself. That is not an official text. The "Official text only" button shows the official consolidated version only.'));
   r.push(nl ? li('Toetsenbord', 'De eerste Tab gaat naar "Naar de tekst". Een paneel, menu of popup dat je met het toetsenbord opent, krijgt de focus. In een menu werken de pijltjes; Escape sluit en zet je terug op de knop.') : li('Keyboard', 'The first Tab goes to "Skip to the text". A panel, menu or popup opened with the keyboard receives focus. Arrow keys move through a menu; Escape closes it and returns you to the button.'));
   r.push(nl ? li('Andere wetgeving', 'De naam van de wet in de kopbalk opent een menu met alle leesversies van de site.') : li('Other legislation', 'The name of the law in the top bar opens a menu with every reading version on the site.'));
