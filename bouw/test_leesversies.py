@@ -148,6 +148,25 @@ def lezer(l, cfg_site, werkset_mappen):
             nodig = {n for n, v in k.items() if v["a"] and n in ow_n and set(v["a"]) & ids}
             if nodig - op:
                 fout(hw, f"{len(nodig - op)} gekoppelde overwegingen staan bij geen artikel op de pagina")
+        # overwegingen van wijzigingsbesluiten: zelfde controle, met de koppeling per eenheid in owb
+        for w in h.get("owWijz", []):
+            kpw = os.path.join(HIER, "overwegingen", w["celex"] + ".json")
+            ow_n = {o["n"] for o in w["overwegingen"]}
+            if not os.path.exists(kpw):
+                fout(hw, f"overwegingen van {w['kort']} zonder koppeling (bouw/overwegingen/{w['celex']}.json)"); continue
+            k = json.load(open(kpw, encoding="utf-8"))["koppeling"]
+            ids = {u["id"] for u in h["eenheden"]}
+            if set(k) - ow_n:
+                fout(hw, f"koppeling {w['kort']} noemt overwegingen die niet op de pagina staan: {sorted(set(k) - ow_n)[:5]}")
+            weg = sorted({a for v in k.values() for a in v["a"]} - ids)
+            if weg:
+                fout(hw, f"koppeling {w['kort']} noemt artikelen die niet op de pagina staan: {weg[:5]}")
+            op = {n for u in h["eenheden"] for n in (u.get("owb") or {}).get(w["kort"], [])}
+            nodig = {n for n, v in k.items() if v["a"] and n in ow_n and set(v["a"]) & ids}
+            if nodig - op:
+                fout(hw, f"{len(nodig - op)} gekoppelde overwegingen van {w['kort']} staan bij geen artikel op de pagina")
+            if not all(o["nl"] for o in w["overwegingen"]):
+                fout(hw, f"overwegingen van {w['kort']} zonder Nederlandse tekst")
         per_def = {}
         for b in h.get("begrippen", []):
             if b["taal"] == "en":

@@ -16,7 +16,7 @@ try { MARK = localStorage.getItem('markering') !== '0'; WIJZ = localStorage.getI
 const ALLEEN_NL = Array.isArray(W.talen) && W.talen.length === 1 && W.talen[0] === 'nl';
 if (ALLEEN_NL) { UI = 'nl'; TEKST = 'nl'; }
 const S = {
-  en: { art: 'Article', annex: 'Annex', tekst: 'Text', recitals: 'Recitals', owNote: 'Recitals linked to this article by content, with the help of AI (Claude). Not official.', owOok: 'Also with', owBij: 'With', contents: 'Contents', goto: 'Article…', top: 'Title and recitals',
+  en: { art: 'Article', annex: 'Annex', tekst: 'Text', recitals: 'Recitals', owNote: 'Recitals linked to this article by content, with the help of AI (Claude). Not official.', owOok: 'Also with', owBij: 'With', owVan: 'Recitals of', owWijzKop: 'Recitals of the amendment by', owWijzNote: 'An amending act has its own recitals with their own numbering: recital {n} below is not recital {n} of {x}.', owBijW: 'With the amendment', owOrig: 'Original text', contents: 'Contents', goto: 'Article…', top: 'Title and recitals',
         oj: 'Text: Official Journal of the European Union', cons: 'Consolidated version of', nocons: 'There is no consolidated version yet.',
         eurlex: 'Open on EUR-Lex', notnl: 'This part is not in the Dutch version of the Official Journal. The English text is shown.',
         notnl2: 'Not in the Dutch version of the Official Journal.', defin: 'Definition in', all: 'whole act', checked: 'Texts checked on',
@@ -36,7 +36,7 @@ const S = {
         toelGeen: 'No explanation per article found. The explanation is in the document as a whole.', toelLees: 'Read on officielebekendmakingen.nl', toelFout: 'The explanatory notes could not be loaded. Reload the page or try again later.',
         meer: 'Show all', minder: 'Show less',
         via: { nummer: 'on this article', onderdeel: 'on the part of the amending act', artikel: 'on the amending article', vermeld: 'mentions this article', regeling: 'on the amendment of this regulation', doc: 'document' } },
-  nl: { art: 'Artikel', annex: 'Bijlage', tekst: 'Tekst', recitals: 'Overwegingen', owNote: 'Overwegingen die op inhoud aan dit artikel zijn gekoppeld, met hulp van AI (Claude). Niet officieel.', owOok: 'Ook bij', owBij: 'Bij', contents: 'Inhoud', goto: 'Artikel…', top: 'Titel en overwegingen',
+  nl: { art: 'Artikel', annex: 'Bijlage', tekst: 'Tekst', recitals: 'Overwegingen', owNote: 'Overwegingen die op inhoud aan dit artikel zijn gekoppeld, met hulp van AI (Claude). Niet officieel.', owOok: 'Ook bij', owBij: 'Bij', owVan: 'Overwegingen van', owWijzKop: 'Overwegingen bij de wijziging door', owWijzNote: 'Een wijzigingsbesluit heeft eigen overwegingen met een eigen nummering: overweging {n} hieronder is niet overweging {n} van {x}.', owBijW: 'Bij de wijziging', owOrig: 'Oorspronkelijke tekst', contents: 'Inhoud', goto: 'Artikel…', top: 'Titel en overwegingen',
         oj: 'Tekst: Publicatieblad van de Europese Unie', cons: 'Geconsolideerde versie van', nocons: 'Er is nog geen geconsolideerde versie.',
         eurlex: 'Openen op EUR-Lex', notnl: 'Dit deel staat niet in de Nederlandse versie van het Publicatieblad. De Engelse tekst staat hieronder.',
         notnl2: 'Staat niet in de Nederlandse versie van het Publicatieblad.', defin: 'Definitie in', all: 'hele handeling', checked: 'Teksten gecontroleerd op',
@@ -831,15 +831,23 @@ function vulBegr(h, el) {
     return `<div class="rij" lang="${t}"><b><a href="#${defAnker(h, b)}">${esc(b.term)}</a></b><div>${esc(tekst)}</div></div>`;
   }).join('');
 }
+// overwegingen van een wijzigingsbesluit (h.owWijz, zie naar_lezer.py): eigen blok, eigen nummering en eigen ankers (rct-2024-1183-15)
+const owPref = w => w ? w.replace('/', '-') + '-' : '';
+const owLijst = (h, w) => w ? ((h.owWijz || []).find(x => x.kort === w) || { overwegingen: [] }).overwegingen : h.overwegingen;
 function owHtml(h) {
   if (!h.overwegingen.length) return '';
-  return `<details class="ow" id="${h.id}/recitals"><summary>${esc(s('recitals'))} (${h.overwegingen.length})</summary><div class="owin"></div></details>`;
+  const lt = TEKST === 'both' ? UI : TEKST, wz = h.owWijz || [];   // namen van de besluiten: bij EN+NL in de taal van de knoppen
+  const eigen = `<details class="ow" id="${h.id}/recitals" data-w=""><summary>${esc(wz.length ? `${s('owVan')} ${L(h.naam, lt)}` : s('recitals'))} (${h.overwegingen.length})</summary><div class="owin"></div></details>`;
+  return eigen + wz.map(w => `<details class="ow" id="${h.id}/recitals-${owPref(w.kort).slice(0, -1)}" data-w="${esc(w.kort)}"><summary>${esc(s('owWijzKop'))} ${esc(L(w.naam, lt))} (${w.overwegingen.length})</summary><div class="owin"></div></details>`).join('');
 }
-function vulOw(h, el) {
-  const t = TEKST;
-  el.innerHTML = h.overwegingen.map(o => {
+// een blok overwegingen vullen als het opengaat (alle blokken: hoofdtekst en wijzigingsbesluiten)
+function vulOwBlok(h, d) { if (!d || d.dataset.vol) return; vulOw(h, $('.owin', d), d.dataset.w || ''); d.dataset.vol = 1; }
+function vulOw(h, el, w) {
+  const t = TEKST, pref = owPref(w);
+  const noot = w ? `<p class="tln">${esc(S[UI].owWijzNote.replace(/\{n\}/g, '15').replace('{x}', L(h.naam, t === 'both' ? UI : t)))}</p>` : '';
+  el.innerHTML = noot + owLijst(h, w).map(o => {
     const tekst = t === 'both' ? `<div class="kol twee"><span lang="en">${fmt(o.en, h, 'en')}</span><span lang="nl">${fmt(o.nl, h, 'nl')}</span></div>` : `<span lang="${t === 'nl' && o.nl ? 'nl' : 'en'}">${fmt(t === 'nl' && o.nl ? o.nl : o.en, h, t === 'nl' && o.nl ? 'nl' : 'en')}</span>`;
-    return `<div class="rij" id="${h.id}/rct-${o.n}"><b>(${esc(o.n)})</b><div>${tekst}${owLinks(h, o.n, null, t === 'nl' ? 'nl' : 'en', S[UI].owBij)}</div></div>`;
+    return `<div class="rij" id="${h.id}/rct-${pref}${o.n}"><b>(${esc(o.n)})</b><div>${tekst}${owLinks(h, o.n, null, t === 'nl' ? 'nl' : 'en', S[UI].owBij, w)}</div></div>`;
   }).join('');
 }
 function render(h) {
@@ -861,7 +869,7 @@ function render(h) {
   html += `<footer class="voet"><p>${esc(W.voet ? L(W.voet, UI) : s('foot'))}</p><p>${esc(s('checked'))} ${datum(W.opgehaald, UI)}.</p></footer>`;
   $('#main').innerHTML = `<div class="col">${html}</div>`;
   document.body.classList.toggle('lang-both', TEKST === 'both');
-  const ow = $('details.ow:not(.begr)'); if (ow) ow.addEventListener('toggle', () => { if (ow.open && !ow.dataset.vol) { vulOw(h, $('.owin', ow)); ow.dataset.vol = 1; } });
+  document.querySelectorAll('details.ow:not(.begr)').forEach(ow => ow.addEventListener('toggle', () => { if (ow.open) vulOwBlok(h, ow); }));
   const bg = $('details.begr'); if (bg) bg.addEventListener('toggle', () => { if (bg.open && !bg.dataset.vol) { vulBegr(h, $('.begrin', bg)); bg.dataset.vol = 1; } });
   const om = $('#optMark'); if (om) om.addEventListener('change', () => { MARK = om.checked; try { localStorage.setItem('markering', MARK ? '1' : '0'); } catch (e) {} herteken(); });
   const oo = $('#optOff'); if (oo) oo.addEventListener('change', () => { OFF = oo.checked; try { localStorage.setItem('officieel', OFF ? '1' : '0'); } catch (e) {} herteken(); });
@@ -984,14 +992,16 @@ function toonToel(knop) {
   }).catch(() => { TOEL = null; if (RL.paneel.sleutel === k) $('#pbody').innerHTML = `<p class="tln">${esc(S[UI].toelFout)}</p>`; });
 }
 // overwegingen bij een artikel (koppeling uit bouw/overwegingen/, zie naar_lezer.py)
-const owKnop = (u, h) => u.ow ? `<button type="button" class="abtn owk" data-k="o:${h.id}/${u.id}" aria-expanded="false">${esc(S[UI].recitals)} <b>${u.ow.length}</b></button>` : '';
-function owPer(h) {
-  if (!h._owPer) { h._owPer = {}; h.eenheden.forEach(u => (u.ow || []).forEach(n => (h._owPer[n] = h._owPer[n] || []).push(u))); }
-  return h._owPer;
+const owAantal = u => (u.ow || []).length + Object.values(u.owb || {}).reduce((n, x) => n + x.length, 0);
+const owKnop = (u, h) => owAantal(u) ? `<button type="button" class="abtn owk" data-k="o:${h.id}/${u.id}" aria-expanded="false">${esc(S[UI].recitals)} <b>${owAantal(u)}</b></button>` : '';
+function owPer(h, w) {
+  const k = '_owPer' + (w || '');
+  if (!h[k]) { h[k] = {}; h.eenheden.forEach(u => ((w ? (u.owb || {})[w] : u.ow) || []).forEach(n => (h[k][n] = h[k][n] || []).push(u))); }
+  return h[k];
 }
 const owLab = (u, t, h) => u.tekst ? S[t].tekst : `${u.annex ? S[t].annex : S[t].art} ${esc(numT(u, t, h))}`;
-function owLinks(h, n, zelf, t, woord) {
-  const us = (owPer(h)[n] || []).filter(u => u !== zelf);
+function owLinks(h, n, zelf, t, woord, w) {
+  const us = (owPer(h, w)[n] || []).filter(u => u !== zelf);
   return us.length ? `<div class="owa">${esc(woord)} ${us.map(u => `<a href="#${h.id}/${u.id}">${owLab(u, t, h)}</a>`).join(', ')}</div>` : '';
 }
 function toonOw(knop) {
@@ -999,11 +1009,17 @@ function toonOw(knop) {
   if (RL.paneel.sleutel === k) { closePanel(); return; }
   closePanel();
   const [hid, uid] = k.slice(2).split('/'), h = ACTS[hid], u = h.eenheden.find(x => x.id === uid);
-  const lt = TEKST === 'nl' ? 'nl' : 'en', titel = L(u.titel, lt), per = {};
-  h.overwegingen.forEach(o => { per[o.n] = o; });
+  const lt = TEKST === 'nl' ? 'nl' : 'en', titel = L(u.titel, lt);
   const tekst = o => TEKST === 'both' ? `<p lang="en">${fmt(o.en, h, 'en')}</p>${o.nl ? `<p class="owsec" lang="nl">${fmt(o.nl, h, 'nl')}</p>` : ''}` : `<p lang="${lt === 'nl' && o.nl ? 'nl' : 'en'}">${fmt(lt === 'nl' && o.nl ? o.nl : o.en, h, lt === 'nl' && o.nl ? 'nl' : 'en')}</p>`;
-  const b = `<p class="tln">${esc(S[UI].owNote)}</p>` + u.ow.filter(n => per[n]).map(n =>
-    `<div class="owr"><a class="own" href="#${h.id}/rct-${esc(n)}">(${esc(n)})</a>${tekst(per[n])}${owLinks(h, n, u, lt, S[UI].owOok)}</div>`).join('');
+  // per besluit een groep, nooit door elkaar (overweging 15 van het wijzigingsbesluit is een andere dan overweging 15 van de hoofdtekst);
+  // groepkoppen alleen als de leesversie overwegingen van een wijzigingsbesluit heeft. Een gewijzigd of ingevoegd artikel: de wijziging eerst
+  const rijen = (w, ns) => { const per = {}; owLijst(h, w).forEach(o => { per[o.n] = o; });
+    return ns.filter(n => per[n]).map(n => `<div class="owr"><a class="own" href="#${h.id}/rct-${owPref(w)}${esc(n)}">(${esc(n)})</a>${tekst(per[n])}${owLinks(h, n, u, lt, S[UI].owOok, w)}</div>`).join(''); };
+  const wz = (h.owWijz || []).filter(w => (u.owb || {})[w.kort]).sort((a, b) => b.celex.localeCompare(a.celex));
+  const nt = TEKST === 'both' ? UI : lt, kop = (woord, naam, n) => `<div class="rgrp">${esc(woord)} · ${esc(naam)} · ${n}</div>`;
+  let groepen = wz.map(w => kop(S[UI].owBijW, L(w.naam, nt), u.owb[w.kort].length) + rijen(w.kort, u.owb[w.kort]));
+  if (u.ow) { const g = (h.owWijz ? kop(S[UI].owOrig, L(h.naam, nt), u.ow.length) : '') + rijen('', u.ow); if (/^[IRC]$/.test(u.st || '')) groepen.push(g); else groepen.unshift(g); }
+  const b = `<p class="tln">${esc(S[UI].owNote)}</p>` + groepen.join('');
   openPanel(S[UI].recitals, `${owLab(u, lt, h)}${titel ? ' · ' + zin(titel) : ''}`, b, k);
   markeerPanelKnop();
 }
@@ -1042,13 +1058,13 @@ function anderTreffers(q, t) {
   const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), tel1 = x => (plat(x).match(re) || []).length;
   let n = 0;
   HUIDIG.eenheden.forEach(u => { if (u.weg) return; n += tel1((u.titel || {})[t]); (u[t] || []).forEach(p => (p.b || []).flat().forEach(sg => { n += sg.tabel ? sg.tabel.flat(2).reduce((k, c) => k + (typeof c === 'string' ? tel1(c) : 0), 0) : tel1(sg.t); })); });
-  HUIDIG.overwegingen.forEach(o => { n += tel1(o[t]); });
+  HUIDIG.overwegingen.concat(...(HUIDIG.owWijz || []).map(w => w.overwegingen)).forEach(o => { n += tel1(o[t]); });
   return n;
 }
 function tel() { const el = $('#zkTel'); if (el) el.textContent = ZK.q ? (ZK.treffers.length ? `${ZK.i + 1}/${ZK.treffers.length}` : S[UI].geen) : ''; }
 function zoek(q, spring) {
   wisZoek(); if (q.length < 3) return;
-  const ow = $('details.ow:not(.begr)'); if (ow && !ow.dataset.vol) { vulOw(HUIDIG, $('.owin', ow)); ow.dataset.vol = 1; }
+  document.querySelectorAll('details.ow:not(.begr)').forEach(ow => vulOwBlok(HUIDIG, ow));
   const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
   const w = document.createTreeWalker($('#main'), NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.pop,button,summary,.sbar') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   const knopen = []; while (w.nextNode()) if (re.test(w.currentNode.data)) knopen.push(w.currentNode);
@@ -1089,7 +1105,11 @@ function ga(hash, schuif) {
   if (h !== HUIDIG) render(h);
   if (m && m[2]) {
     let doel = document.getElementById(`${h.id}/${m[2]}`);
-    if (!doel && /^rct-/.test(m[2])) { const ow = $('details.ow:not(.begr)'); if (ow) { ow.open = true; vulOw(h, $('.owin', ow)); ow.dataset.vol = 1; doel = document.getElementById(`${h.id}/${m[2]}`); } }
+    if (!doel && /^rct-/.test(m[2])) {   // rct-15 in het eerste blok, rct-2024-1183-15 in het blok van het wijzigingsbesluit
+      const w = (/^rct-(\d{4})-(\d+)-/.exec(m[2]) || []).slice(1).join('/');
+      const ow = [...document.querySelectorAll('details.ow:not(.begr)')].find(d => (d.dataset.w || '') === w);
+      if (ow) { ow.open = true; vulOwBlok(h, ow); doel = document.getElementById(`${h.id}/${m[2]}`); }
+    }
     if (!doel) doel = document.getElementById(`${h.id}/${m[2].replace(/-[^-]+$/, '')}`);
     if (doel) {
       const art = doel.closest('article.u') || doel;
@@ -1171,6 +1191,9 @@ let PUNT = null;
 function plekDoel(v) {
   const ov = /^(?:overweging|ov\.?|recital|rec\.?)\s*\(?(\d+[a-z]?)\)?$/i.exec(v.trim());
   if (ov) return HUIDIG.overwegingen.some(o => String(o.n) === ov[1]) ? { art: null, id: `rct-${ov[1]}` } : null;
+  // "overweging 15 van 2024/1183", "recital 15 of Regulation (EU) 2024/1183": een overweging van een wijzigingsbesluit
+  const ovw = /^(?:overweging|ov\.?|recital|rec\.?)\s*\(?(\d+[a-z]?)\)?,?\s*(?:van|of)?\s*(?:(?:verordening|regulation|richtlijn|directive)\s*)?(?:\(EU\)\s*)?(\d{4}\/\d+)$/i.exec(v.trim());
+  if (ovw) { const w = (HUIDIG.owWijz || []).find(x => x.kort === ovw[2]); return w && w.overwegingen.some(o => String(o.n) === ovw[1]) ? { art: null, id: `rct-${owPref(w.kort)}${ovw[1]}` } : null; }
   const k = latNaarLetter(v.replace(/^(art(ikel|icle)?\.?|annex|bijlage)\s*/i, '').trim());
   const m = /^([0-9]+[a-z]{0,3}|[IVXL]+[A-Z]?)(?:\s*,?\s*(?:(?:lid|para(?:graph)?\.?|punt|point)\s*|\()(\d+[a-z]{0,3})\)?)?(?:\s*,?\s*(?:(?:onderdeel|onder|sub|punt|point)\s*\(?|\()([a-z]{1,4})\)?)?$/i.exec(k);
   if (!m) return null;

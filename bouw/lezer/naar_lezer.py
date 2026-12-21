@@ -402,6 +402,27 @@ def main():
             for e in eenheden:
                 if per.get(e["id"]) and not e.get("weg"):
                     e["ow"] = sorted(per[e["id"]], key=lambda n: (int(re.sub(r"\D", "", n) or 0), n))
+        # overwegingen van wijzigingsbesluiten (wijzigingsoverwegingen in de config): eigen nummering, apart van de
+        # overwegingen van de hoofdtekst; koppeling met de artikelen van de geconsolideerde tekst in bouw/overwegingen/<celex>.json
+        ow_wijz = []
+        for c in (cfg.get("wijzigingsoverwegingen", []) if h["celex"] == cfg["hoofdtekst"] else []):
+            sw = {t: soep(os.path.join(alle, f"{c}_{TAAL[t]}.xhtml")) for t in ("en", "nl")}
+            oww = {t: overwegingen(sw[t]) for t in ("en", "nl")}
+            if not oww["en"]:
+                meldingen.append(f"LET OP: overwegingen van {c} niet gevonden in {alle}")
+                continue
+            kw = kort_celex(c)
+            ow_wijz.append({"celex": c, "kort": kw, "naam": {t: naam_uit_celex(c, t) for t in ("en", "nl")},
+                            "overwegingen": [{"n": n, "en": oww["en"].get(n, ""), "nl": oww["nl"].get(n, "")} for n in oww["en"]]})
+            kpw = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "overwegingen", c + ".json")
+            perw = {}
+            for n, k in (json.load(open(kpw, encoding="utf-8"))["koppeling"].items() if os.path.exists(kpw) else []):
+                if n in oww["en"]:
+                    for a in k["a"]:
+                        perw.setdefault(a, []).append(n)
+            for e in eenheden:
+                if perw.get(e["id"]) and not e.get("weg"):
+                    e.setdefault("owb", {})[kw] = sorted(perw[e["id"]], key=lambda n: (int(re.sub(r"\D", "", n) or 0), n))
         handelingen.append({
             "id": sleutel, "celex": h["celex"], "kort": kort.get(h["celex"]) or f"{jaar}/{int(nr)}",
             **({"kort_nl": cfg["kort_nl"][h["celex"]]} if h["celex"] in cfg.get("kort_nl", {}) else {}),
@@ -420,6 +441,7 @@ def main():
             "eenheden": eenheden, "begrippen": begrippen, "mist_nl": mist,
             "gewijzigd": any(x.get("st") in ("I", "R", "D", "C") for x in eenheden),
             "overwegingen": [{"n": n, "en": ow["en"].get(n, ""), "nl": ow["nl"].get(n, "")} for n in ow["en"]],
+            **({"owWijz": ow_wijz} if ow_wijz else {}),
         })
         if mist:
             meldingen.append(f"{h['celex']}: geen Nederlandse tekst voor {', '.join(mist)}")
