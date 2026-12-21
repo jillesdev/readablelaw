@@ -1,6 +1,7 @@
 {
   "basis": ["32017L1132"],
   "hoofdtekst": "32017L1132",
+  "wijzigingsoverwegingen": ["32019L2121", "32019L1151"],
   "ook": ["32025L0025"],
   "talen": ["eng", "nld"],
   "titel": {"en": "Company law", "nl": "Vennootschapsrecht"},

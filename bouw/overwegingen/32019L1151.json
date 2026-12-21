@@ -1,0 +1,258 @@
+{
+ "celex": "32019L1151",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 21 december 2026 uit de overwegingen van het wijzigingsbesluit en de volledige geconsolideerde artikeltekst. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [],
+   "r": "Background: Directive 2017/1132 already governs disclosure and interconnection of registers."
+  },
+  "2": {
+   "a": [],
+   "r": "General objective of digital tools in company law for the internal market."
+  },
+  "3": {
+   "a": [],
+   "r": "General policy context: safeguards against abuse and economic objectives."
+  },
+  "4": {
+   "a": [],
+   "r": "Problem statement: differences in online tools between Member States."
+  },
+  "5": {
+   "a": [],
+   "r": "Problem statement: limited and uneven free access to company information."
+  },
+  "6": {
+   "a": [],
+   "r": "Policy background: Digital Single Market, eGovernment Action Plan, Tallinn declaration."
+  },
+  "7": {
+   "a": [],
+   "r": "Background: interconnection of registers operational since June 2017."
+  },
+  "8": {
+   "a": [
+    "art-13g",
+    "art-28a",
+    "art-13f"
+   ],
+   "r": "Fully online formation of companies and registration of branches, optional, with free online information."
+  },
+  "9": {
+   "a": [
+    "art-13f",
+    "art-13h",
+    "art-1"
+   ],
+   "r": "Relation to Single Digital Gateway; information and templates on its websites; scope of online procedures."
+  },
+  "10": {
+   "a": [
+    "art-13b"
+   ],
+   "r": "Recognition of electronic identification means of Union citizens under eIDAS Article 6."
+  },
+  "11": {
+   "a": [
+    "art-13c"
+   ],
+   "r": "National law decides who counts as applicant; reflected in general provisions on online procedures."
+  },
+  "12": {
+   "a": [
+    "art-13d"
+   ],
+   "r": "Transparent and non-discriminatory rules on fees for online procedures."
+  },
+  "13": {
+   "a": [
+    "art-13d",
+    "art-13e"
+   ],
+   "r": "Fees limited to cost recovery; payment by widely available cross-border payment services."
+  },
+  "14": {
+   "a": [
+    "art-13f"
+   ],
+   "r": "Information requirements on formation, branches, disqualification and powers of company bodies."
+  },
+  "15": {
+   "a": [
+    "art-13g",
+    "art-13c"
+   ],
+   "r": "Online formation, limitable to Annex IIA types; national material and procedural requirements remain."
+  },
+  "16": {
+   "a": [
+    "art-13g"
+   ],
+   "r": "Deadlines for completing online formation and notification of reasons for delay."
+  },
+  "17": {
+   "a": [
+    "art-13g",
+    "art-28a"
+   ],
+   "r": "No prior licence or authorisation as condition for online formation or branch registration."
+  },
+  "18": {
+   "a": [
+    "art-13h"
+   ],
+   "r": "Templates for online formation of private limited liability companies."
+  },
+  "19": {
+   "a": [
+    "art-13c"
+   ],
+   "r": "Flexibility for national traditions, including role of notaries and lawyers in online procedures."
+  },
+  "20": {
+   "a": [
+    "art-13g",
+    "art-28a",
+    "art-13j"
+   ],
+   "r": "Controls on identity and legal capacity of applicants; possible involvement of notaries or lawyers."
+  },
+  "21": {
+   "a": [
+    "art-13b",
+    "art-13g"
+   ],
+   "r": "Physical presence only case by case on suspicion of identity falsification or legal capacity issues."
+  },
+  "22": {
+   "a": [
+    "art-13g"
+   ],
+   "r": "Complementary electronic controls such as video-conferences when verifying formation conditions."
+  },
+  "23": {
+   "a": [
+    "art-13i"
+   ],
+   "r": "Rules on disqualified directors and exchange of disqualification information between Member States."
+  },
+  "24": {
+   "a": [
+    "art-13i"
+   ],
+   "r": "Verification of director disqualification via interconnection of registers and limits on data retention."
+  },
+  "25": {
+   "a": [],
+   "r": "Without-prejudice clause for other, non-company law formalities; no specific article."
+  },
+  "26": {
+   "a": [
+    "art-13j",
+    "art-16"
+   ],
+   "r": "Online filing throughout lifecycle; disclosure via register, optional national gazette publication."
+  },
+  "27": {
+   "a": [
+    "art-16"
+   ],
+   "r": "Storage of documents and information in machine-readable and searchable format (Article 16(6))."
+  },
+  "28": {
+   "a": [
+    "art-16",
+    "art-28a",
+    "art-30a"
+   ],
+   "r": "Once-only principle: register sends to gazette, reuse of documents for branches, changes exchanged with branch register."
+  },
+  "29": {
+   "a": [
+    "art-18"
+   ],
+   "r": "Option to make information on other company types available through the interconnection of registers."
+  },
+  "30": {
+   "a": [
+    "art-19",
+    "art-16a"
+   ],
+   "r": "More information free of charge; price of copies not exceeding administrative costs."
+  },
+  "31": {
+   "a": [
+    "art-22"
+   ],
+   "r": "Commission may establish optional access points to the interconnection of registers."
+  },
+  "32": {
+   "a": [
+    "art-28a",
+    "art-28b"
+   ],
+   "r": "Online registration of branches and online filing of documents for branches."
+  },
+  "33": {
+   "a": [
+    "art-28a",
+    "art-28c"
+   ],
+   "r": "Verification of company information when registering a branch; notification of branch closure."
+  },
+  "34": {
+   "a": [],
+   "r": "Deletion of Contact Committee provision and update of Annexes I and II; no remaining article."
+  },
+  "35": {
+   "a": [
+    "art-162a",
+    "art-163"
+   ],
+   "r": "Delegated acts to update lists of company types in Annexes I, II and IIA."
+  },
+  "36": {
+   "a": [],
+   "r": "General clause: national tax law unaffected."
+  },
+  "37": {
+   "a": [],
+   "r": "General clause: fraud powers, enforcement and anti-money laundering rules unaffected."
+  },
+  "38": {
+   "a": [
+    "art-161",
+    "art-13i"
+   ],
+   "r": "Processing of personal data in accordance with Regulation (EU) 2016/679."
+  },
+  "39": {
+   "a": [],
+   "r": "Consultation of the European Data Protection Supervisor."
+  },
+  "40": {
+   "a": [],
+   "r": "Subsidiarity and proportionality."
+  },
+  "41": {
+   "a": [],
+   "r": "Explanatory documents accompanying transposition."
+  },
+  "42": {
+   "a": [],
+   "r": "Possible one-year extension of transposition; transitional, not in consolidated articles."
+  },
+  "43": {
+   "a": [],
+   "r": "Evaluation of the Directive and data provision by Member States, in general terms."
+  },
+  "44": {
+   "a": [],
+   "r": "Collection of information for evaluation."
+  },
+  "45": {
+   "a": [],
+   "r": "Formal amending clause."
+  }
+ }
+}

@@ -1,0 +1,298 @@
+{
+ "celex": "32026R1744",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 21 december 2026 uit de overwegingen van het wijzigingsbesluit en de volledige geconsolideerde artikeltekst. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [],
+   "r": "Introduction: purpose and staggered application of the AI Act."
+  },
+  "2": {
+   "a": [],
+   "r": "Problem statement: delayed standards and governance make compliance heavier than expected."
+  },
+  "3": {
+   "a": [],
+   "r": "General objective of targeted amendments."
+  },
+  "4": {
+   "a": [],
+   "r": "General call to avoid overlapping or divergent supervision."
+  },
+  "5": {
+   "a": [
+    "art-2",
+    "art-97"
+   ],
+   "r": "Power to limit AI Act requirements where Section A Annex I legislation gives equivalent protection, via delegated acts (Art. 2(13))."
+  },
+  "6": {
+   "a": [
+    "art-3",
+    "art-11",
+    "art-17"
+   ],
+   "r": "Introduces SME and SMC definitions and extends SME measures, such as simplified documentation and proportionate QMS, to SMCs."
+  },
+  "7": {
+   "a": [
+    "art-3",
+    "art-6"
+   ],
+   "r": "Narrows the 'safety component' definition and clarifies safety function; mirrored in Article 6(1a)-(1b)."
+  },
+  "8": {
+   "a": [
+    "art-4"
+   ],
+   "r": "Replaces the AI literacy obligation with a duty to take supporting measures; Commission, Member States and Board support."
+  },
+  "9": {
+   "a": [
+    "art-4a",
+    "art-10"
+   ],
+   "r": "New legal basis for processing special category data for bias detection, extended to deployers and other AI systems."
+  },
+  "10": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Need to amend Article 5 to address non-consensual intimate material and child sexual abuse material."
+  },
+  "11": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Justifies new prohibitions on AI generating non-consensual intimate material and CSAM."
+  },
+  "12": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Defines scope of the new prohibitions for providers and deployers, safeguards and manipulation (Art. 5(1a), (1b))."
+  },
+  "13": {
+   "a": [
+    "art-5"
+   ],
+   "r": "'Without right' defence exception to the CSAM prohibition in Article 5(1)(bb)."
+  },
+  "14": {
+   "a": [
+    "art-5"
+   ],
+   "r": "Fundamental rights justification and proportionality of the new prohibitions."
+  },
+  "15": {
+   "a": [
+    "art-5",
+    "art-99"
+   ],
+   "r": "Relation of the new prohibitions to criminal law and ne bis in idem for penalties under Article 99."
+  },
+  "16": {
+   "a": [
+    "art-5"
+   ],
+   "r": "New prohibitions are without prejudice to national remedies."
+  },
+  "17": {
+   "a": [
+    "art-28",
+    "art-29"
+   ],
+   "r": "Single application and unified assessment procedure for designation of notified bodies under Section A legislation."
+  },
+  "18": {
+   "a": [
+    "art-43",
+    "art-17"
+   ],
+   "r": "Corrections and clarifications to conformity assessment under Article 43(3), including QMS and transitional notified body powers."
+  },
+  "19": {
+   "a": [
+    "art-42"
+   ],
+   "r": "Reflects the Cyber Resilience Act presumption of conformity with Article 15 cybersecurity requirements."
+  },
+  "20": {
+   "a": [
+    "art-43",
+    "art-6"
+   ],
+   "r": "High-risk classification under Article 6(1) does not force third-party conformity assessment; choice of procedure kept."
+  },
+  "21": {
+   "a": [
+    "art-40"
+   ],
+   "r": "Standardisation request for deliverables enabling joint compliance with AI Act and Annex I legislation."
+  },
+  "22": {
+   "a": [
+    "art-6",
+    "art-49"
+   ],
+   "r": "Simplified registration of Article 6(3) systems; provider documents assessment and provides it on request."
+  },
+  "23": {
+   "a": [
+    "art-57",
+    "art-58",
+    "art-60"
+   ],
+   "r": "Amendments to sandboxes and real-world testing; real-world testing plan integrated into sandbox plan."
+  },
+  "24": {
+   "a": [
+    "art-57"
+   ],
+   "r": "Union-level AI regulatory sandbox established by the AI Office with priority access for SMEs and SMCs."
+  },
+  "25": {
+   "a": [
+    "art-58",
+    "art-57"
+   ],
+   "r": "Implementing acts extended to sandbox governance; involvement of data protection and other supervisory authorities."
+  },
+  "26": {
+   "a": [
+    "art-60"
+   ],
+   "r": "Extends real-world testing outside sandboxes to high-risk systems under Annex I legislation."
+  },
+  "27": {
+   "a": [
+    "art-60a",
+    "art-76",
+    "art-2"
+   ],
+   "r": "New article enabling Member State frameworks for real-world testing of Section B Annex I systems."
+  },
+  "28": {
+   "a": [
+    "art-63"
+   ],
+   "r": "Extends simplified quality management system compliance from microenterprises to all SMEs."
+  },
+  "29": {
+   "a": [
+    "art-64"
+   ],
+   "r": "Adequate resources for the AI Office to enforce the Regulation."
+  },
+  "30": {
+   "a": [
+    "art-69"
+   ],
+   "r": "Simplifies fees Member States pay for scientific panel experts."
+  },
+  "31": {
+   "a": [
+    "art-75"
+   ],
+   "r": "Refines AI Office exclusive competence over AI systems built on general-purpose AI models, with exceptions."
+  },
+  "32": {
+   "a": [
+    "art-75"
+   ],
+   "r": "AI Office competence over AI systems that are or are embedded in very large online platforms or search engines."
+  },
+  "33": {
+   "a": [
+    "art-75a",
+    "art-75c",
+    "art-75d"
+   ],
+   "r": "AI Office gets market surveillance powers, specified: information, inspections, commitments, fines, safeguards and implementing acts."
+  },
+  "34": {
+   "a": [
+    "art-75d",
+    "art-75"
+   ],
+   "r": "Procedural rights of Article 18 Regulation 2019/1020 and AI Office response to requests from single points of contact."
+  },
+  "35": {
+   "a": [
+    "art-75"
+   ],
+   "r": "Commission responsible for pre-market third-party conformity assessment of systems under AI Office supervision (Art. 75(1e))."
+  },
+  "36": {
+   "a": [
+    "art-77"
+   ],
+   "r": "Clarifies cooperation and information access between fundamental rights authorities and market surveillance authorities."
+  },
+  "37": {
+   "a": [
+    "art-96"
+   ],
+   "r": "Commission guidelines on Articles 8(2), 9(10) and 17(3) for Annex I operators by 1 August 2027."
+  },
+  "38": {
+   "a": [
+    "art-111",
+    "art-50"
+   ],
+   "r": "Transitional period until 2 December 2026 for marking obligations of Article 50(2) for existing generative systems."
+  },
+  "39": {
+   "a": [
+    "art-111"
+   ],
+   "r": "Clarifies the grace period of Article 111(2): applies per type and model already placed on the market."
+  },
+  "40": {
+   "a": [
+    "art-113"
+   ],
+   "r": "Postpones application of Chapter III Sections 1-3 to 2 December 2027 and 2 August 2028."
+  },
+  "41": {
+   "a": [
+    "art-50",
+    "art-56",
+    "art-72"
+   ],
+   "r": "Removes implementing act empowerments for codes of practice and post-market monitoring template; guidance by 2 September 2027."
+  },
+  "42": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Machinery moved to Section B of Annex I, so only Article 2(2) provisions apply; rest concerns Regulation 2023/1230."
+  },
+  "43": {
+   "a": [
+    "art-30",
+    "art-97"
+   ],
+   "r": "Annex XIV list of codes for notification scope of notified bodies, amendable by delegated act (Art. 30(2))."
+  },
+  "44": {
+   "a": [],
+   "r": "Concerns only amendments to Regulation (EU) 2018/1139 on civil aviation."
+  },
+  "45": {
+   "a": [
+    "art-97",
+    "art-2",
+    "art-30"
+   ],
+   "r": "Delegated powers under Articles 2(13) and 30(2) and the Better Law-Making consultation requirements."
+  },
+  "46": {
+   "a": [],
+   "r": "Entry into force of the amending act."
+  },
+  "47": {
+   "a": [],
+   "r": "Consultation of the EDPS and EDPB."
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "celex": "32025R0037",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 21 december 2026 uit de overwegingen van het wijzigingsbesluit en de volledige geconsolideerde artikeltekst. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [
+    "art-1",
+    "art-46"
+   ],
+   "r": "Describes the existing certification framework set out in Article 1(1)(b) and Article 46."
+  },
+  "2": {
+   "a": [
+    "art-51a",
+    "art-1"
+   ],
+   "r": "Explains adding security objectives for managed security services, complementing the Cyber Resilience Act, and extending the scope."
+  },
+  "3": {
+   "a": [
+    "art-2"
+   ],
+   "r": "Justifies the definition of managed security service in Article 2(14a), aligned with NIS2 managed security service providers."
+  },
+  "4": {
+   "a": [
+    "art-2",
+    "art-54"
+   ],
+   "r": "Explains the non-exhaustive list in the definition and that schemes and certificates cover specific managed security services."
+  },
+  "5": {
+   "a": [],
+   "r": "Context: role of certified providers in the EU Cybersecurity Reserve under Regulation 2025/38; no specific provision."
+  },
+  "6": {
+   "a": [
+    "art-46",
+    "art-1"
+   ],
+   "r": "Certification as quality indicator and against internal market fragmentation, the aim of the framework in Article 46."
+  },
+  "7": {
+   "a": [
+    "art-56",
+    "art-54"
+   ],
+   "r": "Schemes should ease burden for SMEs; Article 56(3)(d) requires regard for SMEs, Article 54 governs scheme content."
+  },
+  "8": {
+   "a": [],
+   "r": "Financial and technical support for SMEs through Union programmes; no provision of the Cybersecurity Act."
+  },
+  "9": {
+   "a": [],
+   "r": "Links schemes to Digital Decade 2030 targets; general policy objective."
+  },
+  "10": {
+   "a": [
+    "art-51a",
+    "art-46",
+    "art-67"
+   ],
+   "r": "Staff competence and internal procedures as security objectives (Article 51a, 46(2)); evaluation results to be considered."
+  },
+  "11": {
+   "a": [
+    "art-47",
+    "art-54",
+    "art-62"
+   ],
+   "r": "International recognition and alignment with international standards: Article 47(3)(ca), 54(1)(t), 62(4)(i)."
+  },
+  "12": {
+   "a": [],
+   "r": "Cybersecurity talent gap and skills cooperation; policy statement without a specific amended provision."
+  },
+  "13": {
+   "a": [
+    "art-29",
+    "art-8"
+   ],
+   "r": "ENISA's role in preparing candidate schemes and the budget procedure of Article 29."
+  },
+  "14": {
+   "a": [
+    "art-49",
+    "art-49a",
+    "art-67"
+   ],
+   "r": "Clarifies candidate scheme transmission and ad hoc groups (Article 49), information and consultation (49a), without prejudice to Article 67."
+  },
+  "15": {
+   "a": [],
+   "r": "Subsidiarity and proportionality."
+  },
+  "16": {
+   "a": [],
+   "r": "Consultation of the European Data Protection Supervisor."
+  }
+ }
+}

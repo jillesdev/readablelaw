@@ -126,6 +126,11 @@ def main():
     for b in cfg["basis"]:
         if b not in taken:
             taken.append(b)
+    # wijzigingsbesluiten waarvan de lezer de overwegingen toont (wijzigingsoverwegingen, naar_lezer.py): alleen de tekst
+    # uit het Publicatieblad, zonder hun uitvoeringshandelingen (dan zouden ze in basis staan)
+    for c in cfg.get("wijzigingsoverwegingen", []):
+        if c not in taken:
+            taken.append(c)
     with cf.ThreadPoolExecutor(6) as ex:
         res = dict(zip(taken, ex.map(lambda t: haal_een(t, talen, uit), taken)))
     register["basis"] = {b: res.get(b) for b in cfg["basis"]}

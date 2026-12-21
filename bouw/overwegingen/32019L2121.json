@@ -1,0 +1,418 @@
+{
+ "celex": "32019L2121",
+ "bron": "Koppeling op inhoud, gemaakt met Claude Opus 5.5 op 21 december 2026 uit de overwegingen van het wijzigingsbesluit en de volledige geconsolideerde artikeltekst. Niet officieel.",
+ "koppeling": {
+  "1": {
+   "a": [],
+   "r": "General: evaluation of cross-border merger rules and need for conversion and division rules."
+  },
+  "2": {
+   "a": [],
+   "r": "Treaty background on freedom of establishment and case-law on cross-border conversions."
+  },
+  "3": {
+   "a": [],
+   "r": "Treaty background on connecting factors and transfer of registered office."
+  },
+  "4": {
+   "a": [],
+   "r": "General objective: balancing mobility rights with protection of employees, creditors and members."
+  },
+  "5": {
+   "a": [],
+   "r": "Problem statement: lack of a framework for cross-border conversions and divisions."
+  },
+  "6": {
+   "a": [],
+   "r": "Background: European Parliament call for harmonised rules."
+  },
+  "7": {
+   "a": [],
+   "r": "Background: Commission communications announcing the initiative."
+  },
+  "8": {
+   "a": [
+    "art-160b",
+    "art-160a"
+   ],
+   "r": "Cross-border divisions limited to formation of new recipient companies, including division by separation."
+  },
+  "9": {
+   "a": [
+    "art-86a",
+    "art-120",
+    "art-160a"
+   ],
+   "r": "Exclusion of companies in liquidation, insolvency, restructuring or crisis prevention from the scope."
+  },
+  "10": {
+   "a": [
+    "art-86m",
+    "art-127",
+    "art-160m"
+   ],
+   "r": "Scrutiny of the legality of cross-border operations before they take effect."
+  },
+  "11": {
+   "a": [],
+   "r": "General: without prejudice to stronger national employee protection."
+  },
+  "12": {
+   "a": [
+    "art-86d",
+    "art-122",
+    "art-160d"
+   ],
+   "r": "Content of the draft terms; also the disclosed notice inviting comments (Articles 86g, 123, 160g)."
+  },
+  "13": {
+   "a": [
+    "art-86e",
+    "art-124",
+    "art-160e"
+   ],
+   "r": "Report of the management body for members and employees and the employees' opinion."
+  },
+  "14": {
+   "a": [
+    "art-86f",
+    "art-125",
+    "art-160f"
+   ],
+   "r": "Examination of draft terms and cash compensation by an independent expert."
+  },
+  "15": {
+   "a": [
+    "art-86g",
+    "art-123",
+    "art-160g"
+   ],
+   "r": "Comprehensive disclosure while allowing confidential information to be excluded."
+  },
+  "16": {
+   "a": [
+    "art-86h",
+    "art-126",
+    "art-160h"
+   ],
+   "r": "Approval of the draft terms by the general meeting, majority and reserved ratification of participation arrangements."
+  },
+  "17": {
+   "a": [
+    "art-86i",
+    "art-126a",
+    "art-160i"
+   ],
+   "r": "Harmonised minimum level of protection for members."
+  },
+  "18": {
+   "a": [
+    "art-86i",
+    "art-126a",
+    "art-160i"
+   ],
+   "r": "Exit right with adequate cash compensation for members who voted against."
+  },
+  "19": {
+   "a": [
+    "art-86i",
+    "art-126a",
+    "art-160i"
+   ],
+   "r": "Members' declaration of their decision to dispose of their shares."
+  },
+  "20": {
+   "a": [
+    "art-86i",
+    "art-126a",
+    "art-160i"
+   ],
+   "r": "Right to dispute the cash compensation and claim additional compensation."
+  },
+  "21": {
+   "a": [
+    "art-126a",
+    "art-160i"
+   ],
+   "r": "Right of remaining members in mergers and divisions to dispute the share-exchange ratio."
+  },
+  "22": {
+   "a": [
+    "art-86j",
+    "art-126b",
+    "art-160j"
+   ],
+   "r": "Rationale for harmonised creditor protection in cross-border operations."
+  },
+  "23": {
+   "a": [
+    "art-86j",
+    "art-126b",
+    "art-160j"
+   ],
+   "r": "Creditors may apply to an authority for adequate safeguards."
+  },
+  "24": {
+   "a": [
+    "art-86j",
+    "art-126b",
+    "art-160j"
+   ],
+   "r": "Protection of pre-existing creditors; two-year jurisdiction in the departure State applies to conversions (Article 86j(4))."
+  },
+  "25": {
+   "a": [
+    "art-86j",
+    "art-126b",
+    "art-160j"
+   ],
+   "r": "Optional declaration of solvency by the management body."
+  },
+  "26": {
+   "a": [
+    "art-86k",
+    "art-126c",
+    "art-160k"
+   ],
+   "r": "Employee information and consultation and its timing."
+  },
+  "27": {
+   "a": [
+    "art-86k",
+    "art-126c",
+    "art-160k"
+   ],
+   "r": "Employee representatives include European Works Councils and SE representative bodies."
+  },
+  "28": {
+   "a": [
+    "art-86k",
+    "art-126c",
+    "art-160k"
+   ],
+   "r": "Protection of employee representatives when exercising information and consultation functions."
+  },
+  "29": {
+   "a": [
+    "art-86e",
+    "art-124",
+    "art-160e"
+   ],
+   "r": "Resources for employee representatives to analyse the report for employees."
+  },
+  "30": {
+   "a": [
+    "art-86l",
+    "art-133",
+    "art-160l"
+   ],
+   "r": "Employee participation: legal form, negotiation under Directive 2001/86/EC, four-year protection."
+  },
+  "31": {
+   "a": [
+    "art-86l",
+    "art-133",
+    "art-160l"
+   ],
+   "r": "Negotiations required when employees reach four fifths of the national participation threshold."
+  },
+  "32": {
+   "a": [
+    "art-86l",
+    "art-133",
+    "art-160l"
+   ],
+   "r": "Importance of encouraging successful negotiations on board-level participation rights."
+  },
+  "33": {
+   "a": [
+    "art-86m",
+    "art-127",
+    "art-160m"
+   ],
+   "r": "Pre-operation certificate issued by the departure State, required for approval."
+  },
+  "34": {
+   "a": [
+    "art-86m",
+    "art-127",
+    "art-160m"
+   ],
+   "r": "Designation of competent authority and three-month deadline for issuing the certificate."
+  },
+  "35": {
+   "a": [
+    "art-86m",
+    "art-127",
+    "art-160m"
+   ],
+   "r": "Refusal of the certificate for abusive, fraudulent or criminal purposes; three-month extension."
+  },
+  "36": {
+   "a": [
+    "art-86m",
+    "art-127",
+    "art-160m"
+   ],
+   "r": "Indicative factors for assessing serious doubts about abuse or fraud."
+  },
+  "37": {
+   "a": [
+    "art-86m",
+    "art-127",
+    "art-160m"
+   ],
+   "r": "Competent authority may obtain information from the company and other authorities."
+  },
+  "38": {
+   "a": [
+    "art-86s",
+    "art-133a",
+    "art-160t"
+   ],
+   "r": "Independent expert assisting the competent authority must be independent and impartial."
+  },
+  "39": {
+   "a": [
+    "art-86m",
+    "art-127",
+    "art-160m"
+   ],
+   "r": "Check of obligations towards public creditors and ongoing proceedings before issuing the certificate."
+  },
+  "40": {
+   "a": [
+    "art-86m",
+    "art-127",
+    "art-160m"
+   ],
+   "r": "Procedural safeguards and review of competent authorities' decisions on the certificate."
+  },
+  "41": {
+   "a": [
+    "art-86m",
+    "art-127",
+    "art-160m"
+   ],
+   "r": "Online application for the certificate; also online disclosure and destination filing (86g, 86o and parallels)."
+  },
+  "42": {
+   "a": [
+    "art-86g",
+    "art-123",
+    "art-160g"
+   ],
+   "r": "Once-only principle: register transmits disclosed information to the national gazette."
+  },
+  "43": {
+   "a": [
+    "art-86n",
+    "art-127a",
+    "art-160n"
+   ],
+   "r": "Sharing of pre-operation certificates free of charge through the interconnection of registers."
+  },
+  "44": {
+   "a": [
+    "art-86o",
+    "art-128",
+    "art-160o"
+   ],
+   "r": "Destination State's incorporation requirements apply; continuity of legal personality in conversions."
+  },
+  "45": {
+   "a": [
+    "art-86p",
+    "art-130",
+    "art-160p"
+   ],
+   "r": "Registration in the destination State before striking off; certificate not disputable (also 86o(5))."
+  },
+  "46": {
+   "a": [
+    "art-86p",
+    "art-130",
+    "art-160p"
+   ],
+   "r": "Registers record old and new registration numbers to track company history."
+  },
+  "47": {
+   "a": [
+    "art-86r"
+   ],
+   "r": "Consequences of a cross-border conversion: legal personality, assets, liabilities and employment contracts retained."
+  },
+  "48": {
+   "a": [
+    "art-131"
+   ],
+   "r": "Consequences of a cross-border merger: transfer of assets, liabilities, members and employment rights."
+  },
+  "49": {
+   "a": [
+    "art-160r"
+   ],
+   "r": "Consequences of a cross-border division: allocation of assets, liabilities, members and employment rights."
+  },
+  "50": {
+   "a": [
+    "art-86t",
+    "art-134",
+    "art-160u"
+   ],
+   "r": "Cross-border operations that took effect cannot be declared null and void, without prejudice to national powers."
+  },
+  "51": {
+   "a": [],
+   "r": "General: tax liability for pre-operation activity unaffected."
+  },
+  "52": {
+   "a": [],
+   "r": "General: other employee directives and national tax and social security law unaffected."
+  },
+  "53": {
+   "a": [],
+   "r": "General: national tax law unaffected."
+  },
+  "54": {
+   "a": [],
+   "r": "General: Council tax directives unaffected."
+  },
+  "55": {
+   "a": [],
+   "r": "General: anti-money laundering directive unaffected."
+  },
+  "56": {
+   "a": [],
+   "r": "General: listed company transparency and shareholder rights law unaffected."
+  },
+  "57": {
+   "a": [],
+   "r": "General: financial sector law unaffected."
+  },
+  "58": {
+   "a": [],
+   "r": "Subsidiarity and proportionality."
+  },
+  "59": {
+   "a": [],
+   "r": "Fundamental rights."
+  },
+  "60": {
+   "a": [],
+   "r": "Explanatory documents on transposition."
+  },
+  "61": {
+   "a": [],
+   "r": "Evaluation of the amending directive, including employee participation provisions."
+  },
+  "62": {
+   "a": [],
+   "r": "Collection of information for evaluation."
+  },
+  "63": {
+   "a": [],
+   "r": "Formula amending Directive (EU) 2017/1132."
+  }
+ }
+}
