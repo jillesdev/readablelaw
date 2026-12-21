@@ -25,7 +25,11 @@
   "titel": {
    "en": "Company law",
    "nl": "Vennootschapsrecht"
-  }
+  },
+  "wijzigingsoverwegingen": [
+   "32019L2121",
+   "32019L1151"
+  ]
  },
  "handelingen": [
   {
