@@ -6,10 +6,11 @@ const $ = (s, el) => (el || document).querySelector(s);
 const ACTS = {}; W.handelingen.forEach(h => { ACTS[h.id] = h; });
 const PER_CELEX = {}; W.handelingen.forEach(h => { PER_CELEX[h.celex] = h; });
 
-// ---------- talen: UI volgt de taal van de site, de wettekst kies je apart ----------
-let UI = 'en';
-try { UI = localStorage.getItem('taal') || ((navigator.language || '').toLowerCase().startsWith('nl') ? 'nl' : 'en'); } catch (e) {}
-let TEKST = RL.tekstTaal(UI);   // gedeeld met de andere leesversies (bouw/gedeeld/gedeeld.js)
+// ---------- talen: knoppen en labels volgen de gekozen tekst (NL of EN, zoals op de eIDAS-pagina); bij EN+NL de taal van de site ----------
+let SITETAAL = 'en';
+try { SITETAAL = localStorage.getItem('taal') || ((navigator.language || '').toLowerCase().startsWith('nl') ? 'nl' : 'en'); } catch (e) {}
+let TEKST = RL.tekstTaal(SITETAAL);   // gedeeld met de andere leesversies (bouw/gedeeld/gedeeld.js)
+let UI = TEKST === 'both' ? SITETAAL : TEKST;
 let MARK = true, WIJZ = false, OFF = false, DEFS = true, ALLEEN = false, HITS = false;   // OFF: officiële consolidatie in plaats van de eigen consolidatie
 try { MARK = localStorage.getItem('markering') !== '0'; WIJZ = localStorage.getItem('wijzigingen') === '1'; OFF = localStorage.getItem('officieel') === '1'; DEFS = localStorage.getItem('eidas-defs') !== '0'; } catch (e) {}   // eidas-defs: zelfde keuze als op de eIDAS-pagina
 const ALLEEN_NL = Array.isArray(W.talen) && W.talen.length === 1 && W.talen[0] === 'nl';
@@ -148,7 +149,24 @@ function termen(h, t) {
 }
 
 // ---------- verwijzingen ----------
-const ROMEINS = { bis: 'a', ter: 'b', quater: 'c', quinquies: 'd', sexies: 'e', septies: 'f', octies: 'g', nonies: 'h', decies: 'i' };
+// Ingevoegde EU-artikelen: 5a heet in de Nederlandse tekst 5 bis, 86t heet 86 unvicies (zoals op de eIDAS-pagina, tocnav.js)
+const LAT_NL = ['bis', 'ter', 'quater', 'quinquies', 'sexies', 'septies', 'octies', 'nonies', 'decies', 'undecies', 'duodecies', 'terdecies', 'quaterdecies',
+  'quindecies', 'sexdecies', 'septdecies', 'octodecies', 'novodecies', 'vicies', 'unvicies', 'duovicies', 'tervicies', 'quatervicies'];
+const LAT_KORT = { quater: 'qua', quinquies: 'qui', sexies: 'sex', septies: 'sep', octies: 'oct', nonies: 'non', decies: 'dec', undecies: 'und', duodecies: 'duo',
+  terdecies: 'terd', quaterdecies: 'quad', quindecies: 'quid', sexdecies: 'sexd', septdecies: 'sepd', octodecies: 'octd', novodecies: 'novd', vicies: 'vic',
+  unvicies: 'unv', duovicies: 'duov', tervicies: 'terv', quatervicies: 'quav' };
+const ROMEINS = Object.fromEntries(LAT_NL.map((w, i) => [w, String.fromCharCode(97 + i)]));
+const LAT_RE = [...LAT_NL].sort((a, b) => b.length - a.length).join('|');   // langste eerst: terdecies voor ter
+// het artikelnummer zoals de tekst in taal t het schrijft; Nederlandse wetten (bwb) en bijlagen houden hun eigen nummer
+function numT(u, t, h) {
+  const n = String((u && u.num) || '');
+  if (t !== 'nl' || !u || u.annex || (h || HUIDIG || {}).bwb) return n;
+  const m = /^(\d+)([a-w])$/.exec(n);
+  return m ? `${m[1]} ${LAT_NL[m[2].charCodeAt(0) - 97]}` : n;
+}
+const numKort = x => x.replace(/ ([a-z]+)$/, (m, w) => ' ' + (LAT_KORT[w] || w));
+// "5 bis" en "45 terdecies" in het zoekveld als 5a en 45l
+const latNaarLetter = v => v.replace(new RegExp(`(\\d+)\\s+(${LAT_RE})\\b`, 'gi'), (m, n, w) => n + ROMEINS[w.toLowerCase()]);
 function eli(soort, a, b) {
   // nieuwe nummering jaar/nummer, oude nummer/jaar
   let jaar = a, nr = b;
@@ -185,7 +203,7 @@ function verwijzingen(html, h, t) {
     html = html.replace(/\bAnnex ([IVXL]+)\b(?! (?:to|of) (?:Regulation|Directive|Decision))/g, (m, n) => heeft(h, 'annex-' + n) ? `<a class="xr" href="#${h.id}/annex-${n}">${m}</a>` : m);
     html = html.replace(/\b(Regulation|Directive|Decision) (?:\((?:EU|EC|EU, Euratom)\) (?:No )?(\d{1,4})\/(\d{1,4})|(\d{4})\/(\d{1,4})\/(?:EU|EC|EEC)\b)/g, (m, soort, a, b, c, d) => link(m, doelHandeling(soort, a || c, b || d), h));
   } else {
-    html = html.replace(/\b(artikelen|artikel) (\d+)( (?:bis|ter|quater|quinquies|sexies|septies|octies|nonies|decies))?/gi, (m, w, n, r, off, str) => {
+    html = html.replace(new RegExp(`\\b(artikelen|artikel) (\\d+)( (?:${LAT_RE})\\b)?`, 'gi'), (m, w, n, r, off, str) => {
       const na = NA_NL.exec(str.slice(off + m.length, off + m.length + 160));
       let act = h, url = null, site = null;
       if (na && na[2]) { const d = doelHandeling(na[2], na[3], na[4]); if (d.intern) act = d.intern; else { url = d.url; site = d.site; } }
@@ -302,13 +320,13 @@ function eenheidHtml(u, h) {
   if (u.weg) {
     if (!WIJZ) return '';
     const lt0 = TEKST === 'nl' ? 'nl' : 'en';
-    return `<article class="u weg" id="${h.id}/${u.id}" lang="${lt0}"><div class="ah"><div class="anum"><span>${S[lt0].art} ${esc(u.num)}</span><span class="pill B">${esc(S[UI].weg)} ${esc((u.door || []).join(', '))}</span></div><h3 class="at">${esc(L(u.titel, lt0))}</h3></div></article>`;
+    return `<article class="u weg" id="${h.id}/${u.id}" lang="${lt0}"><div class="ah"><div class="anum"><span>${S[lt0].art} ${esc(numT(u, lt0, h))}</span><span class="pill B">${esc(S[UI].weg)} ${esc((u.door || []).join(', '))}</span></div><h3 class="at">${esc(L(u.titel, lt0))}</h3></div></article>`;
   }
   const ub = IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id);
   KOPT = u.annex ? { u: u.id, taal: kopTaal(u), n: 0 } : null;
   if (TEKST === 'both') return eenheidDuo(u, h, ub);
   const lt = TEKST === 'nl' ? 'nl' : 'en';   // label in de taal van de tekst
-  const lab = t => u.tekst ? S[t].tekst : `${u.annex ? S[t].annex : S[t].art} ${esc(u.num)}`;
+  const lab = t => u.tekst ? S[t].tekst : `${u.annex ? S[t].annex : S[t].art} ${esc(numT(u, t, h))}`;
   const label = lab(lt);
   const tTaal = TEKST === 'nl' && u.nl.length ? 'nl' : 'en';
   const titel = esc(zin(L(u.titel, tTaal)));
@@ -319,7 +337,7 @@ function eenheidHtml(u, h) {
 }
 // EN+NL: twee gelijke kolommen in rijen, zodat elk lid in beide talen op dezelfde hoogte begint (zoals op de eIDAS-pagina)
 function eenheidDuo(u, h, ub) {
-  const kop = t => `<div class="anum" lang="${t}"><a class="self" href="#${h.id}/${u.id}" title="${esc(S[t].link)}">${u.tekst ? S[t].tekst : (u.annex ? S[t].annex : S[t].art) + ' ' + esc(u.num)}</a>${herkomst(u, t)}</div>`;
+  const kop = t => `<div class="anum" lang="${t}"><a class="self" href="#${h.id}/${u.id}" title="${esc(S[t].link)}">${u.tekst ? S[t].tekst : (u.annex ? S[t].annex : S[t].art) + ' ' + esc(numT(u, t, h))}</a>${herkomst(u, t)}</div>`;
   const tit = t => { const x = zin(t === 'en' ? L(u.titel, 'en') : (u.titel.nl || '')); return x ? `<h3 class="at" lang="${t}">${esc(x)}</h3>` : '<div></div>'; };
   const zicht = ps => (ps || []).filter(p => p.k !== 'x' || WIJZ);
   const en = zicht(u.en), nl = zicht(u.nl);
@@ -504,7 +522,7 @@ function toc(h) {
     return `<div class="uks">${ks.map(x => { const z = zk(x.t); return `<a class="uk n${x.niv}" href="#${h.id}/${u.id}-kop${x.k}" title="${esc(z)}"><span class="t">${esc(z)}</span></a>`; }).join('')}</div>`;
   };
   // een bijlage zonder titel maar met tussenkoppen (kaal): voluit "Bijlage", zonder voorproef (dat zou de eerste kop zijn)
-  const lnk1 = (u, kaal) => `<a class="ua${u.annex ? ' bijl' : ''}${IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id) ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" href="#${h.id}/${u.id}"><span class="dot${mark && /^[IRC]$/.test(u.st || '') ? ' ' + u.st : ''}"></span><span class="n">${u.annex ? esc(kaal && !L(u.titel, t) ? (s('annex') + ' ' + u.num).trim() : s('annex').slice(0, 3) + '. ' + u.num) : esc(u.num)}</span><span class="t${L(u.titel, t) || kaal ? '' : ' voorproef'}">${esc(zin(L(u.titel, t)) || (kaal ? '' : voorproef(u, t)))}</span></a>`;
+  const lnk1 = (u, kaal) => `<a class="ua${u.annex ? ' bijl' : ''}${IN_INGANG[h.id] && IN_INGANG[h.id].has(u.id) ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" href="#${h.id}/${u.id}"><span class="dot${mark && /^[IRC]$/.test(u.st || '') ? ' ' + u.st : ''}"></span><span class="n">${u.annex ? esc(kaal && !L(u.titel, t) ? (s('annex') + ' ' + u.num).trim() : s('annex').slice(0, 3) + '. ' + u.num) : numT(u, t, h) === String(u.num) ? esc(u.num) : `<span title="${esc(numT(u, t, h))}">${esc(numKort(numT(u, t, h)))}</span>`}</span><span class="t${L(u.titel, t) || kaal ? '' : ' voorproef'}">${esc(zin(L(u.titel, t)) || (kaal ? '' : voorproef(u, t)))}</span></a>`;
   const kop = (cls, tgt, ids) => {
     const us = ids.map(id => per[id]).filter(u => u && !u.weg);
     const nI = us.filter(u => u.st === 'I').length, nR = us.filter(u => u.st === 'R').length, nC = us.filter(u => u.st === 'C').length;
@@ -531,7 +549,7 @@ function toc(h) {
   const nav = $('#toc'); nav.innerHTML = out; nav.lang = t;
   TOC_AUTO = new Set(); TOC_DICHT = new Set();
   // nummerkolom op maat van het langste artikelnummer (monoletter: 0,6 em per teken); bijlagen schuiven zelf op
-  const lang = Math.max(2, ...h.eenheden.filter(u => !u.annex).map(u => String(u.num).length));
+  const lang = Math.max(2, ...h.eenheden.filter(u => !u.annex).map(u => (u.annex ? String(u.num) : numKort(numT(u, t, h))).length));
   nav.style.setProperty('--tocn', `${Math.ceil(lang * 0.6 * 11.5) + 4}px`);
 }
 // het artikel in beeld in de inhoudsopgave, zoals op de eIDAS-pagina (tocnav.js): de groepen eromheen gaan open, groepen
@@ -570,7 +588,7 @@ function ingangHtml(h) {
     const items = ing.delen.map(d => {
       const a = ACTS[d.h]; if (!a) return '';
       const u1 = a.eenheden.find(u => u.id === d.van), u2 = a.eenheden.find(u => u.id === d.tot);
-      const bereik = d.van ? `${s('art')} ${u1 ? u1.num : ''}–${u2 ? u2.num : ''}` : s('all');
+      const bereik = d.van ? `${s('art')} ${u1 ? numT(u1, UI, a) : ''}–${u2 ? numT(u2, UI, a) : ''}` : s('all');
       return `<li><a href="#${a.id}/${d.van || ''}"><b>${esc(kortVan(a))}</b>${esc(bereik)}</a></li>`;
     }).join('');
     return `<section class="ingang"><div><h2>${esc(L(ing.titel, UI))}</h2><p>${esc(L(ing.uitleg, UI))}</p><ul>${items}</ul></div></section>`;
@@ -679,14 +697,14 @@ function sbarHtml(h) {
   });
   if (reeks.length < 2) return '';
   const mark = MARK && h.gewijzigd, t = TEKST === 'nl' ? 'nl' : 'en';
-  const lab = u => u.tekst ? S[t].tekst : `${u.annex ? S[t].annex : S[t].art} ${u.num}`;
+  const lab = u => u.tekst ? S[t].tekst : `${u.annex ? S[t].annex : S[t].art} ${numT(u, t, h)}`;
   let top = '', cells = '';
   reeks.forEach(r => {
     const n = r.us.length, k = typeof r.g === 'number' ? ks[r.g] : null;
     const nr = k ? String(k.label || '').replace(/^\S+\s+/, '') : (r.g === 'B' ? (t === 'nl' ? 'Bijl.' : 'Annex') : '·');
     const naam = k ? (zin(kopTitel(k)) || kopLabel(k.label)) : (r.g === 'B' ? (t === 'nl' ? 'Bijlagen' : 'Annexes') : '');
     const meta = `${n} ${n === 1 ? s('artikel1') : s('artikelen')}`;
-    const tip = `${k ? kopLabel(k.label) + (naam ? ' · ' + naam : '') : naam} · ${lab(r.us[0])}${n > 1 ? ' – ' + r.us[n - 1].num : ''} · ${meta}`;
+    const tip = `${k ? kopLabel(k.label) + (naam ? ' · ' + naam : '') : naam} · ${lab(r.us[0])}${n > 1 ? ' – ' + numT(r.us[n - 1], t, h) : ''} · ${meta}`;
     top += `<a tabindex="-1" class="sbseg${n < 3 ? ' xs' : n < 10 ? ' sm' : ''}" style="flex:${n}" href="#${h.id}/${r.us[0].id}" title="${esc(tip)}"><b>${esc(nr)}</b><span>${esc(naam)}</span><small>${esc(meta)}</small></a>`;
     cells += `<span class="sbg" style="flex:${n}">${r.us.map(u => `<a tabindex="-1" class="sbc${mark && /^[IRC]$/.test(u.st || '') ? ' ' + u.st : ''}" href="#${h.id}/${u.id}" title="${esc(lab(u) + (L(u.titel, t) ? ' · ' + zin(L(u.titel, t)) : ''))}"></a>`).join('')}</span>`;
   });
@@ -800,7 +818,7 @@ function defTekst(h, d, t) {
 function defAnker(h, d) { return d.si != null ? (d.n ? `${h.id}/${d.id}-${d.n}` : `${h.id}/${d.id}`) : `${h.id}/${d.id}-def-${d.n}`; }
 function defWaar(h, d, t, u) {
   const nl = t === 'nl', bijl = u && u.annex;
-  const art = bijl ? (nl ? 'Bijlage' : 'Annex') + (u.num && !/^annex$/i.test(u.num) ? ` ${u.num}` : '') : `${nl ? 'Artikel' : 'Article'} ${u ? u.num : ''}`;
+  const art = bijl ? (nl ? 'Bijlage' : 'Annex') + (u.num && !/^annex$/i.test(u.num) ? ` ${u.num}` : '') : `${nl ? 'Artikel' : 'Article'} ${u ? numT(u, nl ? 'nl' : 'en', h) : ''}`;
   if (d.si != null) return nl ? `${art}${d.n ? `, lid ${d.n}` : ''}${d.p ? `, punt ${d.p}` : ''}` : `${art}${d.n ? `(${d.n})` : ''}${d.p ? `, point (${d.p})` : ''}`;
   return `${art}${d.n ? (h.bwb ? `, onderdeel ${d.n}` : nl ? `, punt ${d.n}` : `, point (${d.n})`) : ''}`;
 }
@@ -950,7 +968,7 @@ function toonToel(knop) {
   closePanel();
   const [hid, uid] = k.split('/'), act = ACTS[hid], u = act.eenheden.find(x => x.id === uid);
   const lt = act.bwb || TEKST === 'nl' ? 'nl' : 'en', titel = L(u.titel, lt);
-  openPanel(S[UI].toel, `${u.annex ? S[lt].annex : S[lt].art} ${u.num}${titel ? ' · ' + zin(titel) : ''}`, `<p class="tln">…</p>`, k);
+  openPanel(S[UI].toel, `${u.annex ? S[lt].annex : S[lt].art} ${numT(u, lt, act)}${titel ? ' · ' + zin(titel) : ''}`, `<p class="tln">…</p>`, k);
   markeerPanelKnop();
   laadToel().then(T => {
     if (RL.paneel.sleutel !== k) return;
@@ -971,10 +989,10 @@ function owPer(h) {
   if (!h._owPer) { h._owPer = {}; h.eenheden.forEach(u => (u.ow || []).forEach(n => (h._owPer[n] = h._owPer[n] || []).push(u))); }
   return h._owPer;
 }
-const owLab = (u, t) => u.tekst ? S[t].tekst : `${u.annex ? S[t].annex : S[t].art} ${esc(u.num)}`;
+const owLab = (u, t, h) => u.tekst ? S[t].tekst : `${u.annex ? S[t].annex : S[t].art} ${esc(numT(u, t, h))}`;
 function owLinks(h, n, zelf, t, woord) {
   const us = (owPer(h)[n] || []).filter(u => u !== zelf);
-  return us.length ? `<div class="owa">${esc(woord)} ${us.map(u => `<a href="#${h.id}/${u.id}">${owLab(u, t)}</a>`).join(', ')}</div>` : '';
+  return us.length ? `<div class="owa">${esc(woord)} ${us.map(u => `<a href="#${h.id}/${u.id}">${owLab(u, t, h)}</a>`).join(', ')}</div>` : '';
 }
 function toonOw(knop) {
   const k = knop.dataset.k;
@@ -986,7 +1004,7 @@ function toonOw(knop) {
   const tekst = o => TEKST === 'both' ? `<p lang="en">${fmt(o.en, h, 'en')}</p>${o.nl ? `<p class="owsec" lang="nl">${fmt(o.nl, h, 'nl')}</p>` : ''}` : `<p lang="${lt === 'nl' && o.nl ? 'nl' : 'en'}">${fmt(lt === 'nl' && o.nl ? o.nl : o.en, h, lt === 'nl' && o.nl ? 'nl' : 'en')}</p>`;
   const b = `<p class="tln">${esc(S[UI].owNote)}</p>` + u.ow.filter(n => per[n]).map(n =>
     `<div class="owr"><a class="own" href="#${h.id}/rct-${esc(n)}">(${esc(n)})</a>${tekst(per[n])}${owLinks(h, n, u, lt, S[UI].owOok)}</div>`).join('');
-  openPanel(S[UI].recitals, `${owLab(u, lt)}${titel ? ' · ' + zin(titel) : ''}`, b, k);
+  openPanel(S[UI].recitals, `${owLab(u, lt, h)}${titel ? ' · ' + zin(titel) : ''}`, b, k);
   markeerPanelKnop();
 }
 function toonVerw(knop) {
@@ -996,7 +1014,7 @@ function toonVerw(knop) {
   const m = verwijsIndex()[k]; if (!m) return;
   const [hid, uid] = k.split('/'), doel = ACTS[hid], du = doel.eenheden.find(x => x.id === uid);
   const lt = doel.bwb || TEKST === 'nl' ? 'nl' : 'en';
-  const lab = (a, u) => `${u.annex ? S[lt].annex : S[lt].art} ${u.num}`;
+  const lab = (a, u) => `${u.annex ? S[lt].annex : S[lt].art} ${numT(u, lt, a)}`;
   const groep = {}; [...m.keys()].forEach(bron => { const a = bron.split('/')[0]; (groep[a] || (groep[a] = [])).push(bron); });
   const volg = [doel.id, ...W.handelingen.map(a => a.id).filter(id => id !== doel.id)].filter(id => groep[id]);
   let b = `<p class="note">${esc(S[UI].verwUitleg)}</p>`;
@@ -1130,6 +1148,7 @@ function herteken() {
 }
 function zetTekst(t) {
   TEKST = t; RL.bewaarTekstTaal(t);
+  if (t !== 'both' && t !== UI && !ALLEEN_NL) { UI = t; try { localStorage.setItem('taal', t); } catch (e) {} zetUI(); }
   document.querySelectorAll('#talen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
   herteken();
 }
@@ -1152,7 +1171,7 @@ let PUNT = null;
 function plekDoel(v) {
   const ov = /^(?:overweging|ov\.?|recital|rec\.?)\s*\(?(\d+[a-z]?)\)?$/i.exec(v.trim());
   if (ov) return HUIDIG.overwegingen.some(o => String(o.n) === ov[1]) ? { art: null, id: `rct-${ov[1]}` } : null;
-  const k = v.replace(/^(art(ikel|icle)?\.?|annex|bijlage)\s*/i, '').trim();
+  const k = latNaarLetter(v.replace(/^(art(ikel|icle)?\.?|annex|bijlage)\s*/i, '').trim());
   const m = /^([0-9]+[a-z]{0,3}|[IVXL]+[A-Z]?)(?:\s*,?\s*(?:(?:lid|para(?:graph)?\.?|punt|point)\s*|\()(\d+[a-z]{0,3})\)?)?(?:\s*,?\s*(?:(?:onderdeel|onder|sub|punt|point)\s*\(?|\()([a-z]{1,4})\)?)?$/i.exec(k);
   if (!m) return null;
   const u = [`art-${m[1].toLowerCase()}`, `annex-${m[1].toUpperCase()}`].map(id => HUIDIG.eenheden.find(x => x.id === id && !x.weg)).find(Boolean);
@@ -1310,7 +1329,7 @@ function citeCtx(b) {
   const h = W.handelingen.find(x => x.id === b.dataset.ch); if (!h) return null;
   const u0 = h.eenheden.find(x => x.id === b.dataset.cu), u = u0 && zichtbaar(u0); if (!u) return null;
   const taal = b.dataset.ct, i = +b.dataset.ci, p = (u[taal] || [])[i]; if (!p) return null;
-  const w = CW[UI], def = p.k === 'd', bwb = !!h.bwb, num = u.num || '';
+  const w = CW[UI], def = p.k === 'd', bwb = !!h.bwb, num = u.num || '', numNl = numT(u, 'nl', h);
   const P = f => bwb ? p : ((f === 'en' ? u.en : u.nl) || [])[i] || null;
   const nrs = f => { const q = P(f) || p, arr = (bwb ? u[taal] : f === 'en' ? u.en : u.nl) || []; return { n: q.n || '', lid: def ? lidVanDef(arr, i) : (q.n || '') }; };
   const onderdelen = []; (p.b || []).flat().forEach(sg => { if (sg.l && sg.d === 1 && sg.l !== '—' && sg.l !== '–') onderdelen.push(sg.l); });
@@ -1343,13 +1362,13 @@ function citeCtx(b) {
       if (f === 'off') {
         if (u.annex) { const x = (n ? `, punt ${n}` : '') + (pt ? `, punt ${pt})` : ''); return bijl('bijlage', ' ') + x + (x ? ', bij ' : ' bij ') + nlNaam; }
         const x = (lid ? `, lid ${lid}` : '') + (def ? `, punt ${n}` : '') + (pt ? `, punt ${pt})` : '');
-        return `artikel ${num}` + x + (x ? ', van ' : ' van ') + nlNaam;
+        return `artikel ${numNl}` + x + (x ? ', van ' : ' van ') + nlNaam;
       }
       if (u.annex) return bijl('bijlage', ' ') + (n ? ` punt ${n}` : '') + (pt ? ` onder ${pt}` : '') + ' ' + kortNaam;
-      return `artikel ${num}` + (lid ? ` lid ${lid}` : '') + (def ? ` punt ${n}` : '') + (pt ? ` onder ${pt}` : '') + ' ' + kortNaam;
+      return `artikel ${numNl}` + (lid ? ` lid ${lid}` : '') + (def ? ` punt ${n}` : '') + (pt ? ` onder ${pt}` : '') + ' ' + kortNaam;
     };
   }
-  const kop = `${kortVan(h)} · ${u.annex ? S[UI].annex : S[UI].art} ${num}` + (p.n ? `, ${def ? (bwb ? w.ond : w.punt) : w.lid} ${p.n}` : '');
+  const kop = `${kortVan(h)} · ${u.annex ? S[UI].annex : S[UI].art} ${numT(u, UI, h)}` + (p.n ? `, ${def ? (bwb ? w.ond : w.punt) : w.lid} ${p.n}` : '');
   return {
     kop, onderdelen, str,
     heel: def ? w.heelPunt : p.n ? w.heelLid : w.heelArt,
@@ -1362,8 +1381,9 @@ function citeCtx(b) {
 CITE = RL.citeer({ ctx: citeCtx, woorden: () => CW[UI], boven: () => { const f = $('#filterbar'); return f && f.offsetParent ? Math.max(RL.barOnder(), f.getBoundingClientRect().bottom) : RL.barOnder(); }, voorOpenen: () => DEFPOP.verberg() });
 
 // ---------- start ----------
+// alles buiten de tekst dat de taal van de knoppen volgt; opnieuw bij een andere taalkeuze
+function zetUI() {
 document.documentElement.lang = UI;
-if (ALLEEN_NL) { const tl = $('#talen'); if (tl) tl.hidden = true; }
 $('#ga').placeholder = s('zoek');
 $('#toc').setAttribute('aria-label', s('contents'));
 { const nl = UI === 'nl', zet = (sel, en, n) => { const e = $(sel); if (e) e.setAttribute('aria-label', nl ? n : en); };
@@ -1374,6 +1394,9 @@ $('#themeBtn').setAttribute('aria-label', UI === 'nl' ? 'Licht of donker' : 'Lig
 { const hb = $('#helpBtn'); if (hb) { hb.setAttribute('aria-label', S[UI].hulpTitel); hb.title = S[UI].hulpTitel; } }
 { const hb = $('.homebtn'); if (hb) { const t = UI === 'nl' ? 'Readable Law: alle wetgeving' : 'Readable Law: all legislation'; hb.title = t; hb.setAttribute('aria-label', t); } }
 { const wk = $('#wissel'); if (wk && L(W.titel, UI)) wk.querySelector('b').textContent = L(W.titel, UI); if (wk) wk.title = UI === 'nl' ? 'Andere wetgeving' : 'Other legislation'; } $('#pclose').setAttribute('aria-label', UI === 'nl' ? 'Sluiten' : 'Close');
+}
+zetUI();
+if (ALLEEN_NL) { const tl = $('#talen'); if (tl) tl.hidden = true; }
 document.querySelectorAll('#talen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === TEKST));
 ga(location.hash || '#' + W.handelingen[0].id, !!location.hash);
 })();

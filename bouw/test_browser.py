@@ -102,6 +102,18 @@ def kies_taal(page, taal):
     else:
         fout(page.url, f"taal {taal} niet te kiezen")
 
+NL_NUM_JS = r"""() => {
+  const LAT = ['bis','ter','quater','quinquies','sexies','septies','octies','nonies','decies','undecies','duodecies','terdecies','quaterdecies','quindecies','sexdecies','septdecies','octodecies','novodecies','vicies','unvicies','duovicies','tervicies','quatervicies'];
+  const uit = [];
+  document.querySelectorAll('.anum[lang="nl"] a.self').forEach(a => { if (/^Artikel \d+[a-z]$/.test(a.textContent.trim())) uit.push(`Engels nummer in de Nederlandse kop: ${a.textContent.trim()}`); });
+  document.querySelectorAll('[lang="nl"] a.xr[href^="#"]').forEach(a => {
+    const m = /^artikel (\d+) ([a-z]+)$/i.exec(a.textContent.trim()); if (!m || !LAT.includes(m[2].toLowerCase())) return;
+    const doel = 'art-' + m[1] + String.fromCharCode(97 + LAT.indexOf(m[2].toLowerCase()));
+    if (!a.getAttribute('href').endsWith('/' + doel)) uit.push(`${a.textContent.trim()} linkt naar ${a.getAttribute('href')}`);
+  });
+  return uit;
+}"""
+
 def lezer_controle(page, waar, d, scherm):
     hids = [h["id"] for h in d["handelingen"]]
     # desktop: elke handeling in alle drie de talen; telefoon: hoofdtekst in alle talen (breedte), de rest in het Engels
@@ -131,6 +143,11 @@ def lezer_controle(page, waar, d, scherm):
                 fout(f"{waar} {hid} {scherm} {taal}", f"{len(r['ontbreekt'])} eenheden niet op het scherm: {' '.join(r['ontbreekt'][:8])}")
             for m in r["mist"][:5]:
                 fout(f"{waar} {hid} {scherm} {taal}", f"woorden uit de gegevens niet op het scherm: {m}")
+            # Nederlandse nummers van ingevoegde EU-artikelen: "Artikel 5 bis", niet "Artikel 5a"; "artikel 45 terdecies" linkt naar 45l, niet naar 45b ("45 ter")
+            if taal != "en" and not next(h for h in d["handelingen"] if h["id"] == hid).get("bwb"):
+                nr = page.evaluate(NL_NUM_JS)
+                for m in nr[:3]:
+                    fout(f"{waar} {hid} {scherm} {taal}", m)
             # tussenkoppen van een bijlage in de inhoudsopgave: elk wijst naar een kop in de getoonde tekst
             kd = page.evaluate("() => [...document.querySelectorAll('#toc a.uk')].map(a => decodeURIComponent(a.getAttribute('href').slice(1))).filter(id => !document.getElementById(id))")
             if kd:
