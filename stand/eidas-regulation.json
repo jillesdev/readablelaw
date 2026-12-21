@@ -25,7 +25,10 @@
   "titel": {
    "en": "eIDAS",
    "nl": "eIDAS"
-  }
+  },
+  "wijzigingsoverwegingen": [
+   "32024R1183"
+  ]
  },
  "handelingen": [
   {
