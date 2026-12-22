@@ -51,7 +51,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 -d site   # bekijken op http://loca
 - Commit alleen de bestanden die bij de wijziging horen, met naam genoemd. Nooit `git add -A` of `git add .`.
 - Commit en push pas als Jilles daarom vraagt of het voorstel goedkeurt. Commitberichten in het Nederlands, kort en beschrijvend.
 - Na een push: controleer de run (met `gh run list` en `gh run view` als de GitHub CLI is geïnstalleerd, anders vraag je Jilles het verslag te bekijken). Bij een mislukte run lees je eerst het verslag voordat je iets verandert.
-- Het token voor pushen ("push readablelaw") verloopt op 1 januari 2027. Zie de Werknotitie.
+- Het token voor pushen ("push readablelaw") verloopt op 1 december 2027. Zie de Werknotitie.
 
 ## Werkwijze en toon
 
