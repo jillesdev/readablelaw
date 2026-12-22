@@ -328,7 +328,10 @@ def main():
         if r.get("ontbreekt"):
             delen.append("Nog niet in deze versie verwerkt: " + ", ".join(r["ontbreekt"]) + ".")
         delen.append(f'Opgehaald op {dat(reg.get("opgehaald", ""))}.')
-        url = f'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{r["celex"]}'
+        # de link gaat naar de versie die de bronregel noemt; app.js (eurLex) gebruikt hetzelfde nummer
+        url = f'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:{r["tekst"]}'
+        if r["tekst"] != r["celex"]:
+            docs["docs"][did]["tekst"] = r["tekst"]
         docs["docs"][did]["pre"] = f'<p>{" ".join(esc(x) for x in delen)} <a class="xref" href="{url}" target="_blank" rel="noopener">EUR-Lex ↗</a></p>'
     open(os.path.join(uit, "docs.json"), "w", encoding="utf-8").write(json.dumps(docs, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     for naam, blok in (("struct", S), ("cons", C)):

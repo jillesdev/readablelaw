@@ -340,6 +340,13 @@ function refLink(r) {
   if (!document.getElementById(id)) return `Art. ${esc(r)} <span class="tag off">geschrapt</span>`;
   return `<a class="xref" href="#${id}">Art. ${esc(r)}</a>`;
 }
+// EUR-Lex-link van een handeling: de versie die de pagina toont (test_browser.py). DOCS[id].tekst is het nummer van de
+// geconsolideerde versie; staat het vinkje Geconsolideerd uit, dan gaat de link naar de oorspronkelijke tekst.
+function eurLex(a) {
+  const id = 'cir-' + a.nr.replace('/', '-'), v = (DOCS[id] || {}).tekst;
+  return v && (CONSON || !CONS[id]) ? { url: `https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:${v}`, naam: 'Geconsolideerde versie op EUR-Lex' }
+                                    : { url: a.eli.replace(/\/eng$/, '/nld'), naam: 'Officiële tekst op EUR-Lex' };
+}
 function actPanel(nr) {
   const a = A[nr];
   let b = `<p class="ent">“${esc(a.type === 'Uitvoeringsverordening' ? 'Commission Implementing Regulation' : 'Commission Implementing Decision')} (EU) ${a.nr} of ${a.date.split('-').reverse().join('-').replace(/^(\d{4})-(\d\d)-(\d\d)$/, (m, y, mo, d) => `${+d} ${['January','February','March','April','May','June','July','August','September','October','November','December'][+mo - 1]} ${y}`)} laying down rules for the application of Regulation (EU) No 910/2014 ${esc(a.en)}”</p>`;
@@ -362,7 +369,7 @@ function actPanel(nr) {
   const ek = Object.keys(x.etsi || {}), cvk = cvKeys(a.nr);
   b += `<dt>ETSI-normen</dt><dd>${ek.length || cvk.length ? `<div class="echips">${normChips(a.nr)}</div>${normNote(a.nr)}` : '<span style="color:var(--muted)">' + (x.etsiUnknown ? esc(x.etsiUnknown) : (x.tstatus === 'geen' ? 'Onbekend: tekst niet beschikbaar in deze leesversie.' : 'Geen ETSI-verwijzing in de tekst.')) + '</span>'}${x.etsiSec ? '<br><span class="tag warn">afgeleid uit secundaire bron (docs.igrant.io), niet getoetst</span>' : ''}</dd>`;
   b += `</dl>`;
-  b += `<a class="btnlink" href="${a.eli}" target="_blank" rel="noopener">Officiële tekst op EUR-Lex <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9"/></svg></a>`;
+  b += `<a class="btnlink" href="${eurLex(a).url}" target="_blank" rel="noopener">${eurLex(a).naam} <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9"/></svg></a>`;
   openPanel(a.type, `${a.code} <span style="font-weight:400;color:var(--muted)">· ${esc(a.short)}</span>`, b);
 }
 function echip(k, vers) {
@@ -1025,7 +1032,7 @@ function renderDoc(id) {
   if (d.kind === 'cir') {
     const a = A[d.nrs[0]], x = AX[a.nr] || {};
     h += `<span>Grondslag ${a.basis.map(refLink).join(', ')}</span>`;
-    h += `<a class="xref" data-act="${a.nr}" href="#">Details</a><a class="xref" href="${a.eli}" target="_blank" rel="noopener">EUR-Lex ↗</a>`;
+    h += `<a class="xref" data-act="${a.nr}" href="#">Details</a><a class="xref" href="${eurLex(a).url}" target="_blank" rel="noopener">EUR-Lex ↗</a>`;
     const ek = Object.keys(x.etsi || {}); if (ek.length || cvKeys(a.nr).length) h += `<span class="echips">${normChips(a.nr)}</span>`;
   } else if (d.kind === 'arf') {
     h += `<span>Versie in deze leesversie: ${esc(ARF.meta.ver)} (${esc(ARF.meta.date)})</span><a class="xref" href="https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework" target="_blank" rel="noopener">GitHub ↗</a><span>© Europese Commissie, <a class="xref" href="https://creativecommons.org/licenses/by/4.0/deed.nl" target="_blank" rel="noopener">CC BY 4.0</a></span><a class="xref" href="#view/arf">${ARF.hlr.length} high-level requirements</a>`;

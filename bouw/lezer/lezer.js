@@ -18,7 +18,7 @@ if (ALLEEN_NL) { UI = 'nl'; TEKST = 'nl'; }
 const S = {
   en: { art: 'Article', annex: 'Annex', tekst: 'Text', recitals: 'Recitals', owNote: 'Recitals linked to this article by content, with the help of AI (Claude). Not official.', owOok: 'Also with', owBij: 'With', owVan: 'Recitals of', owWijzKop: 'Recitals of the amendment by', owWijzNote: 'An amending act has its own recitals with their own numbering: recital {n} below is not recital {n} of {x}.', owBijW: 'With the amendment', owOrig: 'Original text', contents: 'Contents', goto: 'Article…', top: 'Title and recitals',
         oj: 'Text: Official Journal of the European Union', cons: 'Consolidated version of', nocons: 'There is no consolidated version yet.',
-        eurlex: 'Open on EUR-Lex', notnl: 'This part is not in the Dutch version of the Official Journal. The English text is shown.',
+        eurlex: 'Open on EUR-Lex', eurlexOff: 'Open the latest official version on EUR-Lex', notnl: 'This part is not in the Dutch version of the Official Journal. The English text is shown.',
         notnl2: 'Not in the Dutch version of the Official Journal.', defin: 'Definition in', all: 'whole act', checked: 'Texts checked on',
         foot: 'Texts: Publications Office of the European Union (Cellar), © European Union, reused under Decision 2011/833/EU.',
         part: 'Part of', link: 'Link to this article', notfound: 'Not found:',
@@ -38,7 +38,7 @@ const S = {
         via: { nummer: 'on this article', onderdeel: 'on the part of the amending act', artikel: 'on the amending article', vermeld: 'mentions this article', regeling: 'on the amendment of this regulation', doc: 'document' } },
   nl: { art: 'Artikel', annex: 'Bijlage', tekst: 'Tekst', recitals: 'Overwegingen', owNote: 'Overwegingen die op inhoud aan dit artikel zijn gekoppeld, met hulp van AI (Claude). Niet officieel.', owOok: 'Ook bij', owBij: 'Bij', owVan: 'Overwegingen van', owWijzKop: 'Overwegingen bij de wijziging door', owWijzNote: 'Een wijzigingsbesluit heeft eigen overwegingen met een eigen nummering: overweging {n} hieronder is niet overweging {n} van {x}.', owBijW: 'Bij de wijziging', owOrig: 'Oorspronkelijke tekst', contents: 'Inhoud', goto: 'Artikel…', top: 'Titel en overwegingen',
         oj: 'Tekst: Publicatieblad van de Europese Unie', cons: 'Geconsolideerde versie van', nocons: 'Er is nog geen geconsolideerde versie.',
-        eurlex: 'Openen op EUR-Lex', notnl: 'Dit deel staat niet in de Nederlandse versie van het Publicatieblad. De Engelse tekst staat hieronder.',
+        eurlex: 'Openen op EUR-Lex', eurlexOff: 'Laatste officiële versie openen op EUR-Lex', notnl: 'Dit deel staat niet in de Nederlandse versie van het Publicatieblad. De Engelse tekst staat hieronder.',
         notnl2: 'Staat niet in de Nederlandse versie van het Publicatieblad.', defin: 'Definitie in', all: 'hele handeling', checked: 'Teksten gecontroleerd op',
         foot: 'Teksten: Publicatiebureau van de Europese Unie (Cellar), © Europese Unie, hergebruikt volgens Besluit 2011/833/EU.',
         part: 'Onderdeel van', link: 'Link naar dit artikel', notfound: 'Niet gevonden:',
@@ -598,9 +598,11 @@ function kopHtml(h) {
   const t = TEKST === 'nl' ? 'nl' : 'en';
   const cons = h.tekst && h.tekst.includes('-');
   const bron = cons ? `${s('cons')} ${datum(h.tekst.split('-')[1], UI)} (CELEX ${esc(h.tekst)}).` : `${s('oj')} (CELEX ${esc(h.celex)}). ${s('nocons')}`;
-  const eur = `https://eur-lex.europa.eu/legal-content/${UI === 'nl' ? 'NL' : 'EN'}/TXT/?uri=CELEX:${h.celex}`;
+  // de link opent de versie die de pagina noemt; bij een eigen consolidatie is dat de laatste officiële (test_browser.py)
+  const eur = `https://eur-lex.europa.eu/legal-content/${UI === 'nl' ? 'NL' : 'EN'}/TXT/?uri=CELEX:${cons ? h.tekst : h.celex}`;
+  const eurNaam = s(h.eigen && h.eigen.length ? 'eurlexOff' : 'eurlex');
   const bronTekst = h.bron ? `${esc(L(h.bron, UI))} <a href="${h.link}" target="_blank" rel="noopener">${UI === 'nl' ? 'Openen op wetten.overheid.nl' : 'Open on wetten.overheid.nl'}</a>`
-                           : `${bron} <a href="${eur}" target="_blank" rel="noopener">${esc(s('eurlex'))}</a>`;
+                           : `${bron} <a href="${eur}" target="_blank" rel="noopener">${esc(eurNaam)}</a>`;
   return `<header class="hkop" id="${h.id}/top"><div class="soort"><span class="tag">${esc(h.label || 'EU')}</span><span>${esc(kortVan(h))}</span></div>
 <h1 lang="${t}">${esc(L(h.naam, t))} <span style="font-weight:400;color:var(--muted)">${esc(L(h.datum, t))}</span></h1>
 <p class="ond" lang="${t}">${esc(L(h.titel, t))}</p>

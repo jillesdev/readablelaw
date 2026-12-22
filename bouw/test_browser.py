@@ -11,6 +11,8 @@ Per pagina, op desktop (1280 px, licht) en telefoon (390 px, donker):
     als artikel op het scherm, en elk woord van de tekst in de gegevens staat ook in de getoonde tekst (de opmaak in
     lezer.js verliest niets). Samen met test_tekst.py (bron -> gegevens) dekt dit bron -> scherm;
   - de inhoudsopgave linkt alleen naar artikelen die bestaan, en elke tussenkop van een bijlage daarin naar een kop in de tekst;
+  - de link naar EUR-Lex opent de versie die de pagina toont (geconsolideerd of oorspronkelijk), in het Engels en het
+    Nederlands, en op de uitgebreide eIDAS-pagina ook met het vinkje Geconsolideerd uit;
   - begrippenkaart en verbandenpagina: elke link naar een leesversie wijst naar een eenheid die bestaat.
 Verzoeken naar andere hosts (de bezoekersteller) worden geblokkeerd. Elke fout is een FOUT; de site gaat niet online.
 """
@@ -114,6 +116,57 @@ NL_NUM_JS = r"""() => {
   return uit;
 }"""
 
+def eurlex_lezer(page, waar, h, taal):
+    """De bronlink boven een handeling: naar de getoonde versie, in de taal van de interface."""
+    a = page.evaluate("() => [...document.querySelectorAll('.hkop .bron a')].map(a => [a.getAttribute('href'), a.textContent.trim()])")
+    if h.get("bwb"):
+        goed, naam = h["link"], "Openen op wetten.overheid.nl"   # Nederlandse wetgeving: de interface is altijd Nederlands
+    else:
+        goed = f"https://eur-lex.europa.eu/legal-content/{taal.upper()}/TXT/?uri=CELEX:{h.get('tekst') or h['celex']}"
+        # onze eigen consolidatie staat niet op EUR-Lex: de link zegt dat hij naar de laatste officiële versie gaat
+        naam = ({"en": "Open the latest official version on EUR-Lex", "nl": "Laatste officiële versie openen op EUR-Lex"} if h.get("eigen")
+                else {"en": "Open on EUR-Lex", "nl": "Openen op EUR-Lex"})[taal]
+    if a != [[goed, naam]]:
+        fout(waar, f"bronlink is {a}, verwacht {goed} ({naam})")
+
+def eurlex_eidas(page, waar):
+    """Uitgebreide eIDAS-pagina: de bronregel van elke handeling noemt de getoonde versie. De links boven de tekst, in de
+    bronregel en in het detailpaneel gaan daarheen; zonder het vinkje Geconsolideerd naar de oorspronkelijke tekst."""
+    ids = page.evaluate("() => { const d = JSON.parse(document.getElementById('docs').textContent).docs; return Object.keys(d).filter(k => d[k].kind === 'cir'); }")
+    n = 0
+    for did in ids:
+        page.evaluate("h => { location.hash = '#doc/' + h; }", did)
+        try:
+            page.wait_for_function("nr => { const a = document.querySelector('.dmeta a[data-act]'); return a && a.dataset.act === nr; }", arg=did[4:].replace("-", "/"), timeout=15000)
+        except Exception:
+            fout(f"{waar} {did}", "handeling opent niet"); continue
+        for aan in ((True, False) if page.locator("#optCons").count() else (None,)):
+            if aan is not None and page.evaluate("() => document.getElementById('optCons').checked") != aan:
+                page.evaluate("() => document.getElementById('optCons').click()")
+            r = page.evaluate("""() => {
+              const bron = document.querySelector('#docbody details.preface');
+              document.querySelector('.dmeta a[data-act]').click();
+              return {tekst: bron.textContent, bron: bron.querySelector('a').getAttribute('href'),
+                      kop: document.querySelector('.dmeta a[href*="eur-lex"]').getAttribute('href'),
+                      paneel: [...document.querySelectorAll('a.btnlink')].filter(a => /EUR-Lex/.test(a.textContent)).map(a => a.getAttribute('href'))}; }""")
+            cons = re.search(r"geconsolideerde versie (0\w+-\d{8})", r["tekst"])
+            celex = re.search(r"CELEX (3\w+)", r["tekst"]).group(1)
+            basis = "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:"
+            if r["bron"] != basis + (cons.group(1) if cons else celex):
+                fout(f"{waar} {did}", f"link in de bronregel is {r['bron']}")
+            if cons and aan is not False:
+                goed = basis + cons.group(1)
+            else:
+                soort = "dec_impl" if celex[5] == "D" else "reg_impl"
+                goed = f"https://eur-lex.europa.eu/eli/{soort}/{celex[1:5]}/{int(celex[6:])}/oj/nld"
+            if r["kop"] != goed or r["paneel"] != [goed]:
+                fout(f"{waar} {did} geconsolideerd={aan}", f"EUR-Lex-link is {r['kop']} en {r['paneel']}, verwacht {goed}")
+            n += 1
+        if page.locator("#optCons").count():
+            page.evaluate("() => document.getElementById('optCons').click()")   # weer aan
+    if n < 30:
+        fout(waar, f"maar {n} EUR-Lex-links gecontroleerd")
+
 def lezer_controle(page, waar, d, scherm):
     hids = [h["id"] for h in d["handelingen"]]
     # desktop: elke handeling in alle drie de talen; telefoon: hoofdtekst in alle talen (breedte), de rest in het Engels
@@ -132,6 +185,8 @@ def lezer_controle(page, waar, d, scherm):
         talen = ("en", "nl", "ennl") if scherm == "desktop" or i == 0 else ("en",)
         for taal in talen:
             kies_taal(page, taal)
+            if scherm == "desktop" and taal != "ennl":
+                eurlex_lezer(page, f"{waar} {hid} {taal}", next(h for h in d["handelingen"] if h["id"] == hid), taal)
             for _ in range(15):   # het opnieuw tekenen kan even duren (telefoon, grote handeling)
                 r = page.evaluate(TEKST_JS, taal)
                 if r.get("fout") or not (r["mist"] or r["ontbreekt"]):
@@ -230,6 +285,8 @@ def main():
                 if is_lezer:
                     d = json.loads(page.locator("script#wet").text_content())
                     lezer_controle(page, naam, d, scherm)
+                elif naam == "eidas" and scherm == "desktop":
+                    eurlex_eidas(page, waar)
                 elif naam in ("begrippen", "verbanden") and scherm == "desktop":
                     if naam == "begrippen":
                         page.locator("details").evaluate_all("ds => ds.forEach(d => d.open = true)")
