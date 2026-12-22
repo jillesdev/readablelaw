@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-Vastgelegd op 17 december 2026. Alleen feiten over het product, geen vormgeving. Hoe de site technisch werkt staat in `README.md`.
+Vastgelegd op 17 december 2026, doelgroep verruimd op 22 december 2026. Alleen feiten over het product, geen vormgeving. Hoe de site technisch werkt staat in `README.md`.
 
 ## Platform
 
@@ -10,7 +10,12 @@ web
 
 ## Users
 
-Juristen en beleidsmedewerkers die met digitale EU-wetgeving en aanverwante Nederlandse wetgeving werken. Eerst collega's van de maker, daarna iedereen.
+Mensen die in hun werk met digitale EU-wetgeving en aanverwante Nederlandse wetgeving moeten werken. Eerst collega's van de maker, daarna iedereen. Twee groepen:
+
+- **Juristen en beleidsmedewerkers.** Zij zoeken een bepaling op, leggen haar uit en citeren haar, of bestuderen een hele wet.
+- **IT-architecten en developers.** Zij zoeken wat een systeem moet kunnen en vanaf wanneer, en verwijzen daarnaar in een ontwerp of ticket. Daarvoor moeten ook de uitvoeringshandelingen, technische bijlagen en verwijzingen naar normen goed te vinden zijn, zonder juridische voorkennis.
+
+Er is één site met één tekst voor beide groepen. De wettekst blijft leidend: geen vereenvoudigde versie die haar vervangt.
 
 Twee situaties wegen even zwaar, en geen van beide mag ten koste van de ander gaan:
 
@@ -21,7 +26,7 @@ Twee situaties wegen even zwaar, en geen van beide mag ten koste van de ander ga
 
 Readable Law (https://readablelaw.eu) geeft leesbare versies van wetgeving: de actuele tekst, wijzigingen gemarkeerd, uitvoeringshandelingen en toelichtingen bij het artikel, Engels en Nederlands naast elkaar.
 
-Het doel is het lezen van wetgeving leuker en overzichtelijker te maken. Het is geslaagd als een jurist hier een bepaling met haar context sneller vindt en beter begrijpt dan bij de officiële bron, en op de tekst kan vertrouwen.
+Het doel is het lezen van wetgeving leuker en overzichtelijker te maken. Het is geslaagd als een lezer hier een bepaling met haar context sneller vindt en beter begrijpt dan bij de officiële bron, en op de tekst kan vertrouwen.
 
 ## Positioning
 
@@ -37,7 +42,7 @@ De samenhang tussen wetten (verbanden, matrix, begrippenkaart) is een waardevoll
 
 - **Twee onderdelen.** Digitale EU-wetgeving is openbaar: 28 wetten in zes thema's. De werkset is er voor collega's: 4 leesversies, alleen via de link, met `noindex` en niet in de sitemap. Een openbare pagina verwijst nooit naar de werkset.
 - **Twee interfaces.** eIDAS uitgebreid heeft een eigen, rijke interface; alle andere leesversies gebruiken de algemene lezer. Ze delen huisstijl, kopbalk en opmaak, en een wijziging in de een gaat mee in de ander.
-- **Gebruik.** Op desktop en telefoon, in licht en donker. Bezoekers citeren uit de tekst in juridische stukken en kunnen per bepaling feedback geven.
+- **Gebruik.** Op desktop en telefoon, in licht en donker. Bezoekers citeren uit de tekst in juridische stukken, verwijzen ernaar in ontwerpen en tickets, en kunnen per bepaling feedback geven.
 - **Bronnen.** EU-teksten van het Publicatiebureau (Cellar), Nederlandse wetgeving uit het Basiswettenbestand, toelichtingen uit de officiële bekendmakingen. Elke maandag opnieuw gecontroleerd.
 
 ## Capabilities and Constraints

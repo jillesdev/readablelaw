@@ -1,17 +1,21 @@
 # Readable Law (leesversies)
 
-Leesbare versies van wetgeving op https://readablelaw.eu: de actuele tekst, wijzigingen gemarkeerd, uitvoeringshandelingen en toelichtingen bij het artikel, Engels en Nederlands naast elkaar. Doel: het lezen van wetgeving leuker en overzichtelijker maken, eerst voor collega's van de maker (Jilles Verweij), daarna voor iedereen.
+Leesbare versies van wetgeving op https://readablelaw.eu: de actuele tekst, wijzigingen gemarkeerd, uitvoeringshandelingen en toelichtingen bij het artikel, Engels en Nederlands naast elkaar. Doel: het lezen van wetgeving leuker en overzichtelijker maken, eerst voor collega's van de maker (Jilles Verweij), daarna voor iedereen. Doelgroep: juristen en beleidsmedewerkers, en IT-architecten en developers (zie `PRODUCT.md`).
 
 ## Waar wat staat
 
 - `README.md`: hoe de site werkt (opbouw, twee soorten leesversies, functies, eigen consolidatie, toelichtingen, bijwerken). Openbaar.
-- `Werknotitie.md`: stand van zaken, open punten, keuzes, accounts en verloop. Lees deze aan het begin van elke sessie. Werk aan het eind **Stand nu** bij (overschrijven) en vul **Verloop** aan met datum. Staat niet in git.
+- `PRODUCT.md`: voor wie de site is, wat die belooft en de vaste grenzen. Openbaar.
+- `Plan.md`: de onderwerpen waaraan we werken, hoogstens drie, elk met doel, grenzen en "klaar als". Lees dit aan het begin van elke sessie. Staat niet in git.
+- `Werknotitie.md`: stand van zaken, open punten, keuzes en accounts. Lees deze aan het begin van elke sessie. Werk aan het eind **Stand nu** bij (overschrijven). Staat niet in git.
+- `Verloop.md`: de geschiedenis. Niet standaard lezen: alleen gericht zoeken als de geschiedenis ertoe doet. Voeg aan het eind van een sessie onderaan een regel toe, met datum. Staat niet in git.
+- `Andere sites.md`: vergelijking met andere sites (december 2026). Alleen lezen als dat nodig is. Staat niet in git.
 - Een nieuwe functie of werkwijze komt in de README, een keuze of tussenstand in de Werknotitie.
 
 ## Harde regels
 
 1. **Openbaar.** De repository en de site zijn openbaar. Geen enkel spoor naar de werkgever van de maker: niet in pagina's, commits, README of code. De verboden termen staan in `VERBODEN` in `bouw/controle.py`. Alleen in de wettekst zelf mag de werkgever voorkomen (`--wettekst`, nu alleen bij het Handelsregister). Geen geheimen of tokens in de repository.
-2. **Werknotitie.md nooit committen.** Ze staat in `.gitignore` en dat blijft zo.
+2. **De eigen werkdocumenten nooit committen**: `Werknotitie.md`, `Plan.md`, `Verloop.md` en `Andere sites.md`. Ze staan in `.gitignore` en dat blijft zo.
 3. **Geen ETSI-tekst**, alleen nummer, titel en link naar etsi.org (auteursrecht). ARF-tekst mag, onder CC BY 4.0 met naamsvermelding.
 4. **eIDAS blijft gelijk.** Na elke wijziging in de gedeelde bouwstraat (`bouwen.py`, `omzetten.py`, `koppelen.py`, `markeren.py`, `ophalen.py`, `eu_wetgeving.py`) bouw je eIDAS opnieuw en vergelijk je `site/eidas/index.html` byte voor byte met de versie van vóór de wijziging. Een verschil is alleen goed als het bedoeld is, en dan meld je het.
 5. **Twee interfaces gelijk houden.** eIDAS (`bouw/interface/`) en de algemene lezer (`bouw/lezer/`) delen huisstijl, kopbalk en opmaak. Een wijziging in de een pas je in de ander mee aan, of je meldt waarom niet. Wat beide nodig hebben (kleuren, thema, taal, zijpaneel, definitiepopup, wisselmenu, kopbalkknoppen) staat in `bouw/gedeeld/`; de startpagina leest het palet daar ook; zet het daar en niet opnieuw in een van beide. Let op: de gedeelde opmaak staat vóór de eigen opmaak, dus een eigen regel met dezelfde specificiteit wint.
@@ -29,7 +33,7 @@ Leesbare versies van wetgeving op https://readablelaw.eu: de actuele tekst, wijz
 .venv/bin/python bouw/test_leesversies.py        # controle van de gebouwde site; --eidas OUD.html voor regel 4
 .venv/bin/python bouw/test_tekst.py              # tekst van elke leesversie woord voor woord tegen de bron
 .venv/bin/python bouw/test_browser.py [MAP]      # elke pagina in de browser (Playwright, lokaal met Chrome), 2 minuten
-python3 -m http.server 8765 -d site              # bekijken op http://localhost:8765
+python3 -m http.server 8765 --bind 127.0.0.1 -d site   # bekijken op http://localhost:8765
 ```
 
 - De bouw vraagt Python 3.12, net als de workflow. De systeem-`python3` van de Mac is 3.9 en werkt niet. `.venv` (niet in git) heeft Python 3.12 met lxml, beautifulsoup4 en playwright. Ontbreekt die: `brew install python@3.12 && python3.12 -m venv .venv && .venv/bin/pip install lxml beautifulsoup4 playwright`.
@@ -51,9 +55,12 @@ python3 -m http.server 8765 -d site              # bekijken op http://localhost:
 
 ## Werkwijze en toon
 
+- Eén sessie per onderwerp uit `Plan.md`. Maak eerst een plan en begin pas na akkoord van Jilles. Staat een wens niet in `Plan.md`, meld dat dan voordat je begint. Kleine reparaties mogen zonder.
+- Brainstormen gebeurt in het Claude-project "Readable Law", niet hier. Dat project kan deze sessie niet zien: wat het moet weten, staat in de bestanden hierboven.
+- `--bind 127.0.0.1` houdt de lokale server onbereikbaar voor andere apparaten. Laat het alleen weg om op een telefoon te testen, op een vertrouwd netwerk. Stop de server aan het eind van de sessie.
 - Communicatie in het Nederlands, beknopt, conclusie voorop. Geen opsomming van stappen achteraf.
 - Teksten op de site zijn tweetalig (Engels en Nederlands). EU-documenten zijn standaard Engels.
 - Datums voluit: 4 december 2026.
 - Bij een ontwerp- of inrichtingskeuze eerst de opties naast elkaar laten zien (bijvoorbeeld als schermafbeeldingen), dan pas bouwen.
-- Werk de README en de Werknotitie bij in dezelfde sessie als de wijziging.
+- Werk de README, de Werknotitie en `Verloop.md` bij in dezelfde sessie als de wijziging. Is een onderwerp klaar, haal het dan uit `Plan.md`.
 - Twijfel over wat de wet zegt of wat een bron bedoelt: melden en voorleggen, niet gokken.

@@ -17,6 +17,9 @@ bouwlog.txt
 .DS_Store
 
 
-# Eigen werkdocument, nooit online
+# Eigen werkdocumenten, nooit online
 Werknotitie.md
+Plan.md
+Verloop.md
+Andere sites.md
 .venv/
