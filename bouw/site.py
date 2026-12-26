@@ -222,10 +222,10 @@ KENMERKEN = """<section class="kenmerken"><div class="wrap">
 <p class="en">See what changed, and by which act.</p><p class="nl">Zie wat er veranderde, en door welke handeling.</p>
 </div>
 <div class="kenmerk">
-<h3 class="en">Implementing acts in place</h3><h3 class="nl">Uitvoeringshandelingen ter plekke</h3>
+<h3 class="en">Implementing acts included</h3><h3 class="nl">Uitvoeringshandelingen erbij</h3>
 <div class="proef chips"><span class="en">Article 5a: implementing acts</span><span class="nl">Artikel 5 bis: uitvoeringshandelingen</span>
 <a href="eidas-regulation/#2024-2977">2024/2977</a><a href="eidas-regulation/#2024-2979">2024/2979</a><a href="eidas-regulation/#2024-2980">2024/2980</a><a href="eidas-regulation/#2024-2982">2024/2982</a><a href="eidas-regulation/#2026-798">2026/798</a></div>
-<p class="en">Open the detailed rules right next to the article.</p><p class="nl">Open de uitgewerkte regels direct naast het artikel.</p>
+<p class="en">Read the detailed rules on the same page as the law.</p><p class="nl">Lees de uitgewerkte regels op dezelfde pagina als de wet.</p>
 </div>
 <div class="meer"><h3 class="en">And also</h3><h3 class="nl">En verder</h3>
 <div><b class="en">Recitals with the article</b><b class="nl">Overwegingen bij het artikel</b>: <span class="en">the recitals that explain it</span><span class="nl">de overwegingen die het toelichten</span></div>

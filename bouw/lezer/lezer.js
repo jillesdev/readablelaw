@@ -186,11 +186,23 @@ const TUSSEN_EN = String.raw`(?:\s|,|\(\w{1,4}\)|\d+[a-z]?\b|paragraphs?\b|point
 const TUSSEN_NL = String.raw`(?:\s|,|\(\w{1,4}\)|\b\w{1,3}\)|\d+[a-z]?\b|leden\b|lid\b|punten\b|punt\b|onder\b|alinea\b|eerste\b|tweede\b|derde\b|vierde\b|vijfde\b|zesde\b|en\b|tot\b|met\b|of\b)*?`;
 const NA_EN = new RegExp('^' + TUSSEN_EN + String.raw`\b(?:of|in) (this (?:Regulation|Directive)|(Regulation|Directive|Decision) (?:\((?:EU|EC|EU, Euratom)\) (?:No )?)?(\d{1,4})\/(\d{1,4})(?:\/(?:EU|EC|EEC))?)`);
 const NA_NL = new RegExp('^' + TUSSEN_NL + String.raw`\bvan (deze (?:verordening|richtlijn)|(Verordening|Richtlijn|Besluit) (?:\((?:EU|EG)\) (?:nr\. )?)?(\d{1,4})\/(\d{1,4})(?:\/(?:EU|EG|EEG))?)`);
+// "artikel 2, lid 3, van de bijlage bij Aanbeveling 2003/361/EG": het artikel staat in die bijlage, niet in deze wet. Een aanbeveling
+// met nummer linkt naar EUR-Lex in de taal van de tekst; is het document niet zeker ("die aanbeveling", "die bijlage"), dan geen link.
+const BIJLAGE_EN = new RegExp('^' + TUSSEN_EN + String.raw`\bof (?:that Annex\b|the Annex to (?!this\b)(?:(?:Commission |Council )?Recommendation (?:\((?:EU|EC)\) (?:No )?)?(\d{4})\/(\d{1,4}))?)`);
+const BIJLAGE_NL = new RegExp('^' + TUSSEN_NL + String.raw`\bvan (?:die bijlage\b|de bijlage bij (?!deze\b|dit\b)(?:Aanbeveling (?:\((?:EU|EG)\) (?:nr\. )?)?(\d{4})\/(\d{1,4}))?)`);
+// null: het artikel hoort niet bij de bijlage van een ander document
+function bijlageElders(rest, m, t) {
+  const b = (t === 'en' ? BIJLAGE_EN : BIJLAGE_NL).exec(rest);
+  if (!b) return null;
+  return b[1] ? `<a class="xr ext" href="https://eur-lex.europa.eu/legal-content/${t.toUpperCase()}/TXT/?uri=CELEX:3${b[1]}H${b[2].padStart(4, '0')}" target="_blank" rel="noopener">${m}</a>` : m;
+}
 function verwijzingen(html, h, t) {
   const heeft = (act, id) => act.eenheden.some(u => u.id === id);
   if (t === 'en') {
     html = html.replace(/\b(Articles?) (\d+[a-z]?)((?:\(\d+[a-z]?\))?)/g, (m, w, n, lid, off, str) => {
-      const na = NA_EN.exec(str.slice(off + m.length, off + m.length + 160));
+      const rest = str.slice(off + m.length, off + m.length + 160), elders = bijlageElders(rest, m, 'en');
+      if (elders !== null) return elders;
+      const na = NA_EN.exec(rest);
       let act = h, url = null, site = null;
       if (na && na[2]) { const d = doelHandeling(na[2], na[3], na[4]); if (d.intern) act = d.intern; else { url = d.url; site = d.site; } }
       if (site) return `<a class="xr" href="${site.art.replace('{n}', n)}">${m}</a>`;
@@ -204,7 +216,9 @@ function verwijzingen(html, h, t) {
     html = html.replace(/\b(Regulation|Directive|Decision) (?:\((?:EU|EC|EU, Euratom)\) (?:No )?(\d{1,4})\/(\d{1,4})|(\d{4})\/(\d{1,4})\/(?:EU|EC|EEC)\b)/g, (m, soort, a, b, c, d) => link(m, doelHandeling(soort, a || c, b || d), h));
   } else {
     html = html.replace(new RegExp(`\\b(artikelen|artikel) (\\d+)( (?:${LAT_RE})\\b)?`, 'gi'), (m, w, n, r, off, str) => {
-      const na = NA_NL.exec(str.slice(off + m.length, off + m.length + 160));
+      const rest = str.slice(off + m.length, off + m.length + 160), elders = bijlageElders(rest, m, 'nl');
+      if (elders !== null) return elders;
+      const na = NA_NL.exec(rest);
       let act = h, url = null, site = null;
       if (na && na[2]) { const d = doelHandeling(na[2], na[3], na[4]); if (d.intern) act = d.intern; else { url = d.url; site = d.site; } }
       const nr = n + (r ? ROMEINS[r.trim().toLowerCase()] || '' : '');

@@ -13,6 +13,8 @@ Per pagina, op desktop (1280 px, licht) en telefoon (390 px, donker):
   - de inhoudsopgave linkt alleen naar artikelen die bestaan, en elke tussenkop van een bijlage daarin naar een kop in de tekst;
   - de link naar EUR-Lex opent de versie die de pagina toont (geconsolideerd of oorspronkelijk), in het Engels en het
     Nederlands, en op de uitgebreide eIDAS-pagina ook met het vinkje Geconsolideerd uit;
+  - "artikel 2 van de bijlage bij Aanbeveling 2003/361/EG" linkt naar die aanbeveling op EUR-Lex, in de taal van de tekst, en
+    nooit naar artikel 2 van de wet op de pagina; bij "die aanbeveling" of "die bijlage" staat er geen link;
   - begrippenkaart en verbandenpagina: elke link naar een leesversie wijst naar een eenheid die bestaat.
 Verzoeken naar andere hosts (de bezoekersteller) worden geblokkeerd. Elke fout is een FOUT; de site gaat niet online.
 """
@@ -116,6 +118,32 @@ NL_NUM_JS = r"""() => {
   return uit;
 }"""
 
+# "artikel 2, lid 3, van de bijlage bij Aanbeveling 2003/361/EG": het artikel hoort bij het andere document. Zoekt in de getoonde
+# tekst (artikelen en overwegingen), los van de herkenning in lezer.js, en geeft per plek het verwachte en het gevonden doel.
+BIJLAGE_JS = r"""() => {
+  document.querySelectorAll('details.ow').forEach(d => { d.open = true; });
+  return new Promise(klaar => setTimeout(() => {
+    const uit = {n: 0, mis: []};
+    // tussen het artikel en de bijlage alleen leden, punten en nummers: geen ander artikel, geen einde van de zin
+    const ZIN = {en: /\bArticles? \d+[a-z]?(?:\(\d+[a-z]?\))?(?=((?:(?!Article|Annex|\. |;)[^\n]){0,60}?) of (that Annex\b|the Annex to (?!this\b)(?:(?:Commission |Council )?Recommendation (?:\((?:EU|EC)\) )?(\d{4})\/(\d+))?))/g,
+                 nl: /\bartikel(?:en)? \d+(?: [a-z]+(?:ies|bis|ter|quater))?(?=((?:(?!artikel|bijlage|\. |;)[^\n]){0,60}?) van (die bijlage\b|de bijlage bij (?!deze\b|dit\b)(?:Aanbeveling (?:\((?:EU|EG)\) )?(\d{4})\/(\d+))?))/gi};
+    document.querySelectorAll('article.u p, article.u span[lang], details.ow [lang]').forEach(p => {
+      if (p.querySelector('p, [lang]') || p.closest('.begr')) return;   // de begrippenlijst toont platte tekst, zonder links
+      const taal = p.closest('[lang]').lang, zin = ZIN[taal]; if (!zin) return;
+      const tekst = p.textContent; if (!/Annex|bijlage/i.test(tekst)) return;
+      const links = [...p.querySelectorAll('a.xr')].map(a => { const r = document.createRange(); r.setStart(p, 0); r.setEndBefore(a); return [r.toString().length, a.getAttribute('href')]; });
+      for (const m of tekst.matchAll(zin)) {
+        uit.n++;
+        const l = links.find(x => x[0] === m.index), is = l ? l[1] : null;
+        const goed = m[3] ? `https://eur-lex.europa.eu/legal-content/${taal.toUpperCase()}/TXT/?uri=CELEX:3${m[3]}H${m[4].padStart(4, '0')}` : null;
+        if (is !== goed) uit.mis.push(`"${tekst.slice(m.index, m.index + 70)}" (${taal}) linkt naar ${is}, verwacht ${goed || 'geen link'}`);
+      }
+    });
+    klaar(uit);
+  }, 50));
+}"""
+BIJLAGEN = Counter()   # gecontroleerde plekken per pagina
+
 def eurlex_lezer(page, waar, h, taal):
     """De bronlink boven een handeling: naar de getoonde versie, in de taal van de interface."""
     a = page.evaluate("() => [...document.querySelectorAll('.hkop .bron a')].map(a => [a.getAttribute('href'), a.textContent.trim()])")
@@ -203,6 +231,11 @@ def lezer_controle(page, waar, d, scherm):
                 nr = page.evaluate(NL_NUM_JS)
                 for m in nr[:3]:
                     fout(f"{waar} {hid} {scherm} {taal}", m)
+            if scherm == "desktop" and taal != "ennl":
+                bl = page.evaluate(BIJLAGE_JS)
+                BIJLAGEN[waar] += bl["n"]
+                for m in bl["mis"]:
+                    fout(f"{waar} {hid} {taal}", f"artikel uit de bijlage van een ander document: {m}")
             # tussenkoppen van een bijlage in de inhoudsopgave: elk wijst naar een kop in de getoonde tekst
             kd = page.evaluate("() => [...document.querySelectorAll('#toc a.uk')].map(a => decodeURIComponent(a.getAttribute('href').slice(1))).filter(id => !document.getElementById(id))")
             if kd:
@@ -301,6 +334,9 @@ def main():
             print(f"  {naam}", flush=True)
         browser.close()
     srv.shutdown()
+    if "nis2" in [p[0] for p in paginas] and not BIJLAGEN["nis2"]:
+        fout("nis2", "geen enkel artikel uit de bijlage bij Aanbeveling 2003/361 gevonden: de controle zelf werkt niet meer")
+    print(f"  artikelen uit de bijlage van een ander document: {sum(BIJLAGEN.values())} plekken gecontroleerd")
     print(f"test_browser: {n} pagina's geladen (desktop en telefoon), {len(FOUTEN)} fout(en)")
     return 1 if FOUTEN else 0
 
