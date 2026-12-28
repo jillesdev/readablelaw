@@ -23,3 +23,6 @@ Plan.md
 Verloop.md
 Andere sites.md
 .venv/
+
+# Rollen en rechten voor Claude Code, alleen lokaal
+.claude/

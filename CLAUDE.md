@@ -46,21 +46,33 @@ python3 -m http.server 8765 --bind 127.0.0.1 -d site   # bekijken op http://loca
 
 ## Git en publiceren
 
-- Eén branch: `main`. Een push met een wijziging in `bouw/`, `site.json` of `.github/workflows/` start de workflow `bijwerken.yml`. Die bouwt uit de cache en publiceert op GitHub Pages. Elke maandag om 04:23 UTC haalt de workflow de bronnen op.
+- `main` is wat online staat. Aan een onderwerp uit `Plan.md` werk je lokaal op een eigen branch, `onderwerp/<naam>`. Kleine reparaties mogen op `main`. Een push naar `main` met een wijziging in `bouw/`, `site.json` of `.github/workflows/` start de workflow `bijwerken.yml`. Die bouwt uit de cache en publiceert op GitHub Pages. Elke maandag om 04:23 UTC haalt de workflow de bronnen op.
 - De workflow legt zelf `stand/` vast. Haal daarom altijd eerst binnen: `git pull --rebase`, dan `git push`.
 - Commit alleen de bestanden die bij de wijziging horen, met naam genoemd. Nooit `git add -A` of `git add .`.
-- Commit en push pas als Jilles daarom vraagt of het voorstel goedkeurt. Commitberichten in het Nederlands, kort en beschrijvend.
+- Op een onderwerpbranch commit je zonder te vragen. Samenvoegen met `main` en pushen doe je pas als Jilles "publiceer" zegt. Op `main` commit en push je pas als Jilles daarom vraagt of het voorstel goedkeurt. Een onderwerpbranch push je niet. Commitberichten in het Nederlands, kort en beschrijvend.
 - Na een push: controleer de run (met `gh run list` en `gh run view` als de GitHub CLI is geïnstalleerd, anders vraag je Jilles het verslag te bekijken). Bij een mislukte run lees je eerst het verslag voordat je iets verandert.
 - Het token voor pushen ("push readablelaw") verloopt op 1 december 2027. Zie de Werknotitie.
 
 ## Werkwijze en toon
 
-- Eén sessie per onderwerp uit `Plan.md`. Maak eerst een plan en begin pas na akkoord van Jilles. Staat een wens niet in `Plan.md`, meld dat dan voordat je begint. Kleine reparaties mogen zonder.
+- Eén sessie per onderwerp uit `Plan.md`. Staan de keuzes van een onderwerp in `Plan.md` onder "Keuzes", dan werk je het uit volgens "Werken met agents". Zo niet, maak dan eerst een plan en begin pas na akkoord van Jilles. Staat een wens niet in `Plan.md`, meld dat dan voordat je begint. Kleine reparaties mogen zonder.
 - Brainstormen gebeurt in het Claude-project "Readable Law", niet hier. Dat project kan deze sessie niet zien: wat het moet weten, staat in de bestanden hierboven.
 - `--bind 127.0.0.1` houdt de lokale server onbereikbaar voor andere apparaten. Laat het alleen weg om op een telefoon te testen, op een vertrouwd netwerk. Stop de server aan het eind van de sessie.
 - Communicatie in het Nederlands, beknopt, conclusie voorop. Geen opsomming van stappen achteraf.
 - Teksten op de site zijn tweetalig (Engels en Nederlands). EU-documenten zijn standaard Engels.
 - Datums voluit: 4 december 2026.
-- Bij een ontwerp- of inrichtingskeuze eerst de opties naast elkaar laten zien (bijvoorbeeld als schermafbeeldingen), dan pas bouwen.
+- Bij een ontwerp- of inrichtingskeuze die niet in `Plan.md` staat en niet past in een bestaand patroon: eerst de opties naast elkaar laten zien (bijvoorbeeld als schermafbeeldingen), dan pas bouwen.
 - Werk de README, de Werknotitie en `Verloop.md` bij in dezelfde sessie als de wijziging. Is een onderwerp klaar, haal het dan uit `Plan.md`.
-- Twijfel over wat de wet zegt of wat een bron bedoelt: melden en voorleggen, niet gokken.
+- Twijfel over wat de wet zegt of wat een bron bedoelt: melden en voorleggen, niet gokken. Bij het werken met agents betekent dat: niet tonen en in het verslag zetten.
+
+## Werken met agents
+
+Voor een onderwerp waarvan de keuzes in `Plan.md` staan. De hoofdsessie is de hoofdagent en stuurt `bouwer` en `tester` aan (`.claude/agents/`, niet in git).
+
+1. **Begin.** `git status` moet schoon zijn, op de bekende losse bestanden na (`.github/hooks/`, `bouw/naast/`, `bouw/test_naast.js`). Haal `main` binnen en maak de branch. Bewaar een kopie van de gebouwde `site/` onder `/tmp` om mee te vergelijken.
+2. **Verdeel** het onderwerp in kleine opdrachten met elk een eigen "klaar als". Eén bouwer tegelijk, in deze map en niet in een worktree: de opgehaalde teksten staan niet in git en ontbreken daar.
+3. **Bouwen, dan testen.** Na elke opdracht controleert de tester. Bij "Afgekeurd" gaat het terug naar de bouwer, hoogstens drie keer. Daarna haal je dat deel eruit en meld je het.
+4. **Zelf kiezen.** Kleine, omkeerbare keuzes maak je zelf: de eenvoudigste oplossing die past bij wat er is. Noteer ze voor het verslag. Vraag tussendoor niets aan Jilles.
+5. **Wel stoppen** bij: een harde regel die in de weg zit, tekst van een wet die zou veranderen, een nieuwe dienst, kosten of een account, of iets wat niet terug te draaien is. Maak de rest van het onderwerp wel af.
+6. **Slot.** Werk README, Werknotitie en `Verloop.md` bij. Geef een verslag van hoogstens één scherm: wat is er nu, wat vond de tester, welke keuzes maakte je zelf, wat bleef open, waar kan Jilles het bekijken. Vraag dan alleen: "Publiceren?"
+7. **Na "publiceer".** Voeg samen, push, controleer de run en bekijk de site online. Gaat de run mis, dan blijft de vorige versie staan. Lees het verslag en meld het.
