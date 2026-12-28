@@ -218,13 +218,22 @@ def eidas_codes(page, waar):
         page.evaluate("() => document.querySelectorAll('section.view:not([hidden]) details').forEach(d => { d.open = true; })")
         page.wait_for_timeout(100)
         codes(page, f"{waar} tabblad {v}")
+        if v == "gloss":
+            vindplaatsen = page.evaluate("() => [...new Set([...document.querySelectorAll('.gsrc a')].map(a => a.getAttribute('href')))]")
     for did in page.evaluate("() => { const d = JSON.parse(document.getElementById('docs').textContent).docs; return Object.keys(d).filter(k => d[k].kind === 'cir'); }"):
         page.evaluate("h => { location.hash = '#doc/' + h; }", did)
         page.wait_for_function("nr => { const a = document.querySelector('.dmeta a[data-act]'); return a && a.dataset.act === nr; }", arg=did[4:].replace("-", "/"), timeout=15000)
         codes(page, f"{waar} {did}", True)
+        # tabblad Begrippen: elke vindplaats in deze handeling staat op de pagina (2015/1502 en 2025/2531, 28 december 2026)
+        for h in [h for h in vindplaatsen if h.startswith(f"#doc/{did}/")]:
+            if not page.evaluate("i => !!document.getElementById(i)", h.split("/", 2)[2]):
+                fout(waar, f"tabblad Begrippen: vindplaats {h} bestaat niet")
     page.evaluate("() => { location.hash = '#art-3'; }")
     page.wait_for_function("() => !document.getElementById('v-text').hidden", timeout=15000)
     codes(page, f"{waar} tekst", True)
+    for h in [h for h in vindplaatsen if not h.startswith("#doc/")]:
+        if not page.evaluate("i => !!document.getElementById(i)", h[1:]):
+            fout(waar, f"tabblad Begrippen: vindplaats {h} bestaat niet")
     for c in page.evaluate("""() => [...new Set([...document.querySelectorAll('#v-text [data-rec]')].map(b => b.dataset.rec))].filter(id => {
           document.querySelector(`#v-text [data-rec="${id}"]`).click(); return /\\{(fn|noot):/.test(document.getElementById('pbody').textContent); })"""):
         fout(waar, f"ruwe nootcode in het paneel met overwegingen bij {c}")
@@ -362,6 +371,7 @@ def lezer_controle(page, waar, d, scherm):
             if kd:
                 fout(f"{waar} {hid} {scherm} {taal}", f"{len(kd)} tussenkoppen in de inhoudsopgave zonder anker in de tekst: {' '.join(kd[:6])}")
             if scherm == "telefoon":
+                begrippenlijst(page, f"{waar} {hid} {scherm} {taal}", handeling, taal)   # ook met de lijst open past de pagina
                 b = page.evaluate(BREEDTE_JS)
                 if b:
                     fout(f"{waar} {hid} {scherm} {taal}", f"pagina {b['breed']} px breed op een scherm van {b['scherm']} px: {'; '.join(b['te'])}")

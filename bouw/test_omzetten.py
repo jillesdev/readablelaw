@@ -156,6 +156,13 @@ def definitie_als_eigen_alinea():
     assert termen(e, "Definitions", "nl") == [("AI-systeem", None)]
 
 @geval
+def definitie_met_de_term_voor_de_aanhaling():
+    """AI-verordening art. 3, punt 67 NL: de term staat zonder aanhalingstekens voor de Engelse. Werd niet herkend (28 december 2026)."""
+    e = {"id": "art-3", "en": [], "nl": [{"k": "d", "n": "67", "b": [[seg("zwevendekommabewerking of „floating-point operation (FLOP)”: elke wiskundige bewerking;")]]},
+                                         {"k": "d", "n": "68", "b": [[seg("aanbieder of „provider” die een systeem aanbiedt;")]]}]}
+    assert termen(e, "Definitions", "nl") == [("zwevendekommabewerking", None)]
+
+@geval
 def definities_als_punten_in_een_lid():
     """EHDS art. 2, lid 2: 'a) „term”: ...' binnen het lid. Werden niet herkend (7 december 2026)."""
     e = {"id": "art-2", "en": [{"n": "2", "b": [[seg("In addition, the following definitions apply:"),

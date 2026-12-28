@@ -154,7 +154,7 @@ def overwegingen(s):
 # "‘term’ means", ook met een apostrof in het begrip ("‘workers’ representatives’ means"), met dubbele aanhalingstekens, na "the
 # definition of" (EHDS-handelingen) en met een vergeten of verkeerd aanhalingsteken in de bron (Dataverordening punt 41, Chipsverordening punt 20)
 TERM = {"en": re.compile(r"^(?:the definition of )?(?:‘([^‘]+?)’(?=\s+(?:\([^)]*\)\s+)?(?:means?|and|or|has|have|refers?|laid|in|of|as|for|is|are|shall|includes?)\b|\s*[,:(])|‘([^’]+)’|“([^”]+)”|([a-z][^‘’“”.;:]{3,60})’(?= means ))"),
-        "nl": re.compile(r"^(?:de definitie van )?[“„”\"]([^”\"]+)[”\"]")}
+        "nl": re.compile(r"^(?:de definitie van )?[“„”\"]([^”\"]+)[”\"]|^([a-z][\w-]+) of [“„][^“”„]+”(?=:)")}   # tweede vorm: AI-verordening art. 3, punt 67
 DEFART = re.compile(r"^(Definitions?|Definities)$")   # artikel met definities, op de Engelse titel
 DEFZIN = re.compile(r"following definitions (shall )?apply", re.I)
 NRTEKST = re.compile(r"^\s*\(?([0-9]+[a-z]*|[a-z]{1,4})(?:\)|\.(?=\s))\s*")   # nummer in de tekst: "(1) ", "1) ", "1. ", "(a) "

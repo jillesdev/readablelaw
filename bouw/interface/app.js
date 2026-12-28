@@ -1254,7 +1254,7 @@ let GF = 'all';
 const gnorm = h => plainOf(h).toLowerCase().replace(/^[‘„“"'][^’”"']+[’”"']\s*(means|:)\s*:?/, '').replace(/[^\p{L}\p{N}]/gu, '');
 function srcChip(s) { return s.s === 'reg' ? `<span class="reg">Art. 3(${esc(s.n)})</span>` : `<span>${esc(docCode(s.s))}</span>`; }
 function srcLink(s, L) {
-  if (s.s === 'reg') return `<a href="#${s.id}">Art. 3, punt ${esc(s.n)} · eIDAS</a>`;
+  if (s.s === 'reg') return `<a href="#${s.id}">Art. 3, punt ${esc(L === 'nl' && s.nn || s.n)} · eIDAS</a>`;
   const where = s.a === 'B' ? 'bijlage' : 'art. ' + s.a;
   return `<a href="#doc/${s.s}/${L === 'nl' && s.nlid ? s.nlid : s.id}">${esc(docCode(s.s))} · ${where}, punt ${esc(s.n)}</a>`;
 }

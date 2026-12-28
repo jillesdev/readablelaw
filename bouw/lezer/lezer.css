@@ -184,6 +184,8 @@ h3.at{grid-column:1/-1;font-family:var(--serif);font-size:21px;font-weight:600;l
 .pop ul.vl{list-style:none;margin:6px 0 0;padding:0;max-height:300px;overflow:auto}
 .pop ul.vl li{padding:3px 0}.pop ul.vl li span{color:var(--muted);font-size:13px}
 details.begr .rij{grid-template-columns:minmax(140px,240px) minmax(0,1fr);font-family:var(--sans);font-size:14px}
+details.begr .rij>*{min-width:0;overflow-wrap:break-word}
+@media (max-width:720px){details.begr .rij{grid-template-columns:minmax(0,1fr)}details.begr .rij>*{hyphens:auto}}
 details.begr .rij b a{color:var(--ink);text-decoration:none}details.begr .rij b a:hover{color:var(--acc);text-decoration:underline}
 article.u.flits,.txt p.flits{animation:flits 1.6s ease}
 @keyframes flits{0%{background:var(--hl)}100%{background:transparent}}

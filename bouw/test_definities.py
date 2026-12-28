@@ -163,7 +163,7 @@ def lees_pagina(opdracht):
 # ================================================================ definities, zelf herkend in de tekst
 
 DEF_BEGIN = {"en": re.compile(r"^\s*(?:\(?[0-9]{1,3}[a-z]?[.)]\s*|\([a-z]{1,3}\)\s*)?(?:the definition of )?(?:(?:‘|(?=[a-z][^‘’“]{3,60}’ means))(?P<a>.{2,220}?)’|“(?P<b>[^”]{2,220})”)(?=\s*(?:\([^)]{1,30}\)\s*)?(?:of the data subject |of a (?:controller|legal person) |as regards |, [‘“]|,? (?:and|or) [‘“]|means?\b|shall mean|, hereinafter|laid down|has the|have the|refers?\b|is\b|are\b|includes\b|, (?:in|for|as|with)\b|:))"),
-             "nl": re.compile(r"^\s*(?:\(?[0-9]{1,3}[a-z]?[.)]\s*|\(?[a-z]{1,3}\)\s*)?(?:de definitie van )?[„“”\"](?P<a>[^”“\"]{1,220})[”“\"](?=\s*(?:\([^)]{1,30}\)\s*)?(?::|hierna|, |zoals|of [„“]|en [„“]|\s|$))")}
+             "nl": re.compile(r"^\s*(?:\(?[0-9]{1,3}[a-z]?[.)]\s*|\(?[a-z]{1,3}\)\s*)?(?:de definitie van )?(?:(?P<b>[a-z][\w-]+) of (?=[„“][^„“”]+”:))?[„“”\"](?P<a>[^”“\"]{1,220})[”“\"](?=\s*(?:\([^)]{1,30}\)\s*)?(?::|hierna|, |zoals|of [„“]|en [„“]|\s|$))")}
 BWB_DEF = re.compile(r"^(?P<a>[^:]{2,60}):\s")
 AANHEF = {"en": re.compile(r"\bfor the purposes? of (this|the present) (?P<w>\w+)", re.I), "nl": re.compile(r"\b(?:voor de toepassing van|in) (dit|deze) (?P<w>\w+)", re.I)}
 HEEL = {"regulation", "directive", "decision", "implementing", "delegated", "verordening", "richtlijn", "besluit", "uitvoeringsverordening", "uitvoeringsbesluit", "wet", "voorziening"}
@@ -198,7 +198,7 @@ def definities_van(hid, taal, regels, kop):
         if not b:
             continue
         d = Definitie()
-        d.term = re.sub(r"\s+", " ", b.group("a") or b.groupdict().get("b")).strip()
+        d.term = re.sub(r"\s+", " ", b.groupdict().get("b") or b.group("a")).strip()
         d.kop = r["t"]
         d.u, d.lid, d.lb = u, r["lid"], r["lb"]
         eind = i + 1
@@ -660,7 +660,7 @@ def oordeel(w, map_, hid, taal, r, b, e, pop, defs, i, cit, anders, wijzigt, lid
     kop = w.kop[map_, hid]
     bwb = kop["bwb"]
     m = DEF_BEGIN[taal].match(pop["tekst"])
-    term = pop["term"] or (re.sub(r"\s+", " ", m.group("a") or m.groupdict().get("b")) if m else pop["tekst"].split(":")[0])
+    term = pop["term"] or (re.sub(r"\s+", " ", m.groupdict().get("b") or m.group("a")) if m else pop["tekst"].split(":")[0])
     kand = [d for d, van in defs if gelijk(d.term) == gelijk(term)]
     kand.sort(key=lambda d: not re.search(rf"(?<![\w-]){re.escape(d.u)}(?![\w])", pop["doel"]))     # bij gelijke tekst: de plek die de popup noemt
     if not kand:
