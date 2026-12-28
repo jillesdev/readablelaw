@@ -19,7 +19,8 @@ Waar de test naar kijkt, in deze volgorde:
      andere handeling, een norm of een document ("Council Conclusions on ..."), in de naam van een orgaan ("Europese Raad voor halfgeleiders"),
      na "non-", in een zin die zegt wat een andere wet of een verdrag regelt, of met "as defined in", "within the meaning of" of "under" een
      andere handeling kort erachter; ook niet als de definitie het woord alleen uitbreidt ("wordt mede verstaan onder"),
-     als de zin de definitie uitsluit ("nationally defined trust services"), of in een lange naam zonder nummer ("netwerk van kenniscentra voor");
+     als de zin de definitie uitsluit ("nationally defined trust services", "the commonly established concept of"), als een instantie haar
+     positie van een andere wet heeft ("notified bodies which have been notified under"), of in een lange naam zonder nummer ("netwerk van kenniscentra voor");
   4. langer begrip: het woord is geen deel van een langer begrip dat ergens op de site is gedefinieerd, of van een vaste uitdrukking;
   5. naam: een hoofdletter die het begrip niet heeft, is de naam van iets anders;
   6. andere taal: staat bij een begrip van een woord in de andere taal van hetzelfde lid het begrip niet, dan is het woord iets anders;
@@ -28,7 +29,9 @@ Waar de test naar kijkt, in deze volgorde:
      AI-verordening, "user" in eIDAS) zijn alleen goed in een omgeving die het begrip zeker maakt. Productbegrippen ("manufacturer",
      "conformity assessment") in de AI-verordening en de CRA zijn alleen goed als de zin zelf over een AI-systeem of een product met digitale
      elementen gaat.
-     Of het woord erna een zelfstandig naamwoord is, blijkt uit hoe alle teksten op de site dat woord gebruiken.
+     Of het woord erna een zelfstandig naamwoord is, blijkt uit hoe alle teksten op de site dat woord gebruiken;
+  8. vaste gevallen: plaatsen waar eerder een onjuiste markering stond (test_definities_vast.json, met de reden). Staat de tekst er niet meer,
+     dan is dat een LET OP en geen fout.
 """
 import functools, glob, html as H, http.server, json, os, re, sys, threading, time
 from collections import Counter, defaultdict
@@ -376,8 +379,24 @@ WIJST_WEG = {"en": re.compile(r"^,? ?(?:(?:as|which is|that is|who is|within the
              "nl": re.compile(r"^,? ?(?:(?:als|zoals|die is|dat is|die zijn) )?(?:gedefinieerd|in de zin|bedoeld|aangewezen|opgericht|ingesteld|omschreven|vastgesteld|genoemd|uit hoofde|krachtens|op grond|geregeld|onder(?! (?:meer|andere|leiding|toezicht)\b))(?: (?:in|bij|van|krachtens|op grond van|uit hoofde van|overeenkomstig))? ")}
 # de zin zegt zelf dat het woord hier iets anders is dan de definitie, of geeft er een andere omschrijving van: "nationally defined trust services of
 # other types than those defined under Article 3(16)", "in a broad sense", "waarin een attribuut wordt beschreven als ..."
-UITGESLOTEN = {"en": re.compile(r"\b(?:nationally|otherwise|differently) defined (?:[\w-]+ ){0,2}⟦|⟧[^.;:]{0,60}?\bthan (?:those|the ones|that|as) defined\b|⟧ in (?:a|the) (?:broad|wide|narrow|strict|general|usual)\w* (?:sense|meaning)|⟧ (?:is|are|was|were) (?:\w+ )?(?:described|defined|understood) as\b|\bminimum data set\b[^.;]{0,160}⟦attributes?⟧|\bcertificates?\b[^.;]{0,60}additional specific ⟦attributes?⟧", re.I),
-               "nl": re.compile(r"\b(?:nationaal|anders) gedefinieerde? (?:[\w-]+ ){0,2}⟦|⟧[^.;:]{0,60}?\bdan (?:die|deze|dat|dewelke)\b[^.;:]{0,20}\b(?:gedefinieerd|vastgesteld|omschreven) in artikel 3\b|⟧ in (?:de |een )?(?:ruime|brede|enge|strikte|algemene|gebruikelijke)\w* (?:zin|betekenis)|⟧ (?:is|zijn|wordt|worden) (?:\w+ )?(?:beschreven|gedefinieerd|omschreven|opgevat) als\b|\bminimale (?:gegevens|pakket)\w*[^.;]{0,160}⟦attribu(?:ut|ten)⟧|\bcertificaten\b[^.;]{0,80}aanvullende specifieke ⟦attribu(?:ut|ten)⟧", re.I)}
+UITGESLOTEN = {"en": re.compile(r"\b(?:nationally|otherwise|differently) defined (?:[\w-]+ ){0,2}⟦|⟧[^.;:]{0,60}?\bthan (?:those|the ones|that|as) defined\b|⟧ in (?:a|the) (?:broad|wide|narrow|strict|general|usual)\w* (?:sense|meaning)|⟧ (?:is|are|was|were) (?:\w+ )?(?:described|defined|understood) as\b|\bminimum data set\b[^.;]{0,160}⟦attributes?⟧|\bcertificates?\b[^.;]{0,60}additional specific ⟦attributes?⟧|\b(?:commonly|generally|widely|usually) \w+ (?:concept|notion|definition|meaning|sense)s? of (?:an? |the )?⟦|\b(?:broader|wider|narrower|stricter) (?:[\w-]+ ){0,3}(?:concept|notion|definition)s? of ⟦", re.I),
+               "nl": re.compile(r"\b(?:nationaal|anders) gedefinieerde? (?:[\w-]+ ){0,2}⟦|⟧[^.;:]{0,60}?\bdan (?:die|deze|dat|dewelke)\b[^.;:]{0,20}\b(?:gedefinieerd|vastgesteld|omschreven) in artikel 3\b|⟧ in (?:de |een )?(?:ruime|brede|enge|strikte|algemene|gebruikelijke)\w* (?:zin|betekenis)|⟧ (?:is|zijn|wordt|worden) (?:\w+ )?(?:beschreven|gedefinieerd|omschreven|opgevat) als\b|\bminimale (?:gegevens|pakket)\w*[^.;]{0,160}⟦attribu(?:ut|ten)⟧|\bcertificaten\b[^.;]{0,80}aanvullende specifieke ⟦attribu(?:ut|ten)⟧|\balgemeen \w+ (?:begrip|concept|definitie|betekenis) (?:van )?(?:een |de |het )?⟦|\b(?:ruimere|bredere|engere|striktere) (?:begrip|concept|definitie|opvatting)[^.;]{0,20} van ⟦", re.I)}
+# een instantie of instelling die door of volgens een andere wet bestaat, is aangemeld of is vrijgesteld
+INSTANTIE = re.compile(r"authorit(?:y|ies)|bod(?:y|ies)|institution|provider|undertaking|supervisor|organisation|entit(?:y|ies)|agenc|autoriteit|instantie|instelling|orga(?:an|nen)|toezichthouder|aanbieder|verlener|onderneming|organisatie|licha(?:am|men)", re.I)
+STAAT_DAAR = {
+  "en": [re.compile(r"^(?: \([^)]*\))?(?: (?:and|or) (?!for |with |the |an? )(?:[\w-]+ ){1,5}?| |, )(?:(?:which|that|who) )?(?:(?:is|are|was|were|has|have|been|already|duly) )*(?:established|notified|designated|appointed|competent|authorised|licensed|exempt|exempted|accredited|recognised|set up)\b(?:(?: to| as) [^.;:]{1,90}?)? (?:under|pursuant to|in accordance with) (?P<r>[^.;:]{1,130})")],
+  "nl": [re.compile(r"^(?: \([^)]*\))?(?: (?:en|of) (?!voor |met |de |het |een )(?:[\w-]+ ){1,5}?| |, )(?:die|dat) (?:(?:reeds|al|is|zijn|wordt|worden) )*(?:opgericht|ingesteld|aangemeld|aangewezen|bevoegd|erkend|geaccrediteerd|vrijgesteld|benoemd) (?:(?:is|zijn|wordt|worden) )?(?:krachtens|uit hoofde van|overeenkomstig|op grond van|ingevolge|volgens|bij) (?P<r>(?:[^.;:]|(?<=nr)\.){1,200})"),
+         re.compile(r"^(?: \([^)]*\))?(?: (?:en|of) (?!voor |met |de |het |een )(?:[\w-]+ ){1,5}?| |, )(?:die|dat) (?:(?:reeds|al) )*(?:krachtens|(?:uit )?hoofde van|overeenkomstig|op grond van|ingevolge|volgens) (?P<r>(?:(?! (?:als|wensen|kunnen|moeten|mogen|dienen) )[^.;:]|(?<=nr)\.){1,260}?) (?:(?:reeds|is|zijn|wordt|worden) )*(?:opgericht|ingesteld|aangemeld|aangewezen|bevoegd|erkend|geaccrediteerd|vrijgesteld|benoemd)\b")]}
+SECTORWET = re.compile(r"harmonisation legislation|harmonisatiewetgeving")
+# een zin die zegt wat het Verdrag of het Handvest regelt: "Under Article 169 TFEU, the Union is to contribute to the protection of consumers"
+_V = {"en": r"Articles? \d+(?:\(\d+\))? (?:TFEU|TEU|of the (?:Treaty|Charter)\b[^.;,]{0,60}?)", "nl": r"[Aa]rtikel \d+(?:, lid \d+,?)? (?:VWEU|VEU|van het (?:Verdrag|Handvest)\b[^.;,]{0,60}?)"}
+VERDRAGSREGEL = {"en": re.compile(rf"^(?:\(?\d+[.)] ?)?(?:Under|Pursuant to|According to|In accordance with) {_V['en']},|{_V['en']} (?:mandates|provides|requires|guarantees|lays|stipulates|states|recognises|obliges|entitles) "),
+                 "nl": re.compile(rf"^(?:\(?\d+[.)] ?)?(?:Krachtens|Volgens|Op grond van|Uit hoofde van|Overeenkomstig|Ingevolge) {_V['nl']} |{_V['nl']} (?:machtigt|bepaalt|waarborgt|garandeert|vereist|verplicht|erkent|legt|voorziet|geeft|draagt|schrijft) ")}
+AANBESTEDING = re.compile(r"\bprocurement|\bpublic contracts|\bcontracting (?:authorit|entit)|aanbested|overheidsopdracht", re.I)
+
+# Plaatsen waar de tester een onjuiste markering vond: hier hoort dit begrip in dit lid geen stippellijn te hebben. "tekst" is het zinsdeel om het woord;
+# staat dat niet meer in de wet, dan is het geval vervallen (LET OP).
+VAST = json.load(open(os.path.join(HIER, "test_definities_vast.json"), encoding="utf-8"))
 # "Verordening (EU) 2016/679 van het Europees Parlement en de Raad van 27 april 2016 betreffende ...", ook zonder instelling of datum
 # "paragraph 1", "point (c) of Article 6(1)": een plaats in deze wet, tenzij er direct een andere handeling op volgt
 INTERN = {"en": re.compile(r"(?:(?:points?|(?:sub)?paragraphs?|Articles?|Annex(?:es)?|Chapters?|Sections?|first|second|third|to|and|or|of|the|this|thereof|\(?[\dIVX]{1,4}[a-z]?\)?(?:\([\da-z]+\))*|\([a-z]{1,4}\))[ ,]+)+"),
@@ -745,6 +764,33 @@ def oordeel(w, map_, hid, taal, r, b, e, pop, defs, i, cit, anders, wijzigt, lid
         a = m and ANDERE[taal].search(rest)
         if a and not (DEZE_WET[taal].search(rest) and DEZE_WET[taal].search(rest).start() < a.start()) and not w.eigen_nummer(map_, hid, a.group(0)) and a.group(0) not in d.tekst:
             return "onzeker", f"elders in deze alinea volgt hetzelfde woord een andere wet: '{(x.group(0) + m.group(0) + rest)[:80]}'", "volgt een andere wet"
+    if INSTANTIE.search(woord):
+        langere = [term_re(y.term, taal) for y, van in defs if len(y.term) > len(d.term) and y.term.lower().startswith(d.term.lower())]
+        for x in term_re(d.term, taal).finditer(lid):
+            if any(y.match(lid, x.start()) for y in langere):       # "payment institution exempted pursuant to ...": zelf een begrip
+                continue
+            for q in STAAT_DAAR[taal]:
+                m = q.match(lid[x.end():x.end() + 450].replace("\n", " ; "))
+                if not m:
+                    continue
+                ander = [y.start() for y in SECTORWET.finditer(m.group("r"))]
+                for y in ANDERE[taal].finditer(m.group("r")):
+                    vorige = [y] if re.search(r"\d+/\d+", y.group(0)) else list(GENUMMERD[taal].finditer(lid[:x.end() + m.start("r") + y.start()]))
+                    if not re.search(r"\b[Ll]aw|\blegislation|recht|wetgeving", y.group(0)) and not (vorige and w.eigen_nummer(map_, hid, vorige[-1].group(0))):
+                        ander.append(y.start())
+                z = DEZE_WET[taal].search(m.group("r"))
+                hier = re.match(r" (?:referred to in|designated (?:pursuant to|under)|bedoeld in|als bedoeld in) (?:this|deze|dit) ", na)      # het woord zelf noemt deze wet
+                if ander and min(ander) < (z.start() if z else 999) and not hier:
+                    return "onzeker", f"{'' if lid[x.end():].startswith(na[:60]) else 'elders in dit lid: '}een instantie van een andere wet: '{(x.group(0) + m.group(0))[:110]}'", "volgt een andere wet"
+    m = VERDRAGSREGEL[taal].search(zin.lstrip())
+    if m:
+        return "onzeker", f"de zin zegt wat een verdrag regelt: '{m.group(0)[:90].strip()}'", "beschrijft een andere wet"
+    if d.term.lower() in ("technical specification", "technische specificatie") and AANBESTEDING.search(lid):
+        return "onzeker", "de technische specificaties in aanbestedingsstukken", "andere betekenis"
+    if d.term.lower() == "service provider":
+        m = re.search(r"([a-z][\w-]+) $", voor)
+        if m and w.soort.naamwoord(m.group(1)) and m.group(1) not in WIJST["en"] and not WERKWOORD_VOOR.match(m.group(1)):
+            return "onzeker", f"'{m.group(1)} {woord}' is een ander soort aanbieder", "deel van een langer begrip"
     # 4. langer begrip
     eigen = {gelijk(x.term) for x, van in defs}
     for x in w.lang[taal].get(woord.lower().split()[-1], set()) | w.lang[taal].get(woord.lower().split()[0], set()):
@@ -833,9 +879,29 @@ def oordeel(w, map_, hid, taal, r, b, e, pop, defs, i, cit, anders, wijzigt, lid
             return "onzeker", f"'{woord} {nw}' is een samenstelling", "samenstelling"
     return "goed", "", ""
 
+def vaste_gevallen(paginas):
+    """De vaste gevallen waarvan de tekst nog bestaat, als sleutels, en de gevallen waarvan de tekst weg is. Een pagina die niet is gelezen, telt niet mee."""
+    wit = lambda s: re.sub(r"\s+", " ", s)
+    teksten = defaultdict(str)
+    for map_, delen, koppen in paginas:
+        for hid, taal, stand, regels, *_ in delen:
+            for r in regels if taal else ():
+                teksten[map_, hid, kaal_u(hid, r["u"]) + (f" lid {r['lid']}" if r["lid"] else ""), taal] += " " + r["t"]
+    gelezen, geldig, vervallen = {p[0] for p in paginas}, set(), []
+    for x in VAST:
+        if x["pagina"] in gelezen:
+            if wit(x["tekst"]) in wit(teksten[x["pagina"], x["handeling"], x["plaats"], x["taal"]]):
+                geldig.add((x["pagina"], x["handeling"], x["plaats"], x["taal"], x["begrip"].lower()))
+            else:
+                vervallen.append(x)
+    return geldig, vervallen
+
 def beoordeel(paginas, w, werk):
     """Alle markeringen van alle pagina's."""
     uit, fouten = [], []
+    vast, vervallen = vaste_gevallen(paginas)
+    for x in vervallen:
+        print(f"LET OP test_definities: vast geval vervallen, de tekst staat er niet meer: {x['pagina']} {x['handeling']} {x['plaats']} ({x['taal']}): \"{x['tekst']}\"", flush=True)
     for map_, delen, koppen in paginas:
         per = {(hid, taal, stand): regels for hid, taal, stand, regels, over, popup in delen if taal}
         gezien = set()
@@ -880,6 +946,8 @@ def beoordeel(paginas, w, werk):
                     o, reden, soort = oordeel(w, map_, hid, taal, r, b, e, pop, defs, i, cits[i], anders, kaal_u(hid, r["u"]) in wijz and not k[2] and not k[0].startswith("rct"), "\n".join(regels[j]["t"] for j in lid1[k]))
                     if o == "goed" and (key, stand) in in_lid[k] and map_ != "eidas":
                         o, reden, soort = "fout", "hetzelfde begrip is in dit lid al gemarkeerd", "dubbel in een lid"
+                    if (map_, hid, k[0] + (f" lid {k[1]}" if k[1] else ""), taal, pop["term"].lower()) in vast:
+                        o, reden, soort = "fout", "een vast geval uit test_definities_vast.json: hier hoort geen markering", "vast geval"
                     in_lid[k].add((key, stand))
                     zin, pos = zin_om(r["t"], b, e)
                     uit.append({"pagina": map_, "handeling": hid, "plaats": kaal_u(hid, r["u"]) + (f" lid {r['lid']}" if r["lid"] else "") + (f" punt {r['lb']}" if r["lb"] else ""), "stand": stand, "taal": taal,

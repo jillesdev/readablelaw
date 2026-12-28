@@ -718,6 +718,35 @@ def begrip_in_een_lange_naam():
     gelijk(gemarkeerd(d, nl="een Europees netwerk van kenniscentra voor halfgeleiders wordt opgericht"), [])
 
 @geval
+def instantie_van_een_andere_wet():
+    """LED ow 76, CRA art. 12, AI-verordening art. 43, DORA ow 37: een instantie die door of volgens een andere wet bestaat, bevoegd of vrijgesteld is.
+    Ook een andere keer in het lid ("those notified bodies") is dan niet zeker. Wie zijn positie van deze wet heeft, blijft gemarkeerd."""
+    d = [("supervisory authority", "toezichthoudende autoriteit"), ("notified body", "aangemelde instantie"), ("payment institution", "betalingsinstelling")]
+    m = lambda en=None, nl=None: gemarkeerd(d, en, nl)
+    gelijk(m("Member States may entrust a supervisory authority already established under Regulation (EU) 2016/679 with the tasks."), [])
+    gelijk(m(nl="een toezichthoudende autoriteit die reeds krachtens Verordening (EU) 2016/679 is ingesteld, belasten met de taken"), [])
+    gelijk(m("notified bodies which are competent to control the conformity of the systems under Regulation (EU) 2024/1689. Those notified bodies are listed."), [])
+    gelijk(m(nl="aangemelde instanties die zijn aangemeld uit hoofde van de in bijlage I vermelde harmonisatiewetgeving van de Unie"), [])
+    gelijk(m("electronic money institutions and payment institutions exempted pursuant to Article 9(1) of Directive 2009/110/EC"), [])
+    gelijk(m(nl="alle betalingsinstellingen die krachtens artikel 32, lid 1, van Richtlijn (EU) 2015/2366 zijn vrijgesteld"), [])
+    gelijk(m("a supervisory authority established under this Regulation is independent"), ["supervisory authority"])
+    gelijk(m(nl="een toezichthoudende autoriteit die krachtens deze verordening is ingesteld, is onafhankelijk"), ["toezichthoudende autoriteit"])
+
+@geval
+def begrip_in_de_algemene_betekenis():
+    """CRA ow 41 en AI-verordening ow 128 ('the commonly established concept of'), EECC ow 211 (artikel 169 VWEU), EAA ow 28 en 90."""
+    d = [("substantial modification", "ingrijpende wijziging"), ("consumer", "consument"), ("service provider", "dienstverlener"), ("technical specification", "technische specificatie")]
+    m = lambda en=None, nl=None: gemarkeerd(d, en, nl)
+    gelijk(m("In line with the commonly established concept of substantial modification for products, it is appropriate."), [])
+    gelijk(m(nl="In lijn met het algemeen erkende begrip van ingrijpende wijziging van producten is het passend."), [])
+    gelijk(m("The concept of substantial modification is explained."), ["substantial modification"])
+    gelijk(m("Under Article 169 TFEU, the Union is to contribute to the protection of consumers. The consumer is informed."), ["consumer"])
+    gelijk(m(nl="Krachtens artikel 169 VWEU moet de Unie bijdragen tot de bescherming van de consument."), [])
+    gelijk(m("determine a relay service provider, and a service provider"), ["service provider"])
+    gelijk(m("For all procurement, the technical specifications are to be drawn up."), [])
+    gelijk(m("The technical specifications are adopted by the Commission."), ["technical specifications"])
+
+@geval
 def lang_begrip_in_een_andere_vorm():
     """Aanhalingstekens, een verbuiging of een onderbreking: het lange begrip krijgt de stippellijn, of niets, maar nooit het korte."""
     d = [("remote biometric identification system", None), ("real-time remote biometric identification system", None)]

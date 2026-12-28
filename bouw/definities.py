@@ -229,8 +229,10 @@ LANGENAAM = {"en": re.compile(r"\b(?:Group for|[Gg]roup of [\w-]+ (?:authorities
 NAAMEIND = {"en": re.compile(r"[.;:(]|, (?!system|and\b)|\b(?:which|that|who|a|an|established|in accordance|under|pursuant)\b"), "nl": re.compile(r"[.;:(]|, (?!systeem|en\b)|\b(?:die (?:is|zijn|werd|bij|wordt|de)|dat (?:is|bij|de)|een|ingesteld|opgericht|zoals|overeenkomstig|krachtens)\b")}
 # de zin zegt zelf dat het woord hier iets anders is: "nationally defined trust services of other types than those defined under Article 3(16)",
 # "conformity assessment in a broad sense", "waarin een attribuut wordt beschreven als ..."
-ANDERS = {"en": re.compile(r"(?i)\b(?:nationally|otherwise|differently) defined (?:[\w-]+ )?⟦|⟧[^.;:]{0,60}\bthan (?:those|the ones|that) defined\b|⟧ in (?:a|the) (?:broad|wide|narrow|strict|general|usual)\w* (?:sense|meaning)|⟧ (?:is|are) (?:described|defined|understood) as\b"),
-          "nl": re.compile(r"(?i)\b(?:nationaal|anders) gedefinieerde? (?:[\w-]+ )?⟦|⟧[^.;:]{0,60}\bdan (?:die|deze|dat) (?:welke )?(?:(?:zijn|is) )?(?:gedefinieerd|vastgesteld|omschreven) in artikel 3\b|⟧ in (?:de |een )?(?:ruime|brede|enge|strikte|algemene|gebruikelijke)\w* (?:zin|betekenis)|⟧ (?:is|zijn|wordt|worden) (?:beschreven|gedefinieerd|omschreven|opgevat) als\b")}
+ANDERS = {"en": re.compile(r"(?i)\b(?:nationally|otherwise|differently) defined (?:[\w-]+ )?⟦|⟧[^.;:]{0,60}\bthan (?:those|the ones|that) defined\b|⟧ in (?:a|the) (?:broad|wide|narrow|strict|general|usual)\w* (?:sense|meaning)|⟧ (?:is|are) (?:described|defined|understood) as\b"
+                          r"|\b(?:commonly|generally|widely) (?:established|accepted|recognised|known|used) (?:concept|notion|definition|meaning)s? of (?:an? )?⟦|\b(?:broader|wider|narrower) (?:[\w-]+ to the )?(?:concept|notion|definition)s? of ⟦"),
+          "nl": re.compile(r"(?i)\b(?:nationaal|anders) gedefinieerde? (?:[\w-]+ )?⟦|⟧[^.;:]{0,60}\bdan (?:die|deze|dat) (?:welke )?(?:(?:zijn|is) )?(?:gedefinieerd|vastgesteld|omschreven) in artikel 3\b|⟧ in (?:de |een )?(?:ruime|brede|enge|strikte|algemene|gebruikelijke)\w* (?:zin|betekenis)|⟧ (?:is|zijn|wordt|worden) (?:beschreven|gedefinieerd|omschreven|opgevat) als\b"
+                          r"|\balgemeen (?:erkende?|aanvaarde?|gangbare?|bekende?|gebruikelijke?) (?:begrip|concept|definitie|betekenis) (?:van )?(?:een )?⟦|\b(?:ruimere|bredere|engere) (?:begrip|concept|definitie)[^.;]{0,20} van ⟦")}
 # een zin die zegt wat een andere wet regelt; daarna gelden de woorden van die wet
 TUSSEN = {"en": r"(?:\s*\([^()]*\)|,? of (?:the )?(?:European Parliament|Council|Commission)| and (?:of )?(?:the )?Council| of \d{1,2} [A-Z][a-z]+ \d{4})*(?:,? (?:which|that))?(?: \w+ly| also| already| therefore)?",
           "nl": r"(?:\s*\([^()]*\)|,? van (?:het Europees Parlement|de Raad|de Commissie)| en (?:van )?de Raad| van \d{1,2} [a-z]+ \d{4})*(?:,? (?:die|dat|waarin|waarbij))?(?: ook| reeds| al| tevens)?"}
@@ -239,6 +241,11 @@ REGELT = {"en": re.compile(TUSSEN["en"] + r" (?:sets?|contain(?:s|ed)?|requires?
 ONDER = {"en": re.compile(r"(?:Under|In|Pursuant to|According to|In accordance with|As defined in)(?: Article [^.;]{1,30}? of)? $"), "nl": re.compile(r"(?:In|Bij|Krachtens|Volgens|Op grond van|Uit hoofde van|Overeenkomstig)(?: artikel [^.;]{1,30}? van)?(?: het| de)? $")}
 VERDRAG = re.compile(r"\b(?:UN[ -]CRPD|VN-VRPH|(?:United Nations |UN |VN-)?(?:Convention|Verdrag) (?:on|inzake|betreffende) the? ?[Rr](?:ights|echten)[^.;,]{0,60})")
 BETEKENT = {"en": re.compile(r"\bshould (?:be understood to )?mean\b"), "nl": re.compile(r"\b(?:moet|moeten|moet\(en\)|dient|dienen) (?:onder [^.;]{1,200} )?(?:te )?(?:worden )?verstaan\b|\bonder [^.;]{1,120} (?:moet|dient) [^.;]{0,200}\bverstaan\b")}
+# "Under Article 169 TFEU, the Union is to contribute to ...": een zin die zegt wat een verdrag of het Handvest regelt
+VERDRAGSARTIKEL = re.compile(r"\b(?:Articles?|[Aa]rtikel(?:en)?) \d+(?:\(\d+\))?(?:, lid \d+,?)?(?: (?:TFEU|TEU|VWEU|VEU)\b| (?:of|van) (?:the|het) (?:Treaty|Charter|Verdrag|Handvest)\b[^.;,]{0,60}?(?:\s*\([^)]*\))?)(?=,|\s)")
+VERDRAGREGEL = {"en": re.compile(r"(?:,? (?:which|that))? (?:mandates?|provides?|requires?|guarantees?|lays?|stipulates?|states?|recognises?|obliges?|entitles?)\b"),
+                "nl": re.compile(r"(?:,? (?:die|dat|waarin))? (?:machtigt|bepaalt|waarborgt|garandeert|vereist|verplicht|erkent|legt|voorziet|geeft|draagt|schrijft)\b")}
+VERDRAGBEGIN = {"en": re.compile(r"(?:Under|Pursuant to|According to|In accordance with) $"), "nl": re.compile(r"(?:Krachtens|Volgens|Op grond van|Uit hoofde van|Overeenkomstig|Ingevolge) $")}
 ZINGRENS = re.compile(r"(?<!\bNo)(?<!\bnr)(?<!\bArt)(?<!\bart)[.;](?=\s)|\n")
 WIJZIGING = {"en": re.compile(r"\s*Amendments? (?:of|to|in)\b"), "nl": re.compile(r"\s*Wijziging(?:en)? (?:van|in|op|aan)\b")}
 GEWIJZIGD = {"en": re.compile(r"\b(?:is|are|shall be) (?:hereby )?(?:amended|replaced|inserted|added|deleted)\b"), "nl": re.compile(r"\b(?:wordt|worden)\b[^.;:]{0,120}\b(?:gewijzigd|vervangen|ingevoegd|toegevoegd|geschrapt)\b")}
@@ -294,6 +301,12 @@ def _namen(p, taal, zelf):
         if REGELT[taal].match(p.t, m.end()) or ONDER[taal].match(re.sub(r"^\s*(?:\(?\d+[.)]\s*)?", "", p.t[begin:m.start()])):
             yield m.start(), eind
 
+    for m in VERDRAGSARTIKEL.finditer(p.t):
+        begin = max([x.end() for x in ZINGRENS.finditer(p.t, 0, m.start())] or [0])
+        g = ZINGRENS.search(p.t, m.end())
+        if VERDRAGREGEL[taal].match(p.t, m.end()) or VERDRAGBEGIN[taal].match(re.sub(r"^\s*(?:\(?\d+[.)]\s*)?", "", p.t[begin:m.start()])):
+            yield m.start(), g.start() if g else len(p.t)
+
 # "funds of their client as defined in Directive ...": het begrip staat er enkele woorden voor
 VERDER = {"en": re.compile(r"(?:\s*\([^)]*\))? (?:of|from|and|or) (?:[\w’'()‘-]+ ){1,8}?(?:as (?:defined|referred to) in|(?:with)?in the (?:meaning|sense) of|defined in)\b"),
           "nl": re.compile(r"(?:\s*\([^)]*\))? (?:van|en|of) (?:[\w’'()„”-]+ ){1,8}?(?:(?:als |zoals )?(?:gedefinieerd|omschreven|bedoeld) (?:in|volgens)|in de zin van)\b")}
@@ -318,8 +331,42 @@ def _elders(p, e, taal):
     ander = min([x.start() for x in [links.NAAM[taal].search(zin), DIE[taal].search(zin), re.search(r"\b(?:national|Union|nationaal|nationale|lidstatelijke?|Unie)(?:-? (?:and|or|en|of) \w+)?[- ]?(?:law|recht|wetgeving)\b|\b(?:VWEU|VEU|TFEU|TEU|Treaty|Verdrag|Convention)\b", zin)] if x] or [999])
     return ander < (eigen.start() if eigen else 999)
 
+# een instelling of instantie die haar positie van een andere wet heeft: "supervisory authority already established under Regulation (EU) 2016/679",
+# "notified bodies which are competent to ... under", "electronic money institutions and payment institutions exempted pursuant to"
+MET = {"en": r"(?:\s*\([^)]*\))?(?: (?:and|or) (?!for |with |the |an? )(?:[\w-]+ ){0,4}?[\w-]+)?", "nl": r"(?:\s*\([^)]*\))?(?: (?:en|of) (?!voor |met |de |het |een )(?:[\w-]+ ){0,4}?[\w-]+)?"}
+STATUS = {"en": r"(?:established|notified|designated|appointed|competent|authorised|licensed|exempt(?:ed)?|accredited|recognised|set up)",
+          "nl": r"(?:opgericht|ingesteld|aangemeld|aangewezen|bevoegd|erkend|geaccrediteerd|vrijgesteld|benoemd)"}
+VOLGENS = {"en": r"(?:under|pursuant to|in accordance with)", "nl": r"(?:krachtens|(?:uit )?hoofde van|overeenkomstig|op grond van|ingevolge|volgens|onder|bij)"}
+STATUS_ELDERS = {"en": [re.compile(MET["en"] + r",?(?: (?:that|which|who))?(?: (?:is|are|was|were|has|have|been|already|duly))* " + STATUS["en"] + r"\b(?: to [^.;:]{1,80}?| as [^.;:,]{1,40}?)? " + VOLGENS["en"] + r"\b(?P<wet>[^.;:]{1,120})")],
+                 "nl": [re.compile(MET["nl"] + r",? (?:die|dat)(?: (?:reeds|al|is|zijn|wordt|worden))* " + STATUS["nl"] + r"(?: (?:is|zijn|wordt|worden))? " + VOLGENS["nl"] + r"\b(?P<wet>(?:[^.;:]|(?<=\bnr)\.){1,200})"),
+                        re.compile(MET["nl"] + r",? (?:die|dat)(?: (?:reeds|al|is|zijn))* " + VOLGENS["nl"] + r"\b(?P<wet>(?:(?!\b(?:als|wensen|kunnen|moeten|mogen|dienen)\b)[^.;:]|(?<=\bnr)\.){1,260}?) (?:(?:reeds|is|zijn|wordt|worden) )*" + STATUS["nl"] + r"\b")]}
+INSTANTIE = re.compile(r"(?i)authorit|\bbod(?:y|ies)\b|institution|provider|undertaking|supervisor|organi[sz]ation|entit|agenc|\bfirm|autoriteit|instantie|instelling|orga(?:an|nen)\b|toezichthouder|aanbieder|verlener|onderneming|organisatie|lichaam|lichamen")
+HARMONISATIE = re.compile(r"harmonisation legislation|harmonisatiewetgeving")
+
+def _status_elders(p, b, e, taal, zelf):
+    """Heeft de instantie of instelling haar positie van een andere wet?"""
+    if not INSTANTIE.search(p.t[b:e]):
+        return False
+    for x in STATUS_ELDERS[taal]:
+        m = x.match(p.t, e)
+        if not m:
+            continue
+        wet, begin = m.group("wet"), m.start("wet")
+        eigen = re.search(r"\b(?:this|deze|dit) (?:[A-Z]\w+ )?(?:Regulation|Directive|Decision|verordening|richtlijn|besluit|Chapter|hoofdstuk|Article|artikel|paragraph|lid)\b", wet)
+        ander = [n.start() for n in links.NAAM[taal].finditer(wet) if not _nummers(n.group(0)) & zelf] + [n.start() for n in HARMONISATIE.finditer(wet)]
+        for n in DIE[taal].finditer(wet):         # "die verordening" is de wet die het laatst is genoemd
+            vorige = [x for x in links.NAAM[taal].finditer(p.t, 0, begin + n.start())]
+            if not vorige or not _nummers(vorige[-1].group(0)) & zelf:
+                ander.append(n.start())
+        if ander and min(ander) < (eigen.start() if eigen else 999):
+            return True
+    return False
+
 BETEKENIS = {"en": re.compile(r"(?:\s*\([^)]*\))?,? (?:as )?(?:defined in|(?:with)?in the (?:meaning|sense) of)\b"),
              "nl": re.compile(r"(?:\s*\([^)]*\))?,? (?:(?:als |zoals )?(?:gedefinieerd|omschreven) (?:in|bij)|in de zin van)\b")}
+
+# "the supervisory authority referred to in this Directive"
+DEZE = {"en": re.compile(r" (?:referred to in|designated (?:pursuant to|under)) this (?:Regulation|Directive|Decision)\b"), "nl": re.compile(r" (?:als )?bedoeld in (?:deze (?:verordening|richtlijn)|dit besluit)\b")}
 
 @functools.lru_cache(None)
 def _klein(term):
@@ -487,8 +534,11 @@ def _weg_in_lid(lijst, ps, gevonden, taal):
 
 def _elders_in_lid(lijst, ps, gevonden, taal):
     """De begrippen die in dit lid ergens de betekenis van een andere wet krijgen, ook als deel van een langer begrip: "user within the meaning of
-    that Directive ... requested by the user or by the subscriber". Een andere keer in het lid is dan niet zeker."""
+    that Directive ... requested by the user or by the subscriber". Een andere keer in het lid is dan niet zeker. Ook als een instantie haar positie
+    van een andere wet heeft: "notified bodies which have been notified under ... provided that the compliance of those notified bodies ..."."""
     uit, hier = set(), {i for rij in gevonden for b, e, i in rij}
+    for p, rij in zip(ps, gevonden):
+        uit |= {i for b, e, i in rij if i not in uit and _status_elders(p, b, e, taal, lijst.zelf)}
     for p in ps:
         for m in BETEKENIS[taal].finditer(p.t):
             if _elders(p, m.start(), taal):
@@ -532,7 +582,7 @@ def markeer(lijst, paar, eigen=None):
             goed = []
             for b, e, i in gevonden[taal][j]:
                 zelf = (eigen.get(taal) or {}).get(j) or ()
-                if i in elders and not (BETEKENIS[taal].match(p.t, e) and not _elders(p, e, taal)):
+                if i in elders and not ((BETEKENIS[taal].match(p.t, e) or DEZE[taal].match(p.t, e)) and not _elders(p, e, taal)):
                     continue
                 if i in weg or not _zeker(lijst, p, b, e, i, taal, zelf):
                     continue

@@ -647,7 +647,12 @@
    "wholesale roaming access",
    "wholesale roaming resale access",
    "withdrawal of an AI system",
-   "workers’ representatives"
+   "workers’ representatives",
+   "relay service provider",
+   "transport service provider",
+   "cloud service provider",
+   "problem-solving service provider",
+   "data-driven service provider"
   ],
   "nl": [
    "aan grootschalige cyberbeveiligingsincidenten gelijkwaardig incident",
@@ -1008,6 +1013,12 @@
       "⟧ for (?:the )?(?:imposi|applic|adopt|grant|transfer)"
      ],
      "reden": "voorwaarden in de gewone zin"
+    },
+    "technical specification": {
+     "reden": "de technische specificaties in aanbestedingsstukken, niet die van de normalisatieverordening",
+     "nietlid": [
+      "(?i)\\bprocurement|\\bpublic contracts|contracting (?:authorit|entit)"
+     ]
     }
    },
    "nl": {
@@ -1134,6 +1145,12 @@
       "⟧ voor (?:het|de) "
      ],
      "reden": "voorwaarden in de gewone zin"
+    },
+    "technische specificatie": {
+     "reden": "zie technical specification",
+     "nietlid": [
+      "(?i)aanbested|overheidsopdracht"
+     ]
     }
    }
   },
