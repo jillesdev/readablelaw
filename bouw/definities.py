@@ -18,7 +18,11 @@ Een woord krijgt alleen een markering als alles hieronder klopt:
 - een begrip van een woord: ook in de andere taal staat op deze plek dat begrip ("zorgen" is geen "care"). Een gewoon woord
   (alles wat niet als vakwoord in definities.json staat) heeft bovendien alleen gewone woorden naast zich: "the user of"
   wel, "end-user", "user interface" en "to access" niet;
-- de regels per begrip in definities.json, elk met de reden: "nooit", "alleen" (vaste uitdrukkingen) of "niet".
+- de regels per begrip in definities.json, elk met de reden: "nooit", "alleen" (vaste uitdrukkingen) of "niet";
+- de productbegrippen van de AI-verordening en de verordening cyberweerbaarheid ("provider", "conformity assessment", "placing on the market"):
+  alleen als de zin zelf het AI-systeem of AI-model of het product met digitale elementen noemt, en niet over andere producten gaat;
+- de zin sluit de definitie niet zelf uit ("nationally defined trust services", "in a broad sense"), en het woord volgt nergens in het lid
+  een andere wet ("within the meaning of that Directive").
 Getest in test_omzetten.py; test_definities.py controleert de gebouwde site met eigen regels. Zie de README, "Begrippen".
 """
 import functools, json, os, re
@@ -33,7 +37,23 @@ ANDER = {"en": "nl", "nl": "en"}
 VOORZETSEL = {"en": re.compile(r"(?:of|for|to|with|in|on|by|under|from|at|that|which|who|having|operating|performing|providing|issued|exempted|concerned|initially)$"),
               "nl": re.compile(r"(?:van|voor|met|in|op|bij|tot|onder|uit|aan|om|over|die|dat|waarin)$")}
 GEEN_VORM = {t: re.compile(p, re.I) for t, p in REGELS["geen_andere_vorm"].items()}
-BUIGT = re.compile(r"(?:[^e]d|erd|isch|ief|eel|aal|iek)$")      # bijvoeglijk naamwoord met -e: "gekwalificeerd certificaat", "gekwalificeerde certificaten"
+BUIGT = re.compile(r"(?:[^e]d|erd|isch|ief|eel|aal|iek|ig|lijk|aar|oot|oog|loos|air|ent|ant)$")      # bijvoeglijk naamwoord met -e: "gekwalificeerd certificaat", "gekwalificeerde certificaten"
+
+def _buig(w):
+    """Bijvoeglijk naamwoord met -e: openbaar -> openbare, actief -> actieve."""
+    if not BUIGT.search(w):
+        return {w}
+    if w.endswith("ief"):
+        return {w[:-1] + "ve"}
+    return {(re.sub(r"([aeou])\1([^aeiou])$", r"\1\2", w[:-1] + "z" if w.endswith("loos") else w)) + "e"}
+
+def _kaal(w):
+    """En zonder -e: openbare -> openbaar, actieve -> actief, elektronische -> elektronisch."""
+    if not re.search(r"[^e]e$", w):
+        return {w}
+    k = re.sub(r"iev$", "ief", w[:-1])
+    lang = re.sub(r"([^aeou])([aeou])([^aeiou])$", r"\1\2\2\3", k) if not re.search(r"(?:er|el|en|ig|isch)$", k) else k
+    return {k, lang, re.sub(r"uel$", "ueel", k)}
 VASTE_VORM = REGELS["vaste_vormen"]      # begrip -> de andere vormen, waar de regels hieronder het fout zouden doen
 
 def _woord(w, taal):
@@ -99,14 +119,17 @@ def vormen(term, taal):
     if k < len(ws) - 1:       # "certificate for electronic signature": ook "certificates for electronic signatures"
         uit |= {" ".join(x.split(" ")[:-1] + [v]) for x in list(uit) for v in _woord(ws[-1], taal)}
     # "elektronisch identificatiemiddel", "elektronische identificatiemiddelen"
-    if taal == "nl" and h > 0 and re.fullmatch(r"[a-zà-ÿ-]+", ws[h - 1]) and not VOORZETSEL["nl"].match(ws[h - 1]) and ws[h - 1] not in ("de", "het", "een", "en", "of"):
-        bn = ws[h - 1]
-        ander = bn[:-1] if re.search(r"[^e]e$", bn) else bn + "e" if BUIGT.search(bn) else None
-        if ander:
-            for v in list(uit):
-                x = v.split(" "); x[h - 1] = ander; uit.add(" ".join(x))
-                if ander == bn + "e":      # "geavanceerd elektronisch zegel", ook "geavanceerde elektronische zegel(s)"
-                    uit.add(" ".join([w + "e" if BUIGT.search(w) else w for w in x[:h - 1]] + x[h - 1:]))
+    if taal == "nl" and h > 0:
+        bn = [i for i in range(h) if re.fullmatch(r"[a-zà-ÿ-]+", ws[i]) and not VOORZETSEL["nl"].match(ws[i]) and ws[i] not in ("de", "het", "een", "en", "of", "zeer")]
+        for v in list(uit):
+            for buig in (_buig, _kaal):       # alle bijvoeglijke woorden samen: "geavanceerd elektronisch zegel", "geavanceerde elektronische zegels"
+                rij = [v.split(" ")]
+                for i in bn:
+                    rij = [x[:i] + [y] + x[i + 1:] for x in rij for y in buig(x[i])]
+                uit |= {" ".join(x) for x in rij}
+            if h - 1 in bn:                   # alleen het laatste: "elektronisch identificatiemiddel"
+                x = v.split(" ")
+                uit |= {" ".join(x[:h - 1] + [y] + x[h:]) for y in _buig(x[h - 1]) | _kaal(x[h - 1])}
     return frozenset(uit)
 
 # ---------- wat er om het woord heen staat ----------
@@ -199,6 +222,15 @@ STUKNAAM = {"en": re.compile(r"\b(?:Conclusions?|Communications?|Declarations?|C
 # de naam van een orgaan: "Europese Raad voor halfgeleiders", "European Union Agency for Cybersecurity"
 ORGAAN = {"en": re.compile(r"\b(?:Board|Committee|Agency|Authority|Centre|Office|Group|Forum|Council|Network|Undertaking|Fund|Initiative|Platform|Institute|Supervisor) (?:for|on) (?:the )?[\w-]+(?: (?!and |or |of |to |in |shall |is )[\w-]+){0,2}"),
           "nl": re.compile(r"\b(?:Raad|Comité|Agentschap|agentschap|Autoriteit|Bureau|Centrum|\w*[Cc]entrum|Groep|Netwerk|Toezichthouder|Onderneming|Fonds|Instituut|Forum|Platform|Initiatief|Coalitie)(?: van de (?:Europese )?(?:Unie|EU))? (?:voor|inzake|op het gebied van) (?:de |het )?[\w-]+(?: (?!en |of |van |als |is |in |op )[\w-]+){0,2}")}
+# een lange naam, ook zonder hoofdletter: "de groep voor de bescherming van personen in verband met de verwerking van persoonsgegevens", "a European
+# network of competence centres in semiconductors", "the EU coordinated risk assessment of the cybersecurity of 5G networks", een ETSI-titel zonder nummer
+LANGENAAM = {"en": re.compile(r"\b(?:Group for|[Gg]roup of [\w-]+ (?:authorities|regulators|bodies) (?:for|on)|[Ww]orking (?:[Pp]arty|[Gg]roup) (?:for|on)|[Cc]ommittee (?:for|on)(?! the purpose)|[Nn]etwork of (?:[\w-]+ ){0,3}(?:in|for|on)|[Cc]oordinated (?:[\w-]+ )?risk assessment of|Policy (?:and [\w-]+ )?[Rr]equirements for|Security [Rr]equirements for)\s"),
+             "nl": re.compile(r"\b(?:(?:[Gg]roep|[Ww]erkgroep|[Cc]omité)(?: van \w+ \w+)? (?:voor|inzake|op het gebied van)|[Nn]etwerk van (?:[\w-]+ ){1,3}(?:in|voor|op het gebied van|inzake)|[Gg]ecoördineerde (?:[\w-]+ )?[\w-]*risicobeoordeling van|(?:Beleids- en b|B)eveiligingseisen voor)\s")}
+NAAMEIND = {"en": re.compile(r"[.;:(]|, (?!system|and\b)|\b(?:which|that|who|a|an|established|in accordance|under|pursuant)\b"), "nl": re.compile(r"[.;:(]|, (?!systeem|en\b)|\b(?:die (?:is|zijn|werd|bij|wordt|de)|dat (?:is|bij|de)|een|ingesteld|opgericht|zoals|overeenkomstig|krachtens)\b")}
+# de zin zegt zelf dat het woord hier iets anders is: "nationally defined trust services of other types than those defined under Article 3(16)",
+# "conformity assessment in a broad sense", "waarin een attribuut wordt beschreven als ..."
+ANDERS = {"en": re.compile(r"(?i)\b(?:nationally|otherwise|differently) defined (?:[\w-]+ )?⟦|⟧[^.;:]{0,60}\bthan (?:those|the ones|that) defined\b|⟧ in (?:a|the) (?:broad|wide|narrow|strict|general|usual)\w* (?:sense|meaning)|⟧ (?:is|are) (?:described|defined|understood) as\b"),
+          "nl": re.compile(r"(?i)\b(?:nationaal|anders) gedefinieerde? (?:[\w-]+ )?⟦|⟧[^.;:]{0,60}\bdan (?:die|deze|dat) (?:welke )?(?:(?:zijn|is) )?(?:gedefinieerd|vastgesteld|omschreven) in artikel 3\b|⟧ in (?:de |een )?(?:ruime|brede|enge|strikte|algemene|gebruikelijke)\w* (?:zin|betekenis)|⟧ (?:is|zijn|wordt|worden) (?:beschreven|gedefinieerd|omschreven|opgevat) als\b")}
 # een zin die zegt wat een andere wet regelt; daarna gelden de woorden van die wet
 TUSSEN = {"en": r"(?:\s*\([^()]*\)|,? of (?:the )?(?:European Parliament|Council|Commission)| and (?:of )?(?:the )?Council| of \d{1,2} [A-Z][a-z]+ \d{4})*(?:,? (?:which|that))?(?: \w+ly| also| already| therefore)?",
           "nl": r"(?:\s*\([^()]*\)|,? van (?:het Europees Parlement|de Raad|de Commissie)| en (?:van )?de Raad| van \d{1,2} [a-z]+ \d{4})*(?:,? (?:die|dat|waarin|waarbij))?(?: ook| reeds| al| tevens)?"}
@@ -248,6 +280,9 @@ def _namen(p, taal, zelf):
         yield m.start(), w.start() if w else eind
     for m in ORGAAN[taal].finditer(p.t):
         yield m.span()
+    for m in LANGENAAM[taal].finditer(p.t):
+        eind = min(x.start() if x else len(p.t) for x in (NAAMEIND[taal].search(p.t, m.end()), WERKWOORDEN.search(p.t, m.end())))
+        yield m.start(), eind
     for m in BETEKENT[taal].finditer(p.t):       # een zin die zelf een definitie geeft: "a large-scale incident should mean ..."
         yield max([x.end() for x in ZINGRENS.finditer(p.t, 0, m.start())] or [0]), len(p.t)
     for m in [*links.NAAM[taal].finditer(p.t), *VERDRAG.finditer(p.t)]:
@@ -260,8 +295,8 @@ def _namen(p, taal, zelf):
             yield m.start(), eind
 
 # "funds of their client as defined in Directive ...": het begrip staat er enkele woorden voor
-VERDER = {"en": re.compile(r"(?:\s*\([^)]*\))? (?:of|from|and|or) (?:[\w’'()‘-]+ ){1,8}?(?:as defined in|(?:with)?in the (?:meaning|sense) of|defined in)\b"),
-          "nl": re.compile(r"(?:\s*\([^)]*\))? (?:van|en|of) (?:[\w’'()„”-]+ ){1,8}?(?:(?:als |zoals )?(?:gedefinieerd|omschreven) (?:in|volgens)|in de zin van)\b")}
+VERDER = {"en": re.compile(r"(?:\s*\([^)]*\))? (?:of|from|and|or) (?:[\w’'()‘-]+ ){1,8}?(?:as (?:defined|referred to) in|(?:with)?in the (?:meaning|sense) of|defined in)\b"),
+          "nl": re.compile(r"(?:\s*\([^)]*\))? (?:van|en|of) (?:[\w’'()„”-]+ ){1,8}?(?:(?:als |zoals )?(?:gedefinieerd|omschreven|bedoeld) (?:in|volgens)|in de zin van)\b")}
 
 # "rechtspersoon met een overheidstaak als bedoeld in artikel 1 van de Wet ..."
 NLWET = re.compile(r"(?: (?!en\b|of\b)[\w-]+){0,4},? (?:als |zoals )?(?:bedoeld in|op grond van|ingevolge|krachtens) (?:de )?artikel(?:en)? [^.;]{1,50}? van (?:de|het) (?:Wet |Algemene |Burgerlijk |Wetboek |Kaderwet |Rijkswet |[A-Z]\w*wet\b)")
@@ -277,22 +312,28 @@ def _elders(p, e, taal):
         m = m if m and not WERKWOORDEN.search(m.group(0)) else None
     if not m:
         return False
-    zin = re.split(r"[;:]|\.\s", p.t[m.end():m.end() + 140])[0]
+    zin = re.split(r"[;:]|(?<!\bnr)(?<!\bNo)\.\s", p.t[m.end():m.end() + 140])[0]
     # het eerste wat genoemd wordt telt: "referred to in Article 5 of this Regulation and in Directive ..." is deze wet
     eigen = re.search(r"\b(?:this|deze|dit) (?:[A-Z]\w+ )?(?:Regulation|Directive|Decision|verordening|richtlijn|besluit|Chapter|hoofdstuk|Article|artikel|paragraph|lid)\b", zin)
-    ander = min([x.start() for x in [links.NAAM[taal].search(zin), DIE[taal].search(zin), re.search(r"\b(?:national|Union|nationaal|nationale|lidstatelijke?|Unie)(?:-? (?:and|or|en|of) \w+)?[- ]?(?:law|recht|wetgeving)\b|\b(?:VWEU|TFEU|Treaty|Verdrag|Convention)\b", zin)] if x] or [999])
+    ander = min([x.start() for x in [links.NAAM[taal].search(zin), DIE[taal].search(zin), re.search(r"\b(?:national|Union|nationaal|nationale|lidstatelijke?|Unie)(?:-? (?:and|or|en|of) \w+)?[- ]?(?:law|recht|wetgeving)\b|\b(?:VWEU|VEU|TFEU|TEU|Treaty|Verdrag|Convention)\b", zin)] if x] or [999])
     return ander < (eigen.start() if eigen else 999)
+
+BETEKENIS = {"en": re.compile(r"(?:\s*\([^)]*\))?,? (?:as )?(?:defined in|(?:with)?in the (?:meaning|sense) of)\b"),
+             "nl": re.compile(r"(?:\s*\([^)]*\))?,? (?:(?:als |zoals )?(?:gedefinieerd|omschreven) (?:in|bij)|in de zin van)\b")}
 
 @functools.lru_cache(None)
 def _klein(term):
     return term.lower().replace("’", "'")
+
+def _zonder_aanhaling(x):
+    return re.sub(r"\s+", " ", re.sub(r"[‘“„]|[’”](?=\s)", "", x)) if x[:1] in "‘“„" else re.sub(r"\s+", " ", x)
 
 class Lijst:
     """De begrippen die op een plek gelden. defs: [{"k": sleutel, "en": term, "nl": term, "wet": sleutel in definities.json, "geldt": bereik}]; de
     eerste wint als een vorm bij twee begrippen past. zelf: zie zelf_nummers."""
     def __init__(s, defs, zelf=()):
         s.zelf = set(zelf)             # de nummers waarmee de wet zichzelf noemt
-        s.defs, s.per, s.re, s.regels = defs, {}, {}, {}
+        s.defs, s.per, s.re, s.streep, s.regels = defs, {}, {}, {}, {}
         dubbel = set()
         for taal in TALEN:
             per = {}
@@ -311,18 +352,25 @@ class Lijst:
                     per.setdefault(_klein(v), None)
             s.per[taal] = per
             rij = sorted(per, key=len, reverse=True)
-            s.re[taal] = re.compile(r"(?<![\w'’-])(?=((?:" + "|".join(re.escape(x).replace("'", "['’]").replace(r"\ ", r"\s+") for x in rij) + r")(?![\w-])))", re.I) if any(v is not None for v in per.values()) else None
+            # met het eerste woord tussen aanhalingstekens: "‘real-time’ remote biometric identification system"
+            los = [r"[‘“„]" + re.escape(x.split(" ")[0]) + r"[’”]\s+" + re.escape(x.split(" ", 1)[1]).replace(r"\ ", r"\s+") for x in rij if " " in x]
+            s.re[taal] = re.compile(r"(?<![\w'’-])(?=((?:" + "|".join(los + [re.escape(x).replace("'", "['’]").replace(r"\ ", r"\s+") for x in rij]) + r")(?![\w-])))", re.I) if any(v is not None for v in per.values()) else None
+            s.streep[taal] = s.re[taal] and re.compile(r"(?<=\w-)(?=((?:" + "|".join(re.escape(x).replace(r"\ ", r"\s+") for x in rij if " " in x) + r")(?![\w-])))", re.I)
         # een gewoon woord: een woord, geen vakwoord, en in het Nederlands geen lange samenstelling ("vertrouwensdienst")
         s.gewoon = {t: [bool(d.get(t)) and " " not in d[t] and _klein(d[t]) not in VAKWOORD[t] and not (t == "nl" and len(d[t]) > 13 and _klein(d[t]) not in GEWOON_NL) and not s.regel(i, t).get("vakwoord") for i, d in enumerate(defs)] for t in TALEN}
 
     def regel(s, i, taal):
         if (i, taal) not in s.regels:
             d = s.defs[i]; r = {}
+            groep = REGELS["productbegrippen"].get(d.get("wet"), {})
             lid = REGELS["begrippen"].get(d.get("wet"), {}).get(taal, {}).get(_klein(d[taal]), {}).get("niet", [])
             for wet in ("*", d.get("wet")):          # de regels van de wet komen bij die voor alle wetten
                 x = REGELS["begrippen"].get(wet, {}).get(taal, {}).get(_klein(d[taal]), {})
                 r = {**r, **x, "niet": r.get("niet", []) + x.get("niet", []), "lid": lid}
-            s.regels[i, taal] = {k: [re.compile(x) for x in v] if k in ("alleen", "niet", "lid", "nietlid") else v for k, v in r.items()}
+            for soort in ("rol", "handeling"):       # aanbieder, fabrikant; in de handel brengen, conformiteitsbeoordeling
+                if _klein(d[taal]) in groep.get(soort, {}).get(taal, ()):
+                    r = {**r, "zin": groep["zin"], "nietzin": groep["nietzin"][taal] + (groep["nietzin_handeling"][taal] if soort == "handeling" else [])}
+            s.regels[i, taal] = {k: [re.compile(x) for x in v] if k in ("alleen", "niet", "lid", "nietlid", "zin", "nietzin") else v for k, v in r.items()}
         return s.regels[i, taal]
 
     def vindplaatsen(s, p, taal):
@@ -333,13 +381,17 @@ class Lijst:
         for m in s.re[taal].finditer(p.t):      # op elke plek het langste begrip; wat daar binnen valt, telt niet
             if m.end(1) > eind:
                 eind = m.end(1)
-                uit.append((m.start(1), m.end(1), s.per[taal].get(_klein(re.sub(r"\s+", " ", m.group(1))))))
+                uit.append((m.start(1), m.end(1), s.per[taal].get(_klein(_zonder_aanhaling(m.group(1))))))
+        # "niet-openbare elektronischecommunicatienetwerken", "AI-systemen voor biometrische identificatie op afstand": achter een streepje toch een
+        # langer begrip. "Niet-gekwalificeerde vertrouwensdienst" is wel een vertrouwensdienst.
+        dicht = [m.span(1) for m in s.streep[taal].finditer(p.t) if not (re.search(r"(?i)\b(?:non|niet)-$", p.t[:m.start()]) and re.match(r"(?i)gekwali|quali", m.group(1)))] if s.streep[taal] else []
+        uit = [x for x in uit if not any(b <= x[0] and x[1] <= e and e - b > x[1] - x[0] for b, e in dicht)]
         # "ernstig incident dat gevolgen heeft voor ...": overlappen er twee, dan het begrip van deze wet
         return [x for x in uit if x[2] is not None and not any(y[2] is not None and y is not x and y[0] < x[1] and x[0] < y[1] and y[1] - y[0] > x[1] - x[0] for y in uit)]
 
 def _schrijfwijze(term, woord, begin):
     """Een hoofdletter die het begrip niet heeft, is een naam ("Digital Service Act"), behalve aan het begin van een zin. Andersom ook."""
-    tw, ww = term.split(" "), re.split(r"\s+", woord)
+    tw, ww = term.split(" "), _zonder_aanhaling(woord).split(" ")
     if len(tw) != len(ww):
         return False
     for n, (a, b) in enumerate(zip(tw, ww)):
@@ -358,6 +410,14 @@ def _zeker(lijst, p, b, e, i, taal, eigen):
     voor, na = p.t[:b], p.t[e:]
     if not _schrijfwijze(term, woord, bool(ZINBEGIN.search(voor))):
         return False
+    if taal == "nl" and re.match(r" s [a-z]", na):          # "nationale cyberbeveiliging s certificeringsautoriteiten": een fout in de bron
+        return False
+    if taal == "en":
+        # "wallet-relying parties’ access certificates", "semiconductor supply and value chains": een langer begrip dat onderbroken is
+        m = re.match(r"['’]s? (\w+(?: \w+)?)|\s+(\w+) and (\w+) (\w+)", na)
+        rest = [] if not m else [m.group(1), m.group(1).split(" ")[0]] if m.group(1) else [m.group(2) + " " + m.group(4), m.group(3) + " " + m.group(4)]
+        if any(_klein(x + " " + r) in lijst.per[taal] for x in vormen(woord, taal) for r in rest):
+            return False
     if na[:1] == "/" or voor[-1:] == "/" or re.match(r"['’][a-z]{0,2}\w", na) and not re.match(r"['’]s\b", na):
         return False
     if _elders(p, e, taal):
@@ -370,6 +430,12 @@ def _zeker(lijst, p, b, e, i, taal, eigen):
         return False
     if "alleen" in r and not any(x.search(om) for x in r["alleen"]):
         return False
+    if ANDERS[taal].search(om):
+        return False
+    if "zin" in r or "nietzin" in r:
+        zin = _zin(p, b, e)
+        if "zin" in r and not any(x.search(zin) for x in r["zin"]) or any(x.search(zin) for x in r.get("nietzin", ())):
+            return False
     if re.search(r"(?:\w|\b(?:non|niet))-$", voor):
         return False
     if taal == "en":       # "conformity assessment procedure", "web browser engine": een ander begrip
@@ -398,6 +464,12 @@ def _zeker(lijst, p, b, e, i, taal, eigen):
 def _om(p, b, e):
     return p.t[max(0, b - 120):b] + "⟦" + p.t[b:e] + "⟧" + p.t[e:e + 120]
 
+def _zin(p, b, e):
+    """De hele zin, met haken om het woord."""
+    x = max([m.end() for m in ZINGRENS.finditer(p.t, 0, b)] or [0])
+    m = ZINGRENS.search(p.t, e)
+    return p.t[x:b] + "⟦" + p.t[b:e] + "⟧" + p.t[e:m.start() if m else len(p.t)]
+
 def _weg_in_lid(lijst, ps, gevonden, taal):
     """De begrippen die in dit lid ergens volgens een regel van deze wet iets anders betekenen, of waarvoor de tekst van het lid
     verraadt dat het om iets anders gaat ("nietlid"): dan is ook een andere keer in het lid niet zeker."""
@@ -405,12 +477,23 @@ def _weg_in_lid(lijst, ps, gevonden, taal):
     for p, rij in zip(ps, gevonden):
         for b, e, i in rij:
             r = lijst.regel(i, taal)
-            if i not in uit and any(x.search(_om(p, b, e)) for x in r.get("lid", ())):
+            if i not in uit and any(x.search(_om(p, b, e)) for x in (*r.get("lid", ()), ANDERS[taal])):
                 uit.add(i)
             if r.get("nietlid"):
                 alles = alles or "\n".join(x.t for x in ps)
                 if any(x.search(alles) for x in r["nietlid"]):
                     uit.add(i)
+    return uit
+
+def _elders_in_lid(lijst, ps, gevonden, taal):
+    """De begrippen die in dit lid ergens de betekenis van een andere wet krijgen, ook als deel van een langer begrip: "user within the meaning of
+    that Directive ... requested by the user or by the subscriber". Een andere keer in het lid is dan niet zeker."""
+    uit, hier = set(), {i for rij in gevonden for b, e, i in rij}
+    for p in ps:
+        for m in BETEKENIS[taal].finditer(p.t):
+            if _elders(p, m.start(), taal):
+                voor = _klein(p.t[max(0, m.start() - 200):m.start()])
+                uit |= {i for i in hier - uit if any(re.search(r"(?<![\w-])" + re.escape(_klein(x)) + "$", voor) for x in vormen(lijst.defs[i][taal], taal))}
     return uit
 
 def markeer(lijst, paar, eigen=None):
@@ -423,7 +506,9 @@ def markeer(lijst, paar, eigen=None):
         citaat, rij = False, []
         opdracht = False
         for p in ps:
-            p.dicht += [m.span() for m in AANHALING.finditer(p.t)] + list(_titels(p, taal)) + list(_namen(p, taal, lijst.zelf))
+            plekken = lijst.vindplaatsen(p, taal)
+            p.dicht += [m.span() for m in AANHALING.finditer(p.t) if not any(b == m.start() and m.end() < e for b, e, i in plekken)]
+            p.dicht += list(_titels(p, taal)) + list(_namen(p, taal, lijst.zelf))
             opdracht = opdracht or bool(OPDRACHT[taal].search(p.t))
             if opdracht:       # nieuwe tekst voor een andere wet: alles vanaf het aanhalingsteken tot het sluitteken
                 b0 = 0 if citaat else None
@@ -435,17 +520,20 @@ def markeer(lijst, paar, eigen=None):
                 if b0 is not None:
                     p.dicht.append((b0, len(p.t)))
                 citaat = b0 is not None
-            rij.append(lijst.vindplaatsen(p, taal))
+            rij.append(plekken)
         gevonden[taal] = rij
     for taal, ps in paar.items():
         uit[taal] = []
         ander = gevonden.get(ANDER[taal])
         gelijk = ander is not None and len(ander) == len(ps)
         weg = _weg_in_lid(lijst, ps, gevonden[taal], taal)
+        elders = _elders_in_lid(lijst, ps, gevonden[taal], taal)
         for j, p in enumerate(ps):
             goed = []
             for b, e, i in gevonden[taal][j]:
                 zelf = (eigen.get(taal) or {}).get(j) or ()
+                if i in elders and not (BETEKENIS[taal].match(p.t, e) and not _elders(p, e, taal)):
+                    continue
                 if i in weg or not _zeker(lijst, p, b, e, i, taal, zelf):
                     continue
                 d, r = lijst.defs[i], lijst.regel(i, taal)

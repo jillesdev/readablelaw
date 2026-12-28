@@ -18,13 +18,16 @@ Waar de test naar kijkt, in deze volgorde:
   3. plaats: niet in de eigen definitie, in een link, tussen aanhalingstekens, in een artikel dat een andere wet wijzigt, in de titel van een
      andere handeling, een norm of een document ("Council Conclusions on ..."), in de naam van een orgaan ("Europese Raad voor halfgeleiders"),
      na "non-", in een zin die zegt wat een andere wet of een verdrag regelt, of met "as defined in", "within the meaning of" of "under" een
-     andere handeling kort erachter; ook niet als de definitie het woord alleen uitbreidt ("wordt mede verstaan onder");
+     andere handeling kort erachter; ook niet als de definitie het woord alleen uitbreidt ("wordt mede verstaan onder"),
+     als de zin de definitie uitsluit ("nationally defined trust services"), of in een lange naam zonder nummer ("netwerk van kenniscentra voor");
   4. langer begrip: het woord is geen deel van een langer begrip dat ergens op de site is gedefinieerd, of van een vaste uitdrukking;
   5. naam: een hoofdletter die het begrip niet heeft, is de naam van iets anders;
   6. andere taal: staat bij een begrip van een woord in de andere taal van hetzelfde lid het begrip niet, dan is het woord iets anders;
   7. zinsbouw: in het Engels bij elk begrip geen zelfstandig naamwoord erachter ("web browser engine"); bij gewone woorden ook geen werkwoord
      ("to access") en geen ander woord dat er een samenstelling van maakt ("medical product"). Enkele alledaagse woorden (ALLEEN: "risk" in de
-     AI-verordening, "user" in eIDAS) zijn alleen goed in een omgeving die het begrip zeker maakt.
+     AI-verordening, "user" in eIDAS) zijn alleen goed in een omgeving die het begrip zeker maakt. Productbegrippen ("manufacturer",
+     "conformity assessment") in de AI-verordening en de CRA zijn alleen goed als de zin zelf over een AI-systeem of een product met digitale
+     elementen gaat.
      Of het woord erna een zelfstandig naamwoord is, blijkt uit hoe alle teksten op de site dat woord gebruiken.
 """
 import functools, glob, html as H, http.server, json, os, re, sys, threading, time
@@ -302,6 +305,7 @@ UITDRUKKING = {"en": {
 # gelezen in de zinnen zelf: hier heeft het woord een andere betekenis dan de definitie van juist die wet; "*" is elke wet
 W = r"⟦[^⟧]*⟧"
 ELDERS_BEDOELD = {"en": {
+  ("*", "attribute"): rf"\badditional {W}|encoding of this {W}|a date in {W}|{W} as stored|{W} \w+_\w+",
   ("*", "risk"): rf"\brun\w* the {W}|{W} of (?!harm\b|the actual)|{W} (?:to implementation|and quality management)",
   ("ehds", "risk"): rf"(?:costs and|advantages,|\bcertain) {W}|{W} (?:for national|referred to in (?:paragraph 2|Article 68))",
   ("nis2", "representative"): rf"(?:Parliament and|composed of|cooperation of their) {W}", ("gdpr", "representative"): rf"(?:data subjects or their|respective|Commission shall designate a|experts and) {W}",
@@ -314,6 +318,7 @@ ELDERS_BEDOELD = {"en": {
   ("eecc", "user"): rf"(?:new|existing|prospective|other|allowing|undertakings or) {W}|{W} to rely on a wider|information about {W}|spectrum", ("data-act", "user"): rf"(?:multiple|providers and|formats to which the) {W}|{W} (?:of those services|and providers)|{W}, consumers and",
   ("open-data-directive", "document"): rf"(?:\baccess to|receive all) {W}", ("dora", "group"): rf"(?:individuals|entities) and {W}", ("gdpr", "third party"): rf"(?:representatives of|vis-à-vis) {W}",
  }, "nl": {
+  ("*", "attribuut"): rf"\baanvullende {W}|codering van {W}|een datum in {W}|waarde van (?:het|een) {W}|{W} (?:\w+_\w+|nationaliteit|organisatie)|{W} [„“]\w+_",
   ("*", "risico"): rf"\blopen het {W}|\bop (?:de )?{W} (?:gebaseerd|afgestemd)|{W} (?:van|dat|op (?!schade|feitelijke)|te \w+ dat|voor de uitvoering)\b",
   ("ehds", "risico"): rf"(?:kosten en|voordelen,|om bepaalde|lid 2,? bedoelde) {W}|{W} voor de nationale",
   ("nis2", "vertegenwoordiger"): rf"(?:Parlement en|bestaat uit(?: de)?|\bdat hun) {W}", ("gdpr", "vertegenwoordiger"): rf"(?:betrokkenen of hun|respectieve|Commissie wijst een|deskundigen en) {W}",
@@ -344,6 +349,21 @@ ALLEEN = {"en": {
   ("eidas", "gebruiker"): (EID["nl"], NIET_EID["nl"]), ("reg", "gebruiker"): (EID["nl"], NIET_EID["nl"]), ("eudpr", "gebruiker"): (r"$^", r"$^"),
   ("eidas", "product"): (rf"{W} en vertrouwensdiensten|vertrouwensdiensten en {W}|systemen en {W}", r"$^"), ("reg", "product"): (rf"{W} en vertrouwensdiensten|vertrouwensdiensten en {W}|systemen en {W}", r"$^"),
  }}
+# begrippen over een product op de markt: de AI-verordening en de verordening cyberweerbaarheid geven er een eigen betekenis aan, maar noemen ook de
+# beoordeling en verkoop van medische hulpmiddelen, machines, luchtvaartuigen en andere producten onder eigen regels. Zeker is het woord alleen
+# als de zin zelf het AI-systeem of AI-model (of het product met digitale elementen) noemt, en niet zegt dat het om iets anders gaat.
+PRODUCTBEGRIP = {"en": {"conformity assessment", "placing on the market", "putting into service", "making available on the market", "manufacturer", "provider", "downstream provider", "importer", "distributor", "withdrawal", "recall"},
+                 "nl": {"conformiteitsbeoordeling", "in de handel brengen", "in gebruik stellen", "op de markt aanbieden", "fabrikant", "aanbieder", "aanbieder verder in de ai-waardeketen", "importeur", "distributeur", "uit de handel nemen", "terugroepen"}}
+EIGEN_PRODUCT = {"ai-act": re.compile(r"\bAI[- ](?:systems?|models?|systeem|systemen|model|modellen)\b"), "cra": re.compile(r"\bproducts? with digital elements|\bproduct(?:en)? met digitale elementen", re.I)}
+# patronen op de zin met ⟦ ⟧ om het woord: een ander product, een beoordeling of verkoop onder andere wetgeving, en alleen bij AI: "dat product"
+SECTOR = re.compile(rf"medical devices?|medische hulpmiddelen|{W} (?:of|van) (?:products? (?:or|falling|covered)|producten (?:of|die (?:binnen|onder))|medi|machin|aircraft|luchtvaart|vehicle|voertuig)", re.I)
+ANDERE_REGELS = {
+  "en": re.compile(rf"governance, {W}|\bMRAs?\b|mutual recognition|{W}[^.;,]{{0,40}} in (?:that|those) |{W} (?:based|as required|pursuant)[^.;]{{0,80}}\b(?:that|those) (?:Regulation|law|legal)|\bthat {W}|\bin a (?:broad|wide)\w* sense|{W}[^.;]{{0,30}}\baircraft", re.I),
+  "nl": re.compile(rf"governance, {W}|wederzijdse erkenning|{W}[^.;,]{{0,40}} (?:waarin bij |in )(?:die|dat) |in die [^.;]{{0,80}}{W}|{W}[^.;]{{0,80}}\b(?:die|dat) (?:verordening|wetgeving|rechtshandeling)|\b(?:van|behoeve van) die {W}|in (?:ruime|brede) zin|productveiligheid|monitoring na het {W}|\beisen (?:inzake|betreffende|voor) {W}", re.I)}
+DAT_PRODUCT = {
+  "en": re.compile(rf"\bproducts? (?:that )?(?:includes?|incorporat\w+|embed\w+)\b|product,? (?:is |that is |which is )?(?:required to undergo|requires)|{W}[^.;]{{0,60}}\b(?:of|when) (?:that|the|one) products?\b", re.I),
+  "nl": re.compile(rf"\bproduct(?:en)? (?:waarin|een AI-systeem)|dat product een {W}|{W}[^.;]{{0,60}}\b(?:van|wanneer) (?:dat|het|één) product\b", re.I)}
+
 # een toezichthouder van de AVG is niet de toezichthouder van een andere wet
 AVG = {"en": r"Regulation \(EU\) 2016/679|data subject|data protection|Regulation \(EU\) 2018/1725", "nl": r"Verordening \(EU\) 2016/679|betrokkene|gegevensbescherming|Verordening \(EU\) 2018/1725"}
 
@@ -354,6 +374,10 @@ ANDERE = {"en": re.compile(rf"{GENUMMERD['en'].pattern}|\b(?:that|those|the same
 DEZE_WET = {"en": re.compile(r"\bthis (?:\w+ )?(?:Regulation|Directive|Decision|Article|Chapter|Section|paragraph|Annex)\b"), "nl": re.compile(r"\b(?:deze|dit|de onderhavige) (?:uitvoerings)?(?:verordening|richtlijn|besluit|artikel|hoofdstuk|afdeling|lid|bijlage)\b", re.I)}
 WIJST_WEG = {"en": re.compile(r"^,? ?(?:(?:as|which is|that is|who is|within the meaning) )?(?:defined|within the meaning|in the meaning|in the sense|referred to|designated|established|appointed|laid down|identified|set up|set out|under|pursuant to|regulated)(?: (?:in|by|under|of|pursuant to|in accordance with|for the purposes of))? "),
              "nl": re.compile(r"^,? ?(?:(?:als|zoals|die is|dat is|die zijn) )?(?:gedefinieerd|in de zin|bedoeld|aangewezen|opgericht|ingesteld|omschreven|vastgesteld|genoemd|uit hoofde|krachtens|op grond|geregeld|onder(?! (?:meer|andere|leiding|toezicht)\b))(?: (?:in|bij|van|krachtens|op grond van|uit hoofde van|overeenkomstig))? ")}
+# de zin zegt zelf dat het woord hier iets anders is dan de definitie, of geeft er een andere omschrijving van: "nationally defined trust services of
+# other types than those defined under Article 3(16)", "in a broad sense", "waarin een attribuut wordt beschreven als ..."
+UITGESLOTEN = {"en": re.compile(r"\b(?:nationally|otherwise|differently) defined (?:[\w-]+ ){0,2}⟦|⟧[^.;:]{0,60}?\bthan (?:those|the ones|that|as) defined\b|⟧ in (?:a|the) (?:broad|wide|narrow|strict|general|usual)\w* (?:sense|meaning)|⟧ (?:is|are|was|were) (?:\w+ )?(?:described|defined|understood) as\b|\bminimum data set\b[^.;]{0,160}⟦attributes?⟧|\bcertificates?\b[^.;]{0,60}additional specific ⟦attributes?⟧", re.I),
+               "nl": re.compile(r"\b(?:nationaal|anders) gedefinieerde? (?:[\w-]+ ){0,2}⟦|⟧[^.;:]{0,60}?\bdan (?:die|deze|dat|dewelke)\b[^.;:]{0,20}\b(?:gedefinieerd|vastgesteld|omschreven) in artikel 3\b|⟧ in (?:de |een )?(?:ruime|brede|enge|strikte|algemene|gebruikelijke)\w* (?:zin|betekenis)|⟧ (?:is|zijn|wordt|worden) (?:\w+ )?(?:beschreven|gedefinieerd|omschreven|opgevat) als\b|\bminimale (?:gegevens|pakket)\w*[^.;]{0,160}⟦attribu(?:ut|ten)⟧|\bcertificaten\b[^.;]{0,80}aanvullende specifieke ⟦attribu(?:ut|ten)⟧", re.I)}
 # "Verordening (EU) 2016/679 van het Europees Parlement en de Raad van 27 april 2016 betreffende ...", ook zonder instelling of datum
 # "paragraph 1", "point (c) of Article 6(1)": een plaats in deze wet, tenzij er direct een andere handeling op volgt
 INTERN = {"en": re.compile(r"(?:(?:points?|(?:sub)?paragraphs?|Articles?|Annex(?:es)?|Chapters?|Sections?|first|second|third|to|and|or|of|the|this|thereof|\(?[\dIVX]{1,4}[a-z]?\)?(?:\([\da-z]+\))*|\([a-z]{1,4}\))[ ,]+)+"),
@@ -378,6 +402,12 @@ DOCUMENT = {
 ORGAAN = {
   "en": re.compile(r"\b(?:Board|Committee|Agency|Authority|Centre|Office|Group|Forum|Council|Network|Undertaking|Fund|Initiative|Platform|Institute|Supervisor)\s+for\s+(?:the )?(?:(?!and\b|or\b)[\w-]+ ){0,2}$"),
   "nl": re.compile(r"\b(?:Raad|Comité|Agentschap|Autoriteit|Bureau|Centrum|\w*[Kk]enniscentrum|\w*competentiecentrum|agentschap|Groep|Netwerk|Toezichthouder|Onderneming|Fonds|Instituut|Forum|Platform|Initiatief|Coalitie)(?: van de (?:Europese )?(?:Unie|EU))?\s+(?:voor|inzake|op het gebied van)\s+(?:de |het )?(?:(?!en\b|of\b|als\b)[\w-]+ ){0,2}$")}
+# hetzelfde zonder hoofdletter, met een lange naam of voor een netwerk of beoordeling: "de groep voor de bescherming van personen in verband met de
+# verwerking van persoonsgegevens", "a European network of competence centres in semiconductors", "the EU coordinated risk assessment of the ..."
+LANGE_NAAM = {
+  "en": re.compile(r"\b(?:(?:Group|[Gg]roup of [\w-]+ (?:authorities|regulators|bodies)|[Ww]orking [Pp]arty|[Ww]orking [Gg]roup) for|[Cc]ommittee (?:for|on)(?! the purpose)|[Nn]etworks? of (?:[\w-]+ ){0,2}(?:centres|authorities|bodies|hubs|agencies|teams) (?:in|for|on|of)|[Cc]oordinated (?:[\w-]+ )?risk assessment of the|(?:Policy|Security)(?: and [\w-]+)? [Rr]equirements for)\s"),
+  "nl": re.compile(r"\b(?:(?:[Gg]roep|[Ww]erkgroep|[Cc]omité)(?: van [\w-]+ (?:instanties|autoriteiten|organen|toezichthouders))? (?:voor|inzake|op het gebied van)|[Nn]etwerk van (?:[\w-]+ ){0,2}[\w-]*(?:centra|autoriteiten|organen|hubs|instanties|teams) (?:in|voor|op het gebied van|inzake)|[Gg]ecoördineerde (?:[\w-]+ )?(?:EU-)?[\w-]*risicobeoordeling van|Beleids- en beveiligingseisen voor)\s")}
+NAAM_UIT = {"en": r"[.;:()‘“”]|, (?!system|and\b)|\b(?:which|that|who|to|a|an|as|established|set up|in accordance|under|pursuant|with)\b", "nl": r"[.;:()„“”]|, (?!systeem|en\b)|\b(?:die|dat|een|ingesteld|opgericht|zoals|als|overeenkomstig|krachtens|om|onder|te)\b"}
 def naam_van_iets(t, b, e, taal):
     """Staat het woord in de naam of titel van een norm, een document of een orgaan?"""
     voor, na = t[:b], t[e:]
@@ -396,6 +426,9 @@ def naam_van_iets(t, b, e, taal):
         return "de titel van een document"
     if ORGAAN[taal].search(voor) and not re.search(GEENZIN[taal], ORGAAN[taal].search(voor).group(0)):
         return "de naam van een orgaan"
+    for m in LANGE_NAAM[taal].finditer(voor):
+        if not re.search(GEENZIN[taal] + "|" + NAAM_UIT[taal], voor[m.end():]):
+            return "de naam van een orgaan, een netwerk of een document"
     return None
 
 # een artikel dat een andere wet wijzigt: alles daarin is nieuwe tekst voor die wet, ook zonder aanhalingstekens
@@ -413,8 +446,8 @@ VERDRAG = {"en": re.compile(r"(?:^|\b(?:Under|According to|In) the )(?:The )?(?:
            "nl": re.compile(r"\b(?:Volgens|Bij|In|Krachtens) het (?:VN-VRPH|VN-[Vv]erdrag|Verdrag (?:van de Verenigde Naties )?inzake)|^(?:Het )?VN-VRPH (?:verplicht|bepaalt|omschrijft|vereist)")}
 BETEKENT = {"en": re.compile(r"\b(?:should|shall) (?:be understood to )?mean\b"), "nl": re.compile(r"\b(?:moet|dient)\b[^.;]{0,250}\bverstaan\b|\bverstaan (?:moet )?worden\b")}
 # vlak na het woord wordt een begrip van een andere wet aangehaald: "funds of their client as defined in point (25) of Article 4 of Directive ..."
-NABIJ = {"en": re.compile(r"^(?:\s*\([^)]*\))?(?:\s+(?:of|from|and|or)\s+(?:[\w’'()‘-]+\s+){1,7}?|\s+)(?:as defined in|(?:with)?in the (?:meaning|sense) of|defined in) "),
-         "nl": re.compile(r"^(?:\s*\([^)]*\))?(?:\s+(?:van|en|of)\s+(?:[\w’'()„”-]+\s+){1,7}?|\s+)(?:(?:als|zoals) (?:gedefinieerd|omschreven) in|in de zin van|gedefinieerd (?:in|volgens)) ")}
+NABIJ = {"en": re.compile(r"^(?:\s*\([^)]*\))?(?:\s+(?:of|from|and|or)\s+(?:[\w’'()‘-]+\s+){1,7}?|\s+)(?:as (?:defined|referred to) in|(?:with)?in the (?:meaning|sense) of|defined in) "),
+         "nl": re.compile(r"^(?:\s*\([^)]*\))?(?:\s+(?:van|en|of)\s+(?:[\w’'()„”-]+\s+){1,7}?|\s+)(?:(?:als|zoals) (?:gedefinieerd|omschreven|bedoeld) in|in de zin van|gedefinieerd (?:in|volgens)) ")}
 BWB_ELDERS = re.compile(r"^(?: [\w-]+){0,3} (?:op grond van|bedoeld in|als bedoeld in|ingevolge|krachtens) (?:de )?artikel(?:en)? [^.;]{1,40}? van (?:de|het) (?P<w>(?:Wet|Algemene|Burgerlijk|Wetboek|Sanctiewet|Kaderwet|Rijkswet)[^,.;]{0,60}|[A-Z]\w*wet\b)")
 
 OPDRACHT = {"en": re.compile(r"\b(?:is|are) (?:hereby )?(?:amended|replaced|inserted|added)\b"), "nl": re.compile(r"\b(?:wordt|worden) (?:als volgt )?(?:gewijzigd|vervangen|ingevoegd|toegevoegd)\b")}
@@ -441,9 +474,19 @@ ANDER_WOORD = {"en": {("funds", "fund"), ("securities", "security"), ("workers",
                       ("witwassen", "witwas"), ("groep", "groeps"), ("incident", "incidents"), ("interoperabiliteit", "interoperabiliteits"), ("cyberbeveiliging", "cyberbeveiligings"), ("overstappen", "overstap"), ("overstappen", "overstaps"),
                       ("contanten", "contant"), ("derde", "derd")}}
 
+def verbogen(w):
+    """Een Nederlands bijvoeglijk naamwoord met en zonder -e: gekwalificeerd, openbaar/openbare, actief/actieve."""
+    l = w.lower()
+    kaal = re.sub(r"v$", "f", l[:-1]) if l.endswith("e") else l
+    kaal = re.sub(r"([^aeiou])([aeou])([^aeiou])$", r"\1\2\2\3", kaal) if l.endswith("e") else kaal
+    met = re.sub(r"([aeou])\1([^aeiou])$", r"\1\2", re.sub(r"(ie|[aeou]{2})f$", r"\1v", l)) + "e"
+    return {l, kaal, met, l + "e", l[:-1] if l.endswith("e") else l}
+
 def zelfde_begrip(term, woord, taal):
     """Is het gemarkeerde woord het begrip, of het enkelvoud of meervoud ervan? Alleen het hoofdwoord (en in het Engels ook het woord achter
-    een voorzetsel) mag van getal verschillen, in het Nederlands ook een bijvoeglijk naamwoord met of zonder -e."""
+    een voorzetsel) mag van getal verschillen, in het Nederlands ook een bijvoeglijk naamwoord met of zonder -e (openbaar lichaam, openbare
+    lichamen). Staat het eerste woord tussen aanhalingstekens, dan tellen die niet mee ("‘real-time’ remote ...")."""
+    woord = re.sub(r"^[‘“„]([^‘’“”„]+)[’”](?=\s)", r"\1", woord)
     a, b = (re.sub(r"\s+", " ", x.replace("’", "'")).strip().lower() for x in (term, woord))
     A, B = a.split(" "), b.split(" ")
     if a == b:
@@ -458,7 +501,7 @@ def zelfde_begrip(term, woord, taal):
             return False
         if i in hoofd and (y in meervoud(x, taal) or x in meervoud(y, taal)):
             continue
-        if taal == "nl" and len(A) > 1 and (x + "e" == y or y + "e" == x or y in meervoud(x, taal) and y.endswith("e")):
+        if taal == "nl" and len(A) > 1 and (i < len(A) - 1 and y in verbogen(x) or x + "e" == y or y + "e" == x or y in meervoud(x, taal) and y.endswith("e")):
             continue
         return False
     return True
@@ -546,7 +589,7 @@ LANGER = {"en": ["special category of personal data", "data protection officer",
 
 # een langer begrip dat het kortere alleen nader bepaalt: "the lead supervisory authority" is een toezichthoudende autoriteit
 NADER = {"en": re.compile(r"^(?:qualified|advanced|certified|very large|significant|major|national|lead|joint|professional|cross-border|special categor\w+ of|provision of|providers? of|users of|active recipients? of|recipients? of|withdrawal of|recall of|performance of|supply of)\b"),
-         "nl": re.compile(r"^(?:gekwalificeerde?|geavanceerde?|zeer grote?|significante?|ernstige?|nationale?|leidende|gezamenlijke|professionele|grensoverschrijdende|bijzondere categorie\w* van|aanbieders? van|gebruikers? van|afnemers? van|terugroepen van|prestaties van)\b")}
+         "nl": re.compile(r"^(?:gekwalificeerde?|geavanceerde?|zeer gro(?:ot|te)|significante?|ernstige?|nationale?|leidende|gezamenlijke|professionele|grensoverschrijdende|bijzondere categorie\w* van|aanbieders? van|gebruikers? van|afnemers? van|terugroepen van|prestaties van)\b")}
 
 # ================================================================ het oordeel
 
@@ -579,9 +622,12 @@ def citaten(regels):
         uit.append(plek)
     return uit
 
-def term_re(term, taal):
-    ws = term.replace("’", "'").split(" ")
-    return re.compile(r"(?<![\w-])" + r"\s+".join("(?:" + "|".join(sorted((re.escape(v).replace("'", "['’]") for v in meervoud(w, taal) if len(v) > 1), key=len, reverse=True)) + ")" for w in ws) + r"(?![\w-])", re.I)
+def term_re(term, taal, los=False):
+    """los: ook met aanhalingstekens in het begrip ("‘real-time’ remote ..."), met elke verbuiging, en achter "non-"."""
+    ws = re.sub(r"^[‘“„]|[’”]$", "", term).replace("’", "'").split(" ")
+    vorm = lambda i, w: meervoud(w, taal) | (verbogen(w) if los and taal == "nl" and i < len(ws) - 1 else set())
+    los_ = r"[‘’“”„'\"]*"
+    return re.compile((r"(?<![\w-])" + (r"(?:\w+-)?" + los_ if los else "")) + (los_ + r"\s+" + los_ if los else r"\s+").join("(?:" + "|".join(sorted((re.escape(v).replace("'", "['’]") for v in vorm(i, w) if len(v) > 1), key=len, reverse=True)) + ")" for i, w in enumerate(ws)) + r"(?![\w-])", re.I)
 term_re = functools.lru_cache(None)(term_re)
 
 def oordeel(w, map_, hid, taal, r, b, e, pop, defs, i, cit, anders, wijzigt, lid):
@@ -643,7 +689,7 @@ def oordeel(w, map_, hid, taal, r, b, e, pop, defs, i, cit, anders, wijzigt, lid
     na, voor = t[e:], t[:b]
     m = WIJST_WEG[taal].match(na)
     if m:
-        rest = re.split(r"[;:]|\.\s|,(?! (?:point|lid|punt|onder|first|second|eerste))", na[m.end():m.end() + 160])[0]
+        rest = re.split(r"[;:]|(?<!\bnr)(?<!\bNo)\.\s|,(?! (?:point|lid|punt|onder|first|second|eerste))", na[m.end():m.end() + 160])[0]
         a, z, intern = ANDERE[taal].search(rest), DEZE_WET[taal].search(rest), INTERN[taal].match(rest)
         if a and intern and re.search(r"\d|[IVX]", intern.group(0)) and a.start() > intern.end():
             a = None
@@ -654,11 +700,11 @@ def oordeel(w, map_, hid, taal, r, b, e, pop, defs, i, cit, anders, wijzigt, lid
             return "fout", f"het woord volgt een andere wet: '{(m.group(0) + rest)[:70].strip()}'", "volgt een andere wet"
     m = NABIJ[taal].match(na)
     if m:
-        rest = re.split(r"[;:]|\.\s", na[m.end():m.end() + 160])[0]
+        rest = re.split(r"[;:]|(?<!\bnr)(?<!\bNo)\.\s", na[m.end():m.end() + 160])[0]
         a, z = ANDERE[taal].search(rest), DEZE_WET[taal].search(rest)
         if a and not re.search(GEENZIN[taal], m.group(0)) and not (z and z.start() < a.start()) and not w.eigen_nummer(map_, hid, a.group(0)) and a.group(0) not in d.tekst and not (INTERN[taal].match(rest) and a.start() > INTERN[taal].match(rest).end()):
             return "onzeker", f"vlak erna staat een definitie van een andere wet: '{(m.group(0) + rest)[:90].strip()}'", "volgt een andere wet"
-        n = re.match(r"(?:Article|artikel) (\d+\w*)", rest)
+        n = not re.search(r"referred to|bedoeld", m.group(0)) and re.match(r"(?:Article|artikel) (\d+\w*)", rest)
         if n and d.term.lower() in GEWOON[taal] and not a and not d.u.startswith("art-" + n.group(1)):
             return "onzeker", f"het woord heeft hier de betekenis van artikel {n.group(1)}", "volgt een ander artikel"
     m = bwb and BWB_ELDERS.match(na)
@@ -677,13 +723,37 @@ def oordeel(w, map_, hid, taal, r, b, e, pop, defs, i, cit, anders, wijzigt, lid
         return "onzeker", "de zin geeft zelf een definitie", "eigen definitie"
     if taal == "en" and re.match(r"[ -](?:related|based) (?!to\b|on\b|with\b)", na):
         return "onzeker", f"'{woord}{na[:20]}' is een samenstelling", "samenstelling"
+    m = taal == "en" and re.match(r" (\w+) and (\w+) (\w+)", na)       # "semiconductor supply and value chains"
+    if m and any(term_re(woord + " " + m.group(i) + " " + m.group(3), taal).fullmatch(x) for i in (1, 2) for x in w.alle[taal]):
+        return "fout", f"deel van een onderbroken langer begrip: '{woord}{m.group(0)}'", "deel van een langer begrip"
+    if taal == "nl" and re.match(r" s [a-z]", na):
+        return "onzeker", f"tekstfout in de bron: '{woord}{na[:25]}' is een woord", "deel van een ander woord"
+    # de zin sluit de definitie zelf uit, of gebruikt het woord ook in de betekenis van een andere wet
+    zm = zin_om(t, b, e)
+    zm = zm[0][:zm[1]] + "⟦" + woord + "⟧" + zm[0][zm[1] + len(woord):]
+    m = UITGESLOTEN[taal].search(zm)
+    if m:
+        return "fout", f"de zin gebruikt het woord anders dan de definitie: '{m.group(0)[:90]}'", "de zin sluit de definitie uit"
+    for x in term_re(d.term, taal).finditer("" if u.startswith("annex") else lid):       # "additional specific attributes. Those attributes ..."
+        z = zin_om(lid, x.start(), x.end())
+        m = UITGESLOTEN[taal].search(z[0][:z[1]] + "⟦" + x.group(0) + "⟧" + z[0][z[1] + len(x.group(0)):])
+        if m:
+            return "onzeker", f"elders in dit lid is hetzelfde woord anders dan de definitie: '{m.group(0)[:90]}'", "de zin sluit de definitie uit"
+    for x in term_re(d.term, taal).finditer(t):
+        m = x.start() != b and re.match(r"(?:\s*\([^)]*\))?,? (?:as defined in|(?:with)?in the (?:meaning|sense) of|(?:als |zoals )?(?:gedefinieerd|omschreven) in|in de zin van) ", t[x.end():])
+        rest = m and re.split(r"[;:]|(?<!\bnr)(?<!\bNo)\.\s", t[x.end() + m.end():x.end() + m.end() + 100])[0]
+        a = m and ANDERE[taal].search(rest)
+        if a and not (DEZE_WET[taal].search(rest) and DEZE_WET[taal].search(rest).start() < a.start()) and not w.eigen_nummer(map_, hid, a.group(0)) and a.group(0) not in d.tekst:
+            return "onzeker", f"elders in deze alinea volgt hetzelfde woord een andere wet: '{(x.group(0) + m.group(0) + rest)[:80]}'", "volgt een andere wet"
     # 4. langer begrip
     eigen = {gelijk(x.term) for x, van in defs}
     for x in w.lang[taal].get(woord.lower().split()[-1], set()) | w.lang[taal].get(woord.lower().split()[0], set()):
         if len(x.split()) <= len(d.term.split()):
             continue
-        for m in term_re(x, taal).finditer(t):
+        for m in term_re(x, taal, True).finditer(t):
             if m.start() <= b and m.end() >= e and m.end() - m.start() > e - b:
+                if re.match(r"(?:non|niet)-", m.group(0), re.I) and NADER[taal].match(x.lower()):
+                    continue                                                  # "non-qualified trust service provider" is een trust service provider
                 if gelijk(x) in eigen:
                     y = next(y for y, van in defs if gelijk(y.term) == gelijk(x))
                     if y.bereik is None or u in y.bereik:
@@ -707,7 +777,7 @@ def oordeel(w, map_, hid, taal, r, b, e, pop, defs, i, cit, anders, wijzigt, lid
         tekst2, regel2, defs2 = anders
         zus = [x for x, van in defs2 if x.u == d.u and x.lid == d.lid and x.lb == d.lb]
         if zus:
-            if not any(term_re(x.term, "nl" if taal == "en" else "en").search(tekst2) for x in zus):
+            if not any(term_re(x.term, "nl" if taal == "en" else "en", True).search(tekst2) for x in zus):
                 return "fout", f"in de andere taal staat hier niet '{zus[0].term}'", "ander woord in de andere taal"
             if laag in GEWOON[taal] and regel2 is not None and not any(term_re(x.term, "nl" if taal == "en" else "en").search(regel2) for x in zus):
                 return "onzeker", f"in de andere taal staat in dit onderdeel niet '{zus[0].term}'", "ander woord in de andere taal"
@@ -728,6 +798,15 @@ def oordeel(w, map_, hid, taal, r, b, e, pop, defs, i, cit, anders, wijzigt, lid
             return "onzeker", f"in dit lid betekent hetzelfde woord iets anders: '{m.group(0)}'", "andere betekenis in dit lid"
     zinnetje = zin_om(t, b, e)
     zinnetje = zinnetje[0][:zinnetje[1]] + "⟦" + woord + "⟧" + zinnetje[0][zinnetje[1] + len(woord):]
+    if hid in EIGEN_PRODUCT and laag in PRODUCTBEGRIP[taal]:
+        if not EIGEN_PRODUCT[hid].search(zinnetje):
+            return "onzeker", "de zin zegt niet dat het om het product van deze wet gaat (een AI-systeem, een product met digitale elementen)", "ander product"
+        handeling = re.search(r"conform|market|service|withdraw|recall|brengen|stellen|aanbieden|nemen|roepen", laag)
+        m = SECTOR.search(zinnetje) or handeling and (ANDERE_REGELS[taal].search(zinnetje) or hid == "ai-act" and DAT_PRODUCT[taal].search(zinnetje))
+        if m:
+            return "onzeker", f"de zin gaat over een ander product of over andere wetgeving: '{m.group(0)[:90]}'", "ander product"
+        if hid == "cra" and "conform" in laag and re.search(r"\bAI[- ]|2024/1689", zinnetje):
+            return "onzeker", "de zin gaat over de beoordeling volgens de AI-verordening", "ander product"
     for wet in dict.fromkeys((hid, map_)):
         eis = ALLEEN[taal].get((wet, laag))
         if eis and (not re.search(eis[0], zinnetje, re.I) or re.search(eis[1], zinnetje, re.I)):

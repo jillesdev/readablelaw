@@ -6,7 +6,8 @@
   "langer: langere uitdrukkingen die een ander begrip zijn; het korte begrip daarin krijgt geen markering.",
   "begrippen: per wet (id van de handeling; * is overal) en taal de regels per begrip. nooit: geen markering. alleen: alleen als een van",
   "deze patronen past; niet: nooit als een van deze patronen past, ook niet elders in hetzelfde lid als de regel bij een wet staat; nietlid: nooit",
-  "in een lid waarin dit staat. In een patroon staat het woord tussen haken (⟦woord⟧). erna_begrip: woorden die in het Engels ook na elk begrip mogen staan."
+  "in een lid waarin dit staat. In een patroon staat het woord tussen haken (⟦woord⟧). erna_begrip: woorden die in het Engels ook na elk begrip mogen staan.",
+  "zin en nietzin: zoals alleen en niet, maar in de hele zin om het woord. productbegrippen: de regels voor de begrippen over een product op de markt in twee wetten."
  ],
  "geen_andere_vorm": {
   "en": "^(?:data|information|equipment|software|hardware|means|series|species|personnel|evidence|content|advice|news|goods|premises|funds|securities|processing|cash|care|access|metadata|cybersecurity|interoperability|profiling|pseudonymisation|anonymisation|withdrawal|recall|switching|consent|control|ranking|turnover|compatibility|functionality|integration|re-use|finality|consensus|granularity|authentication|interconnection|formation|agora|permission|govtech|indoor|outdoor|microenterprises|workers|flags|authorities|advertising|identification|laundering|financing|literacy|sharing|altruism|enforcement|traffic|works|bodies|validation|archiving|matching|assessment|marking|criteria|rules)$",
@@ -1251,6 +1252,20 @@
       "(?i)vertrouwensdiensten en ⟦",
       "(?i)systemen en ⟦"
      ]
+    },
+    "attribuut": {
+     "nietlid": [
+      "\\bminimale (?:gegevens|pakket)",
+      "(?i)\\baanvullende specifieke attribu"
+     ],
+     "reden": "zie attribute",
+     "niet": [
+      "(?i)\\baanvullende ⟦"
+     ],
+     "nietzin": [
+      "(?i)gecodeerd|codering|\\bCDDL\\b|\\bnaamruimte|namespace|weergave van een datum|identificatiecode|\\w+Value\\b|\\w+_\\w+|nationaal type|\\bniet bekend is\\b",
+      "in het certificaat"
+     ]
     }
    },
    "en": {
@@ -1277,6 +1292,19 @@
       "under the (?:sole )?control of the ⟦"
      ],
      "reden": "alleen de gebruiker van een portemonnee, een identificatiemiddel of een vertrouwensdienst, niet de lezer van een website of een lijst"
+    },
+    "attribute": {
+     "nietlid": [
+      "\\bminimum data set\\b",
+      "(?i)\\badditional specific attributes?\\b"
+     ],
+     "reden": "in de minimale gegevensset (2015/1501) is een attribuut een onderdeel van die set, en een certificaat kan extra velden hebben; niet het begrip van artikel 3, punt 43; en ook niet het technische veld in een codering",
+     "niet": [
+      "(?i)\\badditional ⟦"
+     ],
+     "nietzin": [
+      "(?i)\\bencod\\w+|\\bCDDL\\b|\\bnamespace|representation of a date|\\w+Value\\b|\\w+_\\w+"
+     ]
     }
    }
   },
@@ -1297,6 +1325,12 @@
       "⟧ and research"
      ],
      "reden": "'public health and research processes': deel van een samenstelling"
+    },
+    "electronic health record": {
+     "niet": [
+      "⟧ by 2030"
+     ],
+     "reden": "het streefdoel van het digitale decennium, een ander besluit"
     }
    },
    "nl": {
@@ -1309,6 +1343,13 @@
      "alleen": [
       "(?i)⟧[^.;⟧]{0,60}\\b(?:\\w*gezondheid|veiligheid|patiënt)"
      ]
+    },
+    "elektronisch patiëntendossier": {
+     "niet": [
+      "(?:2030|digitale decennium)[^.;]{0,120}⟦",
+      "⟧[^.;]{0,60}\\b2030\\b"
+     ],
+     "reden": "zie electronic health record"
     }
    }
   },
@@ -1813,6 +1854,12 @@
       "inbegrip van ⟦[^⟧]*⟧, waarin"
      ],
      "reden": "deel van de titel van een andere wet"
+    },
+    "fabrikant": {
+     "niet": [
+      "⟧ onder eigen verantwoordelijkheid"
+     ],
+     "reden": "de beoordeling volgens module A van een ander besluit; bij twijfel niet"
     }
    }
   },
@@ -1824,6 +1871,160 @@
      ],
      "reden": "een andere, met name genoemde minister"
     }
+   }
+  }
+ },
+ "productbegrippen": {
+  "_": "zin: een van deze patronen staat in dezelfde zin; nietzin: geen van deze (nietzin_handeling: alleen voor een handeling). rol en handeling: de begrippen.",
+  "ai-act": {
+   "reden": "de verordening noemt ook beoordeling en verkoop van medische hulpmiddelen, machines, luchtvaartuigen en andere producten onder eigen wetgeving",
+   "zin": [
+    "\\bAI[- ](?:systems?|models?|systeem|systemen|model|modellen)\\b"
+   ],
+   "nietzin": {
+    "en": [
+     "(?i)medical devices?",
+     "(?i)⟧ of (?:products? (?:or|falling|covered)|medi|machin|aircraft|vehicle)"
+    ],
+    "nl": [
+     "(?i)medische hulpmiddelen",
+     "(?i)⟧ van (?:producten (?:of|die (?:binnen|onder))|medi|machine|luchtvaart|voertuig)"
+    ]
+   },
+   "nietzin_handeling": {
+    "en": [
+     "(?i)governance, ⟦",
+     "⟧[^.;,]{0,40} in (?:that|those) ",
+     "⟧[^.;]{0,100}\\b(?:that|those) (?:Regulation|law|legal)",
+     "\\bthat ⟦",
+     "(?i)⟧[^.;]{0,30}\\baircraft",
+     "(?i)product,? (?:is |that is |which is )?(?:required to undergo|requires)",
+     "⟧[^.;]{0,60}\\b(?:of|when) (?:that|the|one) products?\\b",
+     "\\bMRAs?\\b|mutual recognition",
+     "\\bproducts? (?:that )?(?:includes?|incorporat\\w+|embed\\w+)\\b"
+    ],
+    "nl": [
+     "(?i)governance, ⟦",
+     "⟧[^.;,]{0,40} (?:waarin bij |in )(?:die|dat) ",
+     "\\bin die [^.;]{0,80}⟦",
+     "⟧[^.;]{0,80}\\b(?:die|dat) (?:verordening|wetgeving|rechtshandeling)",
+     "\\b(?:van|behoeve van) die ⟦",
+     "productveiligheid",
+     "(?i)monitoring na het ⟦",
+     "\\beisen (?:inzake|betreffende|voor) ⟦",
+     "dat product een ⟦",
+     "⟧[^.;]{0,60}\\b(?:van|wanneer) (?:dat|het|één) product\\b",
+     "wederzijdse erkenning",
+     "\\bproduct(?:en)? (?:waarin|een AI-systeem)"
+    ]
+   },
+   "rol": {
+    "en": [
+     "manufacturer",
+     "provider",
+     "downstream provider",
+     "importer",
+     "distributor"
+    ],
+    "nl": [
+     "fabrikant",
+     "aanbieder",
+     "aanbieder verder in de ai-waardeketen",
+     "importeur",
+     "distributeur"
+    ]
+   },
+   "handeling": {
+    "en": [
+     "conformity assessment",
+     "placing on the market",
+     "putting into service",
+     "making available on the market",
+     "withdrawal",
+     "recall"
+    ],
+    "nl": [
+     "conformiteitsbeoordeling",
+     "in de handel brengen",
+     "in gebruik stellen",
+     "op de markt aanbieden",
+     "uit de handel nemen",
+     "terugroepen"
+    ]
+   }
+  },
+  "cra": {
+   "reden": "zie ai-act; ook de beoordeling volgens de AI-verordening",
+   "zin": [
+    "(?i)\\bproducts? with digital elements",
+    "(?i)\\bproduct(?:en)? met digitale elementen"
+   ],
+   "nietzin": {
+    "en": [
+     "(?i)medical devices?",
+     "(?i)⟧ of (?:products? (?:or|falling|covered)|medi|machin|aircraft|vehicle)"
+    ],
+    "nl": [
+     "(?i)medische hulpmiddelen",
+     "(?i)⟧ van (?:producten (?:of|die (?:binnen|onder))|medi|machine|luchtvaart|voertuig)"
+    ]
+   },
+   "nietzin_handeling": {
+    "en": [
+     "(?i)governance, ⟦",
+     "⟧[^.;,]{0,40} in (?:that|those) ",
+     "⟧[^.;]{0,100}\\b(?:that|those) (?:Regulation|law|legal)",
+     "\\bthat ⟦",
+     "(?i)⟧[^.;]{0,30}\\baircraft",
+     "\\bAI[- ]|2024/1689",
+     "\\bMRAs?\\b|mutual recognition"
+    ],
+    "nl": [
+     "(?i)governance, ⟦",
+     "⟧[^.;,]{0,40} (?:waarin bij |in )(?:die|dat) ",
+     "\\bin die [^.;]{0,80}⟦",
+     "⟧[^.;]{0,80}\\b(?:die|dat) (?:verordening|wetgeving|rechtshandeling)",
+     "\\b(?:van|behoeve van) die ⟦",
+     "productveiligheid",
+     "(?i)monitoring na het ⟦",
+     "\\beisen (?:inzake|betreffende|voor) ⟦",
+     "\\bAI[- ]|2024/1689",
+     "wederzijdse erkenning"
+    ]
+   },
+   "rol": {
+    "en": [
+     "manufacturer",
+     "provider",
+     "downstream provider",
+     "importer",
+     "distributor"
+    ],
+    "nl": [
+     "fabrikant",
+     "aanbieder",
+     "aanbieder verder in de ai-waardeketen",
+     "importeur",
+     "distributeur"
+    ]
+   },
+   "handeling": {
+    "en": [
+     "conformity assessment",
+     "placing on the market",
+     "putting into service",
+     "making available on the market",
+     "withdrawal",
+     "recall"
+    ],
+    "nl": [
+     "conformiteitsbeoordeling",
+     "in de handel brengen",
+     "in gebruik stellen",
+     "op de markt aanbieden",
+     "uit de handel nemen",
+     "terugroepen"
+    ]
    }
   }
  }

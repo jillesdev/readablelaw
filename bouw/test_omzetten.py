@@ -688,6 +688,52 @@ def alledaags_woord_alleen_in_een_zekere_omgeving():
     gelijk(gemarkeerd([("supervisory authority", None)], ["The supervisory authority is informed.", "The data subject may object."], wet="amlr"), [])
 
 @geval
+def productbegrip_van_een_ander_product():
+    """AI-verordening en CRA: 'manufacturer' of 'conformity assessment' van een medisch hulpmiddel of een machine is niet het begrip van deze wet.
+    Alleen als de zin zelf een AI-systeem of een product met digitale elementen noemt."""
+    d = [("manufacturer", "fabrikant"), ("conformity assessment", "conformiteitsbeoordeling"), ("placing on the market", "in de handel brengen")]
+    gelijk(gemarkeerd(d, "The manufacturer of a medical device draws up a declaration.", wet="cra"), [])
+    gelijk(gemarkeerd(d, "The manufacturer of a product with digital elements draws up a declaration.", wet="cra"), ["manufacturer"])
+    gelijk(gemarkeerd(d, nl="De fabrikant van machines stelt een verklaring op.", wet="cra"), [])
+    gelijk(gemarkeerd(d, "The conformity assessment of machinery is carried out by a third party.", wet="ai-act"), [])
+    gelijk(gemarkeerd(d, "Before the placing on the market of a high-risk AI system, the file is complete.", wet="ai-act"), ["placing on the market"])
+    gelijk(gemarkeerd(d, nl="Voor het in de handel brengen van een AI-systeem met een hoog risico is het dossier volledig.", wet="ai-act"), ["in de handel brengen"])
+
+@geval
+def zin_die_de_definitie_uitsluit():
+    """2015/1505: 'nationally defined trust services'; 2015/1501: 'additional attributes' van de minimale gegevensset; data-act ow 36."""
+    gelijk(gemarkeerd([("trust service", "vertrouwensdienst")], "Member States may add nationally defined trust services to the list.", wet="eidas"), [])
+    gelijk(gemarkeerd([("trust service", "vertrouwensdienst")], nl="De lijst bevat nationaal gedefinieerde vertrouwensdiensten.", wet="eidas"), [])
+    gelijk(gemarkeerd([("attribute", "attribuut")], "The set may contain one or more of the following additional attributes.", wet="eidas"), [])
+    gelijk(gemarkeerd([("interested party", None)], "an interested party within the meaning of Directive (EU) 2015/2366, and the interested party"), [])
+    gelijk(gemarkeerd([("interested party", None)], "an interested party within the meaning of this Regulation is informed"), ["interested party"])
+
+@geval
+def begrip_in_een_lange_naam():
+    """De naam van een groep, comite, netwerk of risicobeoordeling, ook zonder hoofdletters en zonder nummer."""
+    d = [("personal data", "persoonsgegevens"), ("cybersecurity", "cyberbeveiliging"), ("semiconductor", "halfgeleider")]
+    gelijk(gemarkeerd(d, nl="de groep voor de bescherming van personen in verband met de verwerking van persoonsgegevens"), [])
+    gelijk(gemarkeerd(d, "the EU coordinated risk assessment of the cybersecurity of 5G networks"), [])
+    gelijk(gemarkeerd(d, "a European network of competence centres in semiconductors shall be established"), [])
+    gelijk(gemarkeerd(d, nl="een Europees netwerk van kenniscentra voor halfgeleiders wordt opgericht"), [])
+
+@geval
+def lang_begrip_in_een_andere_vorm():
+    """Aanhalingstekens, een verbuiging of een onderbreking: het lange begrip krijgt de stippellijn, of niets, maar nooit het korte."""
+    d = [("remote biometric identification system", None), ("real-time remote biometric identification system", None)]
+    gelijk(gemarkeerd(d, "the use of a ‘real-time’ remote biometric identification system is allowed"), ["‘real-time’ remote biometric identification system"])
+    d = [(None, "elektronischecommunicatienetwerk"), (None, "openbaar elektronischecommunicatienetwerk")]
+    gelijk(gemarkeerd(d, nl="aanbieders van openbare elektronischecommunicatienetwerken"), ["openbare elektronischecommunicatienetwerken"])
+    gelijk(gemarkeerd(d, nl="aanbieders van niet-openbare elektronischecommunicatienetwerken"), [])
+    d = [(None, "elektronisch tijdstempel"), (None, "gekwalificeerde elektronische tijdstempel")]
+    gelijk(gemarkeerd(d, nl="een gekwalificeerd elektronisch tijdstempel voldoet"), ["gekwalificeerd elektronisch tijdstempel"])
+    gelijk(gemarkeerd([(None, "actief antennesysteem")], nl="de actieve antennesystemen zijn"), ["actieve antennesystemen"])
+    d = [("wallet-relying party", None), ("wallet-relying party access certificate", None)]
+    gelijk(gemarkeerd(d, "wallet-relying parties’ access certificates should be common"), [])
+    gelijk(gemarkeerd([("semiconductor", None), ("semiconductor value chain", None)], "strengthening the semiconductor supply and value chain"), [])
+    gelijk(gemarkeerd([(None, "cyberbeveiliging")], nl="de nationale cyberbeveiliging s certificeringsautoriteiten"), [])      # een spatie te veel in de bron
+
+@geval
 def definitie_die_een_woord_alleen_uitbreidt():
     """Handelsregisterbesluit art. 1, lid 2: 'wordt mede verstaan onder' zegt niet wat een handtekening of commissaris verder is."""
     from lezer import lezer_definities as L
