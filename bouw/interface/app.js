@@ -104,6 +104,20 @@ function uxUnitN(uid) { const r = UX.u[uid]; if (!r) return 0; const s = new Set
 function uxBtnDoc(did, aid) { const r = UX.d[did + '|' + aid]; return r ? `<button class="abtn arfx" data-arfx="d:${did}|${aid}" title="Paragrafen uit de ARF-hoofdtekst die dit artikel toelichten (eigen koppeling, niet bindend)">ARF-uitleg <b>${r.length}</b></button>` : ''; }
 function arfBtnDoc(did, aid) { const m = ARFDA[did + '|' + aid]; return m && m.size ? `<button class="abtn arf" data-arfd="${did}|${aid}" title="High-level requirements uit de ARF die aan dit artikel zijn gekoppeld (niet bindend)">ARF <b>${m.size}</b></button>` : ''; }
 /* ---------- definitions ---------- */
+/* In de verordening en de uitvoeringshandelingen zijn de begrippen bij het bouwen bepaald (bouw/definities_eidas.py): in de tekst staat
+   <span data-def="r12"> (begrip 12 van de verordening) of "e3" (begrip 3 van de handeling zelf). zetDefs maakt daar de stippellijn van.
+   Alleen in het ARF-tabblad (geen wettekst) zoekt wrapDefs de begrippen zelf op. */
+function zetDefs(root, ctx, langOf) {
+  root.querySelectorAll('[data-def]').forEach(e => {
+    if (e.closest(DEF_SKIP + ',.oldblk,.gone')) return;     // niet in links, koppen en oude tekst
+    e.className = 'dft'; e.dataset.dc = ctx; e.dataset.dl = langOf(e.firstChild); e.dataset.di = e.dataset.def; e.tabIndex = 0;
+  });
+}
+function defVan(dc, dl, di) {
+  if (/^\d/.test(di)) return defSet(dc, dl).list[+di];
+  const eigen = di[0] === 'e', x = (eigen ? DEF.docs[dc][dl] : DEF.reg[dl])[+di.slice(1)];
+  return x && Object.assign({doc: eigen ? dc : null}, x);
+}
 const DEF = JSON.parse(document.getElementById('defs').textContent);
 DEF.docs['arf-main'] = {en: ARF.defs, nl: []};
 DOCS['arf-main'] = {kind: 'arf', key: 'arf-main', html: ARF.doc.html, toc: ARF.doc.toc, status: 'volledig', file: 'arf' + ARF.meta.ver + ')', pre: '', nrs: []};
@@ -300,7 +314,7 @@ $('#wmplek').outerHTML = RL.wijzMenu.html('Wijzigingen', 'alleen gewijzigd', [
   {id: 'optOnly', filter: true, tekst: 'Alleen gewijzigde artikelen', uitleg: 'Verbergt artikelen die 2024/1183 niet heeft geraakt'},
 ]);
 $('#text').innerHTML = html;
-wrapDefs($('#text'), 'reg', langOfText);
+zetDefs($('#text'), 'reg', langOfText);
 $('#toc').innerHTML = tocH;
 $('#fns').innerHTML = '<b>Voetnoten bij de geconsolideerde tekst</b><ol>' + Object.keys(D.fn).map(k => `<li id="fn-${k}">${D.fn[k]}</li>`).join('') + '</ol>';
 
@@ -1063,7 +1077,7 @@ function renderDoc(id) {
     const dl = !hasNl || LANG === 'en' ? 'en' : (LANG === 'nl' ? 'nl' : 'en');
     $('#docbody').querySelectorAll(':scope > :not(p.note)').forEach(e => { if (!e.lang) e.lang = dl; });
     if (hasNl && LANG === 'both') $('#docbody').querySelectorAll('.dpair > div:nth-child(2)').forEach(e => { e.lang = 'nl'; });
-    wrapDefs($('#docbody'), id, n => !hasNl || LANG === 'en' ? 'en' : (LANG === 'nl' ? 'nl' : (n.parentElement.closest('.dpair > div:nth-child(2), .nl') ? 'nl' : 'en')));
+    (d.kind === 'arf' ? wrapDefs : zetDefs)($('#docbody'), id, n => !hasNl || LANG === 'en' ? 'en' : (LANG === 'nl' ? 'nl' : (n.parentElement.closest('.dpair > div:nth-child(2), .nl') ? 'nl' : 'en')));
     const o2 = $('#optDefs2'); if (o2) { o2.checked = DEFS_ON; o2.onchange = ev => setDefs(ev.target.checked); }
   }
   $('#toc').innerHTML = `<h4>${esc(T.code)}</h4>` + (d.kind === 'cir' ? cirToc(id, (CONSON && CONS[id]) ? CONS[id].toc : d.toc, (CONSON && CONS[id]) ? CONS[id].tocnl : (dn ? dn.toc : [])) : tocList.map(x => { const c = x.cst || 'R', tl = {I: 'Ingevoegd', R: 'Gewijzigd', D: 'Geschrapt'}[c]; return `<a class="l${x.l}${x.cst === 'D' ? ' tdel' : ''}" href="#doc/${id}/${x.id}"${x.am ? ` title="${tl}"` : ''}><span class="t">${esc(x.t)}${x.am ? ` <span class="dot ${c}" style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:4px"></span>` : ''}</span></a>`; }).join('')) || '<p style="color:var(--muted)">Geen kopjes</p>';
@@ -1099,7 +1113,7 @@ function setDefs(on) {
 $('#optDefs').onchange = e => setDefs(e.target.checked);
 function boldTerm(h) { return h.replace(/^(\s*)([‘„“"'])([^’”"']+)([’”"'])/, '$1$2<b>$3</b>$4'); }
 function showDef(el) {
-  const S = defSet(el.dataset.dc, el.dataset.dl), x = S.list[+el.dataset.di]; if (!x) return '';
+  const x = defVan(el.dataset.dc, el.dataset.dl, el.dataset.di); if (!x) return '';
   let src, href, kind;
   if (x.doc) {
     const T = docTitle(DOCS[x.doc]);

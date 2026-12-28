@@ -15,6 +15,12 @@ Per pagina, op desktop (1280 px, licht) en telefoon (390 px, donker):
     Nederlands, en op de uitgebreide eIDAS-pagina ook met het vinkje Geconsolideerd uit;
   - "artikel 2 van de bijlage bij Aanbeveling 2003/361/EG" linkt naar die aanbeveling op EUR-Lex, in de taal van de tekst, en
     nooit naar artikel 2 van de wet op de pagina; bij "die aanbeveling" of "die bijlage" staat er geen link;
+  - een opengeklapt blok "Overwegingen bij de wijziging door ..." toont in het Engels, het Nederlands en EN+NL de overwegingen van
+    dat wijzigingsbesluit, ook na het wisselen van taal, en niet die van de wet zelf;
+  - nergens staat een ruwe nootcode ({fn:29}, {noot:1}) in beeld: ook niet in de opengeklapte begrippenlijst, de popup van elk begrip en,
+    op de uitgebreide eIDAS-pagina, elk tabblad, elke handeling en het paneel met overwegingen;
+  - het hulppaneel zegt wat automatisch is gecontroleerd en wat een inschatting is, zichtbaar zonder uitklappen: in de lezer in de taal
+    van de interface, op de uitgebreide eIDAS-pagina in het Nederlands en het Engels. Wat er staat, past bij de pagina;
   - begrippenkaart en verbandenpagina: elke link naar een leesversie wijst naar een eenheid die bestaat.
 Verzoeken naar andere hosts (de bezoekersteller) worden geblokkeerd. Elke fout is een FOUT; de site gaat niet online.
 """
@@ -144,6 +150,113 @@ BIJLAGE_JS = r"""() => {
 }"""
 BIJLAGEN = Counter()   # gecontroleerde plekken per pagina
 
+# de overwegingen van elk blok zoals ze op het scherm staan: {id van het blok: {id van de overweging: {taal: tekst}}}
+OW_JS = """() => Object.fromEntries([...document.querySelectorAll('details.ow:not(.begr)')].map(d => [d.id, {open: d.open,
+  rijen: Object.fromEntries([...d.querySelectorAll('.rij[id]')].map(r => [r.id, Object.fromEntries([...r.querySelectorAll('span[lang]')].map(s => [s.lang, s.textContent]))]))}]))"""
+
+def overwegingen_per_blok(page, waar, h):
+    """Klap alle blokken met overwegingen open en wissel van taal: elk blok houdt zijn eigen overwegingen (herteken() in lezer.js)."""
+    kaal = lambda t: re.sub(r"[\W_]+", "", re.sub(r"\{(?:fn|noot):[^}]*\}", "", t))
+    blokken = {f"{h['id']}/recitals": ("", h["overwegingen"])}
+    for w in h["owWijz"]:
+        pref = w["kort"].replace("/", "-") + "-"
+        blokken[f"{h['id']}/recitals-{pref[:-1]}"] = (pref, w["overwegingen"])
+    kies_taal(page, "en")
+    page.evaluate("() => document.querySelectorAll('details.ow:not(.begr)').forEach(d => { d.open = true; })")
+    page.wait_for_timeout(200)
+    for taal in ("en", "nl", "ennl", "en"):
+        kies_taal(page, taal)
+        page.wait_for_timeout(200)
+        er = page.evaluate(OW_JS)
+        for bid, (pref, lijst) in blokken.items():
+            b = er.get(bid) or {"open": False, "rijen": {}}
+            if not b["open"] or list(b["rijen"]) != [f"{h['id']}/rct-{pref}{o['n']}" for o in lijst]:
+                fout(f"{waar} {taal}", f"blok {bid}: {len(b['rijen'])} overwegingen ({' '.join(list(b['rijen'])[:2])}), verwacht {len(lijst)} van {pref[:-1] or 'de wet zelf'}"); continue
+            for o in lijst:
+                rij = b["rijen"][f"{h['id']}/rct-{pref}{o['n']}"]
+                for t in (("en", "nl") if taal == "ennl" else (taal,)):
+                    if o.get(t) and not kaal(rij.get(t, "")).startswith(kaal(o[t])[:80]):
+                        fout(f"{waar} {taal}", f"blok {bid}, overweging {o['n']}: '{rij.get(t, '')[:60]}' is niet de tekst uit de gegevens"); break
+
+# ruwe nootcodes in de tekst van de pagina, ook in delen die pas in beeld komen; popup: ook in de popup van elk begrip
+CODES_JS = r"""(popup) => {
+  const uit = new Set(), CODE = /\{(?:fn|noot):/;
+  const lees = (el, waar) => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) if (CODE.test(n.data) && !n.parentElement.closest('script,style,template')) uit.add(waar + '"' + n.data.slice(Math.max(0, n.data.search(CODE) - 50), n.data.search(CODE) + 20).trim() + '"'); };
+  lees(document.body, '');
+  if (popup) {
+    const gehad = new Set();
+    document.querySelectorAll('.term, .dft').forEach(el => {
+      const k = JSON.stringify(Object.entries(el.dataset).sort()); if (gehad.has(k)) return; gehad.add(k);
+      el.click(); const p = document.getElementById('defpop'); if (p && p.classList.contains('show')) lees(p, 'popup: '); document.body.click();
+    });
+  }
+  return [...uit];
+}"""
+
+def codes(page, waar, popup=False):
+    for c in page.evaluate(CODES_JS, popup)[:5]:
+        fout(waar, f"ruwe nootcode in beeld: {c}")
+
+def begrippenlijst(page, waar, h, taal):
+    """De begrippenlijst boven de tekst opengeklapt: elk begrip staat erin, zonder nootcodes."""
+    t = "nl" if h.get("bwb") else taal
+    n = sum(b["taal"] == t for b in h.get("begrippen") or [])
+    if not n:
+        return
+    page.evaluate("() => { const d = document.querySelector('details.begr'); if (d) d.open = true; }")
+    try:
+        page.wait_for_function("n => document.querySelectorAll('details.begr .rij').length === n", arg=n, timeout=5000)
+    except Exception:
+        fout(waar, f"begrippenlijst toont {page.locator('details.begr .rij').count()} begrippen, verwacht {n}")
+
+def eidas_codes(page, waar):
+    """Uitgebreide eIDAS-pagina: elk tabblad, elke handeling en het paneel met overwegingen zonder nootcodes, in beide talen."""
+    for v in page.evaluate("() => [...document.querySelectorAll('section.view')].map(s => s.id.slice(2)).filter(v => v !== 'doc' && v !== 'text')"):
+        page.evaluate("v => { location.hash = '#view/' + v; }", v)
+        page.wait_for_function("v => !document.getElementById('v-' + v).hidden", arg=v, timeout=15000)
+        page.evaluate("() => document.querySelectorAll('section.view:not([hidden]) details').forEach(d => { d.open = true; })")
+        page.wait_for_timeout(100)
+        codes(page, f"{waar} tabblad {v}")
+    for did in page.evaluate("() => { const d = JSON.parse(document.getElementById('docs').textContent).docs; return Object.keys(d).filter(k => d[k].kind === 'cir'); }"):
+        page.evaluate("h => { location.hash = '#doc/' + h; }", did)
+        page.wait_for_function("nr => { const a = document.querySelector('.dmeta a[data-act]'); return a && a.dataset.act === nr; }", arg=did[4:].replace("-", "/"), timeout=15000)
+        codes(page, f"{waar} {did}", True)
+    page.evaluate("() => { location.hash = '#art-3'; }")
+    page.wait_for_function("() => !document.getElementById('v-text').hidden", timeout=15000)
+    codes(page, f"{waar} tekst", True)
+    for c in page.evaluate("""() => [...new Set([...document.querySelectorAll('#v-text [data-rec]')].map(b => b.dataset.rec))].filter(id => {
+          document.querySelector(`#v-text [data-rec="${id}"]`).click(); return /\\{(fn|noot):/.test(document.getElementById('pbody').textContent); })"""):
+        fout(waar, f"ruwe nootcode in het paneel met overwegingen bij {c}")
+
+# de punten in het hulppaneel die zonder uitklappen in beeld staan, met hun taal
+HULP_JS = """() => { const b = document.getElementById('helpBtn'); if (!document.body.classList.contains('panel-open')) b.click();
+  const uit = [...document.querySelectorAll('#pbody .helpl li')].filter(li => !li.closest('details') && li.getClientRects().length)
+    .map(li => [(li.closest('[lang]') || {}).lang || '', li.querySelector('b').textContent, li.textContent]);
+  const na = [...document.querySelectorAll('#pbody > *')].map(e => e.className); document.querySelector('.panel .x').click(); return {uit, na}; }"""
+HULP = {"nl": ("Automatisch gecontroleerd.", "Een inschatting.", "Een controle kan iets missen."),
+        "en": ("Checked automatically.", "An estimate.", "A check can miss something.")}
+
+def hulpblok(page, waar, talen, d=None):
+    """Wat is gecontroleerd en wat een inschatting is: na de drie taken, voor Alle functies, in de juiste taal, passend bij de pagina."""
+    h = page.evaluate(HULP_JS)
+    punten = [x[1] for x in h["uit"]]
+    if punten[3:] != [k for t in talen for k in HULP[t]] or h["na"].index("helpm") < h["na"].index("helpl helpc"):
+        fout(waar, f"hulppaneel toont {punten}, verwacht drie taken en dan {[k for t in talen for k in HULP[t]]}"); return
+    if d is None:
+        for x, t in zip(h["uit"][3:], [t for t in talen for _ in HULP[t]]):
+            if x[0] != t:
+                fout(waar, f"hulp '{x[1]}' heeft taal {x[0]}, verwacht {t}")
+        return
+    tekst, t = h["uit"][3][2], talen[0]
+    hs = d["handelingen"]
+    # de woord-voor-woordvergelijking van test_tekst.py: niet voor Nederlandse wetgeving, een eigen consolidatie en Nederlandse bronnen zonder artikelnummers
+    for klopt, zin in ((not any(x.get("bwb") for x in hs), {"nl": "de tekst van de artikelen, woord voor woord", "en": "the text of the articles, word for word"}[t]),
+                       (any(x.get("eigen") for x in hs), {"nl": "behalve onze eigen consolidatie", "en": "except our own consolidation"}[t]),
+                       (any(x.get("nl_ongelezen") for x in hs), {"nl": "(de Nederlandse tekst voor een deel)", "en": "(the Dutch text in part)"}[t])):
+        if (zin in tekst) != klopt:
+            fout(waar, f"hulp: '{zin}' {'ontbreekt' if klopt else 'hoort hier niet'}")
+
 def eurlex_lezer(page, waar, h, taal):
     """De bronlink boven een handeling: naar de getoonde versie, in de taal van de interface."""
     a = page.evaluate("() => [...document.querySelectorAll('.hkop .bron a')].map(a => [a.getAttribute('href'), a.textContent.trim()])")
@@ -199,7 +312,8 @@ def lezer_controle(page, waar, d, scherm):
     hids = [h["id"] for h in d["handelingen"]]
     # desktop: elke handeling in alle drie de talen; telefoon: hoofdtekst in alle talen (breedte), de rest in het Engels
     for i, hid in enumerate(hids):
-        if not next(h for h in d["handelingen"] if h["id"] == hid)["eenheden"]:
+        handeling = next(h for h in d["handelingen"] if h["id"] == hid)
+        if not handeling["eenheden"]:
             if scherm == "desktop":
                 print(f"LET OP test_browser: {waar} {hid}: handeling zonder artikelen of bijlagen, de pagina toont geen tekst", flush=True)
             continue
@@ -210,11 +324,18 @@ def lezer_controle(page, waar, d, scherm):
             eerste = page.evaluate("() => (document.querySelector('article.u') || {}).id")
             fout(f"{waar} {hid} {scherm}", f"handeling opent niet via #{hid} (eerste artikel op het scherm: {eerste})")
             continue
+        if scherm == "desktop" and handeling.get("owWijz"):
+            overwegingen_per_blok(page, f"{waar} {hid}", handeling)
         talen = ("en", "nl", "ennl") if scherm == "desktop" or i == 0 else ("en",)
         for taal in talen:
             kies_taal(page, taal)
             if scherm == "desktop" and taal != "ennl":
                 eurlex_lezer(page, f"{waar} {hid} {taal}", next(h for h in d["handelingen"] if h["id"] == hid), taal)
+            if scherm == "desktop" and taal != "ennl":
+                begrippenlijst(page, f"{waar} {hid} {taal}", handeling, taal)
+                codes(page, f"{waar} {hid} {taal}", True)
+                if i == 0:
+                    hulpblok(page, f"{waar} {taal}", ("nl",) if handeling.get("bwb") else (taal,), d)
             for _ in range(15):   # het opnieuw tekenen kan even duren (telefoon, grote handeling)
                 r = page.evaluate(TEKST_JS, taal)
                 if r.get("fout") or not (r["mist"] or r["ontbreekt"]):
@@ -319,11 +440,16 @@ def main():
                     d = json.loads(page.locator("script#wet").text_content())
                     lezer_controle(page, naam, d, scherm)
                 elif naam == "eidas" and scherm == "desktop":
+                    hulpblok(page, waar, ("nl", "en"))
+                    for t in ("en", "nl"):
+                        page.evaluate("t => document.querySelector(`button[data-lang='${t}']`).click()", t)
+                        eidas_codes(page, f"{waar} {t}")
                     eurlex_eidas(page, waar)
                 elif naam in ("begrippen", "verbanden") and scherm == "desktop":
                     if naam == "begrippen":
                         page.locator("details").evaluate_all("ds => ds.forEach(d => d.open = true)")
                     links_naar_leesversies(page, waar)
+                codes(page, waar)
                 b = page.evaluate(BREEDTE_JS)
                 if b and scherm == "telefoon":
                     fout(waar, f"pagina {b['breed']} px breed op een scherm van {b['scherm']} px: {'; '.join(b['te'])}")

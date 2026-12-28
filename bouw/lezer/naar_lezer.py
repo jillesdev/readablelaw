@@ -151,7 +151,10 @@ def overwegingen(s):
         uit[d["id"][4:]] = t
     return uit
 
-TERM = {"en": re.compile(r"^‘([^’]+)’"), "nl": re.compile(r"^[“„\"]([^”\"]+)[”\"]")}
+# "‘term’ means", ook met een apostrof in het begrip ("‘workers’ representatives’ means"), met dubbele aanhalingstekens, na "the
+# definition of" (EHDS-handelingen) en met een vergeten of verkeerd aanhalingsteken in de bron (Dataverordening punt 41, Chipsverordening punt 20)
+TERM = {"en": re.compile(r"^(?:the definition of )?(?:‘([^‘]+?)’(?=\s+(?:\([^)]*\)\s+)?(?:means?|and|or|has|have|refers?|laid|in|of|as|for|is|are|shall|includes?)\b|\s*[,:(])|‘([^’]+)’|“([^”]+)”|([a-z][^‘’“”.;:]{3,60})’(?= means ))"),
+        "nl": re.compile(r"^(?:de definitie van )?[“„”\"]([^”\"]+)[”\"]")}
 DEFART = re.compile(r"^(Definitions?|Definities)$")   # artikel met definities, op de Engelse titel
 DEFZIN = re.compile(r"following definitions (shall )?apply", re.I)
 NRTEKST = re.compile(r"^\s*\(?([0-9]+[a-z]*|[a-z]{1,4})(?:\)|\.(?=\s))\s*")   # nummer in de tekst: "(1) ", "1) ", "1. ", "(a) "
@@ -311,14 +314,14 @@ def begrippen_van(e, titel):
             if p.get("k") == "d" and p["b"] and p["b"][0]:
                 m = TERM[taal].match(p["b"][0][0].get("t", ""))
                 if m:
-                    uit.append({"taal": taal, "term": m.group(1), "id": e["id"], "n": p.get("n")})
+                    uit.append({"taal": taal, "term": next(x for x in m.groups() if x), "id": e["id"], "n": p.get("n")})
             elif defart and p.get("k") != "x":
                 for si, sg in enumerate(x for blok in p.get("b", []) for x in blok):
                     t = sg.get("t", "")
                     mn = NRTEKST.match(t)
                     m = TERM[taal].match(t[mn.end():] if mn else t)
                     if m:
-                        uit.append({"taal": taal, "term": m.group(1), "id": e["id"], "n": p.get("n"),
+                        uit.append({"taal": taal, "term": next(x for x in m.groups() if x), "id": e["id"], "n": p.get("n"),
                                     "p": sg.get("l") or (mn.group(1) if mn else None), "pi": pi, "si": si})
     return uit
 
@@ -439,6 +442,8 @@ def main():
                        "totaal": {t: x[t]["totaal"] for t in ("en", "nl") if t in x}} for x in d.get("eigen", [])],
             "indeling": {t: bij_indeling(indeling(s[t]), eenheden, d.get("koppen", {}).get(t, [])) for t in ("en", "nl")},
             "eenheden": eenheden, "begrippen": begrippen, "mist_nl": mist,
+            # de Nederlandse bron heeft geen herkenbare artikelen (id art_1): test_tekst.py vergelijkt die artikelen niet, en de hulp zegt dat
+            **({"nl_ongelezen": True} if s["nl"] and any(x["id"].startswith("art-") and x["nl"] for x in eenheden) and not s["nl"].find(id=re.compile(r"^art_")) else {}),
             "gewijzigd": any(x.get("st") in ("I", "R", "D", "C") for x in eenheden),
             "overwegingen": [{"n": n, "en": ow["en"].get(n, ""), "nl": ow["nl"].get(n, "")} for n in ow["en"]],
             **({"owWijz": ow_wijz} if ow_wijz else {}),

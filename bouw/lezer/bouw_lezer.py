@@ -6,14 +6,14 @@ Gebruik: python3 bouw/lezer/bouw_lezer.py NAAM [--ophalen]
   --ophalen  eerst de teksten opnieuw ophalen bij Cellar
 
 Stappen: ophalen.py (optioneel) naar bouw/alle-NAAM/, bouwen.py naar bouw/gegevens-NAAM/,
-naar_lezer.py, de pagina samenstellen uit template.html, lezer.css en lezer.js, en controle.py.
+naar_lezer.py, de links (lezer_links.py; na het ophalen vult celex_nazoeken.py onbekende CELEX-nummers aan), de gedefinieerde begrippen (lezer_definities.py), de pagina samenstellen uit template.html, lezer.css en lezer.js, en controle.py.
 Schrijft site/<map>/index.html. Zie de README, "Twee soorten leesversies".
 """
 import html, json, os, re, subprocess, sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HIER), "gedeeld"))
-import gedeeld
+import gedeeld, lezer_definities, lezer_links
 BOUW = os.path.dirname(HIER)
 HOOFD = os.path.dirname(BOUW)
 
@@ -31,7 +31,7 @@ def sleutel(celex, kort):
     return (kort.get(celex) or f"{jaar}/{int(nr)}").lower().replace("/", "-").replace(" ", "-")
 
 def andere_leesversies(site, huidig):
-    """CELEX -> adres van die wet elders op de site, met een patroon voor artikelen ({n}).
+    """CELEX -> adres van die wet elders op de site, met een patroon voor artikelen ({n}) en de artikelen die er staan.
     Een openbare leesversie linkt niet naar de werkset (die is alleen via een link bereikbaar). Staat een wet in
     beide onderdelen (eIDAS), dan wint de versie uit het eigen onderdeel: die komt als laatste in de lijst."""
     uit = {}
@@ -47,15 +47,24 @@ def andere_leesversies(site, huidig):
             cfg = json.load(open(os.path.join(BOUW, "wetten", f"{l.get('bouw', l['map'])}.json"), encoding="utf-8"))
             if cfg.get("bron") == "bwb":
                 continue   # Nederlandse wetgeving: EU-teksten verwijzen er niet met een CELEX-nummer naar
+            art = artikelen(f"alle-{l.get('bouw', l['map'])}")
             for c in [cfg["hoofdtekst"]] + cfg.get("ook", []):
                 s = sleutel(c, cfg.get("kort", {}))
-                uit[c] = {"basis": f"{basis}#{s}", "art": f"{basis}#{s}/art-{{n}}"}
+                uit[c] = {"basis": f"{basis}#{s}", "art": f"{basis}#{s}/art-{{n}}", "artikelen": art.get(c, set())}
         elif l["map"] == "eidas":
+            # alleen de verordening zelf: de naam van een handeling linkt naar die handeling, niet naar de wet die zij wijzigt
             cfg = json.load(open(os.path.join(BOUW, "eidas.json"), encoding="utf-8"))
-            uit[cfg["hoofdtekst"]] = {"basis": basis, "art": f"{basis}#art-{{n}}"}
-            for c in cfg.get("basis", []):
-                uit.setdefault(c, {"basis": basis, "art": basis})
+            uit[cfg["hoofdtekst"]] = {"basis": basis, "art": f"{basis}#art-{{n}}", "artikelen": artikelen("alle").get(cfg["hoofdtekst"], set())}
     return uit
+
+def artikelen(map_):
+    """CELEX -> de artikelnummers in de opgehaalde teksten van een andere leesversie. Ontbreken die teksten nog (eerste keer
+    ophalen), dan gaat een link daar naar de wet zelf."""
+    reg = os.path.join(BOUW, map_, "register.json")
+    if not os.path.exists(reg):
+        return {}
+    r = json.load(open(reg, encoding="utf-8"))
+    return {x["celex"]: lezer_links.artikelen_in(os.path.join(BOUW, (x.get("bestanden") or {}).get("eng") or "-")) for x in [r["hoofdtekst"]] + r["handelingen"]}
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -72,6 +81,7 @@ def main():
     blok = os.path.join(BOUW, f"lezer-{naam}.json")
     sys.path.insert(0, BOUW)
     from ophalen_nodig import nodig
+    import celex_nazoeken
     bwb = json.load(open(cfg, encoding="utf-8")).get("bron") == "bwb"
     ophaler = os.path.join(BOUW, "ophalen_bwb.py" if bwb else "ophalen.py")
     bronnaam = "overheid.nl (BWB)" if bwb else "Cellar"
@@ -95,9 +105,20 @@ def main():
         stap(os.path.join(BOUW, "bouwen.py"), alle, gegevens, "--eigen", "--afbeeldingen")
         stap(os.path.join(HIER, "naar_lezer.py"), cfg, alle, gegevens, blok)
 
-    # verwijzingen naar wetten die in een andere leesversie op deze site staan
+    # links in de tekst, ook naar wetten die in een andere leesversie op deze site staan (links.py)
     w = json.loads(lees(blok))
-    w["site"] = andere_leesversies(site, lv)
+    if not bwb:
+        andere = andere_leesversies(site, lv)
+        n, tegen, adressen = lezer_links.zet_links(w, andere)
+        # nieuwe teksten noemen soms een handeling die nog niet in celex_bekend.json staat: nazoeken en de links opnieuw bepalen
+        if opgehaald and adressen.mist and celex_nazoeken.vul_aan(adressen.mist):
+            w = json.loads(lees(blok))
+            n, tegen, adressen = lezer_links.zet_links(w, andere)
+        print(f"Links: {n}" + (f"; {tegen} keer geen link omdat Engels en Nederlands elkaar tegenspreken" if tegen else ""))
+        for m in adressen.melding():
+            print(m)
+    n = lezer_definities.zet_definities(w)
+    print("Begrippen gemarkeerd: " + ", ".join(f"{x} {t.upper()}" for t, x in n.items() if x))
     # toelichtingen: per artikel het aantal in de pagina, de tekst in een los bestand dat pas bij een klik laadt
     if os.path.exists(toel) and json.load(open(cfg, encoding="utf-8")).get("toelichtingen"):
         per = json.load(open(toel, encoding="utf-8"))["per"]

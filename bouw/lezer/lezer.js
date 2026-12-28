@@ -75,79 +75,6 @@ W.ingangen.forEach(ing => ing.delen.forEach(d => {
   ids.slice(a, b + 1).forEach(i => set.add(i));
 }));
 
-// ---------- begrippen ----------
-// Ook enkelvoud en meervoud van een begrip ("consumers" bij "consumer", "bevoegde autoriteiten" bij "bevoegde autoriteit"),
-// zoals de eIDAS-pagina. Het hoofdwoord is het laatste woord vóór het eerste voorzetsel ("providers of trust services"),
-// anders het laatste woord. Te veel vormen kan geen kwaad: een vorm die niet in de tekst staat, wordt nooit gevonden.
-// Een vorm die zelf een gedefinieerd begrip is, blijft bij dat begrip.
-const VZ = { en: /^(of|for|to|with|in|on|by|under|from|at|that|which|who)$/, nl: /^(van|voor|met|in|op|bij|tot|onder|uit|aan|om|over|die|dat|waarin)$/ };
-const ONTELBAAR = /^(data|information|equipment|software|hardware|means|series|species|personnel|evidence|content|advice|news|goods|premises|gegevens|persoonsgegevens)$/i;
-function woordVormen(w, t) {
-  const l = w.toLowerCase(), uit = new Set();
-  if (ONTELBAAR.test(l) || /gegevens$/.test(l) || w.length < 3 || /[^\p{L}'-]/u.test(w)) return [];
-  if (t === 'en') {
-    // meervoud
-    if (/[^aeiou]y$/.test(l)) uit.add(w.slice(0, -1) + 'ies');
-    else if (/(s|x|z|ch|sh)$/.test(l)) uit.add(w + 'es');
-    else uit.add(w + 's');
-    // enkelvoud
-    if (/ies$/.test(l)) uit.add(w.slice(0, -3) + 'y');
-    else if (/(ss|x|z|ch|sh)es$/.test(l)) uit.add(w.slice(0, -2));
-    else if (/[^su]s$/.test(l) && !/(is|ics)$/.test(l)) uit.add(w.slice(0, -1));
-  } else {
-    const kl = 'aeiouy';
-    // meervoud
-    if (/(er|el|em|en|ie|je|é|e)$/.test(l)) { uit.add(w + 's'); if (/e$/.test(l)) uit.add(w + 'n'); if (/(el|em)$/.test(l)) uit.add(w + 'en'); }
-    if (/[aiouy]$/.test(l)) uit.add(w + "'s");
-    if (!/(e|en|er|el|em)$/.test(l)) {
-      uit.add(w + 'en');
-      if (!/[sxz]$/.test(l)) uit.add(w + 's');                                             // platform -> platforms
-      let stam = w;
-      if (/f$/.test(l)) stam = w.slice(0, -1) + 'v'; else if (/[^s]s$/.test(l) && /[aeiou]{2}s$/.test(l)) stam = w.slice(0, -1) + 'z';
-      const m = /^(.*[^aeiou])([aeiou])\2([^aeiou])$/i.exec(stam);            // lidstaat -> lidstaten, persoon -> personen
-      if (m) uit.add(m[1] + m[2] + m[3] + 'en'); else uit.add(stam + 'en');
-      if (/[^aeiou][aeiou][bdfgklmnprst]$/i.test(stam) && !/(ig|ing|isch)$/i.test(l)) uit.add(stam + stam.slice(-1) + 'en');   // net -> netten
-    }
-    // enkelvoud
-    if (/'s$/.test(l)) uit.add(w.slice(0, -2));
-    if (/[^s]s$/.test(l) && !/ens$/.test(l)) uit.add(w.slice(0, -1));                           // verwerkers -> verwerker, platforms -> platform
-    if (/[^ei]en$/.test(l) && w.length > 5) {
-      const stam = w.slice(0, -2); uit.add(stam);
-      const d = /^(.*)([^aeiou])\2$/i.exec(stam); if (d) uit.add(d[1] + d[2]);                        // netten -> net
-      const v = /^(.*[^aeiou])([aeiou])([^aeiou])$/i.exec(stam); if (v && !kl.includes(stam.slice(-4, -3).toLowerCase())) uit.add(v[1] + v[2] + v[2] + v[3]);   // lidstaten -> lidstaat
-      if (/v$/.test(stam)) uit.add(stam.slice(0, -1) + 'f'); if (/z$/.test(stam)) uit.add(stam.slice(0, -1) + 's');
-    }
-  }
-  uit.delete(w);
-  return [...uit];
-}
-function termVormen(term, t) {
-  const ws = term.split(' ');
-  let k = ws.findIndex((w, i) => i > 0 && VZ[t].test(w.toLowerCase()));
-  const hoofd = k > 0 ? k - 1 : ws.length - 1;
-  const uit = new Set(woordVormen(ws[hoofd], t).map(v => [...ws.slice(0, hoofd), v, ...ws.slice(hoofd + 1)].join(' ')));
-  // Nederlands: het bijvoeglijk naamwoord vlak voor het hoofdwoord met en zonder -e ("elektronisch identificatiemiddel", "elektronische identificatiemiddelen")
-  if (t === 'nl' && hoofd > 0 && /^\p{Ll}+$/u.test(ws[hoofd - 1]) && !VZ.nl.test(ws[hoofd - 1]) && !/^(de|het|een|en|of)$/.test(ws[hoofd - 1])) {
-    const bn = ws[hoofd - 1], ander = /[^e]e$/.test(bn) ? bn.slice(0, -1) : /(isch|ief|eel|aal)$/.test(bn) ? bn + 'e' : null;
-    if (ander) [term, ...uit].forEach(v => { const x = v.split(' '); x[hoofd - 1] = ander; uit.add(x.join(' ')); });
-  }
-  uit.delete(term);
-  return [...uit];
-}
-const TERMEN = {};   // act|taal -> {re, defs, per}
-function termen(h, t) {
-  const k = h.id + '|' + t;
-  if (TERMEN[k] !== undefined) return TERMEN[k];
-  const defs = h.begrippen.filter(b => b.taal === t && b.term.length > 3);
-  if (!defs.length) return (TERMEN[k] = null);
-  const per = {}; defs.forEach((d, i) => { const lk = d.term.toLowerCase(); if (!(lk in per)) per[lk] = i; });
-  // de vormen pas na alle echte begrippen, zodat een begrip dat zelf gedefinieerd is altijd wint
-  defs.forEach((d, i) => termVormen(d.term, t).forEach(v => { const lk = v.toLowerCase(); if (!(lk in per)) per[lk] = i; }));
-  const lijst = Object.keys(per).sort((a, b) => b.length - a.length);
-  const re = new RegExp('(^|[^\\p{L}\\p{N}])(' + lijst.map(x => esc(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?=[^\\p{L}\\p{N}]|$)', 'giu');
-  return (TERMEN[k] = { re, defs, per });
-}
-
 // ---------- verwijzingen ----------
 // Ingevoegde EU-artikelen: 5a heet in de Nederlandse tekst 5 bis, 86t heet 86 unvicies (zoals op de eIDAS-pagina, tocnav.js)
 const LAT_NL = ['bis', 'ter', 'quater', 'quinquies', 'sexies', 'septies', 'octies', 'nonies', 'decies', 'undecies', 'duodecies', 'terdecies', 'quaterdecies',
@@ -167,76 +94,19 @@ function numT(u, t, h) {
 const numKort = x => x.replace(/ ([a-z]+)$/, (m, w) => ' ' + (LAT_KORT[w] || w));
 // "5 bis" en "45 terdecies" in het zoekveld als 5a en 45l
 const latNaarLetter = v => v.replace(new RegExp(`(\\d+)\\s+(${LAT_RE})\\b`, 'gi'), (m, n, w) => n + ROMEINS[w.toLowerCase()]);
-function eli(soort, a, b) {
-  // nieuwe nummering jaar/nummer, oude nummer/jaar
-  let jaar = a, nr = b;
-  if (!(a.length === 4 && +a >= 1950)) { jaar = b; nr = a; }
-  const sl = /^(Regulation|Verordening)/i.test(soort) ? 'reg' : /^(Directive|Richtlijn)/i.test(soort) ? 'dir' : 'dec';
-  const celex = '3' + jaar + (sl === 'reg' ? 'R' : sl === 'dir' ? 'L' : 'D') + String(nr).padStart(4, '0');
-  return { celex, url: `https://eur-lex.europa.eu/eli/${sl}/${jaar}/${nr}/oj` };
+// De links in de tekst zijn bij het bouwen bepaald (bouw/links.py): x = [[begin, eind, doel], ...], plaatsen in de tekst t.
+// Ze gaan als paar tekens (LB, LE) mee door fmt, zodat escapen en voetnoten ze niet raken; metLinks maakt er de links van.
+// De gedefinieerde begrippen net zo (bouw/definities.py): m = [[begin, eind, plaats in h.begrippen], ...], tekens TB en TE.
+const LB = '\uE020', LE = '\uE021', TB = '\uE022', TE = '\uE023';
+function merk(t, x, m) {
+  let uit = '', i = 0;
+  [...x.map(([b, e]) => [b, e, LB, LE]), ...m.map(([b, e]) => [b, e, TB, TE])].sort((a, b) => a[0] - b[0]).forEach(([b, e, open, dicht]) => { uit += t.slice(i, b) + open + t.slice(b, e) + dicht; i = e; });
+  return uit + t.slice(i);
 }
-function doelHandeling(soort, a, b) {
-  const e = eli(soort, a, b); const h = PER_CELEX[e.celex];
-  if (h) return { intern: h };
-  const st = (W.site || {})[e.celex];   // dezelfde wet in een andere leesversie op deze site
-  return st ? { url: st.basis, site: st } : { url: e.url };
-}
-// Wat er tussen "Article 3" en "of Directive (EU) 2018/1673" mag staan: alleen verwijswoorden, nummers en haakjes.
-const TUSSEN_EN = String.raw`(?:\s|,|\(\w{1,4}\)|\d+[a-z]?\b|paragraphs?\b|points?\b|subparagraphs?\b|first\b|second\b|third\b|fourth\b|fifth\b|sixth\b|seventh\b|and\b|to\b|or\b)*?`;
-const TUSSEN_NL = String.raw`(?:\s|,|\(\w{1,4}\)|\b\w{1,3}\)|\d+[a-z]?\b|leden\b|lid\b|punten\b|punt\b|onder\b|alinea\b|eerste\b|tweede\b|derde\b|vierde\b|vijfde\b|zesde\b|en\b|tot\b|met\b|of\b)*?`;
-const NA_EN = new RegExp('^' + TUSSEN_EN + String.raw`\b(?:of|in) (this (?:Regulation|Directive)|(Regulation|Directive|Decision) (?:\((?:EU|EC|EU, Euratom)\) (?:No )?)?(\d{1,4})\/(\d{1,4})(?:\/(?:EU|EC|EEC))?)`);
-const NA_NL = new RegExp('^' + TUSSEN_NL + String.raw`\bvan (deze (?:verordening|richtlijn)|(Verordening|Richtlijn|Besluit) (?:\((?:EU|EG)\) (?:nr\. )?)?(\d{1,4})\/(\d{1,4})(?:\/(?:EU|EG|EEG))?)`);
-// "artikel 2, lid 3, van de bijlage bij Aanbeveling 2003/361/EG": het artikel staat in die bijlage, niet in deze wet. Een aanbeveling
-// met nummer linkt naar EUR-Lex in de taal van de tekst; is het document niet zeker ("die aanbeveling", "die bijlage"), dan geen link.
-const BIJLAGE_EN = new RegExp('^' + TUSSEN_EN + String.raw`\bof (?:that Annex\b|the Annex to (?!this\b)(?:(?:Commission |Council )?Recommendation (?:\((?:EU|EC)\) (?:No )?)?(\d{4})\/(\d{1,4}))?)`);
-const BIJLAGE_NL = new RegExp('^' + TUSSEN_NL + String.raw`\bvan (?:die bijlage\b|de bijlage bij (?!deze\b|dit\b)(?:Aanbeveling (?:\((?:EU|EG)\) (?:nr\. )?)?(\d{4})\/(\d{1,4}))?)`);
-// null: het artikel hoort niet bij de bijlage van een ander document
-function bijlageElders(rest, m, t) {
-  const b = (t === 'en' ? BIJLAGE_EN : BIJLAGE_NL).exec(rest);
-  if (!b) return null;
-  return b[1] ? `<a class="xr ext" href="https://eur-lex.europa.eu/legal-content/${t.toUpperCase()}/TXT/?uri=CELEX:3${b[1]}H${b[2].padStart(4, '0')}" target="_blank" rel="noopener">${m}</a>` : m;
-}
-function verwijzingen(html, h, t) {
-  const heeft = (act, id) => act.eenheden.some(u => u.id === id);
-  if (t === 'en') {
-    html = html.replace(/\b(Articles?) (\d+[a-z]?)((?:\(\d+[a-z]?\))?)/g, (m, w, n, lid, off, str) => {
-      const rest = str.slice(off + m.length, off + m.length + 160), elders = bijlageElders(rest, m, 'en');
-      if (elders !== null) return elders;
-      const na = NA_EN.exec(rest);
-      let act = h, url = null, site = null;
-      if (na && na[2]) { const d = doelHandeling(na[2], na[3], na[4]); if (d.intern) act = d.intern; else { url = d.url; site = d.site; } }
-      if (site) return `<a class="xr" href="${site.art.replace('{n}', n)}">${m}</a>`;
-      if (url) return `<a class="xr ext" href="${url}" target="_blank" rel="noopener">${m}</a>`;
-      if (h.wijzigt && !(na && na[2])) return m;   // in een wijzigingsbesluit gaat "Article 1" meestal over het gewijzigde besluit
-      if (!heeft(act, 'art-' + n)) return m;
-      const doel = lid && heeft(act, 'art-' + n) ? `${act.id}/art-${n}-${lid.slice(1, -1)}` : `${act.id}/art-${n}`;
-      return `<a class="xr" href="#${doel}">${m}</a>`;
-    });
-    html = html.replace(/\bAnnex ([IVXL]+)\b(?! (?:to|of) (?:Regulation|Directive|Decision))/g, (m, n) => heeft(h, 'annex-' + n) ? `<a class="xr" href="#${h.id}/annex-${n}">${m}</a>` : m);
-    html = html.replace(/\b(Regulation|Directive|Decision) (?:\((?:EU|EC|EU, Euratom)\) (?:No )?(\d{1,4})\/(\d{1,4})|(\d{4})\/(\d{1,4})\/(?:EU|EC|EEC)\b)/g, (m, soort, a, b, c, d) => link(m, doelHandeling(soort, a || c, b || d), h));
-  } else {
-    html = html.replace(new RegExp(`\\b(artikelen|artikel) (\\d+)( (?:${LAT_RE})\\b)?`, 'gi'), (m, w, n, r, off, str) => {
-      const rest = str.slice(off + m.length, off + m.length + 160), elders = bijlageElders(rest, m, 'nl');
-      if (elders !== null) return elders;
-      const na = NA_NL.exec(rest);
-      let act = h, url = null, site = null;
-      if (na && na[2]) { const d = doelHandeling(na[2], na[3], na[4]); if (d.intern) act = d.intern; else { url = d.url; site = d.site; } }
-      const nr = n + (r ? ROMEINS[r.trim().toLowerCase()] || '' : '');
-      if (site) return `<a class="xr" href="${site.art.replace('{n}', nr)}">${m}</a>`;
-      if (url) return `<a class="xr ext" href="${url}" target="_blank" rel="noopener">${m}</a>`;
-      if (h.wijzigt && !(na && na[2])) return m;
-      const id = 'art-' + nr;
-      return heeft(act, id) ? `<a class="xr" href="#${act.id}/${id}">${m}</a>` : m;
-    });
-    html = html.replace(/\b(bijlage) ([IVXL]+)\b(?! (?:bij|van) (?:Verordening|Richtlijn|Besluit))/gi, (m, w, n) => heeft(h, 'annex-' + n) ? `<a class="xr" href="#${h.id}/annex-${n}">${m}</a>` : m);
-    html = html.replace(/\b(Verordening|Richtlijn|Besluit) (?:\((?:EU|EG)\) (?:nr\. )?(\d{1,4})\/(\d{1,4})|(\d{4})\/(\d{1,4})\/(?:EU|EG|EEG)\b)/g, (m, soort, a, b, c, d) => link(m, doelHandeling(soort, a || c, b || d), h));
-  }
-  return html;
-}
-function link(tekst, d, h) {
-  if (d.intern) return d.intern === h ? tekst : `<a class="xr" href="#${d.intern.id}">${tekst}</a>`;
-  if (d.site) return `<a class="xr" href="${d.site.basis}">${tekst}</a>`;
-  return `<a class="xr ext" href="${d.url}" target="_blank" rel="noopener">${tekst}</a>`;
+const aLink = (doel, tekst) => /^https:/.test(doel) ? `<a class="xr ext" href="${esc(doel)}" target="_blank" rel="noopener">${tekst}</a>` : `<a class="xr" href="${esc(doel)}">${tekst}</a>`;
+function metLinks(html, x) {
+  let i = 0;
+  return html.replace(new RegExp(`${LB}([^${LE}]*)${LE}`, 'g'), (m, tekst) => aLink(x[i++][2], tekst));
 }
 
 // afbeeldingen: in de tekst staat \uE010naam\uE011 (omzetten.py); het bestand staat in img/ naast de pagina
@@ -246,34 +116,29 @@ const afb = (html, taal) => html.replace(AFB, (m, n, b) => `<a class="afb" href=
 function veilig(html) {
   return String(html || '').replace(/\s*\{fn:[^}]*\}/g, '').split(/(<\/?(?:ins|del|b)>)/).map((x, i) => i % 2 ? x : esc(x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'))).join('').replace(/\s*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>').replace(AFB, ' ');
 }
-// een gewoon woord dat er net zo uitziet als een begrip: "derde land" en "een derde deel" zijn geen derde in de zin van de AVG,
-// en "subject to", "subject-matter" en "data subjects" geen proefpersoon (subject) in de zin van de AI-verordening.
-// Per taal en begrip: wat erna (na) of ervoor (voor) staat als het woord niet het begrip is
-const GEEN_BEGRIP = { nl: { derde: { na: /^\s+(land|landen|deel|lid|alinea|streepje|zin|punt|keer|jaar)(?!\p{L})/iu } },
-  en: { subject: { na: /^(\s+(to|matter|high|of the proceedings)|-matter)(?!\p{L})/iu, voor: /data\s$/i }, subjects: { voor: /data\s$/i } } };
-const geenBegrip = (term, taal, voor, na) => { const x = (GEEN_BEGRIP[taal] || {})[term.toLowerCase()]; return !!x && ((x.na && x.na.test(na)) || (x.voor && x.voor.test(voor))) || false; };
 // opts.gezien: begrippen die in dit lid al zijn onderstreept; alleen de eerste keer krijgt een streep (besluit 19 december 2026)
+// opts.x en opts.m: de links en de begrippen in deze tekst (zie merk)
 function fmt(t, h, taal, opts) {
-  let html = esc(String(t || '').replace(/\s*\{fn:[^}]*\}/g, '')).replace(/[^\S\n]*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>');   // een regeleinde vóór een noot blijft (noten onder een tabel)
-  const tm = !(opts && opts.geenTermen) && termen(h, taal);
+  const x = (opts && opts.x) || [], m = (opts && opts.m) || [];
+  let html = esc((x.length || m.length ? merk(String(t || ''), x, m) : String(t || '')).replace(/\s*\{fn:[^}]*\}/g, '')).replace(/[^\S\n]*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>');   // een regeleinde vóór een noot blijft (noten onder een tabel)
   const gezien = (opts && opts.gezien) || new Set();
-  if (tm) html = html.replace(tm.re, (m, voor, term, waar, heel) => {
-    const i = tm.per[term.toLowerCase()];
-    if (i === undefined || gezien.has(i) || geenBegrip(term, taal, heel.slice(0, waar) + voor, heel.slice(waar + m.length))) return m;
-    gezien.add(i);
-    return `${voor}<span class="term" data-h="${h.id}" data-t="${taal}" data-i="${i}" tabindex="0">${term}</span>`;
+  let i = 0;
+  if (m.length) html = html.replace(new RegExp(`${TB}([^${TE}]*)${TE}`, 'g'), (heel, tekst) => {
+    const nr = m[i++][2];
+    if (gezien.has(nr)) return tekst;
+    gezien.add(nr);
+    return `<span class="term" data-h="${h.id}" data-t="${taal}" data-i="${nr}" tabindex="0">${tekst}</span>`;
   });
   html = afb(html, taal);
-  if (opts && opts.geenLinks) return html;
   if (h.bwb) return html.replace(/([^]*)([^]*)/g, (m, doel, tekst) =>
     doel.startsWith('#') ? `<a class="xr" href="${doel}">${tekst}</a>` : `<a class="xr ext" href="${doel}" target="_blank" rel="noopener">${tekst}</a>`);
-  return verwijzingen(html, h, taal);
+  return metLinks(html, x);
 }
 
 // gegevenstabel uit de bron (omzetten.py, veld "tabel"): de eerste rij als kop; lege cellen blijven leeg
 function tabelHtml(rijen, spans, d, m, h, taal) {
-  // geen links naar artikelen in een tabel: in een concordantietabel gaat de linkerkolom over een andere handeling
-  const cel = (c, tag, sp) => `<${tag}${sp && sp[0] > 1 ? ` colspan="${sp[0]}"` : ''}${sp && sp[1] > 1 ? ` rowspan="${sp[1]}"` : ''}>${fmt(c, h, taal, { geenTermen: true, geenLinks: true }).replace(/\n/g, '<br>')}</${tag}>`;
+  // geen links in een tabel: in een concordantietabel gaat de linkerkolom over een andere handeling
+  const cel = (c, tag, sp) => `<${tag}${sp && sp[0] > 1 ? ` colspan="${sp[0]}"` : ''}${sp && sp[1] > 1 ? ` rowspan="${sp[1]}"` : ''}>${fmt(c, h, taal).replace(/\n/g, '<br>')}</${tag}>`;
   const rij = (r, i, tag) => `<tr>${r.map((c, j) => cel(c, tag, spans && spans[i] && spans[i][j])).join('')}</tr>`;
   // aantal kolommen (met colspan meegeteld), voor de verdeling op de telefoon (lezer.css)
   const k = Math.max(1, ...rijen.map((r, i) => r.reduce((n, c, j) => n + ((spans && spans[i] && spans[i][j] && spans[i][j][0]) || 1), 0)));
@@ -283,14 +148,14 @@ function tabelHtml(rijen, spans, d, m, h, taal) {
 function parHtml(p, u, h, taal) {
   if (p.k === 'x') return WIJZ ? `<div class="par weg"><span class="pn">${esc(p.was || '')}</span><div><p class="gone">${veilig(String(p.gone || '').replace(/^\s*(?:<b>)?\s*\(?[0-9a-z]{1,4}[.)]\s*(?:<\/b>)?\s*/i, ''))}</p><p class="door">${esc(S[taal === 'nl' ? 'nl' : 'en'].weg)} ${esc(p.door)}</p></div></div>` : '';
   const def = p.k === 'd';
-  const id = p.n ? (def ? `${u.id}-def-${p.n}` : `${u.id}-${p.n}`) : '';
+  const id = p.n ? (def ? `${u.id}${p.lid ? `-${p.lid}` : ''}-def-${p.n}` : `${u.id}-${p.n}`) : '';
   const nr = p.n ? (def && !h.bwb ? `(${esc(p.n)})` : `${esc(p.n)}.`) : '';
   let binnen = ''; const gezien = new Set();
   p.b.forEach(blok => blok.forEach(sg => {
     const d = Math.min(sg.d || 0, 3);
     const m = MARK && sg.s ? ` m-${sg.s}` : '';
     if (sg.tabel && !(WIJZ && sg.hd)) { binnen += tabelHtml(sg.tabel, sg.spans, d, m, h, taal); return; }
-    const inhoud = WIJZ && sg.hd ? veilig(sg.hd) : fmt(sg.t, h, taal, { geenTermen: def, gezien });
+    const inhoud = WIJZ && sg.hd ? veilig(sg.hd) : fmt(sg.t, h, taal, { gezien, x: sg.x, m: sg.m });
     // label: (a), (1), (iv); een meerdelig nummer (6.7.3) als 6.7.3. in een bredere kolom
     const lb = !sg.l ? '' : /^\d+(\.\d+)+$/.test(sg.l) || (sg.kop && /^\d+$/.test(sg.l)) ? `<span class="lb lang">${esc(sg.l)}.</span>` : `<span class="lb">(${esc(sg.l)})</span>`;
     const kid = sg.kop && KOPT && KOPT.u === u.id && KOPT.taal === taal ? ` id="${h.id}/${u.id}-kop${KOPT.n++}"` : '';
@@ -818,7 +683,7 @@ function begrHtml(h) {
 // de tekst van een definitie: een eigen alinea (k 'd'), of een punt binnen een lid (d.p, zoals EHDS art. 2)
 function defSegs(h, d, t) {
   const u = h.eenheden.find(x => x.id === d.id);
-  if (d.si == null) { const p = u && (u[t] || []).find(x => x.k === 'd' && x.n === d.n); return p ? p.b.flat() : null; }
+  if (d.si == null) { const p = u && (u[t] || []).find(x => x.k === 'd' && x.n === d.n && x.lid === d.lid); return p ? p.b.flat() : null; }
   const p = u && (u[t] || [])[d.pi];
   const segs = p ? p.b.flat() : [];
   if (!segs[d.si]) return null;
@@ -828,15 +693,15 @@ function defSegs(h, d, t) {
 }
 function defTekst(h, d, t) {
   const segs = defSegs(h, d, t);
-  return segs ? segs.map(sg => (sg.l && !(d.si != null && sg === segs[0]) ? `(${sg.l}) ` : '') + (sg.t || '')).join(' ').replace(/[^]*([^]*)/g, '$1') : '';
+  return segs ? segs.map(sg => (sg.l && !(d.si != null && sg === segs[0]) ? `(${sg.l}) ` : '') + (sg.t || '')).join(' ').replace(/[^]*([^]*)/g, '$1').replace(/\s*\{(fn|noot):[^}]*\}/g, '') : '';   // zonder nootcodes
 }
 // adres en vindplaats van een definitie
-function defAnker(h, d) { return d.si != null ? (d.n ? `${h.id}/${d.id}-${d.n}` : `${h.id}/${d.id}`) : `${h.id}/${d.id}-def-${d.n}`; }
+function defAnker(h, d) { return d.si != null ? (d.n ? `${h.id}/${d.id}-${d.n}` : `${h.id}/${d.id}`) : `${h.id}/${d.id}${d.lid ? `-${d.lid}` : ''}-def-${d.n}`; }
 function defWaar(h, d, t, u) {
   const nl = t === 'nl', bijl = u && u.annex;
   const art = bijl ? (nl ? 'Bijlage' : 'Annex') + (u.num && !/^annex$/i.test(u.num) ? ` ${u.num}` : '') : `${nl ? 'Artikel' : 'Article'} ${u ? numT(u, nl ? 'nl' : 'en', h) : ''}`;
   if (d.si != null) return nl ? `${art}${d.n ? `, lid ${d.n}` : ''}${d.p ? `, punt ${d.p}` : ''}` : `${art}${d.n ? `(${d.n})` : ''}${d.p ? `, point (${d.p})` : ''}`;
-  return `${art}${d.n ? (h.bwb ? `, onderdeel ${d.n}` : nl ? `, punt ${d.n}` : `, point (${d.n})`) : ''}`;
+  return `${art}${d.n ? (h.bwb ? `${d.lid ? `, lid ${d.lid}` : ''}, onderdeel ${d.n}` : nl ? `, punt ${d.n}` : `, point (${d.n})`) : ''}`;
 }
 function vulBegr(h, el) {
   const t = TEKST === 'nl' || ALLEEN_NL ? 'nl' : 'en';
@@ -849,6 +714,7 @@ function vulBegr(h, el) {
 }
 // overwegingen van een wijzigingsbesluit (h.owWijz, zie naar_lezer.py): eigen blok, eigen nummering en eigen ankers (rct-2024-1183-15)
 const owPref = w => w ? w.replace('/', '-') + '-' : '';
+const owFmt = (o, h, t) => fmt(o[t], h, t, { x: (o.x || {})[t], m: (o.m || {})[t] });   // de tekst van een overweging met haar links en begrippen
 const owLijst = (h, w) => w ? ((h.owWijz || []).find(x => x.kort === w) || { overwegingen: [] }).overwegingen : h.overwegingen;
 function owHtml(h) {
   if (!h.overwegingen.length) return '';
@@ -862,7 +728,7 @@ function vulOw(h, el, w) {
   const t = TEKST, pref = owPref(w);
   const noot = w ? `<p class="tln">${esc(S[UI].owWijzNote.replace(/\{n\}/g, '15').replace('{x}', L(h.naam, t === 'both' ? UI : t)))}</p>` : '';
   el.innerHTML = noot + owLijst(h, w).map(o => {
-    const tekst = t === 'both' ? `<div class="kol twee"><span lang="en">${fmt(o.en, h, 'en')}</span><span lang="nl">${fmt(o.nl, h, 'nl')}</span></div>` : `<span lang="${t === 'nl' && o.nl ? 'nl' : 'en'}">${fmt(t === 'nl' && o.nl ? o.nl : o.en, h, t === 'nl' && o.nl ? 'nl' : 'en')}</span>`;
+    const tekst = t === 'both' ? `<div class="kol twee"><span lang="en">${owFmt(o, h, 'en')}</span><span lang="nl">${owFmt(o, h, 'nl')}</span></div>` : `<span lang="${t === 'nl' && o.nl ? 'nl' : 'en'}">${owFmt(o, h, t === 'nl' && o.nl ? 'nl' : 'en')}</span>`;
     return `<div class="rij" id="${h.id}/rct-${pref}${o.n}"><b>(${esc(o.n)})</b><div>${tekst}${owLinks(h, o.n, null, t === 'nl' ? 'nl' : 'en', S[UI].owBij, w)}</div></div>`;
   }).join('');
 }
@@ -926,8 +792,8 @@ function verwijsIndex() {
   W.handelingen.forEach(a => {
     const t = a.bwb ? 'nl' : 'en';
     a.eenheden.forEach(u => (u[t] || []).forEach(p => (p.b || []).forEach(bl => bl.forEach(sg => {
-      const html = a.bwb ? String(sg.t).replace(/([^]*)[^]*/g, (m, d) => `href="${d}"`) : verwijzingen(esc(sg.t), a, t);
-      for (const m of html.matchAll(/href="#([^"/]+)\/([^"]+)"/g)) {
+      const doelen = a.bwb ? Array.from(String(sg.t).matchAll(/\uE000([^\uE001]*)\uE001/g), m => m[1]) : (sg.x || []).map(x => x[2]);
+      for (const m of doelen.map(d => /^#([^/]+)\/(.+)$/.exec(d)).filter(Boolean)) {
         const doel = ACTS[m[1]]; if (!doel) continue;
         let uid = m[2];
         if (!doel.eenheden.some(x => x.id === uid)) uid = uid.replace(/-[^-]+$/, '');
@@ -1026,7 +892,7 @@ function toonOw(knop) {
   closePanel();
   const [hid, uid] = k.slice(2).split('/'), h = ACTS[hid], u = h.eenheden.find(x => x.id === uid);
   const lt = TEKST === 'nl' ? 'nl' : 'en', titel = L(u.titel, lt);
-  const tekst = o => TEKST === 'both' ? `<p lang="en">${fmt(o.en, h, 'en')}</p>${o.nl ? `<p class="owsec" lang="nl">${fmt(o.nl, h, 'nl')}</p>` : ''}` : `<p lang="${lt === 'nl' && o.nl ? 'nl' : 'en'}">${fmt(lt === 'nl' && o.nl ? o.nl : o.en, h, lt === 'nl' && o.nl ? 'nl' : 'en')}</p>`;
+  const tekst = o => TEKST === 'both' ? `<p lang="en">${owFmt(o, h, 'en')}</p>${o.nl ? `<p class="owsec" lang="nl">${owFmt(o, h, 'nl')}</p>` : ''}` : `<p lang="${lt === 'nl' && o.nl ? 'nl' : 'en'}">${owFmt(o, h, lt === 'nl' && o.nl ? 'nl' : 'en')}</p>`;
   // per besluit een groep, nooit door elkaar (overweging 15 van het wijzigingsbesluit is een andere dan overweging 15 van de hoofdtekst);
   // groepkoppen alleen als de leesversie overwegingen van een wijzigingsbesluit heeft. Een gewijzigd of ingevoegd artikel: de wijziging eerst
   const rijen = (w, ns) => { const per = {}; owLijst(h, w).forEach(o => { per[o.n] = o; });
@@ -1178,8 +1044,9 @@ function herteken() {
   const f = document.activeElement, fid = f && f.id && f.closest('#filterbar') ? f.id : null;   // de balk wordt opnieuw opgebouwd: de focus blijft op hetzelfde vinkje
   HUIDIG = null; render(h); RL.wijzMenu.herstel();
   if (fid) { const n = document.getElementById(fid); if (n) n.focus({ preventScroll: true }); }
-  open.forEach(id => { const d = document.getElementById(id); if (!d) return; const begr = d.classList.contains('begr');
-    if (d.classList.contains('ow') && !d.dataset.vol) { (begr ? vulBegr : vulOw)(h, $(begr ? '.begrin' : '.owin', d)); d.dataset.vol = 1; } d.open = true; });
+  open.forEach(id => { const d = document.getElementById(id); if (!d) return;
+    if (!d.classList.contains('begr')) { if (d.classList.contains('ow')) vulOwBlok(h, d); }   // elk blok zijn eigen overwegingen: van de wet of van een wijzigingsbesluit
+    else if (!d.dataset.vol) { vulBegr(h, $('.begrin', d)); d.dataset.vol = 1; } d.open = true; });
   plek();
 }
 function zetTekst(t) {
@@ -1249,6 +1116,19 @@ function hulpHtml() {
     nl ? li('De context bekijken', 'De knoppen rechts boven een artikel openen ernaast wat erbij hoort, zoals overwegingen of verwijzingen. Een begrip met een stippellijn toont zijn definitie.') : li('See the context', 'The buttons at the top right of an article open what belongs to it alongside, such as recitals or references. A term with a dotted underline shows its definition.'),
     nl ? li('Citeren', 'Klik op het aanhalingsteken onder het nummer van een lid en kopieer de vindplaats, met of zonder tekst.') : li('Cite', 'Click the quotation mark below a paragraph number and copy the reference, with or without the text.'),
   ];
+  // Wat automatisch is gecontroleerd en wat een inschatting is. Elke zin is waar voor deze pagina: test_tekst.py vergelijkt de artikelen, behalve een eigen
+  // consolidatie, Nederlandse wetgeving en Nederlandse bronnen zonder artikelnummers (nl_ongelezen, naar_lezer.py); test_links.py en test_definities.py lezen alles.
+  const eigen = H.some(h => h.eigen && h.eigen.length), nlDeels = H.some(h => h.nl_ongelezen);
+  const controle = H.some(h => h.bwb) ? [
+    li('Automatisch gecontroleerd', 'Bij elke bouw van de site: elke link in de tekst, op dezelfde wet en hetzelfde artikel als in de officiële bron; elk begrip met een stippellijn, op de definitie die daar geldt. Bij twijfel staat er geen stippellijn. De tekst zelf wordt niet woord voor woord vergeleken.'),
+    ...(W.toel ? [li('Een inschatting', 'Welke toelichting bij een artikel hoort. Dat leidt een script af uit artikelnummers en koppen, en het is niet officieel.')] : []),
+    li('Een controle kan iets missen', 'De officiële tekst geldt.'),
+  ] : [
+    nl ? li('Automatisch gecontroleerd', `Bij elke bouw van de site: de tekst van de artikelen, woord voor woord tegen de officiële bron${nlDeels ? ' (de Nederlandse tekst voor een deel)' : ''}${eigen ? ', behalve onze eigen consolidatie' : ''}; elke link in de tekst, op de juiste wet en het juiste artikel (buiten deze site opent meestal de hele wet); elk begrip met een stippellijn, op de definitie die daar geldt. Bij twijfel staat er geen link of stippellijn.`)
+      : li('Checked automatically', `Every time the site is built: the text of the articles, word for word against the official source${nlDeels ? ' (the Dutch text in part)' : ''}${eigen ? ', except our own consolidation' : ''}; every link in the text, for the right act and the right article (outside this site, usually the whole act opens); every term with a dotted underline, for the definition that applies there. If in doubt, there is no link or underline.`),
+    ...(H.some(h => h.eenheden.some(e => e.ow)) ? [nl ? li('Een inschatting', 'Welke overwegingen bij een artikel horen. Dat is met hulp van AI bepaald en niet officieel.') : li('An estimate', 'Which recitals belong to an article. This was worked out with the help of AI and is not official.')] : []),
+    nl ? li('Een controle kan iets missen', 'De officiële tekst geldt.') : li('A check can miss something', 'The official text prevails.'),
+  ];
   if (H.length > 1) r.push(nl ? li('Handelingen', 'De knoppen bovenin wisselen tussen de handelingen van deze leesversie. Zijn er meer uitvoeringshandelingen, dan staan die in een menu, ingedeeld naar soort, met een kort onderwerp en (vanaf elf) een zoekveld. Op een telefoon staat alles achter één knop met de naam en het aantal andere handelingen.') : li('Acts', 'The buttons at the top switch between the acts in this reading version. If there are several implementing acts, they are in a menu, grouped by type, with a short subject and (from eleven) a search field. On a phone they are behind one button with the name and the number of other acts.'));
   if (!ALLEEN_NL) r.push(nl ? li('Taal', 'Met EN, NL en EN+NL kies je de taal van de wettekst. EN+NL zet beide talen naast elkaar, elk lid op dezelfde hoogte. De keuze geldt voor alle leesversies op de site.') : li('Language', 'EN, NL and EN+NL choose the language of the legal text. EN+NL puts both side by side, each paragraph at the same height. The choice applies to every reading version on the site.'));
   r.push(nl ? li('Citeren', HUIDIG && HUIDIG.bwb ? 'Klik op het aanhalingsteken onder het nummer van een lid of onderdeel. Je kiest de korte notatie (art. 18 lid 1 onderdeel a Hrw) of de officiële (artikel 18, eerste lid, onderdeel a, van de Handelsregisterwet 2007), eventueel een onderdeel, en of de tekst erbij moet.' : 'Klik op het aanhalingsteken onder het nummer van een lid of definitie. Je kiest de korte, de officiële Nederlandse of de Engelse notatie, eventueel een onderdeel, en of de tekst erbij moet.')
@@ -1264,19 +1144,20 @@ function hulpHtml() {
   if (H.some(h => h.eigen && h.eigen.length)) r.push(nl ? li('Eigen consolidatie', 'Een blauwe melding zegt welke wijzigingen deze leesversie zelf heeft verwerkt. Dat is geen officiële tekst. Met de knop "Alleen officiële tekst" zie je alleen de officiële consolidatie.') : li('Own consolidation', 'A blue notice says which amendments this reading version has incorporated itself. That is not an official text. The "Official text only" button shows the official consolidated version only.'));
   r.push(nl ? li('Toetsenbord', 'De eerste Tab gaat naar "Naar de tekst". Een paneel, menu of popup dat je met het toetsenbord opent, krijgt de focus. In een menu werken de pijltjes; Escape sluit en zet je terug op de knop.') : li('Keyboard', 'The first Tab goes to "Skip to the text". A panel, menu or popup opened with the keyboard receives focus. Arrow keys move through a menu; Escape closes it and returns you to the button.'));
   r.push(nl ? li('Andere wetgeving', 'De naam van de wet in de kopbalk opent een menu met alle leesversies van de site.') : li('Other legislation', 'The name of the law in the top bar opens a menu with every reading version on the site.'));
-  return `<ul class="helpl">${snel.join('')}</ul><details class="helpm"><summary>${nl ? 'Alle functies' : 'All features'}</summary><ul class="helpl">${r.join('')}</ul></details>` + RL.feedbackHulp();
+  return `<ul class="helpl">${snel.join('')}</ul><ul class="helpl helpc">${controle.join('')}</ul><details class="helpm"><summary>${nl ? 'Alle functies' : 'All features'}</summary><ul class="helpl">${r.join('')}</ul></details>` + RL.feedbackHulp();
 }
 
 // ---------- begrip tonen ----------
 // definitie bij aanwijzen met de muis (op een aanraakscherm bij tikken): RL.definities in bouw/gedeeld/gedeeld.js
 function termHtml(el) {
-  const h = ACTS[el.dataset.h], t = el.dataset.t, tm = termen(h, t), d = tm && tm.defs[+el.dataset.i];
+  const h = ACTS[el.dataset.h], t = el.dataset.t, d = h.begrippen[+el.dataset.i];
   if (!d) return '';
   const u = h.eenheden.find(x => x.id === d.id);
-  let tekst = defTekst(h, d, t).replace(/\s*\{(fn|noot):[^}]*\}/g, '');
+  let tekst = defTekst(h, d, t);
   if (tekst.length > 700) tekst = tekst.slice(0, 700) + '…';
   const waar = defWaar(h, d, t, u);
-  const dd = tekst ? esc(tekst).replace(/^(\s*(?:\([^)]*\)\s*)?)([‘„“"'])([^’”"']+)([’”"'])/, '$1$2<b>$3</b>$4') : `<b>${esc(d.term)}</b>`;
+  const p = tekst.indexOf(d.term), e = p + d.term.length;     // het begrip vet, als het tussen aanhalingstekens staat
+  const dd = !tekst ? `<b>${esc(d.term)}</b>` : p > 0 && /[‘„“”"']/.test(tekst[p - 1]) ? `${esc(tekst.slice(0, p))}<b>${esc(d.term)}</b>${esc(tekst.slice(e))}` : esc(tekst);
   return `<div class="dk"><span>${esc(S[UI].defHier)} ${esc(kortVan(h))}</span><span style="color:var(--faint);font-weight:500">${t.toUpperCase()}</span></div><div class="dd" lang="${t}">${dd}</div>${elders(h, d, t)}<div class="dsrc"><a href="#${defAnker(h, d)}">${esc(waar)} →</a></div>`;
 }
 // ---------- begrip elders: overgenomen uit een andere wet, of ook elders gedefinieerd (site/begrippen.json, bouw/begrippen.py) ----------

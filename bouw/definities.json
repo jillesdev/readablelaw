@@ -1,0 +1,2048 @@
+{
+ "_": [
+  "Regels voor bouw/definities.py: welk woord in de wettekst krijgt de stippellijn van een begrip. Bij twijfel niet markeren.",
+  "vakwoorden: begrippen van een woord zonder gewone betekenis; voor hen gelden de lijsten \"ervoor\" en \"erna\" niet. Elk ander begrip van een woord",
+  "is een gewoon woord en krijgt alleen een markering met een woord uit 'ervoor' links en (Engels) een woord uit 'erna' rechts.",
+  "langer: langere uitdrukkingen die een ander begrip zijn; het korte begrip daarin krijgt geen markering.",
+  "begrippen: per wet (id van de handeling; * is overal) en taal de regels per begrip. nooit: geen markering. alleen: alleen als een van",
+  "deze patronen past; niet: nooit als een van deze patronen past, ook niet elders in hetzelfde lid als de regel bij een wet staat; nietlid: nooit",
+  "in een lid waarin dit staat. In een patroon staat het woord tussen haken (⟦woord⟧). erna_begrip: woorden die in het Engels ook na elk begrip mogen staan.",
+  "zin en nietzin: zoals alleen en niet, maar in de hele zin om het woord. productbegrippen: de regels voor de begrippen over een product op de markt in twee wetten."
+ ],
+ "geen_andere_vorm": {
+  "en": "^(?:data|information|equipment|software|hardware|means|series|species|personnel|evidence|content|advice|news|goods|premises|funds|securities|processing|cash|care|access|metadata|cybersecurity|interoperability|profiling|pseudonymisation|anonymisation|withdrawal|recall|switching|consent|control|ranking|turnover|compatibility|functionality|integration|re-use|finality|consensus|granularity|authentication|interconnection|formation|agora|permission|govtech|indoor|outdoor|microenterprises|workers|flags|authorities|advertising|identification|laundering|financing|literacy|sharing|altruism|enforcement|traffic|works|bodies|validation|archiving|matching|assessment|marking|criteria|rules)$",
+  "nl": "(?:gegevens|data|middelen|zorg|witwassen|effecten|contanten|cultuurgoederen|toegang|testen|toestemming|hergebruik|software|hardware|toelating|overstappen|flags|reclame|omzet|zeggenschap|cyberbeveiliging|interoperabiliteit|profilering|pseudonimisering|anonimisering|authenticatie|interconnectie|oprichting|compatibiliteit|functionaliteit|integratie|finaliteit|consensus|granulariteit|agora|govtech|validering|terrorismefinanciering|witwas|matiging|geletterdheid|platformwerk|rechtshandhaving|criteria|normen|werken|kosten|derde|voorwaarden|verwerking|data-altruïsme|accreditatie|identificatie|financiering|gezondheid|brengen|aanbieden|stellen|nemen|markering|archivering|matching|terugroepen)$"
+ },
+ "vaste_vormen": {
+  "en": {},
+  "nl": {
+   "derde": [
+    "derden"
+   ],
+   "norm": [
+    "normen"
+   ],
+   "test": [
+    "tests"
+   ],
+   "zorg": [],
+   "model": [
+    "modellen"
+   ],
+   "programma": [
+    "programma's"
+   ],
+   "cryptoactivum": [
+    "cryptoactiva"
+   ],
+   "informatieactief": [
+    "informatieactiva"
+   ],
+   "ict-actief": [
+    "ict-activa"
+   ],
+   "systeemrisico": [
+    "systeemrisico's"
+   ],
+   "risico": [
+    "risico's"
+   ],
+   "ict-risico": [
+    "ict-risico's"
+   ],
+   "component": [
+    "componenten"
+   ],
+   "incident": [
+    "incidenten"
+   ],
+   "kamer": [],
+   "handelsregister": [],
+   "concern": [
+    "concerns"
+   ],
+   "product": [
+    "producten"
+   ],
+   "middel": [
+    "middelen"
+   ],
+   "betrokkene": [
+    "betrokkenen"
+   ],
+   "legalisatie": [],
+   "front-end": [],
+   "back-end": [],
+   "verwerking": [
+    "verwerkingen"
+   ],
+   "bestand": [
+    "bestanden"
+   ],
+   "groep": [
+    "groepen"
+   ],
+   "dienst": [
+    "diensten"
+   ],
+   "chip": [
+    "chips"
+   ],
+   "chips": [
+    "chip"
+   ],
+   "gegevensdrager": [
+    "gegevensdragers"
+   ],
+   "begunstigde": [
+    "begunstigden"
+   ],
+   "autoriteit": [
+    "autoriteiten"
+   ],
+   "melding": [
+    "meldingen"
+   ],
+   "wet": [],
+   "project": [
+    "projecten"
+   ],
+   "bewijs": [],
+   "prijs": [],
+   "zorgattribuut": [
+    "zorgattributen"
+   ],
+   "attribuut": [
+    "attributen"
+   ],
+   "effecten": [],
+   "node": [
+    "nodes"
+   ],
+   "register": [
+    "registers"
+   ],
+   "zegel": [
+    "zegels"
+   ],
+   "stelsel": [
+    "stelsels"
+   ],
+   "certificaat": [
+    "certificaten"
+   ],
+   "handtekening": [
+    "handtekeningen"
+   ],
+   "instantie": [
+    "instanties"
+   ],
+   "instelling": [
+    "instellingen"
+   ],
+   "relatie": [
+    "relaties"
+   ],
+   "beleid": [],
+   "activa": [],
+   "applicatie": [
+    "applicaties"
+   ],
+   "onderneming": [
+    "ondernemingen"
+   ],
+   "vestiging": [
+    "vestigingen"
+   ],
+   "vertegenwoordiger": [
+    "vertegenwoordigers"
+   ],
+   "netwerkeigenaar": [
+    "netwerkeigenaren"
+   ],
+   "handelaar": [
+    "handelaren",
+    "handelaars"
+   ]
+  }
+ },
+ "ook_werkwoord": {
+  "en": [
+   "access process control test document group permit price fund subject call recall project care sponsor risk rank flag chip switch consent transaction market trade programme model template contract product merge evidence service care"
+  ]
+ },
+ "ervoor": {
+  "en": [
+   "a an the any each every all both either neither no some such this that these those its their his her another other same own which whose what",
+   "of to for by with from in on at into between among amongst against under over through throughout via without within towards upon per as than about concerning regarding including involving across after before during since until unlike beyond behind",
+   "and or but nor if when where whether while whereas because unless so once how",
+   "new existing relevant different certain specific particular several multiple various individual respective potential possible prospective given said concerned additional further only also many more most fewer",
+   "one two three first second",
+   "is are was were be been being has have had not may shall should can could will would must does do did",
+   "allow allows allowing enable enables enabling require requires requiring inform informs informing provide provides providing offer offers offering give gives giving grant grants granting protect protects protecting prevent prevents preventing support supports supporting obtain obtaining request requests requesting ensure ensures ensuring reach reaching notify notifying help helps helping assist assisting regards use uses using make making affect affecting designate designating designated become becomes becoming exempt exempts exclude excludes seek seeking involve involves cover covers covering mean means"
+  ],
+  "nl": [
+   "de het een elk elke ieder iedere alle geen dit dat deze die zijn haar hun een ander andere dezelfde hetzelfde eigen welk welke wiens wier beide sommige enige enkele enig",
+   "van aan voor met in op bij tot onder uit door om over naar tegen tegenover tussen via zonder binnen per als dan inzake betreffende omtrent jegens namens volgens krachtens sinds tijdens na vanaf behalve buiten rond langs wegens gedurende ten ter tenzij waarbij waarin waarvan waarop waarvoor waarmee waaraan waardoor",
+   "en of maar noch indien wanneer wat wie zodat omdat zowel alsook evenals hetzij alsmede aangezien terwijl zoals dus mits hoe zolang zodra",
+   "nieuwe bestaande relevante verschillende bepaalde specifieke bijzondere meerdere diverse individuele respectieve potentiële mogelijke betrokken desbetreffende dergelijke dergelijk zulke zulk soortgelijke voormelde genoemde bedoelde toekomstige overige meeste vele veel meer minder aanvullende",
+   "twee drie eerste tweede",
+   "is zijn was waren wordt worden werd werden heeft hebben had hadden kan kunnen mag mogen moet moeten zal zullen zou zouden niet ook alleen uitsluitend slechts",
+   "biedt bieden geeft geven verleent verlenen beschermt beschermen stelt stellen informeert informeren vereist vereisen maakt maken omvat omvatten"
+  ]
+ },
+ "erna": {
+  "en": [
+   "of to for by with from in on at into between among against under over through throughout via without within towards upon per as than about concerning regarding including across after before during since until outside inside beyond",
+   "and or but nor if when where whether while whereas because unless so once that which who whose whom this these those the a an it they its their such any all each no other only also not either both",
+   "is are was were be been being has had may shall should can could will would must does do did cannot itself themselves",
+   "concerned involved affected referred covered established designated provided providing pursuant subject listed identified falling acting relating related based carrying carried used using offered offering made available having located resulting necessary accordingly therefore however then thereof therein already always directly immediately",
+   "provides uses meets complies fulfils considers consider demonstrates carries takes becomes become determines determine processes intends infringes infringe engages relies requests requires receives makes places place belongs belong applies relates relate ensures ensure holds offers exercises informs inform enters enter obtains submits submit fails fail wishes wish chooses choose decides decide agrees agree supplies supply switches knows"
+  ]
+ },
+ "vakwoorden": {
+  "en": [
+   "controller processor pseudonymisation profiling gatekeeper deployer cybersecurity anonymisation semiconductor agora itsef csirt govtech interoperability metadata cyber-attack crypto-asset leg-up signatory end-user microenterprise microenterprises e-reader union-number re-use vulnerability datasets dataset"
+  ],
+  "nl": [
+   "verwerkingsverantwoordelijke verwerker pseudonimisering profilering poortwachter gebruiksverantwoordelijke cyberbeveiliging anonimisering halfgeleider halfgeleiders agora itsef csirt govtech interoperabiliteit metagegevens cyberaanval cryptoactivum cryptoactiva leg-up ondertekenaar eindgebruiker micro-onderneming micro-ondernemingen e-lezer unie-nummer hergebruik kwetsbaarheid dataset datasets"
+  ]
+ },
+ "gewoon": {
+  "nl": [
+   "vertegenwoordiger rechtspersoon gebruikerslijst toezichthouder authenticatie toestemming handtekening onderneming"
+  ]
+ },
+ "langer": {
+  "en": [
+   "access point",
+   "account information service provider",
+   "active antenna system (AAS)",
+   "active recipient of an online platform",
+   "active recipient of an online search engine",
+   "actively exploited vulnerability",
+   "advanced electronic seal",
+   "advanced electronic signature",
+   "AGORA actor",
+   "AGORA administrator",
+   "AGORA user",
+   "air passenger transport services",
+   "alternative user feedback tool",
+   "ancillary insurance intermediary",
+   "application programming interface (API)",
+   "associated service",
+   "audiovisual media service",
+   "audiovisual media services",
+   "audit evidence",
+   "audit procedure",
+   "audit risk",
+   "audited provider",
+   "audited service",
+   "authentication factor",
+   "authorised representative",
+   "biometric data",
+   "blue team tasks",
+   "bus passenger transport services",
+   "business user",
+   "catalogue of attributes",
+   "catalogue of schemes for the attestation of attributes",
+   "CE marking of conformity",
+   "central securities depository",
+   "certificate for electronic seal",
+   "certificate for electronic signature",
+   "certificate for website authentication",
+   "cloud computing service",
+   "common data repository",
+   "common user feedback tool",
+   "company being divided",
+   "composite product",
+   "conditional access system",
+   "conformity assessment body",
+   "conformity assessment report",
+   "conformity assessment scheme",
+   "connected product",
+   "consensus mechanism",
+   "consumer banking services",
+   "consumer general purpose computer hardware system",
+   "control of the legal entity",
+   "control risk",
+   "control team",
+   "control team lead",
+   "control through ownership interest of the corporate entity",
+   "controller of a file",
+   "controllers other than Union institutions and bodies",
+   "converted company",
+   "core platform service",
+   "crisis-relevant product",
+   "critical ICT third-party service provider",
+   "cross-border interoperability",
+   "cross-border processing",
+   "cross-border user",
+   "crowdfunding intermediary",
+   "crowdfunding service provider",
+   "crypto-asset account",
+   "crypto-asset service provider",
+   "crypto-asset services",
+   "CSIRT designated as coordinator",
+   "CSIRT initially receiving the notification",
+   "cutting-edge semiconductor technologies",
+   "cybersecurity risk",
+   "data access application",
+   "data access process",
+   "data altruism",
+   "data centre service",
+   "data concerning health",
+   "data egress charges",
+   "data holder",
+   "data intermediation service",
+   "data localisation requirement",
+   "data model",
+   "data permit",
+   "data processing service",
+   "data protection",
+   "Data Protection Coordinator",
+   "data protection notice",
+   "data protection officer",
+   "data provider",
+   "data quality",
+   "data quality and utility label",
+   "data recipient",
+   "data record",
+   "data reporting service provider",
+   "data service",
+   "data service directory",
+   "data sharing",
+   "data subject",
+   "data subject request",
+   "data user",
+   "dataset catalogue",
+   "dataset of high impact for secondary use",
+   "delegated controller",
+   "DEP-associated third country",
+   "designated service",
+   "detection risk",
+   "digital service",
+   "digital service provider",
+   "Digital Services Coordinator of destination",
+   "Digital Services Coordinator of establishment",
+   "direct ICT third-party service provider",
+   "direct wholesale roaming access",
+   "distributed electronic ledger",
+   "distributed electronic ledger network",
+   "distributed electronic ledger node",
+   "distributed electronic ledger system",
+   "DNS service provider",
+   "domestic provider",
+   "domestic retail price",
+   "downstream provider",
+   "dynamic authentication",
+   "dynamic data",
+   "e-book and dedicated software",
+   "e-commerce services",
+   "economic operator",
+   "eDelivery Access Point",
+   "effective emergency communication",
+   "eIDAS node",
+   "electronic attestation of attributes",
+   "electronic communications service",
+   "electronic document",
+   "electronic health data",
+   "electronic health data access service",
+   "electronic health record exchange format",
+   "electronic health record system",
+   "electronic identification means",
+   "electronic identification scheme",
+   "electronic money institution",
+   "electronic money institution exempted pursuant to Directive 2009/110/EC",
+   "electronic registered delivery service",
+   "electronic seal creation data",
+   "electronic seal creation device",
+   "electronic signature creation data",
+   "electronic signature creation device",
+   "electronic ticketing services",
+   "emergency service",
+   "end user",
+   "entities operating in other critical sectors",
+   "entity providing domain name registration services",
+   "European cybersecurity certificate",
+   "European cybersecurity certification scheme",
+   "European interoperability software component for EHR systems",
+   "European logging software component for EHR systems",
+   "European standard",
+   "evidence broker",
+   "evidence provider",
+   "evidence requester",
+   "evidence type",
+   "exploitable vulnerability",
+   "exportable data",
+   "fibre-ready in-building physical infrastructure",
+   "financial mixed activity holding company",
+   "financial supervisor",
+   "fixed voice termination service",
+   "flexible scope accreditation",
+   "formal open standard",
+   "free and open-source software",
+   "funds or other assets",
+   "gambling service",
+   "general-purpose AI system",
+   "genetic data",
+   "group of undertakings",
+   "harmonised standard",
+   "health data holder",
+   "health data user",
+   "health professional access service",
+   "healthcare attribute",
+   "high-value datasets",
+   "holding company",
+   "ICT concentration risk",
+   "ICT intra-group service provider",
+   "ICT product",
+   "ICT risk",
+   "ICT service",
+   "ICT service supply chain",
+   "ICT services",
+   "ICT subcontractor established in a third country",
+   "ICT technical specification",
+   "ICT third-party risk",
+   "ICT third-party service provider",
+   "ICT third-party service provider established in a third country",
+   "ICT-related incident",
+   "identification service",
+   "in-building physical infrastructure",
+   "incident handling",
+   "incident response",
+   "indirect control of a legal entity",
+   "information society service",
+   "informed consent",
+   "inherent authentication factor",
+   "inherent risk",
+   "input data",
+   "insurance intermediary",
+   "insurance undertaking",
+   "intermediary platform",
+   "intermediary service",
+   "intermediate parent company",
+   "internal control",
+   "international standard",
+   "interoperability regulatory sandbox",
+   "interoperability solution",
+   "interpersonal communications service",
+   "intrusive surveillance software",
+   "investment company",
+   "joint controller",
+   "key attribute",
+   "knowledge-based authentication factor",
+   "large-scale cybersecurity incident",
+   "large-scale-equivalent cybersecurity incident",
+   "law enforcement authority",
+   "Legal Entity Identifier",
+   "legal representative",
+   "limited liability company",
+   "linked transactions",
+   "main establishment",
+   "major ICT-related incident",
+   "major incident",
+   "major operational or security payment-related incident",
+   "managed security service",
+   "managed security service provider",
+   "managed service provider",
+   "management body in its management function",
+   "management body in its supervisory function",
+   "management company",
+   "manager of alternative investment funds",
+   "media service",
+   "media service provider",
+   "medium-sized enterprise",
+   "micro, small and medium-sized enterprise",
+   "mobile voice termination service",
+   "national accreditation body",
+   "national competent authority",
+   "national cybersecurity certification authority",
+   "national cybersecurity certification scheme",
+   "national cybersecurity strategy",
+   "national register of wallet-relying parties",
+   "national supervisory authority",
+   "network operator",
+   "next-generation chips",
+   "next-generation semiconductor technologies",
+   "node operator",
+   "non-financial mixed activity holding company",
+   "non-financial supervisor",
+   "non-personal data",
+   "non-personal electronic health data",
+   "number-based interpersonal communications service",
+   "number-independent interpersonal communications service",
+   "obliged entity",
+   "online intermediation services",
+   "online social networking service",
+   "open interoperability specification",
+   "open-source software steward",
+   "operational controller",
+   "operational or security payment-related incident",
+   "operational personal data",
+   "operator of essential services",
+   "owner of a scheme for the attestation of attributes",
+   "parent company",
+   "parent undertaking",
+   "payment institution exempted pursuant to Directive (EU) 2015/2366",
+   "payment service",
+   "performance of an AI system",
+   "person identification data",
+   "person performing platform work",
+   "personal data",
+   "personal data breach",
+   "personal electronic health data",
+   "political advertisement",
+   "political advertising campaign",
+   "political advertising publisher",
+   "political advertising service",
+   "possession-based authentication factor",
+   "post-remote biometric identification system",
+   "procedure portal",
+   "product data",
+   "product series",
+   "product with digital elements",
+   "professional user",
+   "proprietary audience measurement",
+   "provider of a very large online platform",
+   "provider of designated service or services",
+   "provider of person identification data",
+   "provider of political advertising services",
+   "provider of qualified electronic ledger",
+   "provider of wallet-relying party access certificates",
+   "provider of wallet-relying party registration certificates",
+   "provision of an electronic communications network",
+   "public administration entity",
+   "public authority or entity",
+   "public electronic communications network",
+   "public service media provider",
+   "public undertaking",
+   "putting into service",
+   "qualified certificate for electronic seal",
+   "qualified certificate for electronic signature",
+   "qualified certificate for website authentication",
+   "qualified distributed electronic ledger",
+   "qualified electronic archiving service",
+   "qualified electronic attestation of attributes",
+   "qualified electronic ledger",
+   "qualified electronic registered delivery service",
+   "qualified electronic seal",
+   "qualified electronic seal creation device",
+   "qualified electronic signature",
+   "qualified electronic signature creation device",
+   "qualified electronic time stamp",
+   "qualified trust service",
+   "qualified trust service provider",
+   "quantum chip",
+   "rail passenger transport services",
+   "readily available data",
+   "real-time remote biometric identification system",
+   "recall of an AI system",
+   "recipient company",
+   "recipient of the service",
+   "regional transport services",
+   "registration of electronic health data",
+   "regulated data roaming service",
+   "regulated roaming call",
+   "regulated roaming SMS message",
+   "regulatory sandbox coordinators",
+   "reinsurance intermediary",
+   "reinsurance undertaking",
+   "related service",
+   "related service data",
+   "relevant CSIRT",
+   "remote biometric identification system",
+   "remote data processing",
+   "remote qualified electronic seal creation device",
+   "remote qualified electronic signature creation device",
+   "representatives of persons performing platform work",
+   "research data",
+   "restriction of processing",
+   "risk register",
+   "roaming customer",
+   "roaming provider",
+   "safety component",
+   "same service type",
+   "scheme for the attestation of attributes",
+   "secure processing environment",
+   "securities account",
+   "security incident",
+   "security of network and information systems",
+   "security of networks and services",
+   "semiconductor manufacturing",
+   "semiconductor supply chain",
+   "semiconductor value chain",
+   "sensitive operational data",
+   "serious incident",
+   "service provider",
+   "service providers",
+   "services of data cooperatives",
+   "services providing access to audiovisual media services",
+   "significant cyber threat",
+   "significant cybersecurity incident",
+   "significant cybersecurity risk",
+   "significant incident",
+   "small and medium-sized enterprises",
+   "small and non-interconnected investment firm",
+   "small enterprise",
+   "small institution for occupational retirement provision",
+   "small mid-cap enterprise",
+   "small-area wireless access point",
+   "social networking services platform",
+   "software application",
+   "software application stores",
+   "software bill of materials",
+   "software component",
+   "special categories of personal data",
+   "standard licence",
+   "state-of-the-art document",
+   "steering group",
+   "strong user authentication",
+   "structured evidence",
+   "subsidiary company",
+   "substantive analytical procedure",
+   "supervisory authority concerned",
+   "switching charges",
+   "systemic risk",
+   "technical design documents",
+   "technical service supporting payment service",
+   "technology node",
+   "test managers",
+   "testing data",
+   "threat intelligence provider",
+   "TLPT providers",
+   "to offer services in the Union",
+   "total conversation service",
+   "trade secret holder",
+   "training data",
+   "trans-European digital public services",
+   "trust or company service provider",
+   "trust service",
+   "trust service provider",
+   "trusted managed security service providers",
+   "type of electronic attestation of attributes",
+   "types of electronic attestations of attributes",
+   "ultimate parent company",
+   "UN financial sanctions relating to proliferation financing",
+   "unstructured evidence",
+   "urban and suburban transport services",
+   "user interface",
+   "users of semiconductors",
+   "validated transaction",
+   "validation data",
+   "validation data set",
+   "very large online platform",
+   "very large online search engine",
+   "video-sharing platform provider",
+   "video-sharing platform service",
+   "voice communications service",
+   "vulnerability disclosure",
+   "vulnerability handling",
+   "wallet provider",
+   "wallet unit attestation",
+   "wallet user",
+   "wallet-relying party access certificate",
+   "wallet-relying party registration certificate",
+   "waterborne passenger transport services",
+   "wholesale roaming access",
+   "wholesale roaming resale access",
+   "withdrawal of an AI system",
+   "workers’ representatives",
+   "relay service provider",
+   "transport service provider",
+   "cloud service provider",
+   "problem-solving service provider",
+   "data-driven service provider"
+  ],
+  "nl": [
+   "aan grootschalige cyberbeveiligingsincidenten gelijkwaardig incident",
+   "aanbestedende dienst",
+   "aanbestedende diensten",
+   "aanbieden van een elektronischecommunicatienetwerk",
+   "aanbieder van beheerde beveiligingsdiensten",
+   "aanbieder van beheerde diensten",
+   "aanbieder van cryptoactivadiensten",
+   "aanbieder van datarapporteringsdiensten",
+   "aanbieder van dreigingsinformatie",
+   "aanbieder van een of meer aangewezen diensten",
+   "aanbieder van een zeer groot onlineplatform",
+   "aanbieder van essentiële diensten",
+   "aanbieder van gekwalificeerde elektronische registers",
+   "aanbieder van ICT-diensten binnen een groep",
+   "aanbieder van mediadiensten",
+   "aanbieder van politieke reclamediensten",
+   "aanbieder van portemonnees",
+   "aanbieder van registratiecertificaten voor op portemonnees vertrouwende partijen",
+   "aanbieder van rekeninginformatiediensten",
+   "aanbieder van toegangscertificaten voor op portemonnees vertrouwende partijen",
+   "aanbieder van trustdiensten of vennootschapsrechtelijke diensten",
+   "aanbieder van videoplatforms",
+   "aanbieder verder in de AI-waardeketen",
+   "aangewezen dienst",
+   "accreditatie met een flexibel toepassingsgebied",
+   "actief antennesysteem",
+   "actief uitgebuite kwetsbaarheid",
+   "actieve afnemer van een onlineplatform",
+   "actieve afnemer van een onlinezoekmachine",
+   "adresboek van gegevensdiensten",
+   "afnemer van de dienst",
+   "AI-systeem voor algemene doeleinden",
+   "als coördinator aangewezen CSIRT",
+   "andere verwerkingsverantwoordelijken dan instellingen en organen van de Unie",
+   "audiovisuele mediadienst",
+   "audiovisuele mediadiensten",
+   "bankdiensten voor consumenten",
+   "beperken van de verwerking",
+   "beperking van de verwerking",
+   "betalingsgerelateerd operationeel of beveiligingsincident",
+   "betrokken toezichthoudende autoriteit",
+   "betrouwbare aanbieders van beheerde beveiligingsdiensten",
+   "beveiligd cryptografisch middel voor portemonnees",
+   "beveiligde cryptografische toepassing voor portemonnees",
+   "beveiliging van netwerken en diensten",
+   "bij Richtlijn (EU) 2015/2366 vrijgestelde betalingsinstelling",
+   "bij Richtlijn 2009/110/EG vrijgestelde instelling voor elektronisch geld",
+   "bijbehorende dienst",
+   "bijzondere categorieën persoonsgegevens",
+   "binnenlandse aanbieder",
+   "biometrische gegevens",
+   "catalogus van datasets",
+   "catalogus van regelingen voor de attestering van attributen",
+   "certificaat voor elektronische handtekeningen",
+   "certificaat voor elektronische zegels",
+   "chips van de volgende generatie",
+   "coördinator voor gegevensbescherming",
+   "coördinatoren van een testomgeving voor regelgeving",
+   "cryptografische bewerking van portemonnees",
+   "CSIRT dat als eerste de melding ontvangt",
+   "dataset met een grote impact bestemd voor secundair gebruik",
+   "derde aanbieder van ICT-diensten",
+   "derde land",
+   "derde partij",
+   "dienst van de informatiemaatschappij",
+   "dienst van hetzelfde type",
+   "dienst voor elektronisch aangetekende bezorging",
+   "dienst voor toegang tot elektronische gezondheidsgegevens",
+   "dienst voor totale conversatie",
+   "diensten aanbieden in de Unie",
+   "diensten van gegevenscoöperaties",
+   "diensten voor personenvervoer over water",
+   "diensten voor personenvervoer per bus",
+   "diensten voor personenvervoer per spoor",
+   "diensten voor personenvervoer per vliegtuig",
+   "diensten voor totale conversatie",
+   "digitale dienst",
+   "digitaledienstencoördinator van de plaats van vestiging",
+   "directe derde aanbieder van ICT-diensten",
+   "document over de huidige stand van de techniek",
+   "doeltreffende noodcommunicatie",
+   "draadloos toegangspunt met een klein bereik",
+   "dynamische authenticatie",
+   "dynamische gegevens",
+   "e-boek en bijbehorende software",
+   "eenvoudig beschikbare gegevens",
+   "eigen publieksmeting",
+   "eigenaar van een regeling voor de attestering van attributen",
+   "elektronisch document",
+   "elektronische gezondheidsgegevens",
+   "elektronische handtekening",
+   "entiteit die domeinnaamregistratiediensten aanbiedt",
+   "entiteiten van de Unie",
+   "ernstig betalingsgerelateerd operationeel of beveiligingsincident",
+   "ernstig ICT-gerelateerd incident",
+   "ernstig incident",
+   "EU-betrouwbaarheidskeurmerk van de portemonnee voor digitale identiteit",
+   "Europese norm",
+   "Europese portemonnee voor digitale identiteit",
+   "exploitant van een knooppunt",
+   "fabricage van halfgeleiders",
+   "financiële toezichthouder",
+   "functionaris voor gegevensbescherming",
+   "geavanceerd elektronisch zegel",
+   "geavanceerde digitale eindapparatuur",
+   "geavanceerde elektronische handtekening",
+   "gebruiker van de portemonnee",
+   "gebruiker van gezondheidsgegevens",
+   "gebruikers van halfgeleiders",
+   "gecontroleerde aanbieder",
+   "gecontroleerde dienst",
+   "gedelegeerd verwerkingsverantwoordelijke",
+   "gedistribueerd elektronisch register",
+   "gegevens over gezondheid",
+   "gegevens van een gerelateerde dienst",
+   "gegevens voor het aanmaken van elektronische handtekeningen",
+   "gegevens voor het aanmaken van elektronische zegels",
+   "geharmoniseerde norm",
+   "gekwalificeerd certificaat voor elektronische handtekeningen",
+   "gekwalificeerd certificaat voor elektronische zegels",
+   "gekwalificeerd certificaat voor websiteauthenticatie",
+   "gekwalificeerd elektronisch register",
+   "gekwalificeerd elektronisch zegel",
+   "gekwalificeerd gedistribueerd elektronisch register",
+   "gekwalificeerd middel voor het aanmaken van elektronische handtekeningen",
+   "gekwalificeerd middel voor het aanmaken van elektronische zegels",
+   "gekwalificeerde dienst voor elektronisch aangetekende bezorging",
+   "gekwalificeerde elektronische attestering van attributen",
+   "gekwalificeerde elektronische handtekening",
+   "gekwalificeerde elektronische tijdstempel",
+   "gekwalificeerde verlener van vertrouwensdiensten",
+   "gekwalificeerde vertrouwensdienst",
+   "geldmiddelen of andere activa",
+   "gemachtigde vertegenwoordiger",
+   "genetische gegevens",
+   "gerelateerde dienst",
+   "gesplitste vennootschap",
+   "gestructureerd bewijs",
+   "gevalideerde transactie",
+   "gevoelige operationele gegevens",
+   "gewone computerapparatuur voor consumenten",
+   "gezamenlijke verwerkingsverantwoordelijke",
+   "geïnformeerde toestemming",
+   "glasvezelklare fysieke binnenhuisinfrastructuur",
+   "grensoverschrijdende gebruiker",
+   "grensoverschrijdende interoperabiliteit",
+   "grensoverschrijdende verwerking",
+   "hoogwaardige datasets",
+   "houder van gezondheidsgegevens",
+   "houder van het bedrijfsgeheim",
+   "ICT-gerelateerd incident",
+   "ICT-risico van derde aanbieders",
+   "identificatiecode voor juridische entiteiten",
+   "in andere kritieke sectoren actieve entiteiten",
+   "in een crisis relevant product",
+   "in een derde land gevestigde derde aanbieder van ICT-diensten",
+   "in een derde land gevestigde ICT-subcontractant",
+   "in zeer kritieke sectoren actieve entiteiten",
+   "inbreuk in verband met persoonsgegevens",
+   "indirecte zeggenschap over een juridische entiteit",
+   "inherent risico",
+   "inhoudelijke analytische procedure",
+   "instelling voor elektronisch geld",
+   "instellingen en organen van de Unie",
+   "internationale norm",
+   "kleine en middelgrote ondernemingen",
+   "kleine en niet-verweven beleggingsonderneming",
+   "kleine instelling voor bedrijfspensioenvoorziening",
+   "kleine onderneming",
+   "kritieke derde aanbieder van ICT-diensten",
+   "leider van het control team",
+   "leidinggevend orgaan in zijn leidinggevende functie",
+   "leidinggevend orgaan in zijn toezichthoudende functie",
+   "meest geschikte alarmcentrale",
+   "meldingsplichtige entiteit",
+   "met het programma Digitaal Europa geassocieerd derde land",
+   "micro-, kleine en middelgrote onderneming",
+   "middel voor het aanmaken van elektronische handtekeningen",
+   "middel voor het aanmaken van elektronische zegels",
+   "middelgrote onderneming",
+   "naamloze vennootschap",
+   "nationaal register van op portemonnees vertrouwende partijen",
+   "nationale bevoegde autoriteit",
+   "nationale strategie voor de beveiliging van netwerk- en informatiesystemen",
+   "nationale toezichthoudende autoriteit",
+   "niet-financiële toezichthouder",
+   "niet-persoonsgebonden elektronische gezondheidsgegevens",
+   "niet-persoonsgebonden gegevens",
+   "nummergebaseerde interpersoonlijke communicatiedienst",
+   "nummeronafhankelijke interpersoonlijke communicatiedienst",
+   "omgezette vennootschap",
+   "onderling samenhangende transacties",
+   "ongestructureerd bewijs",
+   "op portemonnees vertrouwende partij",
+   "openbaar elektronischecommunicatienetwerk",
+   "operationeel verwerkingsverantwoordelijke",
+   "operationele persoonsgegevens",
+   "overheidsinstantie of -entiteit",
+   "persoon die platformwerk verricht",
+   "persoonlijke elektronische gezondheidsgegevens",
+   "plan voor testen onder reële omstandigheden",
+   "politieke reclame",
+   "prestaties van een AI-systeem",
+   "product met digitale elementen",
+   "professionele gebruiker",
+   "publiekrechtelijke rechtspersoon",
+   "rechtstreekse toegang tot wholesaleroaming",
+   "register van op portemonnees vertrouwende partijen",
+   "registerhouder van op portemonnees vertrouwende partijen",
+   "registratie van elektronische gezondheidsgegevens",
+   "registratiecertificaat voor een op portemonnees vertrouwende partij",
+   "relevant CSIRT",
+   "roamende klant",
+   "samengesteld product",
+   "significant cyberbeveiligingsrisico",
+   "significant incident",
+   "significante cyberdreiging",
+   "soort bewijs",
+   "soort elektronische attestering van attributen",
+   "stelsel voor elektronische identificatie",
+   "systeem voor biometrische identificatie op afstand",
+   "systeem voor biometrische identificatie op afstand achteraf",
+   "systeem voor biometrische identificatie op afstand in real time",
+   "systeem voor elektronische patiëntendossiers",
+   "systeem voor monitoring na het in de handel brengen",
+   "systeem voor voorwaardelijke toegang",
+   "technische dienst ter ondersteuning van een betalingsdienst",
+   "terugroepen van een AI-systeem",
+   "testen onder reële omstandigheden",
+   "testomgeving voor regelgeving op het gebied van interoperabiliteit",
+   "toegang tot wholesaleroaming",
+   "toegang tot wholesaleroaming via doorverkoop",
+   "toegangscertificaat voor een op portemonnees vertrouwende partij",
+   "toegangscertificaat voor op portemonnees vertrouwende partijen",
+   "toeleveringsketen van ICT-diensten",
+   "toeleveringsketen voor halfgeleiders",
+   "tot audiovisuele mediadiensten toegang verschaffende diensten",
+   "uit de handel nemen van een AI-systeem",
+   "uitbuitbare kwetsbaarheid",
+   "uiteindelijke moedervennootschap",
+   "uitgever van politieke reclame",
+   "verbonden product",
+   "verkrijgende vennootschap",
+   "verlener van vertrouwensdiensten",
+   "verstrekker van persoonsidentificatiegegevens",
+   "verstrekker van toegangscertificaten voor op portemonnees vertrouwende partijen",
+   "vertegenwoordigers van personen die platformwerk verrichten",
+   "verzoek van de betrokkene",
+   "waardeketen voor halfgeleiders",
+   "wettelijke vertegenwoordiger",
+   "zakelijke gebruiker",
+   "zeer groot onlineplatform",
+   "zeer grote onlinezoekmachine",
+   "zeggenschap over de juridische entiteit",
+   "zeggenschap via een eigendomsbelang in de vennootschap"
+  ]
+ },
+ "erna_meervoud": {
+  "en": [
+   "use provide exercise make take need require carry process offer hold operate act rely meet comply fulfil receive obtain request have intend apply engage demonstrate"
+  ]
+ },
+ "erna_begrip": {
+  "en": [
+   "wherever whereby wherein whenever insofar thereof except despite along regardless instead notably namely together jointly being becoming"
+  ]
+ },
+ "begrippen": {
+  "*": {
+   "en": {
+    "attribute": {
+     "niet": [
+      "(?i)attestations? of ⟦"
+     ],
+     "reden": "'attestation of attributes' is een eigen begrip"
+    },
+    "product": {
+     "niet": [
+      "(?i)\\b(?:goods|services?) (?:and|or) ⟦",
+      "(?i)⟧ (?:and|or) (?:services?|goods)\\b"
+     ],
+     "reden": "'products and services' is een algemene uitdrukking"
+    },
+    "service": {
+     "niet": [
+      "(?i)\\b(?:goods|products?|supplies) (?:and|or) ⟦",
+      "(?i)⟧ (?:and|or) (?:goods|products?)\\b",
+      "(?i)\\bto provide ⟦",
+      "(?i)\\bsupport ⟦"
+     ],
+     "reden": "'products and services', 'to provide services' zijn algemene uitdrukkingen"
+    },
+    "risk": {
+     "niet": [
+      "(?i)\\bat ⟦",
+      "(?i)\\brun(?:s|ning)? the ⟦",
+      "⟧ of (?!harm\\b|the actual)",
+      "⟧ to implementation",
+      "⟧ and quality"
+     ],
+     "reden": "'at risk', 'the risk of ...' is de kans op iets, niet de gedefinieerde risico's voor gezondheid of beveiliging"
+    },
+    "consent": {
+     "niet": [
+      "⟧ of the (?:holder|Member|competent|owner|court)"
+     ],
+     "reden": "toestemming van iemand anders dan de betrokkene"
+    },
+    "establishment": {
+     "niet": [
+      "(?i)(?:freedom|right|place|state) of ⟦",
+      "(?i)⟧ (?:of|and)\\b"
+     ],
+     "reden": "vrijheid van vestiging, en 'establishment of' als oprichten"
+    },
+    "representative": {
+     "niet": [
+      "(?i)⟧ of (?:the )?(?:Member|Commission|national|competent|consumer|worker|civil|supervisory)"
+     ],
+     "reden": "vertegenwoordigers van lidstaten en organisaties"
+    },
+    "group": {
+     "niet": [
+      "⟧ of\\b"
+     ],
+     "reden": "een groep personen of zaken"
+    },
+    "company": {
+     "niet": [
+      "(?i)\\bnew ⟦"
+     ],
+     "reden": "nog op te richten vennootschap"
+    },
+    "programme": {
+     "niet": [
+      "⟧ (?:established|under|for)\\b"
+     ],
+     "reden": "steunprogramma's"
+    },
+    "validation": {
+     "niet": [
+      "⟧ of the (?:qualified )?status",
+      "(?i)\\bfor ⟦[^⟧]*⟧ and verification"
+     ],
+     "reden": "nagaan van een status, en de activiteit naast verificatie"
+    },
+    "vulnerability": {
+     "niet": [
+      "⟧ of (?:\\w+ ){0,4}(?:societ|econom|people|persons|children|consumers)",
+      "(?i)systemic ⟦"
+     ],
+     "reden": "kwetsbaarheid van mensen of een samenleving, of van een stelsel"
+    },
+    "terms and conditions": {
+     "niet": [
+      "⟧ for (?:the )?(?:imposi|applic|adopt|grant|transfer)"
+     ],
+     "reden": "voorwaarden in de gewone zin"
+    },
+    "technical specification": {
+     "reden": "de technische specificaties in aanbestedingsstukken, niet die van de normalisatieverordening",
+     "nietlid": [
+      "(?i)\\bprocurement|\\bpublic contracts|contracting (?:authorit|entit)"
+     ]
+    }
+   },
+   "nl": {
+    "risico": {
+     "niet": [
+      "(?i)\\blopen het ⟦",
+      "(?i)\\bop (?:de )?⟦[^⟧]*⟧ (?:gebaseerd|afgestemd)",
+      "⟧ (?:van|dat|op (?!schade|feitelijke)|te \\w+ dat|voor de uitvoering)\\b"
+     ],
+     "reden": "zie risk"
+    },
+    "attribuut": {
+     "niet": [
+      "(?i)attestering(?:en)? van ⟦"
+     ],
+     "reden": "'attestering van attributen' is een eigen begrip"
+    },
+    "elektronische attestering van attributen": {
+     "niet": [
+      "(?i)soorten? ⟦"
+     ],
+     "reden": "'soort elektronische attestering van attributen' is een eigen begrip"
+    },
+    "product": {
+     "niet": [
+      "(?i)diensten (?:en|of) ⟦",
+      "(?i)⟧ (?:en|of) diensten"
+     ],
+     "reden": "'producten en diensten' is een algemene uitdrukking"
+    },
+    "dienst": {
+     "niet": [
+      "(?i)(?:producten|goederen|leveringen|producten) (?:en|of) ⟦",
+      "(?i)⟧ (?:en|of) (?:producten|goederen)",
+      "(?i)⟧ aan(?:bieden|biedt|te bieden)?\\b"
+     ],
+     "reden": "'producten en diensten', 'diensten aanbieden' zijn algemene uitdrukkingen"
+    },
+    "derde": {
+     "niet": [
+      "(?i)⟧ (?:land|landen|deel|lid|alinea|streepje|zin|punt|keer|jaar|aanbieder|partij|kwartaal|maand|fase|pijler)",
+      "(?i)(?:twee|eerste|tweede)(?:,| en| of)? ⟦"
+     ],
+     "reden": "rangtelwoord, 'derde land'"
+    },
+    "bewijs": {
+     "niet": [
+      "(?i)⟧ (?:van naleving|dat\\b)",
+      "(?i)(?:leveren|levert|als|geen) ⟦"
+     ],
+     "reden": "bewijs in de zin van aantonen"
+    },
+    "zorg": {
+     "niet": [
+      "(?i)⟧ (?:voor|te dragen|dat)\\b"
+     ],
+     "reden": "zorg dragen voor"
+    },
+    "gegevens": {
+     "niet": [
+      "(?i)⟧ (?:betreffende|over de (?!grens))"
+     ],
+     "reden": "gegevens over iets anders"
+    },
+    "vestiging": {
+     "niet": [
+      "(?i)(?:vrijheid|recht|plaats) van ⟦",
+      "(?i)\\bde ⟦[^⟧]*⟧ van\\b"
+     ],
+     "reden": "vrijheid van vestiging, de vestiging van een kantoor"
+    },
+    "vertegenwoordiger": {
+     "niet": [
+      "(?i)⟧ van (?:de )?(?:lidsta|Commissie|nationale|bevoegde|consument|werknemer|maatschapp|toezicht)"
+     ],
+     "reden": "vertegenwoordigers van lidstaten en organisaties"
+    },
+    "groep": {
+     "niet": [
+      "(?i)⟧ (?:van|voor|personen)\\b"
+     ],
+     "reden": "een groep personen of zaken"
+    },
+    "oprichting": {
+     "niet": [
+      "(?i)⟧ van (?!de vennootschap|een vennootschap|vennootschap)"
+     ],
+     "reden": "oprichten van iets anders dan een vennootschap"
+    },
+    "bestand": {
+     "niet": [
+      "(?i)⟧ tegen"
+     ],
+     "reden": "bestand zijn tegen"
+    },
+    "programma": {
+     "niet": [
+      "(?i)⟧ (?:Digitaal|Horizon|voor|dat is ingesteld)"
+     ],
+     "reden": "steunprogramma's"
+    },
+    "de kamer": {
+     "niet": [
+      "\\bWet op ⟦"
+     ],
+     "reden": "de naam van de wet"
+    },
+    "validering": {
+     "niet": [
+      "⟧ (?:mogelijk maken )?van de (?:gekwalificeerde )?status",
+      "(?i)\\bvoor ⟦[^⟧]*⟧ en verificatie"
+     ],
+     "reden": "zie validation"
+    },
+    "kwetsbaarheid": {
+     "niet": [
+      "⟧ van (?:[\\w-]+ ){0,5}(?:samenleving|econom|mensen|personen|kinderen|consumenten)",
+      "(?i)systemische ⟦"
+     ],
+     "reden": "zie vulnerability"
+    },
+    "algemene voorwaarden": {
+     "niet": [
+      "⟧ voor (?:het|de) "
+     ],
+     "reden": "voorwaarden in de gewone zin"
+    },
+    "technische specificatie": {
+     "reden": "zie technical specification",
+     "nietlid": [
+      "(?i)aanbested|overheidsopdracht"
+     ]
+    }
+   }
+  },
+  "dga": {
+   "en": {
+    "access": {
+     "nooit": 1,
+     "reden": "betekent hier gegevensgebruik onder voorwaarden; in de tekst bijna altijd gewone toegang"
+    }
+   },
+   "nl": {
+    "toegang": {
+     "nooit": 1,
+     "reden": "zie access"
+    }
+   }
+  },
+  "eecc": {
+   "en": {
+    "access": {
+     "alleen": [
+      "⟦access⟧ (?:and|or) interconnection",
+      "(?i)interconnection (?:and|or) ⟦access⟧"
+     ],
+     "reden": "in de tekst meestal toegang tot internet, noodnummers of een markt"
+    },
+    "user": {
+     "niet": [
+      "(?i)(?:new|existing|prospective|other|allowing|undertakings or) ⟦",
+      "⟧ to rely on a wider",
+      "information about ⟦"
+     ],
+     "reden": "vaak de gebruiker van radiospectrum, niet van een communicatiedienst; ook lezers en radiospectrum",
+     "nietlid": [
+      "(?i)spectrum"
+     ]
+    }
+   },
+   "nl": {
+    "toegang": {
+     "alleen": [
+      "(?i)⟦toegang⟧ (?:en|of) interconnectie",
+      "(?i)interconnectie (?:en|of) ⟦toegang⟧"
+     ],
+     "reden": "zie access"
+    },
+    "gebruiker": {
+     "niet": [
+      "(?i)(?:nieuwe|bestaande|potentiële|andere|aanbieders of|ondernemingen of|blokken aan) ⟦",
+      "informatie over ⟦"
+     ],
+     "reden": "zie user; ook lezers en radiospectrum",
+     "nietlid": [
+      "(?i)spectrum"
+     ]
+    }
+   }
+  },
+  "hrw": {
+   "nl": {
+    "rechtspersoon": {
+     "niet": [
+      "(?i)natuurlijke personen? (?:en|of) ⟦"
+     ],
+     "reden": "algemene uitdrukking"
+    },
+    "onze minister": {
+     "niet": [
+      "⟧ (?:van|voor) [A-Z]"
+     ],
+     "reden": "een andere, met name genoemde minister"
+    }
+   }
+  },
+  "hrb": {
+   "nl": {
+    "rechtspersoon": {
+     "niet": [
+      "(?i)natuurlijke personen? (?:en|of) ⟦"
+     ],
+     "reden": "algemene uitdrukking"
+    },
+    "melding": {
+     "niet": [
+      "⟧ (?:hebben|heeft) gedaan",
+      "(?i)Wet op het financieel toezicht"
+     ],
+     "reden": "een melding op grond van een andere wet"
+    }
+   }
+  },
+  "eidas": {
+   "nl": {
+    "gebruiker": {
+     "niet": [
+      "(?i)⟧ krachtens",
+      "(?i)websites?\\b|browser|privésleutel|\\bURI\\b|marktdeelnemers|beleidslijnen/regels|beschrijving|mededelingen",
+      "(?i)zakenpartner|vertrouwen en gemak"
+     ],
+     "reden": "identificatie krachtens ander recht; alleen de gebruiker van een portemonnee, een identificatiemiddel of een vertrouwensdienst, niet de lezer van een website of een lijst",
+     "alleen": [
+      "(?i)(?:portemonnee|identificatiemiddel|vertrouwensdienst|attestering|identiteitsmatching|onboarding|persoonsidentificatiegegevens|authenti)[^.;]{0,100}⟦",
+      "(?i)⟧[^.;]{0,100}(?:portemonnee|identificatiemiddel|vertrouwensdienst|attestering|identiteitsmatching|onboarding|persoonsidentificatiegegevens|authenti)",
+      "op verzoek van de ⟦",
+      "onder de (?:uitsluitende )?controle van de ⟦"
+     ]
+    },
+    "product": {
+     "niet": [
+      "toezicht op ⟦",
+      "beoordeling van ⟦"
+     ],
+     "reden": "producten in het algemeen, bij markttoezicht en beveiligingsbeoordeling; alleen producten naast vertrouwensdiensten of systemen",
+     "alleen": [
+      "⟧ en vertrouwensdiensten",
+      "(?i)vertrouwensdiensten en ⟦",
+      "(?i)systemen en ⟦"
+     ]
+    },
+    "attribuut": {
+     "nietlid": [
+      "\\bminimale (?:gegevens|pakket)",
+      "(?i)\\baanvullende specifieke attribu"
+     ],
+     "reden": "zie attribute",
+     "niet": [
+      "(?i)\\baanvullende ⟦"
+     ],
+     "nietzin": [
+      "(?i)gecodeerd|codering|\\bCDDL\\b|\\bnaamruimte|namespace|weergave van een datum|identificatiecode|\\w+Value\\b|\\w+_\\w+|nationaal type|\\bniet bekend is\\b",
+      "in het certificaat"
+     ]
+    }
+   },
+   "en": {
+    "product": {
+     "niet": [
+      "surveillance of ⟦"
+     ],
+     "reden": "producten in het algemeen, bij markttoezicht; alleen producten naast vertrouwensdiensten of systemen",
+     "alleen": [
+      "⟧ and trust services",
+      "(?i)trust services and ⟦",
+      "(?i)systems and ⟦"
+     ]
+    },
+    "user": {
+     "niet": [
+      "(?i)websites?\\b|private key|\\bURI\\b|Uniform Resource|market operators|polic(?:y|ies)/rules|description about|notices|cryptographic device|browser",
+      "(?i)business partner|confidence and convenience"
+     ],
+     "alleen": [
+      "(?i)(?:wallet|electronic identification means|\\btrust services?\\b|attestation|identity matching|onboarding|person identification data|authenticat)[^.;]{0,100}⟦",
+      "(?i)⟧[^.;]{0,100}(?:wallet|electronic identification means|\\btrust services?\\b|attestation|identity matching|onboarding|person identification data|authenticat)",
+      "at the request of the ⟦",
+      "under the (?:sole )?control of the ⟦"
+     ],
+     "reden": "alleen de gebruiker van een portemonnee, een identificatiemiddel of een vertrouwensdienst, niet de lezer van een website of een lijst"
+    },
+    "attribute": {
+     "nietlid": [
+      "\\bminimum data set\\b",
+      "(?i)\\badditional specific attributes?\\b"
+     ],
+     "reden": "in de minimale gegevensset (2015/1501) is een attribuut een onderdeel van die set, en een certificaat kan extra velden hebben; niet het begrip van artikel 3, punt 43; en ook niet het technische veld in een codering",
+     "niet": [
+      "(?i)\\badditional ⟦"
+     ],
+     "nietzin": [
+      "(?i)\\bencod\\w+|\\bCDDL\\b|\\bnamespace|representation of a date|\\w+Value\\b|\\w+_\\w+"
+     ]
+    }
+   }
+  },
+  "ehds": {
+   "en": {
+    "risk": {
+     "niet": [
+      "(?i)(?:costs and|advantages,|\\bcertain) ⟦",
+      "⟧ (?:for national|referred to in)"
+     ],
+     "reden": "kosten, voor- en nadelen of nationale veiligheid, niet schade aan gezondheid of informatiebeveiliging; alleen risico's voor gezondheid, veiligheid of patiënten",
+     "alleen": [
+      "(?i)⟧[^.;⟧]{0,60}\\b(?:health|safety|patient)"
+     ]
+    },
+    "public health": {
+     "niet": [
+      "⟧ and research"
+     ],
+     "reden": "'public health and research processes': deel van een samenstelling"
+    },
+    "electronic health record": {
+     "niet": [
+      "⟧ by 2030"
+     ],
+     "reden": "het streefdoel van het digitale decennium, een ander besluit"
+    }
+   },
+   "nl": {
+    "risico": {
+     "niet": [
+      "(?i)(?:kosten en|voordelen,|bepaalde|bedoelde) ⟦",
+      "⟧ voor de nationale"
+     ],
+     "reden": "zie risk",
+     "alleen": [
+      "(?i)⟧[^.;⟧]{0,60}\\b(?:\\w*gezondheid|veiligheid|patiënt)"
+     ]
+    },
+    "elektronisch patiëntendossier": {
+     "niet": [
+      "(?:2030|digitale decennium)[^.;]{0,120}⟦",
+      "⟧[^.;]{0,60}\\b2030\\b"
+     ],
+     "reden": "zie electronic health record"
+    }
+   }
+  },
+  "nis2": {
+   "en": {
+    "representative": {
+     "alleen": [
+      "designate a ⟦",
+      "[Dd]esignation of a ⟦",
+      "\\bits ⟦[^⟧]*⟧ designated"
+     ],
+     "reden": "alleen de vertegenwoordiger van een entiteit van buiten de Unie, niet die van lidstaten"
+    },
+    "risk": {
+     "alleen": [
+      "(?i)incidents? (?:and|or) ⟦",
+      "(?i)exposure to ⟦"
+     ],
+     "reden": "meestal een gewoon risico; alleen vaste uitdrukkingen"
+    }
+   },
+   "nl": {
+    "vertegenwoordiger": {
+     "alleen": [
+      "\\been ⟦[^⟧]*⟧ (?:in de Unie|door een entiteit)",
+      "⟧ die (?:op grond van|overeenkomstig|krachtens) artikel 26"
+     ],
+     "reden": "zie representative"
+    },
+    "risico": {
+     "alleen": [
+      "(?i)incidenten (?:en|of) ⟦",
+      "(?i)blootstelling aan ⟦"
+     ],
+     "reden": "zie risk"
+    },
+    "norm": {
+     "niet": [
+      "⟧ (?:voor|die zijn)"
+     ],
+     "reden": "normen in ruime zin"
+    }
+   }
+  },
+  "gdpr": {
+   "en": {
+    "representative": {
+     "niet": [
+      "Commission shall designate a ⟦"
+     ],
+     "alleen": [
+      "designate (?:in writing )?a ⟦",
+      "^\\W*The ⟦[^⟧]*⟧ shall be (?:established|mandated)",
+      "[Dd]esignation of a ⟦",
+      "applicable, (?:their|the|of the) ⟦"
+     ],
+     "reden": "alleen de vertegenwoordiger van een verantwoordelijke of verwerker van buiten de Unie"
+    },
+    "third party": {
+     "niet": [
+      "(?:representatives of|vis-à-vis) ⟦"
+     ],
+     "reden": "derden in een andere verhouding dan die van de verwerking"
+    }
+   },
+   "nl": {
+    "vertegenwoordiger": {
+     "niet": [
+      "Commissie wijst een ⟦"
+     ],
+     "alleen": [
+      "voorkomend geval, (?:van )?(?:de|hun) ⟦",
+      "verwerker (?:schriftelijk )?een ⟦",
+      "^\\W*De ⟦[^⟧]*⟧ is gevestigd",
+      "wordt de ⟦[^⟧]*⟧ door de verwerkingsverantwoordelijke"
+     ],
+     "reden": "zie representative"
+    },
+    "derde": {
+     "niet": [
+      "(?:vertegenwoordigers van|tegenover) ⟦"
+     ],
+     "reden": "zie third party"
+    }
+   }
+  },
+  "chips-act": {
+   "en": {
+    "coordinator": {
+     "niet": [
+      "⟧,? (?:who|serving)\\b"
+     ],
+     "reden": "ook een coördinator voor vergunningen; de definitie gaat over die van een ECIC"
+    },
+    "front-end": {
+     "niet": [
+      "⟧ or back-end production"
+     ],
+     "reden": "deel van een samenstelling"
+    },
+    "back-end": {
+     "niet": [
+      "⟧ production"
+     ],
+     "reden": "deel van een samenstelling"
+    },
+    "chip": {
+     "niet": [
+      "⟧ and system"
+     ],
+     "reden": "deel van een samenstelling"
+    }
+   },
+   "nl": {
+    "coördinator": {
+     "niet": [
+      "⟧ (?:zou|benoemen)\\b"
+     ],
+     "reden": "zie coordinator"
+    },
+    "front-end": {
+     "nooit": true,
+     "reden": "hoort bij productiecapaciteit"
+    },
+    "back-end": {
+     "nooit": true,
+     "reden": "hoort bij productiecapaciteit"
+    },
+    "chip": {
+     "niet": [
+      "systemen op ⟦"
+     ],
+     "reden": "systemen op chip"
+    }
+   }
+  },
+  "2017-1132": {
+   "en": {
+    "template": {
+     "niet": [
+      "⟧ for the digital",
+      "(?i)power of attorney|digital"
+     ],
+     "reden": "de definitie gaat over het model voor de oprichtingsakte, niet over dat voor de volmacht; alleen het model bij de oprichting van een vennootschap",
+     "alleen": [
+      "(?i)instruments? of constitution|formation|online formation"
+     ]
+    }
+   },
+   "nl": {
+    "model": {
+     "niet": [
+      "⟧ voor de digitale",
+      "(?i)volmacht|digitale"
+     ],
+     "reden": "zie template",
+     "alleen": [
+      "(?i)oprichting"
+     ]
+    }
+   }
+  },
+  "dma": {
+   "en": {
+    "control": {
+     "nooit": 1,
+     "reden": "de definitie gaat over zeggenschap over een onderneming; in de tekst over hardware en platforms"
+    },
+    "consent": {
+     "niet": [
+      "publishers do not provide their ⟦",
+      "⟧ of the (?:publisher|advertiser)"
+     ],
+     "reden": "toestemming van een uitgever of adverteerder is niet die van een betrokkene"
+    }
+   },
+   "nl": {
+    "zeggenschap": {
+     "nooit": 1,
+     "reden": "zie control"
+    },
+    "toestemming": {
+     "niet": [
+      "uitgevers geen ⟦",
+      "⟧ van de (?:uitgever|adverteerder)"
+     ],
+     "reden": "zie consent"
+    }
+   }
+  },
+  "amlr": {
+   "en": {
+    "establishment": {
+     "niet": [
+      "⟧, residence"
+     ],
+     "reden": "de plaats waar een klant is gevestigd"
+    },
+    "funds": {
+     "niet": [
+      "⟧ under management"
+     ],
+     "reden": "beheerd vermogen"
+    },
+    "supervisory authority": {
+     "nietlid": [
+      "Regulation \\(EU\\) 2016/679|data subject|data protection"
+     ],
+     "reden": "in een lid over gegevensbescherming kan het de toezichthouder van de AVG zijn"
+    }
+   },
+   "nl": {
+    "vestiging": {
+     "niet": [
+      "⟧ (?:of woonst|weigeren)"
+     ],
+     "reden": "zie establishment; en het weigeren van een oprichting"
+    },
+    "geldmiddelen": {
+     "niet": [
+      "⟧ onder hun beheer"
+     ],
+     "reden": "zie funds"
+    },
+    "toezichthoudende autoriteit": {
+     "nietlid": [
+      "Verordening \\(EU\\) 2016/679|betrokkene|gegevensbescherming"
+     ],
+     "reden": "zie supervisory authority"
+    }
+   }
+  },
+  "free-flow-regulation": {
+   "en": {
+    "processing": {
+     "niet": [
+      "regard to the ⟦"
+     ],
+     "reden": "verwerking van persoonsgegevens; de definitie gaat over andere gegevens"
+    },
+    "data": {
+     "niet": [
+      "types of ⟦"
+     ],
+     "reden": "gegevens in het algemeen, ook persoonsgegevens"
+    }
+   },
+   "nl": {
+    "verwerking": {
+     "niet": [
+      "verband met de ⟦"
+     ],
+     "reden": "zie processing"
+    },
+    "gegevens": {
+     "niet": [
+      "soorten ⟦"
+     ],
+     "reden": "zie data"
+    }
+   }
+  },
+  "sdg": {
+   "en": {
+    "procedure": {
+     "niet": [
+      "⟧ or measures",
+      "(?i)\\brules and ⟦"
+     ],
+     "reden": "werkwijzen van autoriteiten, niet van gebruikers; 'rules and procedures' is een algemene uitdrukking"
+    }
+   },
+   "nl": {
+    "procedure": {
+     "niet": [
+      "⟧ of maatregelen",
+      "(?i)\\bregels(?: en|,) ⟦"
+     ],
+     "reden": "zie de Engelse regel"
+    }
+   }
+  },
+  "data-act": {
+   "en": {
+    "user": {
+     "niet": [
+      "(?i)(?:multiple|providers and|exported to|to which the) ⟦",
+      "⟧ (?:of those services|and providers)",
+      "⟧, consumers and"
+     ],
+     "reden": "ook de gebruiker van een clouddienst; de definitie gaat over die van een verbonden product; ook gebruikers in het algemeen"
+    }
+   },
+   "nl": {
+    "gebruiker": {
+     "niet": [
+      "(?i)(?:meerdere|aanbieders en) ⟦",
+      "⟧ (?:van die diensten|en aanbieders|kunnen worden geëxporteerd)",
+      "⟧, consumenten en"
+     ],
+     "reden": "zie user"
+    }
+   }
+  },
+  "eaa": {
+   "en": {
+    "product": {
+     "niet": [
+      "supplies \\(⟦"
+     ],
+     "reden": "leveringen bij aanbestedingen"
+    },
+    "service": {
+     "niet": [
+      "⟧ and works",
+      "⟧ open or provided to the public"
+     ],
+     "reden": "diensten bij aanbestedingen; in het algemeen, open voor het publiek"
+    }
+   },
+   "nl": {
+    "product": {
+     "niet": [
+      "leveringen \\(⟦"
+     ],
+     "reden": "zie de Engelse regel"
+    },
+    "dienst": {
+     "niet": [
+      "⟧ en werken",
+      "⟧ op basis van",
+      "⟧ voor personenvervoer",
+      "⟧ die openstaan"
+     ],
+     "reden": "zie service; deel van een ander begrip"
+    }
+   }
+  },
+  "open-data-directive": {
+   "en": {
+    "document": {
+     "niet": [
+      "\\baccess to ⟦",
+      "receive all ⟦"
+     ],
+     "reden": "toegang tot documenten als recht, en stukken voor deskundigen"
+    }
+   },
+   "nl": {
+    "document": {
+     "niet": [
+      "\\btoegang tot ⟦",
+      "Raad alle ⟦"
+     ],
+     "reden": "zie de Engelse regel"
+    }
+   }
+  },
+  "dora": {
+   "en": {
+    "group": {
+     "niet": [
+      "(?:individuals|entities) and ⟦"
+     ],
+     "reden": "groepen personen, of groepen uit een andere verordening"
+    },
+    "vulnerability": {
+     "niet": [
+      "(?i)(?:systemic|localised) ⟦"
+     ],
+     "reden": "kwetsbaarheid van het financiële stelsel"
+    }
+   },
+   "nl": {
+    "groep": {
+     "niet": [
+      "(?:individuen|entiteiten) en ⟦",
+      "\\bdat deze ⟦"
+     ],
+     "reden": "zie group"
+    },
+    "kwetsbaarheid": {
+     "niet": [
+      "(?i)(?:systemische|gelokaliseerde|plaatselijke|lokale) ⟦"
+     ],
+     "reden": "zie vulnerability"
+    }
+   }
+  },
+  "ai-act": {
+   "en": {
+    "risk": {
+     "niet": [
+      "(?i)\\bpresent\\w* [^.;⟦]{0,30}⟦",
+      "⟧ (?:involved|referred|concerned)",
+      "(?i)\\bpos(?:e|es|ing|ed)\\b[^.;⟦]{0,20}⟦",
+      "Articles? (?:79|82)\\b",
+      "⟧ other than"
+     ],
+     "alleen": [
+      "(?i)⟧[^.;⟧]{0,60}\\b(?:health|safety|fundamental rights|harm|injur)"
+     ],
+     "reden": "alleen bij gezondheid, veiligheid, grondrechten of schade; een systeem dat 'een risico vormt' volgt artikel 79, lid 1"
+    },
+    "provider": {
+     "niet": [
+      "⟧ of (?!(?:a |an |the |any |such |those |these |that |other |certain |high-risk |general-purpose )*(?:AI\\b|systems?\\b|models?\\b))"
+     ],
+     "reden": "aanbieder van een AI-systeem of AI-model, niet van tussenhandelsdiensten of van een product"
+    }
+   },
+   "nl": {
+    "risico": {
+     "niet": [
+      "(?i)⟧[^.;]{0,120}\\b(?:vorm(?:t|en|de)|inhoud(?:t|en)|oplever(?:t|en)|met zich)\\b",
+      "⟧ (?:als |zoals )?bedoeld",
+      "artikel(?:en)? (?:79|82)\\b",
+      "(?i)andere ⟦",
+      "⟧ te beoordelen"
+     ],
+     "alleen": [
+      "(?i)⟧[^.;⟧]{0,60}\\b\\w*(?:gezondheid|veiligheid|grondrechten|schade|letsel)"
+     ],
+     "reden": "zie risk"
+    },
+    "aanbieder": {
+     "niet": [
+      "⟧ van (?!(?:een |het |de |die |dat |dergelijke |deze |andere |bepaalde |zulke )*(?:AI\\b|\\w*systeem|\\w*systemen|\\w*modellen|\\w*model\\b))"
+     ],
+     "reden": "zie provider"
+    }
+   }
+  },
+  "eudpr": {
+   "en": {
+    "user": {
+     "nooit": true,
+     "reden": "gewone gebruikers van een systeem of een lijst"
+    }
+   },
+   "nl": {
+    "gebruiker": {
+     "nooit": true,
+     "reden": "zie user"
+    }
+   }
+  },
+  "cyber-solidarity-act": {
+   "en": {
+    "risk": {
+     "nooit": true,
+     "reden": "risico in gewone zin"
+    }
+   },
+   "nl": {
+    "risico": {
+     "nooit": true,
+     "reden": "zie risk"
+    }
+   }
+  },
+  "ttpa": {
+   "en": {
+    "service": {
+     "niet": [
+      "⟧ on offer"
+     ],
+     "reden": "dienst in het algemeen"
+    }
+   },
+   "nl": {
+    "dienst": {
+     "niet": [
+      "⟧ op aanvraag"
+     ],
+     "reden": "'diensten op aanvraag'"
+    }
+   }
+  },
+  "csa": {
+   "en": {
+    "standard": {
+     "niet": [
+      "⟧ used by"
+     ],
+     "reden": "normen die het bedrijfsleven gebruikt"
+    }
+   },
+   "nl": {
+    "norm": {
+     "niet": [
+      "⟧ (?:van het bedrijfsleven|die (?:door|in) )"
+     ],
+     "reden": "zie standard"
+    }
+   }
+  },
+  "cra": {
+   "nl": {
+    "software": {
+     "niet": [
+      "inbegrip van ⟦[^⟧]*⟧, waarin"
+     ],
+     "reden": "deel van de titel van een andere wet"
+    },
+    "fabrikant": {
+     "niet": [
+      "⟧ onder eigen verantwoordelijkheid"
+     ],
+     "reden": "de beoordeling volgens module A van een ander besluit; bij twijfel niet"
+    }
+   }
+  },
+  "wet-kvk": {
+   "nl": {
+    "onze minister": {
+     "niet": [
+      "⟧ (?:van|voor) [A-Z]"
+     ],
+     "reden": "een andere, met name genoemde minister"
+    }
+   }
+  }
+ },
+ "productbegrippen": {
+  "_": "zin: een van deze patronen staat in dezelfde zin; nietzin: geen van deze (nietzin_handeling: alleen voor een handeling). rol en handeling: de begrippen.",
+  "ai-act": {
+   "reden": "de verordening noemt ook beoordeling en verkoop van medische hulpmiddelen, machines, luchtvaartuigen en andere producten onder eigen wetgeving",
+   "zin": [
+    "\\bAI[- ](?:systems?|models?|systeem|systemen|model|modellen)\\b"
+   ],
+   "nietzin": {
+    "en": [
+     "(?i)medical devices?",
+     "(?i)⟧ of (?:products? (?:or|falling|covered)|medi|machin|aircraft|vehicle)"
+    ],
+    "nl": [
+     "(?i)medische hulpmiddelen",
+     "(?i)⟧ van (?:producten (?:of|die (?:binnen|onder))|medi|machine|luchtvaart|voertuig)"
+    ]
+   },
+   "nietzin_handeling": {
+    "en": [
+     "(?i)governance, ⟦",
+     "⟧[^.;,]{0,40} in (?:that|those) ",
+     "⟧[^.;]{0,100}\\b(?:that|those) (?:Regulation|law|legal)",
+     "\\bthat ⟦",
+     "(?i)⟧[^.;]{0,30}\\baircraft",
+     "(?i)product,? (?:is |that is |which is )?(?:required to undergo|requires)",
+     "⟧[^.;]{0,60}\\b(?:of|when) (?:that|the|one) products?\\b",
+     "\\bMRAs?\\b|mutual recognition",
+     "\\bproducts? (?:that )?(?:includes?|incorporat\\w+|embed\\w+)\\b"
+    ],
+    "nl": [
+     "(?i)governance, ⟦",
+     "⟧[^.;,]{0,40} (?:waarin bij |in )(?:die|dat) ",
+     "\\bin die [^.;]{0,80}⟦",
+     "⟧[^.;]{0,80}\\b(?:die|dat) (?:verordening|wetgeving|rechtshandeling)",
+     "\\b(?:van|behoeve van) die ⟦",
+     "productveiligheid",
+     "(?i)monitoring na het ⟦",
+     "\\beisen (?:inzake|betreffende|voor) ⟦",
+     "dat product een ⟦",
+     "⟧[^.;]{0,60}\\b(?:van|wanneer) (?:dat|het|één) product\\b",
+     "wederzijdse erkenning",
+     "\\bproduct(?:en)? (?:waarin|een AI-systeem)"
+    ]
+   },
+   "rol": {
+    "en": [
+     "manufacturer",
+     "provider",
+     "downstream provider",
+     "importer",
+     "distributor"
+    ],
+    "nl": [
+     "fabrikant",
+     "aanbieder",
+     "aanbieder verder in de ai-waardeketen",
+     "importeur",
+     "distributeur"
+    ]
+   },
+   "handeling": {
+    "en": [
+     "conformity assessment",
+     "placing on the market",
+     "putting into service",
+     "making available on the market",
+     "withdrawal",
+     "recall"
+    ],
+    "nl": [
+     "conformiteitsbeoordeling",
+     "in de handel brengen",
+     "in gebruik stellen",
+     "op de markt aanbieden",
+     "uit de handel nemen",
+     "terugroepen"
+    ]
+   }
+  },
+  "cra": {
+   "reden": "zie ai-act; ook de beoordeling volgens de AI-verordening",
+   "zin": [
+    "(?i)\\bproducts? with digital elements",
+    "(?i)\\bproduct(?:en)? met digitale elementen"
+   ],
+   "nietzin": {
+    "en": [
+     "(?i)medical devices?",
+     "(?i)⟧ of (?:products? (?:or|falling|covered)|medi|machin|aircraft|vehicle)"
+    ],
+    "nl": [
+     "(?i)medische hulpmiddelen",
+     "(?i)⟧ van (?:producten (?:of|die (?:binnen|onder))|medi|machine|luchtvaart|voertuig)"
+    ]
+   },
+   "nietzin_handeling": {
+    "en": [
+     "(?i)governance, ⟦",
+     "⟧[^.;,]{0,40} in (?:that|those) ",
+     "⟧[^.;]{0,100}\\b(?:that|those) (?:Regulation|law|legal)",
+     "\\bthat ⟦",
+     "(?i)⟧[^.;]{0,30}\\baircraft",
+     "\\bAI[- ]|2024/1689",
+     "\\bMRAs?\\b|mutual recognition"
+    ],
+    "nl": [
+     "(?i)governance, ⟦",
+     "⟧[^.;,]{0,40} (?:waarin bij |in )(?:die|dat) ",
+     "\\bin die [^.;]{0,80}⟦",
+     "⟧[^.;]{0,80}\\b(?:die|dat) (?:verordening|wetgeving|rechtshandeling)",
+     "\\b(?:van|behoeve van) die ⟦",
+     "productveiligheid",
+     "(?i)monitoring na het ⟦",
+     "\\beisen (?:inzake|betreffende|voor) ⟦",
+     "\\bAI[- ]|2024/1689",
+     "wederzijdse erkenning"
+    ]
+   },
+   "rol": {
+    "en": [
+     "manufacturer",
+     "provider",
+     "downstream provider",
+     "importer",
+     "distributor"
+    ],
+    "nl": [
+     "fabrikant",
+     "aanbieder",
+     "aanbieder verder in de ai-waardeketen",
+     "importeur",
+     "distributeur"
+    ]
+   },
+   "handeling": {
+    "en": [
+     "conformity assessment",
+     "placing on the market",
+     "putting into service",
+     "making available on the market",
+     "withdrawal",
+     "recall"
+    ],
+    "nl": [
+     "conformiteitsbeoordeling",
+     "in de handel brengen",
+     "in gebruik stellen",
+     "op de markt aanbieden",
+     "uit de handel nemen",
+     "terugroepen"
+    ]
+   }
+  }
+ }
+}

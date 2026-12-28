@@ -1,0 +1,191 @@
+[
+ {
+  "pagina": "law-enforcement-directive",
+  "handeling": "led",
+  "plaats": "rct-76",
+  "taal": "en",
+  "begrip": "supervisory authority",
+  "tekst": "supervisory authority already established under Regulation (EU) 2016/679 with",
+  "reden": "toezichthouder die volgens de AVG is opgericht; popup: autoriteit ingesteld ingevolge art. 41 van de richtlijn"
+ },
+ {
+  "pagina": "law-enforcement-directive",
+  "handeling": "led",
+  "plaats": "rct-76",
+  "taal": "nl",
+  "begrip": "toezichthoudende autoriteit",
+  "tekst": "toezichthoudende autoriteit die reeds krachtens Verordening (EU) 2016/679 is",
+  "reden": "toezichthouder die volgens de AVG is opgericht; popup: autoriteit ingesteld ingevolge art. 41 van de richtlijn"
+ },
+ {
+  "pagina": "law-enforcement-directive",
+  "handeling": "led",
+  "plaats": "art-41 lid 3",
+  "taal": "nl",
+  "begrip": "toezichthoudende autoriteit",
+  "tekst": "toezichthoudende autoriteit die overeenkomstig Verordening (EU) 2016/679 is opgericht,",
+  "reden": "toezichthouder die volgens de AVG is opgericht; popup: autoriteit ingesteld ingevolge art. 41 van de richtlijn"
+ },
+ {
+  "pagina": "accessibility-act",
+  "handeling": "eaa",
+  "plaats": "rct-90",
+  "taal": "en",
+  "begrip": "technical specification",
+  "tekst": "of the contracting authority or entity, the technical specifications are, except in duly justified cases, to be drawn up so as",
+  "reden": "aanbestedingsstukken volgens de Richtlijnen 2014/24 en 2014/25; popup: technische specificatie volgens Verordening 1025/2012 als middel om aan de toegankelijkheidsvoorschriften te voldoen"
+ },
+ {
+  "pagina": "accessibility-act",
+  "handeling": "eaa",
+  "plaats": "rct-90",
+  "taal": "nl",
+  "begrip": "technische specificatie",
+  "tekst": "de aanbestedende dienst of instantie, de technische specificaties, uitgezonderd in naar behoren gemotiveerde gevallen,",
+  "reden": "aanbestedingsstukken volgens de Richtlijnen 2014/24 en 2014/25; popup: technische specificatie volgens Verordening 1025/2012 als middel om aan de toegankelijkheidsvoorschriften te voldoen"
+ },
+ {
+  "pagina": "cra",
+  "handeling": "cra",
+  "plaats": "art-12 lid 2",
+  "taal": "en",
+  "begrip": "notified body",
+  "tekst": "notified bodies which are competent to control the conformity of the",
+  "reden": "instanties die volgens de AI-verordening zijn aangemeld; popup: aangewezen overeenkomstig art. 43 CRA"
+ },
+ {
+  "pagina": "cra",
+  "handeling": "cra",
+  "plaats": "art-12 lid 2",
+  "taal": "nl",
+  "begrip": "aangemelde instantie",
+  "tekst": "aangemelde instanties die uit hoofde van Verordening (EU) 2024/1689 bevoegd zijn",
+  "reden": "instanties die volgens de AI-verordening zijn aangemeld; popup: aangewezen overeenkomstig art. 43 CRA"
+ },
+ {
+  "pagina": "ai",
+  "handeling": "ai-act",
+  "plaats": "rct-2026-1744-17",
+  "taal": "nl",
+  "begrip": "aangemelde instantie",
+  "tekst": "conformiteitsbeoordelingsinstanties en aangemelde instanties die worden aangewezen uit hoofde van de in afdeling A van",
+  "reden": "instanties die onder de harmonisatiewetgeving van bijlage I zijn aangewezen, niet onder de AI-verordening; in het Engels staat hier geen markering"
+ },
+ {
+  "pagina": "ai",
+  "handeling": "ai-act",
+  "plaats": "rct-2026-1744-18",
+  "taal": "nl",
+  "begrip": "aangemelde instantie",
+  "tekst": "worden gewijzigd om te verduidelijken dat aangemelde instanties die zijn aangemeld uit hoofde van de in bijlage I,",
+  "reden": "instanties die onder de harmonisatiewetgeving van bijlage I zijn aangewezen, niet onder de AI-verordening; in het Engels staat hier geen markering"
+ },
+ {
+  "pagina": "eecc",
+  "handeling": "eecc",
+  "plaats": "rct-211",
+  "taal": "en",
+  "begrip": "consumer",
+  "tekst": "Union is to contribute to the protection of consumers.",
+  "reden": "consument in de zin van art. 169 VWEU, algemeen; popup: afnemer van een elektronischecommunicatiedienst"
+ },
+ {
+  "pagina": "eecc",
+  "handeling": "eecc",
+  "plaats": "rct-211",
+  "taal": "nl",
+  "begrip": "consument",
+  "tekst": "de Unie bijdragen tot de bescherming van de consument.",
+  "reden": "consument in de zin van art. 169 VWEU, algemeen; popup: afnemer van een elektronischecommunicatiedienst"
+ },
+ {
+  "pagina": "cra",
+  "handeling": "cra",
+  "plaats": "rct-41",
+  "taal": "en",
+  "begrip": "substantial modification",
+  "tekst": "with the commonly established concept of substantial modification for products regulated by Union harmonisation legislation,",
+  "reden": "\"commonly established concept\": het algemene begrip voor alle geharmoniseerde producten; popup: wijziging van een product met digitale elementen"
+ },
+ {
+  "pagina": "cra",
+  "handeling": "cra",
+  "plaats": "rct-41",
+  "taal": "nl",
+  "begrip": "ingrijpende wijziging",
+  "tekst": "ingrijpende wijziging van producten die vallen onder de harmonisatiewetgeving",
+  "reden": "\"commonly established concept\": het algemene begrip voor alle geharmoniseerde producten; popup: wijziging van een product met digitale elementen"
+ },
+ {
+  "pagina": "ai",
+  "handeling": "ai-act",
+  "plaats": "rct-128",
+  "taal": "en",
+  "begrip": "substantial modification",
+  "tekst": "with the commonly established notion of substantial modification for products regulated by Union harmonisation legislation,",
+  "reden": "\"commonly established notion\": het algemene begrip voor alle geharmoniseerde producten; popup: wijziging van een AI-systeem"
+ },
+ {
+  "pagina": "ai",
+  "handeling": "ai-act",
+  "plaats": "rct-128",
+  "taal": "nl",
+  "begrip": "substantiële wijziging",
+  "tekst": "substantiële wijziging van producten die vallen onder de harmonisatiewetgeving",
+  "reden": "\"commonly established notion\": het algemene begrip voor alle geharmoniseerde producten; popup: wijziging van een AI-systeem"
+ },
+ {
+  "pagina": "dora",
+  "handeling": "dora",
+  "plaats": "art-16 lid 1",
+  "taal": "nl",
+  "begrip": "instelling voor elektronisch geld",
+  "tekst": "instellingen voor elektronisch geld die krachtens Richtlijn 2009/110/EG zijn vrijgesteld, en",
+  "reden": "vrijgestelde instelling: DORA geeft daarvoor een eigen definitie; popup toont die van de gewone instelling"
+ },
+ {
+  "pagina": "dora",
+  "handeling": "dora",
+  "plaats": "rct-37",
+  "taal": "en",
+  "begrip": "electronic money institution",
+  "tekst": "electronic money institutions and payment institutions exempted pursuant to Article 9(1)",
+  "reden": "vrijgestelde instelling: DORA geeft daarvoor een eigen definitie; popup toont die van de gewone instelling"
+ },
+ {
+  "pagina": "dora",
+  "handeling": "dora",
+  "plaats": "rct-37",
+  "taal": "nl",
+  "begrip": "instelling voor elektronisch geld",
+  "tekst": "van deze verordening vallen tevens alle instellingen voor elektronisch geld en betalingsinstellingen die krachtens artikel 9, lid 1,",
+  "reden": "vrijgestelde instelling: DORA geeft daarvoor een eigen definitie; popup toont die van de gewone instelling"
+ },
+ {
+  "pagina": "dora",
+  "handeling": "dora",
+  "plaats": "rct-37",
+  "taal": "nl",
+  "begrip": "betalingsinstelling",
+  "tekst": "alle instellingen voor elektronisch geld en betalingsinstellingen die krachtens artikel 9, lid 1, van Richtlijn 2009/110/EG",
+  "reden": "vrijgestelde instelling: DORA geeft daarvoor een eigen definitie; popup toont die van de gewone instelling"
+ },
+ {
+  "pagina": "accessibility-act",
+  "handeling": "eaa",
+  "plaats": "rct-28",
+  "taal": "en",
+  "begrip": "service provider",
+  "tekst": "2018/1972, be able to determine a relay service provider that could be used by persons with disabilities.",
+  "reden": "\"relay service provider\": aanbieder van een relaydienst die de lidstaat aanwijst, niet zeker de dienstverlener van art. 3"
+ },
+ {
+  "pagina": "accessibility-act",
+  "handeling": "eaa",
+  "plaats": "rct-45",
+  "taal": "en",
+  "begrip": "service provider",
+  "tekst": "be able to determine a third party relay service provider to be used by persons with disabilities to communicate",
+  "reden": "\"relay service provider\": aanbieder van een relaydienst die de lidstaat aanwijst, niet zeker de dienstverlener van art. 3"
+ }
+]

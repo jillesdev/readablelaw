@@ -12,24 +12,30 @@ site/verbanden.json:
                                                            soort = "definitie" (begrip van elders) of "verwijzing"
    "paren": [{van, naar, n, hoofd, definities}]}            opgeteld per paar wetten; hoofd = alleen vanuit de hoofdtekst
 Alleen de Engelse tekst, alleen artikelen en bijlagen (geen overwegingen), geen geschrapte tekst. Een verwijzing
-naar een uitvoeringshandeling telt als verwijzing naar de wet waar die bij hoort. Dezelfde herkenning als in
-lezer.js (functie verwijzingen): "Regulation (EU) 2016/679", "Regulation (EU) No 910/2014", "Directive 2002/58/EC".
+naar een uitvoeringshandeling telt als verwijzing naar de wet waar die bij hoort. Telt de links die in de tekst staan
+(sg.x, gemaakt door links.py): elk genoemd artikel, en elke genoemde handeling waar geen artikel bij staat.
 """
 import json, os, re, sys
 from collections import Counter
+import links
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 HOOFD = os.path.dirname(HIER)
 SITE = os.path.join(HOOFD, "site")
 
-HANDELING = re.compile(r"\b(Regulation|Directive|Decision) (?:\((?:EU|EC|EU, Euratom)\) (?:No )?(\d{1,4})/(\d{1,4})|(\d{4})/(\d{1,4})/(?:EU|EC|EEC)\b)")
-ARTIKEL_VOOR = re.compile(r"\bArticles? (\d+[a-z]?)(?:\(\d+[a-z]?\))?(?:\s|,|\(\w{1,4}\)|\d+[a-z]?\b|paragraphs?\b|points?\b|subparagraphs?\b|first\b|second\b|third\b|and\b|to\b|or\b)*?\b(?:of|in) $")
 DEFINITIE = re.compile(r"(as defined in|within the meaning of|has the meaning|have the meaning|definition (?:of|laid down in)|referred to in)[^.;]{0,80}$")
-FN = re.compile(r"\s*\{(fn|noot):[^}]*\}")
+TUSSEN = re.compile(r"[^.;]{0,200}\b(?:of|in) (?:the )?(?:(?:Commission|Council) )?(?:(?:Implementing|Delegated) )?")
 
-def celex(soort, a, b):
-    jaar, nr = (a, b) if len(a) == 4 and int(a) >= 1950 else (b, a)
-    return "3" + jaar + {"Regulation": "R", "Directive": "L", "Decision": "D"}[soort] + nr.zfill(4)
+def stukken(sg):
+    """De links in een stuk tekst: (begin, eind, doel), met begin en eind als plaats in de Python-tekst. Een tabel heeft in de
+    lezer geen links; daar tellen de handelingen die met nummer zijn genoemd."""
+    if sg.get("tabel"):
+        t, plek = links.plat(sg.get("t", ""))
+        return [(plek[r.wb], plek[r.e - 1] + 1, "CELEX:" + r.doc[1]) for r in links.ontleed(t, "en")
+                if r.hoofd and r.soort != "bijlage" and r.doc[0] == "celex"]
+    b16 = sg.get("t", "").encode("utf-16-le")
+    plek = lambda i: len(b16[:2 * i].decode("utf-16-le"))
+    return [(plek(b), plek(e), doel) for b, e, doel in sg.get("x", [])]
 
 def gegevens(pad):
     t = open(pad, encoding="utf-8").read()
@@ -54,6 +60,11 @@ def main():
                 eigenaar[h["celex"]] = l["map"]          # hoofdtekst wint
             else:
                 eigenaar.setdefault(h["celex"], l["map"])
+    celex = {(m, h["id"]): h["celex"] for m, d in pages.items() for h in d["handelingen"]}
+    def handeling(van, doel):
+        """CELEX-nummer bij het adres van een link."""
+        m = re.search(r"CELEX:(\w+)", doel) or re.match(r"(?:\.\./([\w-]+)/)?#([^/]+)", doel)
+        return m and (m.group(1) if m.re.groups == 1 else celex.get((m.group(1) or van, m.group(2))))
     rijen = []
     for van, d in pages.items():
         for h in d["handelingen"]:
@@ -67,19 +78,20 @@ def main():
                         for sg in blok:
                             if sg.get("del"):
                                 continue
-                            t = FN.sub("", sg.get("t", ""))
-                            for m in HANDELING.finditer(t):
-                                soort, a, b, c, e = m.groups()
-                                nc = celex(soort, a or c, b or e)
+                            t, vorig = sg.get("t", ""), None
+                            for b, e, doel in stukken(sg):
+                                nc = handeling(van, doel)
+                                art = links.KOP["en"].match(t, b)
+                                if not art and vorig and vorig[1] == nc and TUSSEN.fullmatch(t, vorig[0], b):
+                                    continue        # "Article 5 of Regulation (EU) 2016/679": al geteld bij het artikel
+                                vorig = (e, nc) if art else None
                                 naar = eigenaar.get(nc)
-                                if not naar or naar == van:
+                                if not naar or naar == van or nc == h["celex"]:
                                     continue
-                                voor = t[max(0, m.start() - 200):m.start()]
-                                art = ARTIKEL_VOOR.search(voor)
                                 rijen.append({"van": van, "vh": h["kort"], "vid": h["id"], "hoofd": bool(h.get("hoofd")), "va": u["id"],
                                               "naar": naar, "nc": nc, "nid": hid.get((naar, nc)),
-                                              "na": art.group(1) if art else None,
-                                              "soort": "definitie" if DEFINITIE.search(voor) else "verwijzing"})
+                                              "na": art["n"] if art else None,
+                                              "soort": "definitie" if DEFINITIE.search(t[max(0, b - 200):b]) else "verwijzing"})
     paren = Counter((r["van"], r["naar"]) for r in rijen)
     defs = Counter((r["van"], r["naar"]) for r in rijen if r["soort"] == "definitie")
     hoofd = Counter((r["van"], r["naar"]) for r in rijen if r["hoofd"])

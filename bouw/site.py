@@ -353,7 +353,7 @@ def startpagina(cfg, bijgewerkt):
 <p class="sub nl">De actuele tekst van de Europese digitale wetten, elke wijziging gemarkeerd, uitvoeringshandelingen op één klik en verwijzingen tussen de wetten als link. Engels en Nederlands naast elkaar, rechtstreeks uit de officiële bronnen en wekelijks bijgewerkt.</p>"""
     kenmerken = KENMERKEN if any(l["map"] == "eidas-regulation" for l in ls) else ""
     return kader(cfg, bijgewerkt, titel=f"{E(cfg['naam'])}: EU digital legislation you can actually read",
-                 omschrijving="Readable versions of EU digital legislation (GDPR, AI Act, NIS2, DSA, DMA, Data Act, eIDAS and more): the current text with every amendment marked, implementing acts next to the article, English and Dutch side by side. Updated weekly from the official sources.",
+                 omschrijving="Readable versions of EU digital legislation (GDPR, AI Act, NIS2, DSA, DMA, Data Act, eIDAS and more): the current text with every amendment marked, implementing acts included, English and Dutch side by side. Updated weekly from the official sources.",
                  canonical="", wortel="", held=held,
                  inhoud=f'<section class="wrap"><div class="themas">{blokken}</div></section>\n{verbanden(cfg, ls, themas)}\n{kenmerken}')
 
