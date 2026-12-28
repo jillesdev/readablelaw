@@ -8,7 +8,7 @@ Stappen: ophalen.py (optioneel), bouwen.py, naar_interface.py (verordening),
 handelingen_naar_interface.py (uitvoeringshandelingen), zonder_etsi.py, interface/bouw_pagina.py,
 celex_nazoeken.py (alleen met --ophalen: welke handelingen bestaan inmiddels), controle.py (stopt als er iets in staat dat niet online mag). Vooraf: test_omzetten.py (bekende lastige gevallen).
 Na site.py: test_leesversies.py (controle van de gebouwde site) en test_tekst.py (tekst woord voor woord tegen de bron);
-daarna test_browser.py (elke pagina in de browser), test_links.py (elke link tegen wat de zin zegt) en test_definities.py (elk woord met
+daarna test_browser.py (elke pagina in de browser), test_links.py (elke link tegen wat de zin zegt, en of er geen verdwijnen) en test_definities.py (elk woord met
 een definitiepopup). De workflow draait ze alle vijf.
 Daarna elke leesversie uit site.json met "lezer": "algemeen" via lezer/bouw_lezer.py
 (zie de README, "Twee soorten leesversies"). Met een DOEL wordt alleen eIDAS gebouwd.

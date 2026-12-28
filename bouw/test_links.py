@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Linktest: gaat elke link in de wettekst naar de juiste wet en het juiste artikel?
 
-Gebruik: python3 bouw/test_links.py [MAP ...] [--json PAD] [--ophalen]
+Gebruik: python3 bouw/test_links.py [MAP ...] [--json PAD] [--ophalen] [--stand | --bijhouden]
          (zonder MAP: alle leesversies; nodig: pip install playwright, zie test_browser.py)
 
 De test leest de links zoals de lezer ze op het scherm krijgt (Chromium, via Playwright) en leest daarna zelf de zin: welke wet en
@@ -18,12 +18,19 @@ Waar:
   - Nederlandse wetgeving: elke link staat zo in de bron (intref/extref in het Basiswettenbestand);
   - de uitgebreide eIDAS-pagina: elke a.xref in de verordening en de uitvoeringshandelingen (geconsolideerd en oorspronkelijk), en het
     paneel 'Verwezen vanuit'.
-Ook gemeld, geen fout: verwijzingen zonder link, en leden waar Engels en Nederlands een ander doel hebben (LET OP).
+Het paneel wordt in beide richtingen vergeleken: elk citaat klopt, en elke link in de tekst naar een ander artikel staat erin.
+Ook gemeld, geen fout: verwijzingen zonder link, leden waar Engels en Nederlands een ander doel hebben (LET OP), en links naar het hele
+artikel waar het lid los achter de linktekst staat (LET OP).
+
+bouw/links_stand.json: per handeling en taal het aantal links en het aantal zekere verwijzingen met een bestaand doel zonder link, en
+per pagina een kenmerk van de tekst. Zo valt op dat links verdwijnen. Bij dezelfde tekst mag er geen link af; is de tekst veranderd, dan
+geldt een marge (vergelijk_stand). Na een bedoelde verandering: --stand legt de nieuwe aantallen vast, ook als het er minder zijn.
+--bijhouden doet dat alleen als de test geen enkele fout heeft; zo draait de workflow hem.
 
 bouw/celex_bekend.json: de CELEX-nummers die in de teksten voorkomen, met hun ELI volgens het Publicatiebureau (Cellar); null als het
 document niet bestaat. De test zelf werkt zonder internet. --ophalen zoekt de nummers na die nog ontbreken (celex_nazoeken.py).
 """
-import functools, http.server, json, os, re, sys, threading, time
+import functools, hashlib, http.server, json, os, re, sys, threading, time
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 import celex_nazoeken
@@ -415,6 +422,7 @@ WIJZIG_ZIN = {"en": re.compile(r"\b(?:is|are|shall be)\s+(?:hereby\s+)?(?:amende
               "nl": re.compile(r"\b(?:wordt|worden)\b.{0,160}?\b(?:gewijzigd|vervangen|geschrapt|ingevoegd|toegevoegd|gerectificeerd)\b|\bals volgt gewijzigd\b|\b(?:vervalt|vervallen|komt te vervallen)\b")}
 WIJZIG_TITEL = {"en": re.compile(r"\b(?:Amendments?|Corrections?)\s+(?:to|of)\b", re.I), "nl": re.compile(r"\b(?:Wijziging(?:en)?|Rectificatie)\s+(?:van|in|op)\b", re.I)}
 OPEN = "‘“„"
+CITAAT_DICHT = re.compile(r"[’”]\s*[;.,]?\s*(?:and|en)?\s*$")
 
 class Handeling:
     """Wat de test weet van de handeling waarin de tekst staat."""
@@ -423,7 +431,7 @@ class Handeling:
         s.wijzigt_wet = []   # bij een zuiver wijzigingsbesluit: de wetten die het volgens de titel wijzigt
 
 # wat er voor de naam van de gewijzigde wet mag staan: "In", "Article 5 of", "The Annex to"
-WIJZIG_VOOR = re.compile(r"\W*(?:(?:In|To|Aan|Bij|The|De|Het|the|de)\s+)*(?:(?:Articles?|Annex(?:es)?|Artikel(?:en)?|artikel(?:en)?|Bijlagen?|bijlagen?|title|titel)\b[^.;:]{0,80}\s(?:of|to|van|bij)\s+)?(?:the |de )?")
+WIJZIG_VOOR = re.compile(r"\W*(?:(?:In|To|Aan|Bij|The|De|Het|the|de)\s+)*(?:(?:[Pp]oints?|[Pp]unt(?:en)?|[Ss]ections?|[Aa]fdeling|[Pp]art|[Dd]eel|[Tt]itle|[Tt]itel)\s+\S+\s+(?:of|in|van)\s+(?:the |de |het )?)?(?:(?:Articles?|Annex(?:es)?|Artikel(?:en)?|artikel(?:en)?|Bijlagen?|bijlagen?|title|titel)\b[^.;:]{0,80}\s(?:of|to|van|bij)\s+)?(?:the |de )?")
 
 def gewijzigde_wet(regels, taal, titel):
     """Per regel het document waarover een wijzigingsbepaling gaat, of None. Geldt vanaf de regel die het zegt tot het volgende lid
@@ -432,9 +440,12 @@ def gewijzigde_wet(regels, taal, titel):
     if titel and WIJZIG_TITEL[taal].search(titel):
         h = handelingen(titel, taal)
         basis = h[0].doc if len({g.doc for g in h}) == 1 else None
-    uit, nu, lid = [], basis, None
+    uit, nu, lid, citaat = [], basis, None, False
     for r in regels:
-        if r["lid"] and r["lid"] != lid and not r["t"].lstrip()[:1] in OPEN and not r.get("citaat"):
+        if citaat:   # de nieuwe tekst loopt door tot het aanhalingsteken sluit, ook over genummerde leden
+            uit.append(nu); citaat = not CITAAT_DICHT.search(r["t"])
+            continue
+        if r["lid"] and r["lid"] != lid and not r["t"].lstrip()[:1] in OPEN:
             lid = r["lid"]; nu = basis
         t = r["t"]
         hier = nu
@@ -446,12 +457,15 @@ def gewijzigde_wet(regels, taal, titel):
                     hier = h[0].doc
                     if t.rstrip().endswith(":"):
                         nu = hier
+        elif nu:
+            citaat = not CITAAT_DICHT.search(t)
         uit.append(hier)
     return uit
 
 VOOROP = {"en": re.compile(r"(?:\s*\(\d+\))?(?:\s+of the European Parliament and of the Council)?(?:\s*\(\d+\)|\s*\([‘“][^)]*\))?\s*(?:[,(–-]\s*)?(?:and\s+)?(?:(?:more )?(?:in particular|notably|specifically|namely|especially|including)|under|see|,|\()?\s*(?:the\s+)?(?:[a-z ]{0,30}\s(?:in|of|to|under)\s+)?$"),
           "nl": re.compile(r"(?:\s*\(\d+\))?(?:\s+van het Europees Parlement en de Raad)?(?:\s*\(\d+\)|\s*\([“„][^)]*\))?\s*(?:[,(–-]\s*)?(?:en\s+)?(?:met name|in het bijzonder|meer bepaald|inzonderheid|namelijk|waaronder|,|\()?\s*(?:de\s+)?$")}
-ZIJN = {"en": re.compile(r"\b(?:its|their)\s+$"), "nl": re.compile(r"\b(?:(?:in|van|met|op|bij) zijn|haar|hun)\s+$")}
+ZIJN = {"en": re.compile(r"\b(?:[Ii]ts|[Tt]heir)\s+$"), "nl": re.compile(r"\b(?:(?:in|van|met|op|bij) zijn|[Hh]aar|[Hh]un)\s+$")}
+EN_BIJLAGE_DAARBIJ = re.compile(r"\s+(?:and|en)\s+(?:(?:the|its|de|zijn|haar)\s+)?(?:[Aa]nnex(?:es)?|[Bb]ijlagen?)\s+(?:thereto|thereof|daarbij|daarvan|erbij|ervan)\b")
 VOOROP_WOORD = re.compile(r"in particular|notably|specifically|namely|especially|including|met name|in het bijzonder|meer bepaald|inzonderheid|namelijk|waaronder|\($|,\s*$")
 
 # "General Comment No 2(2014) – Article 9: Accessibility": het artikel staat in de titel van een ander stuk
@@ -474,7 +488,7 @@ def verwijzingen_in(regels, taal, act, plaats, titel, bestaat):
         if wijz[i] and t.lstrip()[:1] in OPEN:
             citaat = True
         in_citaat = citaat
-        if citaat and re.search(r"[’”]\s*[;.,]?\s*(?:and|en)?\s*$", t):
+        if citaat and CITAAT_DICHT.search(t):
             citaat = False
         verw = []
         alleen_eigen = plaats == "artikel" and not wijz[i] and not any(x_.doc != act.celex and x_.soort != "verdrag" for r_ in regels if r_["lid"] == r["lid"] for x_, _ in genoemd(r_["t"], taal))
@@ -485,6 +499,8 @@ def verwijzingen_in(regels, taal, act, plaats, titel, bestaat):
             q = qs[x]
             if q is None and g["soort"] == "bijlage" and re.match(r"\s*,?\s*(?:thereto|daarbij|erbij)\b", t[g["e"]:]):
                 q = ("daarvan", None, g["e"])
+            elif q is None and g["soort"] == "art" and EN_BIJLAGE_DAARBIJ.match(t, g["e"]):
+                q = ("daarvan", None, g["e"])   # "Artikel 5 en de bijlage daarbij blijven van toepassing"
             if q and q[0] != "keten":
                 doc, reden, hoe = duid(q, regels, i, g["e"], taal, act, wijz[i] if in_citaat or t.lstrip()[:1] in OPEN else None, plaats)
             else:
@@ -523,6 +539,9 @@ def verwijzingen_in(regels, taal, act, plaats, titel, bestaat):
                         doc, hoe = ZEKER_ANDERS + "buitenlands recht", "adequaatheid"
                     elif zijn and not wijz[i]:
                         zin = max([0] + [m.end() for m in ZIN_EIND.finditer(t) if m.end() <= g["b"]])
+                        if zijn.group(0)[0].isupper():   # "Decision 2009/766/EC is hereby repealed. Its Article 5 ...": de vorige zin
+                            zin = max([0] + [m.end() for m in ZIN_EIND.finditer(t) if m.end() < zin])
+                            voor = voor + [(Genoemd(m.start(), m.end(), act.celex, "eigen"), False) for m in DEZE[taal].finditer(t, zin, g["b"])]
                         docs = {x_.doc for x_, ti in voor if x_.b >= zin and not ti}
                         doc, hoe = (docs.pop() if len(docs) == 1 else None), "zijn"
                         reden = "" if doc else "'its Article' zonder zeker document"
@@ -715,7 +734,7 @@ REGELS_JS = r"""(o) => {
       const pl = pt && pt.querySelector(':scope > .pl'); if (pl) lb = pl.textContent;
       const d = /(?:^| )d(\d)/.exec((pt || el).className || '');
       uit.push({u: art ? art.id : rij ? rij.id : kop, lid: par ? (par.querySelector('.pn') || {textContent: ''}).textContent.replace(/[\s.()]/g, '') : '',
-        d: d ? +d[1] : 0, lb: lb.replace(/[()\s.]/g, ''), taal: taalVan(el), tabel: !!el.closest('table'), t: t.replace(/\u00a0/g, ' '), links});
+        d: d ? +d[1] : 0, lb: lb.replace(/[()\s.]/g, ''), taal: taalVan(el), tabel: !!el.closest('table'), slot: !!el.closest('.dtail'), t: t.replace(/\u00a0/g, ' '), links});
     });
   });
   const over = [];
@@ -771,8 +790,10 @@ def lees_pagina(map_):
         elif page.locator("script#struct").count():   # de uitgebreide eIDAS-pagina
             voeg("reg", "", page.evaluate(REGELS_JS, EIDAS))
             ids = page.evaluate("() => { const d = JSON.parse(document.getElementById('docs').textContent).docs; return Object.keys(d).filter(k => d[k].kind === 'cir'); }")
+            gehad = set()   # de artikelen staan bij elke taalkeuze in beide talen op de pagina: een keer lezen
             for taal in ("en", "nl"):   # aanhef en bijlagen staan alleen in de gekozen taal op de pagina
                 page.evaluate("t => { const b = [...document.querySelectorAll('.langsw button, #talen button')].find(b => Object.values(b.dataset).includes(t)); b.click(); }", taal)
+                nu = set()
                 for did in ids:
                     page.evaluate("h => { location.hash = '#doc/' + h; }", did)
                     page.wait_for_function("nr => { const a = document.querySelector('.dmeta a[data-act]'); return a && a.dataset.act === nr; }", arg=did[4:].replace("-", "/"), timeout=30000)
@@ -780,9 +801,13 @@ def lees_pagina(map_):
                     for stand in standen:
                         if stand:
                             page.evaluate("() => document.getElementById('optCons').click()")
-                        voeg(did, stand, page.evaluate(REGELS_JS, EIDAS_DOC))
+                        x = page.evaluate(REGELS_JS, EIDAS_DOC)
+                        x["regels"] = [r for r in x["regels"] if (did, stand, r["taal"], r["u"]) not in gehad]
+                        voeg(did, stand, x)
+                        nu = nu | {(did, stand, r["taal"], r["u"]) for r in x["regels"]}
                     if len(standen) > 1:
                         page.evaluate("() => document.getElementById('optCons').click()")
+                gehad |= nu
         browser.close()
     srv.shutdown()
     return map_, delen
@@ -843,6 +868,27 @@ class Wereld:
                         if it.get("id"):
                             s.eidas_ids.add(it["id"])
             s.eidas_docs = {k for k, v in DO.items() if v.get("kind") == "cir"}
+
+    def ankers(s, map_, href, d, taal):
+        """De leden waar een link naar dit artikel op uit kan komen. De lezer linkt alleen op de eigen pagina en in het Engels naar een lid;
+        de Nederlandse nummering kan verschillen en daar gaat de link bewust naar het artikel."""
+        if not d.eenheid or not href.startswith("#") or href.startswith("#doc/") or taal != "en":
+            return ()
+        if map_ == "eidas":
+            return {zonder_latijn(re.sub(r"^def-", "", i[len(d.eenheid) + 1:])) for i in s.eidas_ids if i.startswith(d.eenheid + "-")}
+        a = s.per_pagina.get((map_, href[1:].split("/")[0]))
+        u = next((u for u in a.h["eenheden"] if u["id"] == d.eenheid), None) if a else None
+        return {str(p["n"]) for p in u.get("en") or [] if p.get("n") and p.get("k") != "x"} if u else ()
+
+    def zeker_doel(s, v, bekend):
+        """Staat vast waar deze verwijzing over gaat, en bestaat het doel?"""
+        if not v.doc or v.doc.startswith(ZEKER_ANDERS):
+            return False
+        if v.doc in VERDRAG_CELEX:
+            return v.soort == "art" and any(re.fullmatch(VERDRAG_CELEX[v.doc] + v.n.zfill(3), c) for c in bekend)
+        if v.soort != "handeling" and v.doc in s.per_celex:
+            return bool(s.bestaat(v.doc, v.soort, v.n, None))
+        return v.doc in s.per_celex or bekend.get(v.doc) is not None
 
     def bestaat(s, celex, soort, n, lid):
         a = s.per_celex.get(celex)
@@ -920,8 +966,9 @@ def doel_van(href, map_, w, bekend, taal):
 
 VERDRAG_CELEX = {"VWEU": r"1\d{4}E", "VEU": r"1\d{4}M", "Handvest": r"1\d{4}P", "Verdrag": r"1\d{4}[EMCA]"}
 
-def oordeel(v, doel, bekend):
-    """goed, fout of onzeker, met de reden en de soort fout. v: de verwijzing volgens de zin (None: niet herkend)."""
+def oordeel(v, doel, bekend, ankers=()):
+    """goed, fout of onzeker, met de reden en de soort fout. v: de verwijzing volgens de zin (None: niet herkend). ankers: de leden van
+    het doelartikel waar deze link naartoe kan."""
     if v is None:
         return "onzeker", "linktekst is geen herkende verwijzing", "niet herkend"
     if v.niet and doel.celex == v.niet:
@@ -932,6 +979,9 @@ def oordeel(v, doel, bekend):
         return "fout", f"gaat over een {v.doc}", "andere tekst (nationaal recht, bijlage, reglement)"
     if v.doc in VERDRAG_CELEX:
         if doel.celex and re.match(VERDRAG_CELEX[v.doc], doel.celex):
+            nr = doel.celex[6:] if len(doel.celex) == 9 else None
+            if v.soort == "art" and (nr is None or nr != v.n.zfill(3)):
+                return "fout", f"artikel {v.n} linkt naar " + (f"artikel {int(nr)}" if nr else "het hele verdrag"), "ander artikel"
             return "goed", "", ""
         return "fout", f"gaat over {v.doc}", "verdrag of Handvest"
     wet = v.doc
@@ -958,6 +1008,8 @@ def oordeel(v, doel, bekend):
             return "fout", f"{v.soort} {v.n} linkt naar {doel.eenheid}", "ander artikel"
         if doel.lid and doel.lid != v.lid:
             return "fout", f"lid {v.lid} linkt naar lid {doel.lid}", "ander artikel"
+        if not doel.lid and v.lid and v.lid in ankers:
+            return "fout", f"lid {v.lid} staat op de pagina, maar de link gaat naar het hele artikel", "lid niet gelinkt"
     return "goed", "", ""
 
 # ================================================================ alles samen
@@ -1067,6 +1119,8 @@ def hoort_bij(verw, b, e, t):
 
 VOORZETSEL = re.compile(r"(?:pursuant to|defined in|gedefinieerd in|omschreven in|under|referred to in|in accordance with|provided for in|laid down in|set out in|within the meaning of|op grond van|krachtens|overeenkomstig|uit hoofde van|in de zin van|bedoeld in)(?: de| het| the)?\s*$")
 
+VOORZETSEL_LOS = re.compile(r"\b(?:in|under|by|to|bij|krachtens)(?: de| het| the)?\s*$")
+
 SAMEN_LOS = re.compile(r"(?:,? (?:lid|leden|punten?|onder|points?)\s[^,;.]{1,12})*[\s,]*(?:(?:and|en|or|of)\s+)?(?:(?:the|de)\s+)?")
 
 def groep_eind(l, v, t):
@@ -1076,6 +1130,11 @@ def groep_eind(l, v, t):
         if x.soort == "art" and x.b >= e and SAMEN_LOS.fullmatch(t[e:x.b]):
             e = x.e
     return e
+
+# "services listed in Annex III and referred to in Article 7 of Regulation (EU) 2018/1724", "de in bijlage III vermelde diensten, waarnaar in
+# artikel 7 van Verordening (EU) 2018/1724 wordt verwezen": twee aanduidingen van hetzelfde, de tweede met een andere wet
+NAAST = {"en": re.compile(r"[^;.:]{0,40}?,? (?:and|or) (?:as )?(?:further )?(?:referred to|listed|set out|laid down|defined|specified|described|provided for|mentioned|covered) (?:in|by|under)(?: the)?\s*$"),
+         "nl": re.compile(r"[^;.:]{0,110}?(?:,? waarnaar in|,? waarvan sprake is in|,? (?:en|of) (?:als )?(?:bedoeld|genoemd|vermeld|opgenomen|omschreven|vastgelegd) in|,? (?:en|of) (?:die )?(?:in|bij))(?: de| het)?\s*$")}
 
 def zelfde_opsomming(alles):
     """Derde ronde, over de hele handeling. Een artikel zonder naam is toch niet zeker van de eigen wet als er verderop in de zin een
@@ -1094,6 +1153,11 @@ def zelfde_opsomming(alles):
             t = r["t"]
             vorige = None
             for v in l:
+                if v.soort != "handeling" and v.doc == act.celex and v.hoe.startswith("kaal") and VOORZETSEL_LOS.search(t[:v.b]):
+                    volgt = next((x for x in l if x.soort != "handeling" and x.b >= groep_eind(l, v, t) and not SAMEN_LOS.fullmatch(t[v.e:x.b])), None)
+                    if volgt and volgt.doc and volgt.doc != act.celex and re.match(r"3\d{4}", volgt.doc) and NAAST[taal].fullmatch(t[groep_eind(l, v, t):volgt.b]):
+                        v.doc, v.reden = None, "staat naast een aanduiding met een andere wet"
+                        continue
                 if v.soort != "art" or v.doc != act.celex or not v.hoe.startswith("kaal"):
                     vorige = None
                     continue
@@ -1120,7 +1184,7 @@ def zelfde_opsomming(alles):
 
 def controleer_pagina(map_, delen, w, bekend):
     """Beoordeelt alle links van een pagina. Geeft (links, zonder link, tegenstrijdig, los)."""
-    links, zonder, los = [], Counter(), []
+    links, zonder, los, mist, lid_los = [], Counter(), [], Counter(), []
     per = defaultdict(dict); alles = []
     for hid, taal, stand, x in delen:
         if not taal:
@@ -1131,17 +1195,25 @@ def controleer_pagina(map_, delen, w, bekend):
         alles.append((hid, taal, stand, u, act, plaats, rs, verw))
     taalvergelijk(per, w.bestaat)
     zelfde_opsomming([(hid, taal, act, rs, verw) for hid, taal, stand, u, act, plaats, rs, verw in alles])
-    gezien, per_lid = set(), defaultdict(lambda: defaultdict(set))
+    gezien, per_lid = {}, defaultdict(lambda: defaultdict(set))
     for hid, taal, stand, u, act, plaats, rs, verw in alles:
         for r, vs in zip(rs, verw):
             t, bezet = r["t"], []
-            if (hid, u, taal, t) in gezien:   # dezelfde regel in een andere stand (officiele of oorspronkelijke tekst)
+            mist[hid, stand, taal] += sum(1 for v in vs if not any(v.b < e and v.e > b for b, e, _ in r["links"]) and w.zeker_doel(v, bekend))
+            k = (hid, u, taal, t, tuple(map(tuple, r["links"])))
+            if gezien.setdefault(k, stand) != stand:   # dezelfde regel met dezelfde links in een andere stand (officiele of oorspronkelijke tekst)
                 continue
-            gezien.add((hid, u, taal, t))
             for b, e, href in r["links"]:
                 v = hoort_bij(vs, b, e, t)
                 d = doel_van(href, map_, w, bekend, taal)
-                uit, reden, soort = oordeel(v, d, bekend)
+                ankers = w.ankers(map_, href, d, taal)
+                uit, reden, soort = oordeel(v, d, bekend, ankers if v and v.lid and re.search(rf"\(\s*{re.escape(v.lid)}\s*\)", t[b:e]) else ())
+                if uit == "goed" and not d.lid and v.lid and v.lid in ankers and v.soort == "art" and soort == "" and t[e:e + 1] != ")":
+                    lid_los.append(f"{hid} {u}{' lid ' + r['lid'] if r['lid'] else ''}: {re.sub(r'\s+', ' ', t[b:e + 24])}")
+                if uit == "goed" and (MIDDENIN.match(t[e - 1:e + 1]) or b and MIDDENIN.match(t[b - 1:b + 1]) or t[b:e].count("(") > t[b:e].count(")")
+                                      or v.soort == "handeling" and b >= v.b and re.search(r"\d", t[e:v.e])
+                                      or taal == "en" and d.lid and t.startswith(f"({v.lid})", e)):   # "Article 21" met een link naar lid 2: "(2)" valt erbuiten
+                    uit, reden, soort = "fout", "de linktekst begint of eindigt midden in de verwijzing", "linktekst afgebroken"
                 zin, pos = zin_om(t, b, e)
                 links.append({"pagina": map_, "handeling": hid, "plaats": u + (f" lid {r['lid']}" if r["lid"] else "") + (f" punt {r['lb']}" if r["lb"] else ""),
                               "soort_plaats": plaats, "stand": stand, "taal": taal, "zin": zin, "positie": pos, "linktekst": t[b:e], "href": href,
@@ -1164,7 +1236,7 @@ def controleer_pagina(map_, delen, w, bekend):
                     zonder[{"art": "artikel", "bijlage": "bijlage", "handeling": "naam"}[v.soort] + " van een andere handeling"] += 1
     # hetzelfde artikelnummer in hetzelfde lid, met in het Engels een andere wet als doel dan in het Nederlands
     tegen = [(k, sorted(x["en"]), sorted(x["nl"])) for k, x in per_lid.items() if x["en"] and x["nl"] and not x["en"] & x["nl"]]
-    return links, zonder, tegen, los
+    return links, zonder, tegen, los, mist, lid_los
 
 def controleer_paneel(w, delen, bekend):
     """Het paneel 'Verwezen vanuit' op de uitgebreide eIDAS-pagina: elk citaat staat in de bron, en het vetgedrukte artikel is het
@@ -1222,7 +1294,22 @@ def controleer_paneel(w, delen, bekend):
                             "positie": len(kaalspatie(x["s"][:m.start()])) if m else 0, "linktekst": re.sub(r"<[^>]+>", "", m.group(1)) if m else "", "href": "#" + tgt,
                             "verwacht": None if gevonden is None else {"document": gevonden.doc, "soort": gevonden.soort, "nummer": gevonden.n, "lid": gevonden.lid, "herkend": gevonden.hoe},
                             "oordeel": o[0], "reden": o[1], "soort_fout": o[2]})
-    return uit
+    # andersom: elke link in de geldende tekst naar een ander artikel van eIDAS hoort precies een keer in het paneel van dat artikel
+    deel = lambda i: re.match(r"(?:art|annex)-[0-9a-zA-Z]+", i).group(0)
+    tekst, paneel = Counter(), Counter((taal, x["k"], x["src"], x["tgt"]) for taal, per_doel in refs.items() for l in per_doel.values() for x in l)
+    for hid, taal, stand, u, act, plaats, titel, rs in eenheden_van(delen, "eidas", w):
+        if stand:
+            continue
+        for r in rs:
+            if r["slot"]:   # ondertekening en voetnoten onder het laatste artikel: die neemt het paneel niet op
+                continue
+            for b, e, href in r["links"]:
+                if re.match(r"#(?:art|annex)-", href) and href[1:] in w.eidas_ids and not (hid == "reg" and deel(href[1:]) == deel(u)):
+                    tekst[(taal, "r", deel(u), href[1:]) if hid == "reg" else (taal, "d", hid, href[1:])] += 1
+    verschil = [(k, tekst[k], paneel[k]) for k in sorted(set(tekst) | set(paneel)) if tekst[k] != paneel[k]]
+    return uit, verschil
+
+MIDDENIN = re.compile(r"\d\d|[^\W\d_]{2}")   # "2016/679en" is een zetfout in de bron, geen afgebroken link
 
 def kaalspatie(x):
     return re.sub(r"<[^>]+>", "", x)
@@ -1231,6 +1318,7 @@ def controleer_bwb(map_, delen, w):
     """Nederlandse wetgeving: elke link staat in hetzelfde artikel in de bron, met dezelfde tekst en hetzelfde doel."""
     from lxml import etree
     bron = os.path.join(HIER, "alle-" + map_)
+    mist = Counter()
     per_id = {a.celex: (hid, a) for (m, hid), a in w.per_pagina.items() if m == map_}
     uit = []
     def doc_van(x):
@@ -1247,6 +1335,7 @@ def controleer_bwb(map_, delen, w):
                 nr = re.sub(r"^Artikel\s+", "", art.get("label") or "").strip()
                 for r in art.iter("intref", "extref"):
                     verw[nr].append((re.sub(r"\s+", " ", "".join(r.itertext())).strip(), doc_van(r.get("doc") or "")))
+        mist[hid, stand, taal] += max(0, sum(map(len, verw.values())) - sum(len(r["links"]) for r in regels))
         for r in regels:
             for b, e, href in r["links"]:
                 u = r["u"].split("/")[-1]; nr = u[4:] if u.startswith("art-") else u
@@ -1267,6 +1356,38 @@ def controleer_bwb(map_, delen, w):
                 uit.append({"pagina": map_, "handeling": hid, "plaats": u, "soort_plaats": "artikel", "stand": stand, "taal": taal, "zin": zin, "positie": pos,
                             "linktekst": r["t"][b:e], "href": href, "verwacht": {"document": kan[0][0], "soort": "bron", "nummer": kan[0][1], "lid": None, "herkend": "bron"} if kan else None,
                             "oordeel": o[0], "reden": o[1], "soort_fout": o[2]})
+    return uit, mist
+
+# ================================================================ de stand: verdwijnen er geen links?
+
+STAND = os.path.join(HIER, "links_stand.json")
+
+def nieuwe_stand(map_, delen, mist):
+    """{'pagina handeling taal': [links, zekere verwijzingen zonder link], 'pagina taal': kenmerk van de tekst}. De officiele of
+    oorspronkelijke tekst van een handeling telt apart ('handeling:officieel')."""
+    uit, tekst = {}, defaultdict(list)
+    for hid, taal, stand, regels in delen:
+        if taal and regels:
+            k = uit.setdefault(f"{map_} {hid}{':' + stand if stand else ''} {taal}", [0, mist[hid, stand, taal]])
+            k[0] += sum(len(r["links"]) for r in regels)
+            tekst[taal] += [f"{hid} {stand} {re.sub(r'\s+', ' ', r['t'])}" for r in regels]
+    uit.update({f"{map_} {taal}": hashlib.sha1("\n".join(sorted(l)).encode()).hexdigest()[:12] for taal, l in tekst.items() if l})
+    return {k: v for k, v in uit.items() if v != [0, 0]}
+
+def vergelijk_stand(oud, nu):
+    """Fouten ten opzichte van de vastgelegde stand. Is de tekst van de pagina gelijk, dan mag er geen link af. Is de tekst veranderd, dan
+    mogen er zoveel verwijzingen zonder link bij als er verwijzingen bij kwamen of af gingen, plus een marge van 3 of 3%."""
+    uit = []
+    for k, v in nu.items():
+        if not isinstance(v, list) or k not in oud:
+            continue
+        pagina, _, taal = k.split(" ")
+        (l0, z0), (l1, z1) = oud[k], v
+        marge = max(3, round(0.03 * (l0 + z0)))
+        if nu.get(f"{pagina} {taal}") == oud.get(f"{pagina} {taal}") and l1 < l0:
+            uit.append(f"{k}: {l1} links, dat waren er {l0} bij dezelfde tekst")
+        elif l1 < l0 - max(0, l0 + z0 - l1 - z1) - marge or z1 > z0 + abs(l1 + z1 - l0 - z0) + marge:
+            uit.append(f"{k}: {l1} links en {z1} zekere verwijzingen zonder link, dat waren er {l0} en {z0}")
     return uit
 
 # ================================================================ Cellar
@@ -1287,6 +1408,7 @@ def alle_celex(paginas, w):
 def main():
     args = sys.argv[1:]
     pad = args.pop(args.index("--json") + 1) if "--json" in args else None
+    vast, bijhouden = "--stand" in args, "--bijhouden" in args
     ophalen, args = "--ophalen" in args, [a for a in args if not a.startswith("-")]
     cfg = json.load(open(os.path.join(HOOFD, "site.json"), encoding="utf-8"))
     werkset = {l["map"] for l in cfg["leesversies"] if l.get("onderdeel") == "werkset"}
@@ -1315,16 +1437,24 @@ def main():
     elif nieuw:
         print(f"LET OP test_links: {len(nieuw)} CELEX-nummers staan niet in celex_bekend.json (draai met --ophalen): {' '.join(nieuw[:8])}")
     w.per_eli = {e: c for c, e in bekend.items() if e}
-    links, zonder, tegen = [], Counter(), []
+    links, zonder, tegen, stand, lid_los = [], Counter(), [], {}, []
     for map_, delen in paginas:
         if any(a.h.get("bwb") for (m, _), a in w.per_pagina.items() if m == map_):
-            links += controleer_bwb(map_, delen, w)
+            l, mist = controleer_bwb(map_, delen, w)
+            links += l; stand.update(nieuwe_stand(map_, delen, mist))
             continue
-        l, z, tg, los = controleer_pagina(map_, delen, w, bekend)
+        l, z, tg, los, mist, ll = controleer_pagina(map_, delen, w, bekend)
+        lid_los += ll
+        stand.update(nieuwe_stand(map_, delen, mist))
         for x in los[:5]:
             fout(f"{map_}: link buiten een regel, niet gecontroleerd: {x}")
         if map_ == "eidas":
-            l += controleer_paneel(w, delen, bekend)
+            lp, verschil = controleer_paneel(w, delen, bekend)
+            l += lp
+            if verschil:
+                fout(f"paneel 'Verwezen vanuit': {len(verschil)} verschillen met de links in de tekst, bijvoorbeeld")
+                for (taal, k, src, tgt), n, m in verschil[:6]:
+                    print(f"     {src} ({taal}) linkt {n} keer naar {tgt}, het paneel noemt {m}")
         links += l; zonder += z; tegen += [(map_, *x) for x in tg]
         # zelfcontrole: een pagina zonder links betekent dat de test niets meer ziet
         for taal in ("en", "nl"):
@@ -1333,6 +1463,17 @@ def main():
                 fout(f"{map_} {taal}: maar {n} links gevonden; de controle zelf werkt niet meer")
     if not args and len(links) < 20000:
         fout(f"maar {len(links)} links gevonden op de hele site; de controle zelf werkt niet meer")
+    oud = {}
+    if os.path.exists(STAND):
+        with open(STAND, encoding="utf-8") as f:
+            oud = json.load(f)
+    minder = vergelijk_stand(oud, stand)
+    if minder and vast:
+        print(f"  links_stand.json: {len(minder)} keer minder links, nu vastgelegd:"); print("".join(f"     {x}\n" for x in minder), end="")
+    elif minder:
+        fout(f"verdwenen links: {len(minder)} keer (is dat bedoeld, leg de stand dan vast met --stand)")
+        for x in minder[:12]:
+            print(f"     {x}")
     if pad:
         with open(pad, "w", encoding="utf-8") as f:
             json.dump(links, f, ensure_ascii=False, indent=0)
@@ -1346,6 +1487,8 @@ def main():
         fout(f"{o}: {soort}: {len(xs)} links, bijvoorbeeld")
         for x in xs[:: max(1, len(xs) // 4)][:4]:
             print(f"     {x['pagina']} {x['handeling']} {x['plaats']} ({x['taal']}): \"{x['zin'][max(0, x['positie'] - 60):x['positie'] + 110]}\" -> {x['href']} ({x['reden']})")
+    if lid_los:
+        print(f"LET OP test_links: {len(lid_los)} keer staat het lid buiten de linktekst (\"Article 3, paragraph 5\") en gaat de link naar het hele artikel: " + "; ".join(lid_los[:: max(1, len(lid_los) // 4)][:4]))
     if tegen:
         c = Counter(x[0] for x in tegen)
         print(f"LET OP test_links: {len(tegen)} keer gaat hetzelfde artikelnummer in hetzelfde lid in het Engels naar een andere wet dan in het Nederlands: "
@@ -1358,6 +1501,15 @@ def main():
         tel[groep(x), x["taal"]][x["oordeel"]] += 1
     for (g, t), c in sorted(tel.items()):
         print(f"  {g:24} {t}: {sum(c.values()):6} links, goed {c['goed']}, fout {c['fout']}, onzeker {c['onzeker']}")
+    schrijven = vast or bijhouden and not fouten
+    if schrijven:
+        nieuw = {**{k: v for k, v in oud.items() if args and k.split(" ")[0] not in mappen}, **stand}
+        if nieuw != oud:
+            with open(STAND, "w", encoding="utf-8") as f:
+                f.write("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(nieuw[k])}" for k in sorted(nieuw)) + "\n}\n")
+            print(f"  links_stand.json bijgewerkt ({len(nieuw)} regels)")
+    elif not minder and (n := sum(oud.get(k) != v for k, v in stand.items())):
+        print(f"  links_stand.json loopt achter bij {n} regels (geen fout); bijwerken met --bijhouden")
     c = Counter(x["oordeel"] for x in links)
     print(f"test_links: {len(links)} links op {len(mappen)} pagina's: goed {c['goed']}, fout {c['fout']}, onzeker {c['onzeker']} ({t1 - t0:.0f} s lezen, {time.time() - t1:.0f} s beoordelen)")
     return 1 if fouten else 0

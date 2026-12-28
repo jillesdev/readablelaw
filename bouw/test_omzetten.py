@@ -322,6 +322,29 @@ def nieuw_celex_nummer_nazoeken():
         assert links.Adressen(c.lees(pad)).bestaat("32026D0002") and not links.Adressen(c.lees(pad)).bestaat("32026R0001")
 
 @geval
+def linktest_zelf():
+    """De eigen herkenning van test_links.py: drie zinnen waarin zij een foute link goed vond, en het opmerken van verdwenen links."""
+    import test_links as t
+    def leest(taal, plaats, *zinnen, wet="32025R0100"):
+        act = t.Handeling(wet, {"art-4": set(), "art-5": set(), "annex-III": set(), "annex-V": set()})
+        regels = [{"t": z, "lid": lid, "lb": "", "d": 0, "tabel": False} for lid, z in zinnen]
+        verw = t.verwijzingen_in(regels, taal, act, plaats, None, lambda c, s, n, l: ("art-" if s == "art" else "annex-") + n in act.eenheden if c == wet else None)
+        t.zelfde_opsomming([("x", taal, act, regels, verw)])
+        return [f"{v.n} > {v.doc}" for l in verw for v in l if v.soort != "handeling"]
+    gelijk(leest("en", "artikel", ("1", "users of the services listed in Annex III and referred to in Article 7 of Regulation (EU) 2018/1724;")), ["III > None", "7 > 32018R1724"])
+    gelijk(leest("nl", "artikel", ("1", "gebruikers van de in bijlage III vermelde diensten, waarnaar in artikel 7 van Verordening (EU) 2018/1724 wordt verwezen;")), ["III > None", "7 > 32018R1724"])
+    gelijk(leest("en", "artikel", ("", "Decision 2009/766/EC is hereby repealed. Its Article 5 and its Annex shall remain applicable.")), ["5 > 32009D0766"])
+    gelijk(leest("nl", "artikel", ("", "Beschikking 2009/766/EG wordt ingetrokken. Artikel 5 en de bijlage daarbij blijven van toepassing.")), ["5 > 32009D0766"])
+    gelijk(leest("en", "bijlage", ("", "Point V.1 of Annex V to Implementing Regulation (EU) 2024/482 is replaced by the following:"), ("", "‘V.1 Certification report"),
+                 ("12", "the level referred to in Article 4 of this Regulation"), ("15", "in accordance with Annex V to this Regulation.’")), ["V > 32024R0482", "4 > 32024R0482", "V > 32024R0482"])
+    oud = {"p en": "a", "p w en": [100, 20]}
+    assert not t.vergelijk_stand(oud, oud) and not t.vergelijk_stand(oud, {"p en": "a", "p w en": [101, 19], "p nieuw en": [0, 9]})
+    assert t.vergelijk_stand(oud, {"p en": "a", "p w en": [99, 21]})            # zelfde tekst, een link weg
+    assert not t.vergelijk_stand(oud, {"p en": "b", "p w en": [90, 19]})        # artikelen vervallen
+    assert not t.vergelijk_stand(oud, {"p en": "b", "p w en": [130, 32]})       # nieuwe tekst
+    assert t.vergelijk_stand(oud, {"p en": "b", "p w en": [90, 30]})            # de tekst is bijna gelijk, tien links zijn weg
+
+@geval
 def link_met_latijnse_nummers():
     """'artikel 126bis', '5 septies, lid 1 bis' en een los 'lid' of 'punt' erachter."""
     ja = lambda nr, lid: True
