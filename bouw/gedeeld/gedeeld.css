@@ -199,7 +199,8 @@ input::placeholder,textarea::placeholder{color:var(--faint);opacity:1}
 /* geen los woord op de laatste regel, en koppen in gelijke regels */
 main p,.pbody p,.defpop .dd{text-wrap:pretty}
 main h1,main h2,main h3,.panel h3{text-wrap:balance}
-/* hulp: drie taken vooraan, alle functies ingeklapt */
+/* hulp: drie taken vooraan, dan wat is gecontroleerd en wat een inschatting is, alle functies ingeklapt */
+.helpc{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
 .helpm{margin:14px 0 4px;border-top:1px solid var(--rule);padding-top:10px}
 .helpm>summary{cursor:pointer;font-weight:600;padding:4px 0;min-height:24px}
 .helpm[open]>summary{margin-bottom:8px}

@@ -196,6 +196,10 @@ def main():
                     b = (rec.get("bestanden") or {}).get(tl)
                     b = b and os.path.join(alle, os.path.basename(b))
                 bt = bron(b) if b and os.path.exists(b) else None
+                # de hulp zegt welke artikelen worden vergeleken (hulpHtml in lezer.js); een artikel dat stil buiten de vergelijking valt, maakt dat onwaar
+                los = [u["id"] for u in h["eenheden"] if u["id"].startswith("art-") and u.get(taal) and not (u.get("weg") or u.get("off") or u.get("nieuw")) and u["id"] not in (bt or {})]
+                if los and not (taal == "nl" and h.get("nl_ongelezen")):
+                    print(f'LET OP test_tekst: {l["map"]} {h.get("kort")} {taal}: {len(los)} artikelen niet vergeleken ({" ".join(los[:5])}), maar de hulp zegt van wel')
                 if not bt:
                     continue
                 for u in h["eenheden"]:

@@ -8,6 +8,7 @@ De test leest de links zoals de lezer ze op het scherm krijgt (Chromium, via Pla
 welk artikel zijn bedoeld? Die herkenning staat hieronder en is geschreven vanuit de taal van EU-wetgeving. Ze deelt geen code met de
 bouwstraat of de lezer, zodat een denkfout daar niet ook hier zit. Per link is de uitkomst:
   goed     de link gaat naar het document dat de zin noemt, en naar het artikel (en lid) met dat nummer;
+           bestaat dat artikel op de site niet meer (vervallen), dan naar het begin van die wet;
   fout     de link gaat ergens anders heen, of het doel bestaat niet;
   onzeker  uit de zin is niet eenduidig vast te stellen wat is bedoeld. Zo'n link hoort er niet te staan.
 Fout en onzeker zijn allebei een FOUT: de site gaat niet online.
@@ -1210,6 +1211,9 @@ def controleer_pagina(map_, delen, w, bekend):
                 uit, reden, soort = oordeel(v, d, bekend, ankers if v and v.lid and re.search(rf"\(\s*{re.escape(v.lid)}\s*\)", t[b:e]) else ())
                 if uit == "goed" and not d.lid and v.lid and v.lid in ankers and v.soort == "art" and soort == "" and t[e:e + 1] != ")":
                     lid_los.append(f"{hid} {u}{' lid ' + r['lid'] if r['lid'] else ''}: {re.sub(r'\s+', ' ', t[b:e + 24])}")
+                # een artikel of bijlage die op de site staat: de link moet daar uitkomen en niet aan het begin van die wet. Bestaat het artikel daar niet (vervallen), dan is het begin goed.
+                if uit == "goed" and v.soort != "handeling" and not d.eenheid and not re.match(r"https?:", href) and w.bestaat(d.celex, v.soort, v.n, None):
+                    uit, reden, soort = "fout", f"{v.soort} {v.n} staat op de site, maar de link opent alleen het begin van die wet", "artikel niet gelinkt"
                 if uit == "goed" and (MIDDENIN.match(t[e - 1:e + 1]) or b and MIDDENIN.match(t[b - 1:b + 1]) or t[b:e].count("(") > t[b:e].count(")")
                                       or v.soort == "handeling" and b >= v.b and re.search(r"\d", t[e:v.e])
                                       or taal == "en" and d.lid and t.startswith(f"({v.lid})", e)):   # "Article 21" met een link naar lid 2: "(2)" valt erbuiten

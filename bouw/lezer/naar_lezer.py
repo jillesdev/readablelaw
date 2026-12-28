@@ -442,6 +442,8 @@ def main():
                        "totaal": {t: x[t]["totaal"] for t in ("en", "nl") if t in x}} for x in d.get("eigen", [])],
             "indeling": {t: bij_indeling(indeling(s[t]), eenheden, d.get("koppen", {}).get(t, [])) for t in ("en", "nl")},
             "eenheden": eenheden, "begrippen": begrippen, "mist_nl": mist,
+            # de Nederlandse bron heeft geen herkenbare artikelen (id art_1): test_tekst.py vergelijkt die artikelen niet, en de hulp zegt dat
+            **({"nl_ongelezen": True} if s["nl"] and any(x["id"].startswith("art-") and x["nl"] for x in eenheden) and not s["nl"].find(id=re.compile(r"^art_")) else {}),
             "gewijzigd": any(x.get("st") in ("I", "R", "D", "C") for x in eenheden),
             "overwegingen": [{"n": n, "en": ow["en"].get(n, ""), "nl": ow["nl"].get(n, "")} for n in ow["en"]],
             **({"owWijz": ow_wijz} if ow_wijz else {}),

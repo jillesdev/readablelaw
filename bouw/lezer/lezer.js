@@ -693,7 +693,7 @@ function defSegs(h, d, t) {
 }
 function defTekst(h, d, t) {
   const segs = defSegs(h, d, t);
-  return segs ? segs.map(sg => (sg.l && !(d.si != null && sg === segs[0]) ? `(${sg.l}) ` : '') + (sg.t || '')).join(' ').replace(/[^]*([^]*)/g, '$1') : '';
+  return segs ? segs.map(sg => (sg.l && !(d.si != null && sg === segs[0]) ? `(${sg.l}) ` : '') + (sg.t || '')).join(' ').replace(/[^]*([^]*)/g, '$1').replace(/\s*\{(fn|noot):[^}]*\}/g, '') : '';   // zonder nootcodes
 }
 // adres en vindplaats van een definitie
 function defAnker(h, d) { return d.si != null ? (d.n ? `${h.id}/${d.id}-${d.n}` : `${h.id}/${d.id}`) : `${h.id}/${d.id}${d.lid ? `-${d.lid}` : ''}-def-${d.n}`; }
@@ -1116,6 +1116,19 @@ function hulpHtml() {
     nl ? li('De context bekijken', 'De knoppen rechts boven een artikel openen ernaast wat erbij hoort, zoals overwegingen of verwijzingen. Een begrip met een stippellijn toont zijn definitie.') : li('See the context', 'The buttons at the top right of an article open what belongs to it alongside, such as recitals or references. A term with a dotted underline shows its definition.'),
     nl ? li('Citeren', 'Klik op het aanhalingsteken onder het nummer van een lid en kopieer de vindplaats, met of zonder tekst.') : li('Cite', 'Click the quotation mark below a paragraph number and copy the reference, with or without the text.'),
   ];
+  // Wat automatisch is gecontroleerd en wat een inschatting is. Elke zin is waar voor deze pagina: test_tekst.py vergelijkt de artikelen, behalve een eigen
+  // consolidatie, Nederlandse wetgeving en Nederlandse bronnen zonder artikelnummers (nl_ongelezen, naar_lezer.py); test_links.py en test_definities.py lezen alles.
+  const eigen = H.some(h => h.eigen && h.eigen.length), nlDeels = H.some(h => h.nl_ongelezen);
+  const controle = H.some(h => h.bwb) ? [
+    li('Automatisch gecontroleerd', 'Bij elke bouw van de site: elke link in de tekst, op dezelfde wet en hetzelfde artikel als in de officiële bron; elk begrip met een stippellijn, op de definitie die daar geldt. Bij twijfel staat er geen stippellijn. De tekst zelf wordt niet woord voor woord vergeleken.'),
+    ...(W.toel ? [li('Een inschatting', 'Welke toelichting bij een artikel hoort. Dat leidt een script af uit artikelnummers en koppen, en het is niet officieel.')] : []),
+    li('Een controle kan iets missen', 'De officiële tekst geldt.'),
+  ] : [
+    nl ? li('Automatisch gecontroleerd', `Bij elke bouw van de site: de tekst van de artikelen, woord voor woord tegen de officiële bron${nlDeels ? ' (de Nederlandse tekst voor een deel)' : ''}${eigen ? ', behalve onze eigen consolidatie' : ''}; elke link in de tekst, op de juiste wet en het juiste artikel (buiten deze site opent meestal de hele wet); elk begrip met een stippellijn, op de definitie die daar geldt. Bij twijfel staat er geen link of stippellijn.`)
+      : li('Checked automatically', `Every time the site is built: the text of the articles, word for word against the official source${nlDeels ? ' (the Dutch text in part)' : ''}${eigen ? ', except our own consolidation' : ''}; every link in the text, for the right act and the right article (outside this site, usually the whole act opens); every term with a dotted underline, for the definition that applies there. If in doubt, there is no link or underline.`),
+    ...(H.some(h => h.eenheden.some(e => e.ow)) ? [nl ? li('Een inschatting', 'Welke overwegingen bij een artikel horen. Dat is met hulp van AI bepaald en niet officieel.') : li('An estimate', 'Which recitals belong to an article. This was worked out with the help of AI and is not official.')] : []),
+    nl ? li('Een controle kan iets missen', 'De officiële tekst geldt.') : li('A check can miss something', 'The official text prevails.'),
+  ];
   if (H.length > 1) r.push(nl ? li('Handelingen', 'De knoppen bovenin wisselen tussen de handelingen van deze leesversie. Zijn er meer uitvoeringshandelingen, dan staan die in een menu, ingedeeld naar soort, met een kort onderwerp en (vanaf elf) een zoekveld. Op een telefoon staat alles achter één knop met de naam en het aantal andere handelingen.') : li('Acts', 'The buttons at the top switch between the acts in this reading version. If there are several implementing acts, they are in a menu, grouped by type, with a short subject and (from eleven) a search field. On a phone they are behind one button with the name and the number of other acts.'));
   if (!ALLEEN_NL) r.push(nl ? li('Taal', 'Met EN, NL en EN+NL kies je de taal van de wettekst. EN+NL zet beide talen naast elkaar, elk lid op dezelfde hoogte. De keuze geldt voor alle leesversies op de site.') : li('Language', 'EN, NL and EN+NL choose the language of the legal text. EN+NL puts both side by side, each paragraph at the same height. The choice applies to every reading version on the site.'));
   r.push(nl ? li('Citeren', HUIDIG && HUIDIG.bwb ? 'Klik op het aanhalingsteken onder het nummer van een lid of onderdeel. Je kiest de korte notatie (art. 18 lid 1 onderdeel a Hrw) of de officiële (artikel 18, eerste lid, onderdeel a, van de Handelsregisterwet 2007), eventueel een onderdeel, en of de tekst erbij moet.' : 'Klik op het aanhalingsteken onder het nummer van een lid of definitie. Je kiest de korte, de officiële Nederlandse of de Engelse notatie, eventueel een onderdeel, en of de tekst erbij moet.')
@@ -1131,7 +1144,7 @@ function hulpHtml() {
   if (H.some(h => h.eigen && h.eigen.length)) r.push(nl ? li('Eigen consolidatie', 'Een blauwe melding zegt welke wijzigingen deze leesversie zelf heeft verwerkt. Dat is geen officiële tekst. Met de knop "Alleen officiële tekst" zie je alleen de officiële consolidatie.') : li('Own consolidation', 'A blue notice says which amendments this reading version has incorporated itself. That is not an official text. The "Official text only" button shows the official consolidated version only.'));
   r.push(nl ? li('Toetsenbord', 'De eerste Tab gaat naar "Naar de tekst". Een paneel, menu of popup dat je met het toetsenbord opent, krijgt de focus. In een menu werken de pijltjes; Escape sluit en zet je terug op de knop.') : li('Keyboard', 'The first Tab goes to "Skip to the text". A panel, menu or popup opened with the keyboard receives focus. Arrow keys move through a menu; Escape closes it and returns you to the button.'));
   r.push(nl ? li('Andere wetgeving', 'De naam van de wet in de kopbalk opent een menu met alle leesversies van de site.') : li('Other legislation', 'The name of the law in the top bar opens a menu with every reading version on the site.'));
-  return `<ul class="helpl">${snel.join('')}</ul><details class="helpm"><summary>${nl ? 'Alle functies' : 'All features'}</summary><ul class="helpl">${r.join('')}</ul></details>` + RL.feedbackHulp();
+  return `<ul class="helpl">${snel.join('')}</ul><ul class="helpl helpc">${controle.join('')}</ul><details class="helpm"><summary>${nl ? 'Alle functies' : 'All features'}</summary><ul class="helpl">${r.join('')}</ul></details>` + RL.feedbackHulp();
 }
 
 // ---------- begrip tonen ----------
@@ -1140,7 +1153,7 @@ function termHtml(el) {
   const h = ACTS[el.dataset.h], t = el.dataset.t, d = h.begrippen[+el.dataset.i];
   if (!d) return '';
   const u = h.eenheden.find(x => x.id === d.id);
-  let tekst = defTekst(h, d, t).replace(/\s*\{(fn|noot):[^}]*\}/g, '');
+  let tekst = defTekst(h, d, t);
   if (tekst.length > 700) tekst = tekst.slice(0, 700) + '…';
   const waar = defWaar(h, d, t, u);
   const p = tekst.indexOf(d.term), e = p + d.term.length;     // het begrip vet, als het tussen aanhalingstekens staat
