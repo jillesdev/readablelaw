@@ -3,7 +3,7 @@
 overweging o["m"] = {"en": [...], "nl": [...]}. Het nummer is de plaats in h["begrippen"]. De tekst zelf blijft ongewijzigd. De
 herkenning staat in ../definities.py. Per lid de eerste zekere keer; is dat stuk gewijzigd (de lezer toont dan soms de oude en de
 nieuwe tekst door elkaar, zonder begrippen), dan ook de eerstvolgende keer daarna. Gebruikt door bouw_lezer.py."""
-import os, sys
+import os, re, sys
 
 BOUW = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BOUW)
@@ -12,6 +12,17 @@ from definities import TALEN
 
 def _utf16(t, i):
     return i + sum(ord(c) > 0xFFFF for c in t[:i])   # JavaScript telt een teken buiten het basisvlak als twee
+
+MEDE = re.compile(r"\bmede verstaan\b|\bshall also mean\b")
+
+def _uitbreiding(ps, b):
+    aanhef, lid = "", None
+    for p in ps:
+        if p.get("k") != "d":
+            aanhef, lid = " ".join(s.get("t", "") for blok in p.get("b", []) for s in blok), p.get("n")
+        elif str(p.get("n")) == str(b.get("n")) and str(lid) == str(b.get("lid") or lid):
+            return bool(MEDE.search(aanhef))
+    return False
 
 def begrippenparen(h):
     """De begrippen van een handeling, Engels en Nederlands bij elkaar op vindplaats, met het bereik van de definitie. De sleutel
@@ -31,6 +42,9 @@ def begrippenparen(h):
         # de aanhef: alles voor de eerste definitie in dit artikel; in een lid met definities alleen dat lid
         stukken = [s for p in (ps[:b["pi"] + 1] if b.get("si") is not None else [p for p in ps if p.get("k") not in ("d", "x")]) for blok in p.get("b", []) for s in blok]
         aanhef = " ".join(s.get("t", "") for s in stukken if definities.BEREIK[taal].search(s.get("t", "")))
+        # "wordt mede verstaan onder": de definitie breidt het woord alleen uit en zegt niet wat het verder betekent
+        if _uitbreiding(ps, b):
+            continue
         uit.append({"k": per, "wet": h["id"], "geldt": definities.bereik(aanhef, taal, b["id"], h["indeling"][taal]) if aanhef else None,
                     **{t: h["begrippen"][i]["term"].strip() for t, i in per.items()}})
     return uit
@@ -73,12 +87,13 @@ def zet_definities(w):
         if not h.get("begrippen"):
             continue
         paren = begrippenparen(h)
+        zelf = definities.zelf_nummers(h.get("celex"))
         lijsten = {}
         def lijst(plek):
             geldt = tuple(i for i, d in enumerate(paren) if d["geldt"] is None or plek in d["geldt"])
             if geldt not in lijsten:
                 # een definitie met een beperkt bereik gaat voor
-                lijsten[geldt] = definities.Lijst([dict(paren[i], nr=i) for i in sorted(geldt, key=lambda i: paren[i]["geldt"] is None)])
+                lijsten[geldt] = definities.Lijst([dict(paren[i], nr=i) for i in sorted(geldt, key=lambda i: paren[i]["geldt"] is None)], zelf)
             return lijsten[geldt]
         def zet(l, stukken, tekst, bezet, eigen, schrijf):
             paar = {t: [definities.Plat(tekst(s, t), bezet(s, t)) for s in ss] for t, ss in stukken.items() if ss}
@@ -95,8 +110,9 @@ def zet_definities(w):
                 continue
             l = lijst(u["id"])
             nr = {d["nr"]: i for i, d in enumerate(l.defs)}
+            wijzigt = any(definities.wijzigt_andere_wet((u.get("titel") or {}).get(t), [s.get("t", "") for p in u.get(t) or [] for blok in p.get("b", []) for s in blok], t, zelf) for t in TALEN)
             for bron in (u, u.get("off")):
-                if not bron:
+                if not bron or wijzigt:       # nieuwe tekst voor een andere wet
                     continue
                 per = {}
                 for t in TALEN:

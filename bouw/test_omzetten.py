@@ -639,6 +639,64 @@ def begrip_van_een_andere_wet():
     gelijk(gemarkeerd(d, "‘electronic signature’ means personal data; the electronic signature", eigen={"en": {0: {1}}}), ["personal data"])
 
 @geval
+def begrip_in_een_titel_of_naam():
+    """28 december 2026: titels van normen, mededelingen en verdragen en namen van organen kregen een stippellijn."""
+    d = [("electronic signature", "elektronische handtekening"), ("cybersecurity", "cyberbeveiliging"), ("personal data", "persoonsgegevens"), ("semiconductor", "halfgeleider")]
+    gelijk(gemarkeerd(d, "ETSI EN 319 411-2 V2.5.1 (2023-10) — Policy requirements for electronic signatures"), [])
+    gelijk(gemarkeerd(d, "ETSI EN 319 401, the provider shall protect electronic signatures"), ["electronic signatures"])
+    gelijk(gemarkeerd(d, "The Council Conclusions of 2 December 2020 on the cybersecurity of connected devices are clear that cybersecurity is important."), ["cybersecurity"])
+    gelijk(gemarkeerd(d, nl="In Verklaring nr. 21 betreffende de bescherming van persoonsgegevens is erkend dat persoonsgegevens regels vergen."), ["persoonsgegevens"])
+    gelijk(gemarkeerd(d, nl="De Europese Raad voor halfgeleiders adviseert over halfgeleiders."), ["halfgeleiders"])
+
+@geval
+def begrip_in_tekst_over_een_andere_wet():
+    """Nieuwe tekst voor een andere wet zonder aanhalingstekens (DORA art. 60), een zin die zegt wat een andere wet regelt, en een begrip dat
+    enkele woorden verder een definitie van elders krijgt (AMLR: 'geldmiddelen van hun cliënt als gedefinieerd in ...')."""
+    eigen = definities.zelf_nummers("32022R2554")
+    w = lambda titel, *t, taal="en": definities.wijzigt_andere_wet(titel, t, taal, eigen)
+    assert w("Amendments to Regulation (EU) No 648/2012", "Article 26 is replaced")
+    assert w("Wijzigingen van Verordening (EU) nr. 648/2012", taal="nl")
+    assert w("", "Annex I to Regulation (EU) 2021/694 is amended as follows:")
+    assert not w("Amendments to Annex III", "Regulation (EU) 2022/2554 is amended as follows:")       # de wet zelf
+    assert not w("Subject matter", "This Regulation lays down rules. It applies next to Regulation (EU) 2016/679.")
+    d = [("document", "document"), ("funds", "geldmiddelen"), ("large-scale incident", None)]
+    gelijk(gemarkeerd(d, "Directive 2003/98/EC of the European Parliament and of the Council established rules on any document. The document is public."), ["document"])
+    gelijk(gemarkeerd(d, "the funds of their client as defined in Directive (EU) 2015/2366, and the funds of the client"), ["funds"])
+    gelijk(gemarkeerd(d, "A large-scale incident should mean an event. The large-scale incident ends."), [])
+    gelijk(gemarkeerd([(None, "rechtspersoon")], nl="een rechtspersoon met een overheidstaak als bedoeld in artikel 1 van de Wet bevordering, en de rechtspersoon"), ["rechtspersoon"])
+
+@geval
+def begrip_met_een_ander_hoofdwoord():
+    """'web browser engine', 'conformity assessment procedure' en 'non-personal data' zijn een ander begrip."""
+    d = [("web browser", None), ("conformity assessment", None), ("personal data", None)]
+    gelijk(gemarkeerd(d, "a web browser engine, or a web browser"), ["web browser"])
+    gelijk(gemarkeerd(d, "the conformity assessment procedure and the conformity assessment required by law"), ["conformity assessment"])
+    gelijk(gemarkeerd(d, "non-personal data and personal data"), ["personal data"])
+    gelijk(gemarkeerd([("cybersecurity", None)], "cybersecurity related tools, and the cybersecurity related to them"), ["cybersecurity"])
+
+@geval
+def alledaags_woord_alleen_in_een_zekere_omgeving():
+    """AI-verordening: 'a risk as referred to in Article 79(1)' is een ander risico; eIDAS: 'users' van een website; en in een lid waar het woord
+    ergens iets anders is, ook de andere keren niet."""
+    ai = lambda t: gemarkeerd([("risk", "risico")], t, wet="ai-act")
+    gelijk(ai("an AI system to present a risk to health or safety"), [])
+    gelijk(ai("measures to avoid a risk to health or safety"), ["risk"])
+    gelijk(ai("The risk is described."), [])
+    gelijk(gemarkeerd([("user", None)], "users will have confidence in a website with a trust service", wet="eidas"), [])
+    gelijk(gemarkeerd([("user", None)], "the user of the wallet", wet="eidas"), ["user"])
+    gelijk(gemarkeerd([("template", None)], ["A template for the digital power of attorney is adopted.", "The template for formation is published."], wet="2017-1132"), [])
+    gelijk(gemarkeerd([("supervisory authority", None)], ["The supervisory authority is informed.", "The data subject may object."], wet="amlr"), [])
+
+@geval
+def definitie_die_een_woord_alleen_uitbreidt():
+    """Handelsregisterbesluit art. 1, lid 2: 'wordt mede verstaan onder' zegt niet wat een handtekening of commissaris verder is."""
+    from lezer import lezer_definities as L
+    ps = [{"n": "1", "b": [[{"t": "In dit besluit wordt verstaan onder:"}]]}, {"k": "d", "n": "a", "b": [[{"t": "wet: iets;"}]]},
+          {"n": "2", "b": [[{"t": "In dit besluit wordt mede verstaan onder:"}]]}, {"k": "d", "n": "a", "lid": "2", "b": [[{"t": "handtekening: iets;"}]]}]
+    gelijk(L._uitbreiding(ps, {"n": "a"}), False)
+    gelijk(L._uitbreiding(ps, {"n": "a", "lid": "2"}), True)
+
+@geval
 def begrip_met_een_andere_schrijfwijze():
     """Een hoofdletter die het begrip niet heeft, is een naam; andersom ook ('de Kamer' is niet elke kamer)."""
     gelijk(gemarkeerd([("digital service", None)], "The Digital Service Act; digital services are"), ["digital services"])

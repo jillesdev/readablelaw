@@ -1,11 +1,12 @@
 {
  "_": [
   "Regels voor bouw/definities.py: welk woord in de wettekst krijgt de stippellijn van een begrip. Bij twijfel niet markeren.",
-  "vakwoorden: begrippen van een woord zonder gewone betekenis; die mogen ook in een samenstelling staan. Elk ander begrip van een woord",
+  "vakwoorden: begrippen van een woord zonder gewone betekenis; voor hen gelden de lijsten \"ervoor\" en \"erna\" niet. Elk ander begrip van een woord",
   "is een gewoon woord en krijgt alleen een markering met een woord uit 'ervoor' links en (Engels) een woord uit 'erna' rechts.",
   "langer: langere uitdrukkingen die een ander begrip zijn; het korte begrip daarin krijgt geen markering.",
   "begrippen: per wet (id van de handeling; * is overal) en taal de regels per begrip. nooit: geen markering. alleen: alleen als een van",
-  "deze patronen past; niet: nooit als een van deze patronen past. In een patroon staat het woord tussen haken (⟦woord⟧)."
+  "deze patronen past; niet: nooit als een van deze patronen past, ook niet elders in hetzelfde lid als de regel bij een wet staat; nietlid: nooit",
+  "in een lid waarin dit staat. In een patroon staat het woord tussen haken (⟦woord⟧). erna_begrip: woorden die in het Engels ook na elk begrip mogen staan."
  ],
  "geen_andere_vorm": {
   "en": "^(?:data|information|equipment|software|hardware|means|series|species|personnel|evidence|content|advice|news|goods|premises|funds|securities|processing|cash|care|access|metadata|cybersecurity|interoperability|profiling|pseudonymisation|anonymisation|withdrawal|recall|switching|consent|control|ranking|turnover|compatibility|functionality|integration|re-use|finality|consensus|granularity|authentication|interconnection|formation|agora|permission|govtech|indoor|outdoor|microenterprises|workers|flags|authorities|advertising|identification|laundering|financing|literacy|sharing|altruism|enforcement|traffic|works|bodies|validation|archiving|matching|assessment|marking|criteria|rules)$",
@@ -619,6 +620,7 @@
    "trust service provider",
    "trusted managed security service providers",
    "type of electronic attestation of attributes",
+   "types of electronic attestations of attributes",
    "ultimate parent company",
    "UN financial sanctions relating to proliferation financing",
    "unstructured evidence",
@@ -909,6 +911,11 @@
    "use provide exercise make take need require carry process offer hold operate act rely meet comply fulfil receive obtain request have intend apply engage demonstrate"
   ]
  },
+ "erna_begrip": {
+  "en": [
+   "wherever whereby wherein whenever insofar thereof except despite along regardless instead notably namely together jointly being becoming"
+  ]
+ },
  "begrippen": {
   "*": {
    "en": {
@@ -980,6 +987,26 @@
       "⟧ (?:established|under|for)\\b"
      ],
      "reden": "steunprogramma's"
+    },
+    "validation": {
+     "niet": [
+      "⟧ of the (?:qualified )?status",
+      "(?i)\\bfor ⟦[^⟧]*⟧ and verification"
+     ],
+     "reden": "nagaan van een status, en de activiteit naast verificatie"
+    },
+    "vulnerability": {
+     "niet": [
+      "⟧ of (?:\\w+ ){0,4}(?:societ|econom|people|persons|children|consumers)",
+      "(?i)systemic ⟦"
+     ],
+     "reden": "kwetsbaarheid van mensen of een samenleving, of van een stelsel"
+    },
+    "terms and conditions": {
+     "niet": [
+      "⟧ for (?:the )?(?:imposi|applic|adopt|grant|transfer)"
+     ],
+     "reden": "voorwaarden in de gewone zin"
     }
    },
    "nl": {
@@ -1086,6 +1113,26 @@
       "\\bWet op ⟦"
      ],
      "reden": "de naam van de wet"
+    },
+    "validering": {
+     "niet": [
+      "⟧ (?:mogelijk maken )?van de (?:gekwalificeerde )?status",
+      "(?i)\\bvoor ⟦[^⟧]*⟧ en verificatie"
+     ],
+     "reden": "zie validation"
+    },
+    "kwetsbaarheid": {
+     "niet": [
+      "⟧ van (?:[\\w-]+ ){0,5}(?:samenleving|econom|mensen|personen|kinderen|consumenten)",
+      "(?i)systemische ⟦"
+     ],
+     "reden": "zie vulnerability"
+    },
+    "algemene voorwaarden": {
+     "niet": [
+      "⟧ voor (?:het|de) "
+     ],
+     "reden": "voorwaarden in de gewone zin"
     }
    }
   },
@@ -1115,9 +1162,13 @@
     "user": {
      "niet": [
       "(?i)(?:new|existing|prospective|other|allowing|undertakings or) ⟦",
-      "⟧ to rely on a wider"
+      "⟧ to rely on a wider",
+      "information about ⟦"
      ],
-     "reden": "vaak de gebruiker van radiospectrum, niet van een communicatiedienst"
+     "reden": "vaak de gebruiker van radiospectrum, niet van een communicatiedienst; ook lezers en radiospectrum",
+     "nietlid": [
+      "(?i)spectrum"
+     ]
     }
    },
    "nl": {
@@ -1130,9 +1181,13 @@
     },
     "gebruiker": {
      "niet": [
-      "(?i)(?:nieuwe|bestaande|potentiële|andere|aanbieders of|ondernemingen of|blokken aan) ⟦"
+      "(?i)(?:nieuwe|bestaande|potentiële|andere|aanbieders of|ondernemingen of|blokken aan) ⟦",
+      "informatie over ⟦"
      ],
-     "reden": "zie user"
+     "reden": "zie user; ook lezers en radiospectrum",
+     "nietlid": [
+      "(?i)spectrum"
+     ]
     }
    }
   },
@@ -1143,6 +1198,12 @@
       "(?i)natuurlijke personen? (?:en|of) ⟦"
      ],
      "reden": "algemene uitdrukking"
+    },
+    "onze minister": {
+     "niet": [
+      "⟧ (?:van|voor) [A-Z]"
+     ],
+     "reden": "een andere, met name genoemde minister"
     }
    }
   },
@@ -1153,6 +1214,13 @@
       "(?i)natuurlijke personen? (?:en|of) ⟦"
      ],
      "reden": "algemene uitdrukking"
+    },
+    "melding": {
+     "niet": [
+      "⟧ (?:hebben|heeft) gedaan",
+      "(?i)Wet op het financieel toezicht"
+     ],
+     "reden": "een melding op grond van een andere wet"
     }
    }
   },
@@ -1160,16 +1228,29 @@
    "nl": {
     "gebruiker": {
      "niet": [
-      "(?i)⟧ krachtens"
+      "(?i)⟧ krachtens",
+      "(?i)websites?\\b|browser|privésleutel|\\bURI\\b|marktdeelnemers|beleidslijnen/regels|beschrijving|mededelingen",
+      "(?i)zakenpartner|vertrouwen en gemak"
      ],
-     "reden": "identificatie krachtens ander recht"
+     "reden": "identificatie krachtens ander recht; alleen de gebruiker van een portemonnee, een identificatiemiddel of een vertrouwensdienst, niet de lezer van een website of een lijst",
+     "alleen": [
+      "(?i)(?:portemonnee|identificatiemiddel|vertrouwensdienst|attestering|identiteitsmatching|onboarding|persoonsidentificatiegegevens|authenti)[^.;]{0,100}⟦",
+      "(?i)⟧[^.;]{0,100}(?:portemonnee|identificatiemiddel|vertrouwensdienst|attestering|identiteitsmatching|onboarding|persoonsidentificatiegegevens|authenti)",
+      "op verzoek van de ⟦",
+      "onder de (?:uitsluitende )?controle van de ⟦"
+     ]
     },
     "product": {
      "niet": [
       "toezicht op ⟦",
       "beoordeling van ⟦"
      ],
-     "reden": "producten in het algemeen, bij markttoezicht en beveiligingsbeoordeling"
+     "reden": "producten in het algemeen, bij markttoezicht en beveiligingsbeoordeling; alleen producten naast vertrouwensdiensten of systemen",
+     "alleen": [
+      "⟧ en vertrouwensdiensten",
+      "(?i)vertrouwensdiensten en ⟦",
+      "(?i)systemen en ⟦"
+     ]
     }
    },
    "en": {
@@ -1177,7 +1258,25 @@
      "niet": [
       "surveillance of ⟦"
      ],
-     "reden": "producten in het algemeen, bij markttoezicht"
+     "reden": "producten in het algemeen, bij markttoezicht; alleen producten naast vertrouwensdiensten of systemen",
+     "alleen": [
+      "⟧ and trust services",
+      "(?i)trust services and ⟦",
+      "(?i)systems and ⟦"
+     ]
+    },
+    "user": {
+     "niet": [
+      "(?i)websites?\\b|private key|\\bURI\\b|Uniform Resource|market operators|polic(?:y|ies)/rules|description about|notices|cryptographic device|browser",
+      "(?i)business partner|confidence and convenience"
+     ],
+     "alleen": [
+      "(?i)(?:wallet|electronic identification means|\\btrust services?\\b|attestation|identity matching|onboarding|person identification data|authenticat)[^.;]{0,100}⟦",
+      "(?i)⟧[^.;]{0,100}(?:wallet|electronic identification means|\\btrust services?\\b|attestation|identity matching|onboarding|person identification data|authenticat)",
+      "at the request of the ⟦",
+      "under the (?:sole )?control of the ⟦"
+     ],
+     "reden": "alleen de gebruiker van een portemonnee, een identificatiemiddel of een vertrouwensdienst, niet de lezer van een website of een lijst"
     }
    }
   },
@@ -1188,7 +1287,16 @@
       "(?i)(?:costs and|advantages,|\\bcertain) ⟦",
       "⟧ (?:for national|referred to in)"
      ],
-     "reden": "kosten, voor- en nadelen of nationale veiligheid, niet schade aan gezondheid of informatiebeveiliging"
+     "reden": "kosten, voor- en nadelen of nationale veiligheid, niet schade aan gezondheid of informatiebeveiliging; alleen risico's voor gezondheid, veiligheid of patiënten",
+     "alleen": [
+      "(?i)⟧[^.;⟧]{0,60}\\b(?:health|safety|patient)"
+     ]
+    },
+    "public health": {
+     "niet": [
+      "⟧ and research"
+     ],
+     "reden": "'public health and research processes': deel van een samenstelling"
     }
    },
    "nl": {
@@ -1197,7 +1305,10 @@
       "(?i)(?:kosten en|voordelen,|bepaalde|bedoelde) ⟦",
       "⟧ voor de nationale"
      ],
-     "reden": "zie risk"
+     "reden": "zie risk",
+     "alleen": [
+      "(?i)⟧[^.;⟧]{0,60}\\b(?:\\w*gezondheid|veiligheid|patiënt)"
+     ]
     }
    }
   },
@@ -1210,6 +1321,13 @@
       "\\bits ⟦[^⟧]*⟧ designated"
      ],
      "reden": "alleen de vertegenwoordiger van een entiteit van buiten de Unie, niet die van lidstaten"
+    },
+    "risk": {
+     "alleen": [
+      "(?i)incidents? (?:and|or) ⟦",
+      "(?i)exposure to ⟦"
+     ],
+     "reden": "meestal een gewoon risico; alleen vaste uitdrukkingen"
     }
    },
    "nl": {
@@ -1219,6 +1337,19 @@
       "⟧ die (?:op grond van|overeenkomstig|krachtens) artikel 26"
      ],
      "reden": "zie representative"
+    },
+    "risico": {
+     "alleen": [
+      "(?i)incidenten (?:en|of) ⟦",
+      "(?i)blootstelling aan ⟦"
+     ],
+     "reden": "zie risk"
+    },
+    "norm": {
+     "niet": [
+      "⟧ (?:voor|die zijn)"
+     ],
+     "reden": "normen in ruime zin"
     }
    }
   },
@@ -1271,6 +1402,24 @@
       "⟧,? (?:who|serving)\\b"
      ],
      "reden": "ook een coördinator voor vergunningen; de definitie gaat over die van een ECIC"
+    },
+    "front-end": {
+     "niet": [
+      "⟧ or back-end production"
+     ],
+     "reden": "deel van een samenstelling"
+    },
+    "back-end": {
+     "niet": [
+      "⟧ production"
+     ],
+     "reden": "deel van een samenstelling"
+    },
+    "chip": {
+     "niet": [
+      "⟧ and system"
+     ],
+     "reden": "deel van een samenstelling"
     }
    },
    "nl": {
@@ -1279,6 +1428,20 @@
       "⟧ (?:zou|benoemen)\\b"
      ],
      "reden": "zie coordinator"
+    },
+    "front-end": {
+     "nooit": true,
+     "reden": "hoort bij productiecapaciteit"
+    },
+    "back-end": {
+     "nooit": true,
+     "reden": "hoort bij productiecapaciteit"
+    },
+    "chip": {
+     "niet": [
+      "systemen op ⟦"
+     ],
+     "reden": "systemen op chip"
     }
    }
   },
@@ -1286,17 +1449,25 @@
    "en": {
     "template": {
      "niet": [
-      "⟧ for the digital"
+      "⟧ for the digital",
+      "(?i)power of attorney|digital"
      ],
-     "reden": "de definitie gaat over het model voor de oprichtingsakte, niet over dat voor de volmacht"
+     "reden": "de definitie gaat over het model voor de oprichtingsakte, niet over dat voor de volmacht; alleen het model bij de oprichting van een vennootschap",
+     "alleen": [
+      "(?i)instruments? of constitution|formation|online formation"
+     ]
     }
    },
    "nl": {
     "model": {
      "niet": [
-      "⟧ voor de digitale"
+      "⟧ voor de digitale",
+      "(?i)volmacht|digitale"
      ],
-     "reden": "zie template"
+     "reden": "zie template",
+     "alleen": [
+      "(?i)oprichting"
+     ]
     }
    }
   },
@@ -1341,6 +1512,12 @@
       "⟧ under management"
      ],
      "reden": "beheerd vermogen"
+    },
+    "supervisory authority": {
+     "nietlid": [
+      "Regulation \\(EU\\) 2016/679|data subject|data protection"
+     ],
+     "reden": "in een lid over gegevensbescherming kan het de toezichthouder van de AVG zijn"
     }
    },
    "nl": {
@@ -1355,6 +1532,12 @@
       "⟧ onder hun beheer"
      ],
      "reden": "zie funds"
+    },
+    "toezichthoudende autoriteit": {
+     "nietlid": [
+      "Verordening \\(EU\\) 2016/679|betrokkene|gegevensbescherming"
+     ],
+     "reden": "zie supervisory authority"
     }
    }
   },
@@ -1365,6 +1548,12 @@
       "regard to the ⟦"
      ],
      "reden": "verwerking van persoonsgegevens; de definitie gaat over andere gegevens"
+    },
+    "data": {
+     "niet": [
+      "types of ⟦"
+     ],
+     "reden": "gegevens in het algemeen, ook persoonsgegevens"
     }
    },
    "nl": {
@@ -1373,6 +1562,12 @@
       "verband met de ⟦"
      ],
      "reden": "zie processing"
+    },
+    "gegevens": {
+     "niet": [
+      "soorten ⟦"
+     ],
+     "reden": "zie data"
     }
    }
   },
@@ -1380,15 +1575,17 @@
    "en": {
     "procedure": {
      "niet": [
-      "⟧ or measures"
+      "⟧ or measures",
+      "(?i)\\brules and ⟦"
      ],
-     "reden": "werkwijzen van autoriteiten, niet van gebruikers"
+     "reden": "werkwijzen van autoriteiten, niet van gebruikers; 'rules and procedures' is een algemene uitdrukking"
     }
    },
    "nl": {
     "procedure": {
      "niet": [
-      "⟧ of maatregelen"
+      "⟧ of maatregelen",
+      "(?i)\\bregels(?: en|,) ⟦"
      ],
      "reden": "zie de Engelse regel"
     }
@@ -1399,16 +1596,18 @@
     "user": {
      "niet": [
       "(?i)(?:multiple|providers and|exported to|to which the) ⟦",
-      "⟧ (?:of those services|and providers)"
+      "⟧ (?:of those services|and providers)",
+      "⟧, consumers and"
      ],
-     "reden": "ook de gebruiker van een clouddienst; de definitie gaat over die van een verbonden product"
+     "reden": "ook de gebruiker van een clouddienst; de definitie gaat over die van een verbonden product; ook gebruikers in het algemeen"
     }
    },
    "nl": {
     "gebruiker": {
      "niet": [
       "(?i)(?:meerdere|aanbieders en) ⟦",
-      "⟧ (?:van die diensten|en aanbieders|kunnen worden geëxporteerd)"
+      "⟧ (?:van die diensten|en aanbieders|kunnen worden geëxporteerd)",
+      "⟧, consumenten en"
      ],
      "reden": "zie user"
     }
@@ -1424,9 +1623,10 @@
     },
     "service": {
      "niet": [
-      "⟧ and works"
+      "⟧ and works",
+      "⟧ open or provided to the public"
      ],
-     "reden": "diensten bij aanbestedingen"
+     "reden": "diensten bij aanbestedingen; in het algemeen, open voor het publiek"
     }
    },
    "nl": {
@@ -1438,9 +1638,12 @@
     },
     "dienst": {
      "niet": [
-      "⟧ en werken"
+      "⟧ en werken",
+      "⟧ op basis van",
+      "⟧ voor personenvervoer",
+      "⟧ die openstaan"
      ],
-     "reden": "zie service"
+     "reden": "zie service; deel van een ander begrip"
     }
    }
   },
@@ -1471,6 +1674,12 @@
       "(?:individuals|entities) and ⟦"
      ],
      "reden": "groepen personen, of groepen uit een andere verordening"
+    },
+    "vulnerability": {
+     "niet": [
+      "(?i)(?:systemic|localised) ⟦"
+     ],
+     "reden": "kwetsbaarheid van het financiële stelsel"
     }
    },
    "nl": {
@@ -1480,6 +1689,140 @@
       "\\bdat deze ⟦"
      ],
      "reden": "zie group"
+    },
+    "kwetsbaarheid": {
+     "niet": [
+      "(?i)(?:systemische|gelokaliseerde|plaatselijke|lokale) ⟦"
+     ],
+     "reden": "zie vulnerability"
+    }
+   }
+  },
+  "ai-act": {
+   "en": {
+    "risk": {
+     "niet": [
+      "(?i)\\bpresent\\w* [^.;⟦]{0,30}⟦",
+      "⟧ (?:involved|referred|concerned)",
+      "(?i)\\bpos(?:e|es|ing|ed)\\b[^.;⟦]{0,20}⟦",
+      "Articles? (?:79|82)\\b",
+      "⟧ other than"
+     ],
+     "alleen": [
+      "(?i)⟧[^.;⟧]{0,60}\\b(?:health|safety|fundamental rights|harm|injur)"
+     ],
+     "reden": "alleen bij gezondheid, veiligheid, grondrechten of schade; een systeem dat 'een risico vormt' volgt artikel 79, lid 1"
+    },
+    "provider": {
+     "niet": [
+      "⟧ of (?!(?:a |an |the |any |such |those |these |that |other |certain |high-risk |general-purpose )*(?:AI\\b|systems?\\b|models?\\b))"
+     ],
+     "reden": "aanbieder van een AI-systeem of AI-model, niet van tussenhandelsdiensten of van een product"
+    }
+   },
+   "nl": {
+    "risico": {
+     "niet": [
+      "(?i)⟧[^.;]{0,120}\\b(?:vorm(?:t|en|de)|inhoud(?:t|en)|oplever(?:t|en)|met zich)\\b",
+      "⟧ (?:als |zoals )?bedoeld",
+      "artikel(?:en)? (?:79|82)\\b",
+      "(?i)andere ⟦",
+      "⟧ te beoordelen"
+     ],
+     "alleen": [
+      "(?i)⟧[^.;⟧]{0,60}\\b\\w*(?:gezondheid|veiligheid|grondrechten|schade|letsel)"
+     ],
+     "reden": "zie risk"
+    },
+    "aanbieder": {
+     "niet": [
+      "⟧ van (?!(?:een |het |de |die |dat |dergelijke |deze |andere |bepaalde |zulke )*(?:AI\\b|\\w*systeem|\\w*systemen|\\w*modellen|\\w*model\\b))"
+     ],
+     "reden": "zie provider"
+    }
+   }
+  },
+  "eudpr": {
+   "en": {
+    "user": {
+     "nooit": true,
+     "reden": "gewone gebruikers van een systeem of een lijst"
+    }
+   },
+   "nl": {
+    "gebruiker": {
+     "nooit": true,
+     "reden": "zie user"
+    }
+   }
+  },
+  "cyber-solidarity-act": {
+   "en": {
+    "risk": {
+     "nooit": true,
+     "reden": "risico in gewone zin"
+    }
+   },
+   "nl": {
+    "risico": {
+     "nooit": true,
+     "reden": "zie risk"
+    }
+   }
+  },
+  "ttpa": {
+   "en": {
+    "service": {
+     "niet": [
+      "⟧ on offer"
+     ],
+     "reden": "dienst in het algemeen"
+    }
+   },
+   "nl": {
+    "dienst": {
+     "niet": [
+      "⟧ op aanvraag"
+     ],
+     "reden": "'diensten op aanvraag'"
+    }
+   }
+  },
+  "csa": {
+   "en": {
+    "standard": {
+     "niet": [
+      "⟧ used by"
+     ],
+     "reden": "normen die het bedrijfsleven gebruikt"
+    }
+   },
+   "nl": {
+    "norm": {
+     "niet": [
+      "⟧ (?:van het bedrijfsleven|die (?:door|in) )"
+     ],
+     "reden": "zie standard"
+    }
+   }
+  },
+  "cra": {
+   "nl": {
+    "software": {
+     "niet": [
+      "inbegrip van ⟦[^⟧]*⟧, waarin"
+     ],
+     "reden": "deel van de titel van een andere wet"
+    }
+   }
+  },
+  "wet-kvk": {
+   "nl": {
+    "onze minister": {
+     "niet": [
+      "⟧ (?:van|voor) [A-Z]"
+     ],
+     "reden": "een andere, met name genoemde minister"
     }
    }
   }

@@ -80,8 +80,10 @@ def paren(en, nl, geldt=None, **vast):
 
 BEGIN = re.compile(r"\s*(?:\(?\w{1,4}[.)]\s*)?[‘“„\"]([^’”\"]{2,220})[’”\"]")
 
+EIDAS = definities.zelf_nummers("32014R0910", "32024R1183")
+
 class Zetter:
-    def __init__(s, eigen, reg, wet, soort):
+    def __init__(s, eigen, reg, wet, soort, zelf=()):
         """eigen: paren van de handeling zelf; reg: die van de verordening (leeg op de pagina van de verordening zelf)."""
         def soortvan(r):     # het hoofdwoord van een eigen begrip is dit begrip van de verordening
             for d in eigen:
@@ -95,13 +97,15 @@ class Zetter:
         namen = {t: {d[t].lower() for d in eigen if d.get(t)} for t in TALEN}
         s.defs = [dict(d, k=(soort, d["k"]), bron=soort, wet=wet) for d in eigen]
         s.defs += [dict(r, k=("r", r["k"]), bron="r", wet="eidas") for r in reg if not soortvan(r) and not any(r.get(t) and r[t].lower() in namen[t] for t in TALEN)]
-        s.lijst, s.n = definities.Lijst(s.defs), 0
+        s.lijst, s.n = definities.Lijst(s.defs, zelf), 0
 
     def zet(s, paar, eigen=None):
         """paar: {"en": [(houder, veld), ...], "nl": ...}, samen een lid. eigen: het nummer van het begrip dat hier wordt gedefinieerd
         (-1: geen), of None in een bijlage: elke alinea is daar een lid en de definities staan er tussen.
         Tellen de talen niet evenveel alinea's, dan alleen begrippen van meer woorden."""
         st = {t: [(h, v, x) for h, v in rij for x in stukken(h[v])] for t, rij in paar.items() if rij}
+        if eigen is None and any(definities.wijzigt_andere_wet("", [x.t for h, v, x in rij], t, s.lijst.zelf) for t, rij in st.items()):
+            return          # een bijlage met nieuwe tekst voor een andere handeling
         eig = {}
         for t, rij in st.items():
             nu, per = [], {}           # nu: de definities waar we in zitten, met hun diepte (2015/1502: "(2) ... (a) ...")
@@ -150,7 +154,7 @@ def maak(bron, uit):
         return json.load(open(os.path.join(map_, naam + ".json"), encoding="utf-8"))
     data, nl, S, C, D = lees("data"), lees("nl"), lees("struct"), lees("cons"), lees("defs", bron)
     reg = paren(D["reg"]["en"], D["reg"]["nl"])
-    z = Zetter(reg, [], "eidas", "r")
+    z = Zetter(reg, [], "eidas", "r", EIDAS)
     nummer = {x["id"]: i for i, x in enumerate(D["reg"]["en"])}
     for u in data["units"]:
         N = nl["cons"].get(u["id"]) or {"groups": [], "rows": []}
@@ -166,6 +170,7 @@ def maak(bron, uit):
     for did in S:
         eigen = D["docs"].get(did) or {"en": [], "nl": []}
         wet = did[4:]
+        zelf = EIDAS | definities._nummers(wet.replace("-", "/"))
         for blok in (S, C):
             if did not in blok:
                 continue
@@ -173,7 +178,7 @@ def maak(bron, uit):
             # "for the purposes of this Annex": de eigen begrippen alleen in de bijlagen
             alleen = any(x["k"] == "raw" and re.search(r"[Ff]or the purposes? of this Annex|toepassing van deze bijlage", x["h"]) for x in en + ned)
             eig = paren(eigen["en"], eigen["nl"])
-            buiten, binnen = Zetter([] if alleen else eig, reg, wet, "e"), Zetter(eig, reg, wet, "e")
+            buiten, binnen = Zetter([] if alleen else eig, reg, wet, "e", zelf), Zetter(eig, reg, wet, "e", zelf)
             for a, b in zip(en, ned):
                 bijlage = a["k"] == "raw" and re.search(r'id="[^"]*-annex', a["h"])
                 w = binnen if bijlage else buiten
@@ -194,6 +199,8 @@ def maak(bron, uit):
                             x["h"] = "".join(o["h"] for o in delen[j])
                     elif bijlage:
                         w.zet({"en": [(a, "h")], "nl": [(b, "h")]})
+                    continue
+                if any(definities.wijzigt_andere_wet(x.get("title") or "", [re.sub("<[^>]+>", "", s["h"]) for q in x["paras"] for s in q["segs"] if s.get("h")], t, zelf) for t, x in (("en", a), ("nl", b))):
                     continue
                 gelijk = len(a["paras"]) == len(b["paras"])
                 for i in range(max(len(a["paras"]), len(b["paras"]))):
