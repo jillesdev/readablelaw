@@ -160,9 +160,6 @@ def _doc(t, pos, taal, bijlage=False):
 def _genoemd(t, n, taal):
     if n["meer"] or not _celex_uit(n, "R"):
         return ("meer",) if n["meer"] else ("ander",)
-    # TIJDELIJK UIT: "Directive(EU) 2024/1640" zonder spatie. Het doel is zeker, maar test_links.py leest de naam dan nog niet.
-    if re.search(r"[a-z]\(", n.group()):
-        return ("ander",)
     # "Richtlijn (EU) 2016/680 en van Verordening ...": het artikel hoort bij twee handelingen
     na = t[n.end():n.end() + 90]
     if re.match(r"/(?:Regulation|Directive|Decision|Verordening|Richtlijn|Besluit)", na):
@@ -423,20 +420,8 @@ def _kaal_in_uitvoering(refs, stuk, eigen):
         if weg or (r.nr, r.lid) in elders:
             r.celex = None
 
-# TIJDELIJK UIT: hier is het doel zeker, maar test_links.py oordeelt anders. Geen link zolang dat niet is beslist; daarna kan dit weg.
-NIET_BEVESTIGD = [
-    ("32025R0327", re.compile(r"neergelegd in artikel \d+(?:, punt \d+\))?,? respectievelijk punt")),       # "artikel 3, respectievelijk punten a) en c), van Richtlijn 2011/24/EU"
-    ("32022R2554", re.compile(r"Article 6\(2\), in conjunction with point 4 of Section A")),              # wijziging van Verordening (EG) nr. 1060/2009
-    ("32023R2854", re.compile(r"(?:in relation to Articles|met betrekking tot de artikelen) 4 (?:and|en) 5 (?:thereof|daarvan)")),   # over de dataverordening zelf
-    ("32015D1984", re.compile(r"(?:list them all, in accordance with|vermeld deze dan alle; zie) (?:Article|artikel)")),   # het besluit zelf: artikel 3, leden 2 en 3
-    ("32022R1925", re.compile(r"(?:open proceedings under Article 101 or 102 TFEU|procedure uit hoofde van artikel 101 of 102 VWEU)")),
-    ("32023R0814", re.compile(r"(?:Article 3\(2\), point \(b\), but not|artikel 3, lid 2, punt b\), maar niet)")),
-]
-
 def _bepaal(r, t, voor, namen, taal, stuk, eigen, wijz, lijst, genoemd, eerste):
     d = r.doc
-    if any(eigen == c and any(m.start() <= r.wb < m.end() for m in p.finditer(t)) for c, p in NIET_BEVESTIGD):
-        return None, "niet bevestigd"
     if d[0] in ("celex", "verdrag"):
         return d[1], "genoemd"
     if d[0] in ("meer", "ander"):
@@ -517,14 +502,14 @@ BEKEND = os.path.join(HIER, "celex_bekend.json")
 
 class Adressen:
     """Adressen op EUR-Lex, alleen voor CELEX-nummers die volgens celex_bekend.json bestaan. mist: nummers die nog niet zijn
-    nagekeken; vul ze aan met test_links.py --ophalen."""
+    nagekeken; bouw_lezer.py zoekt ze na het ophalen na (celex_nazoeken.py)."""
     def __init__(self, bekend=None):
         self.bekend = json.load(open(BEKEND, encoding="utf-8")) if bekend is None else bekend
         self.mist = set()
     def bestaat(self, nr):
         if nr not in self.bekend:
             self.mist.add(nr)
-        return bool(self.bekend.get(nr))
+        return self.bekend.get(nr) is not None      # "" is een bestaande handeling zonder ELI
     def eurlex(self, r, taal):
         c = r.celex
         if len(c) == 6:             # verdrag of Handvest: het artikel zelf (12016P011)
@@ -534,5 +519,5 @@ class Adressen:
             c += f"{int(r.nr):03d}"
         return f"https://eur-lex.europa.eu/legal-content/{taal.upper()}/TXT/?uri=CELEX:{c}" if self.bestaat(c) else None
     def melding(self):
-        return ([f"LET OP: geen link naar {len(self.mist)} CELEX-nummer(s) die nog niet zijn nagekeken (test_links.py --ophalen): "
+        return ([f"LET OP: geen link naar {len(self.mist)} CELEX-nummer(s) die nog niet zijn nagekeken (bouw_alles.py --ophalen): "
                  + ", ".join(sorted(self.mist))] if self.mist else [])

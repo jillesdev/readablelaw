@@ -6,9 +6,9 @@ Gebruik: python3 bouw/bouw_alles.py [--ophalen] [DOEL.html]   (standaard site/ei
              alleen opgehaald wat nieuw is of waarvan de configuratie veranderde (ophalen_nodig.py).
 Stappen: ophalen.py (optioneel), bouwen.py, naar_interface.py (verordening),
 handelingen_naar_interface.py (uitvoeringshandelingen), zonder_etsi.py, interface/bouw_pagina.py,
-controle.py (stopt als er iets in staat dat niet online mag). Vooraf: test_omzetten.py (bekende lastige gevallen).
+celex_nazoeken.py (alleen met --ophalen: welke handelingen bestaan inmiddels), controle.py (stopt als er iets in staat dat niet online mag). Vooraf: test_omzetten.py (bekende lastige gevallen).
 Na site.py: test_leesversies.py (controle van de gebouwde site) en test_tekst.py (tekst woord voor woord tegen de bron);
-de workflow draait beide.
+daarna test_browser.py (elke pagina in de browser) en test_links.py (elke link tegen wat de zin zegt). De workflow draait ze alle vier.
 Daarna elke leesversie uit site.json met "lezer": "algemeen" via lezer/bouw_lezer.py
 (zie de README, "Twee soorten leesversies"). Met een DOEL wordt alleen eIDAS gebouwd.
 """
@@ -47,6 +47,8 @@ def main():
     stap("controle.py", doel)
     if args:
         return
+    if "--ophalen" in sys.argv:
+        stap("celex_nazoeken.py")   # nummers die eerder niet bestonden; nieuwe nummers zoekt bouw_lezer.py na
     site = json.load(open(os.path.join(os.path.dirname(HIER), "site.json"), encoding="utf-8"))
     for l in site["leesversies"]:
         if l.get("lezer") == "algemeen":

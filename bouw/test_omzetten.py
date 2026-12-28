@@ -304,6 +304,23 @@ def link_naar_een_artikel_dat_niet_bestaat():
     assert not a.eurlex(r("32099R0001"), "en") and "32099R0001" in a.melding()[0]
 
 @geval
+def nieuw_celex_nummer_nazoeken():
+    """Onbekende nummers worden bij het ophalen nagezocht. Zonder iets nieuws, of als Cellar niet antwoordt, blijft het bestand gelijk."""
+    import celex_nazoeken as c, contextlib, io, tempfile
+    with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()) as uit:
+        pad = os.path.join(d, "bekend.json")
+        c.schrijf({"32016R0679": "reg/2016/679", "32018R1972": None}, pad)
+        begin = open(pad).read()
+        def stuk(n): raise OSError("geen verbinding")
+        assert not c.vul_aan(["32026R0001"], pad, stuk) and "LET OP" in uit.getvalue() and open(pad).read() == begin
+        assert not c.vul_aan(["32016R0679"], pad, stuk)                      # al bekend: geen vraag
+        assert not c.vul_aan(["32018R1972"], pad, lambda n: {}) and open(pad).read() == begin
+        er = {"32026L0001": "dir/2026/1", "32026D0002": ""}
+        assert c.vul_aan(["32026R0001", "32026D0002"], pad, lambda n: {x: er[x] for x in n if x in er})
+        gelijk(list(c.lees(pad).items()), [("32016R0679", "reg/2016/679"), ("32018R1972", None), ("32026D0002", ""), ("32026L0001", "dir/2026/1"), ("32026R0001", None)])
+        assert links.Adressen(c.lees(pad)).bestaat("32026D0002") and not links.Adressen(c.lees(pad)).bestaat("32026R0001")
+
+@geval
 def link_met_latijnse_nummers():
     """'artikel 126bis', '5 septies, lid 1 bis' en een los 'lid' of 'punt' erachter."""
     ja = lambda nr, lid: True

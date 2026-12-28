@@ -110,4 +110,4 @@ def zet_links(w, site):
                 x = {t: v for t, v in x.items() if v}
                 if x:
                     o["x"] = x; n += sum(map(len, x.values()))
-    return n, tegen, d.adressen.melding()
+    return n, tegen, d.adressen

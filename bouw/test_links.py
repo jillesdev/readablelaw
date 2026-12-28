@@ -21,11 +21,12 @@ Waar:
 Ook gemeld, geen fout: verwijzingen zonder link, en leden waar Engels en Nederlands een ander doel hebben (LET OP).
 
 bouw/celex_bekend.json: de CELEX-nummers die in de teksten voorkomen, met hun ELI volgens het Publicatiebureau (Cellar); null als het
-document niet bestaat. De test zelf werkt zonder internet. --ophalen vraagt de nummers op die nog ontbreken en voegt ze toe.
+document niet bestaat. De test zelf werkt zonder internet. --ophalen zoekt de nummers na die nog ontbreken (celex_nazoeken.py).
 """
-import functools, http.server, json, os, re, sys, threading, time, urllib.parse, urllib.request
+import functools, http.server, json, os, re, sys, threading, time
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
+import celex_nazoeken
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 HOOFD = os.path.dirname(HIER)
@@ -52,7 +53,7 @@ NUM_RE = re.compile(NUMMER)
 SOORT_EN = r"(?P<bij>(?:(?:Commission|Council|European Parliament and Council|Framework|Implementing|Delegated)\s+)*)(?P<s>Regulation|Directive|Decision|Recommendation|Joint Action|Common Position)(?P<mv>s)?"
 SOORT_NL = (r"(?P<bij>(?:(?:Gedelegeerde|Uitvoerings)\s?)?)(?P<s>[Vv]erordening|[Rr]ichtlijn|[Bb]esluit|[Kk]aderbesluit|[Aa]anbeveling|[Bb]eschikking|[Gg]emeenschappelijk optreden)"
             r"(?P<mv>en)?")
-TUSSEN_SOORT = {"en": r"(?:\s+of the (?:Commission|Council|European Parliament and of the Council))?\s+", "nl": r"(?:\s+van (?:de Commissie|de Raad|het Europees Parlement en de Raad))?\s+"}
+TUSSEN_SOORT = {"en": r"(?:\s+of the (?:Commission|Council|European Parliament and of the Council))?(?:\s+|(?=\())", "nl": r"(?:\s+van (?:de Commissie|de Raad|het Europees Parlement en de Raad))?(?:\s+|(?=\())"}
 HANDELING = {"en": re.compile(rf"\b{SOORT_EN}{TUSSEN_SOORT['en']}{NUMMER}"), "nl": re.compile(rf"\b{SOORT_NL}{TUSSEN_SOORT['nl']}{NUMMER}")}
 SOORTLETTER = {"regulation": "R", "verordening": "R", "directive": "L", "richtlijn": "L", "decision": "D", "besluit": "D", "beschikking": "D",
                "recommendation": "H", "aanbeveling": "H", "kaderbesluit": "F", "joint action": "E", "gemeenschappelijk optreden": "E", "common position": "E"}
@@ -99,6 +100,20 @@ def soortwoord(w):
 def bijwoord(b):
     b = b.lower()
     return "gedelegeerd" if re.search("delegated|gedelegeerd", b) else "uitvoering" if re.search("implementing|uitvoering", b) else ""
+
+# woorden die in een kop met alleen hoofdletters weer gewone letters krijgen: "REFERRED TO IN ARTICLE 9(5) OF REGULATION (EU) No 910/2014"
+KOP_GROOT = {"article", "articles", "annex", "annexes", "regulation", "directive", "decision", "implementing", "delegated", "commission", "council",
+             "european", "parliament", "verordening", "richtlijn", "besluit", "uitvoeringsverordening", "uitvoeringsbesluit", "gedelegeerde", "raad", "commissie",
+             "treaty", "charter", "convention", "protocol", "agreement", "union", "handvest", "verdrag", "unie"}
+KOP_KLEIN = {"of", "to", "the", "this", "that", "in", "and", "or", "point", "points", "paragraph", "paragraphs", "referred", "artikel", "artikelen", "bijlage", "bijlagen",
+             "lid", "leden", "punt", "punten", "onder", "van", "bij", "de", "het", "deze", "dit", "die", "dat", "en", "bedoeld", "nr"}
+
+def gewone_letters(t):
+    """Een kop in hoofdletters zo schrijven dat de herkenning hem leest; even lang, dus de plaatsen blijven kloppen."""
+    los = re.findall(r"[^\W\d_]{3,}", t)
+    if not los or sum(w.isupper() for w in los) < 0.7 * len(los):
+        return t
+    return re.sub(r"[A-Z]{2,}", lambda m: m.group(0).capitalize() if m.group(0).lower() in KOP_GROOT else m.group(0).lower() if m.group(0).lower() in KOP_KLEIN or len(m.group(0)) > 6 else m.group(0), t)
 
 def handelingen(t, taal):
     """Alle met nummer genoemde handelingen, ook de tweede en derde in een opsomming ('Regulations (EU) No 1093/2010, (EU) No 1094/2010 and ...')."""
@@ -218,7 +233,7 @@ def na_koppel(t, q, taal, vz="of"):
 ART_WOORD = {"en": re.compile(r"\b(?P<w>[Aa]rticle|ARTICLE|Art\.)(?P<mv>s|S)?\s+(?=\d)"), "nl": re.compile(r"\b(?P<w>[Aa]rtikel|ARTIKEL|[Aa]rt\.)(?P<mv>en|EN)?\s+(?=\d)")}
 NUMM = {"en": re.compile(r"(?P<n>\d+[a-z]{0,2})(?![\w/])(?P<l>(?:\s?\(\w{1,5}\))*)"),
         "nl": re.compile(rf"(?P<n>\d+(?:[a-z]{{1,2}}\b|\s?(?:{LAT})\b)?)(?![\w/])(?P<l>(?:\s?\(\w{{1,5}}\))*)")}
-VOEG = re.compile(r"(?:[\s,]|\band/or\b|\ben/of\b|\band\b|\bor\b|\bto\b|\ben\b|\bof\b|\btot en met\b|\btot\b|\bas well as\b|\balsmede\b|\bjuncto\b|\bevenals\b|\bin conjunction with\b|\bread in conjunction with\b|\bet seq\b\.?|\ben (?:verder|volgende)\b|\be\.v\.|[–-])+")
+VOEG = re.compile(r"(?:[\s,]|\band/or\b|\ben/of\b|\band\b|\bor\b|\bto\b|\ben\b|\bof\b|\btot en met\b|\btot\b|\bas well as\b|\balsmede\b|\bjuncto\b|\bevenals\b|\brespectively\b|\brespectievelijk\b|\bonderscheidenlijk\b|\bbut not\b|\bmaar niet\b|\bin conjunction with\b|\bread in conjunction with\b|\bet seq\b\.?|\ben (?:verder|volgende)\b|\be\.v\.|[–-])+")
 DETAILWOORD = {"en": re.compile(r"(?:(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|last|introductory|and|or|to|,)\s+)*(?P<w>paragraphs?|points?|subparagraphs?|sub-paragraphs?|indents?|sentences?|letters?|items?|parts?|part|wording|phrase|introductory (?:part|wording|phrase)|alternatives?|clause)\b"),
                "nl": re.compile(r"(?:(?:eerste|tweede|derde|vierde|vijfde|zesde|zevende|achtste|laatste|inleidende|aanhef|en|of|tot en met|,)\s+)*(?P<w>leden|lid|punten|punt|onder|onderdeel|onderdelen|alinea['’]s|alinea|streepjes?|zin|zinnen|letters?|aanhef en|aanhef|inleidende (?:formule|zin)|sub)(?![\w-])")}
 LABEL = {"en": re.compile(r"\(\w{1,5}\)(?:\(\w{1,5}\))*"), "nl": re.compile(rf"(?:\(?(?:[a-z]{{1,4}}|\d{{1,3}}[a-z]?)(?:\s(?:{LAT}))?\)|\(\w{{1,5}}\))+")}
@@ -231,6 +246,9 @@ class Artikel:
     __slots__ = ("b", "e", "n", "lid", "groep", "sleutel")
     def __init__(s, b, e, n, lid):
         s.b, s.e, s.n, s.lid = b, e, n, lid
+
+# "Article 6(2), in conjunction with point 4 of Section A of Annex I": dat punt hoort bij de bijlage, niet bij het artikel
+BIJLAGEDEEL = re.compile(r"(?:the |de |het )?(?:points?|punten|punt|paragraphs?)\s+\S+\s+(?:of|in|van)\s+(?:the |de |het )?(?:(?:Section|Part|[Aa]fdeling|[Dd]eel)\s+[A-Z\d]+\s+(?:of|van|to|bij)\s+)?(?:[Aa]nnex|[Bb]ijlage)\b")
 
 def ter_is_voorzetsel(t, m):
     """'artikel 10 ter waarborging van' is geen artikel 10 ter."""
@@ -265,6 +283,8 @@ def groepen(t, taal):
             v = VOEG.match(t, q)
             if v:
                 q = v.end()
+            if v and BIJLAGEDEEL.match(t, q):
+                break
             d = DETAILWOORD[taal].match(t, q)
             if d:
                 modus = "lid" if re.match(r"paragraph|lid|leden|points?$|punt|onder|sub-?paragraph|letter|item", d.group("w")) else modus
@@ -298,7 +318,7 @@ def groepen(t, taal):
                 p = l.end(); continue
             m = NUMM[taal].match(t, q)
             # "Article 68, 76 or 78", "Article 6 and 9 of ...": na een enkelvoud alleen als er na het getal weer een verwijswoord of leesteken komt
-            if m and v and (k.group("mv") or re.match(r"\s*(?:[,.;:)]|$|(?:and|or|en|of|van|in|shall|may|is|are|bedoeld|genoemd|vastge|to|tot)\b)", t[m.end():])):
+            if m and v and (k.group("mv") or re.match(r"\s*(?:[,.;:)]|$|(?:and|or|en|of|van|in|shall|may|is|are|bedoeld|genoemd|vastge|to|tot|TFEU|TEU|VWEU|VEU)\b)", t[m.end():])):
                 if re.match(r"\s*(?:days|months|years|dagen|maanden|jaar|January|February|March|April|May|June|July|August|September|October|November|December)\b", t[m.end():]):
                     break
                 p = q; continue
@@ -321,7 +341,7 @@ BIJL_DETAIL = (r"(?:\s*,?\s*(?:(?:and|or|to|en|of|tot en met)\s+)?(?:(?:the |de 
                r"(?:Sections?|Parts?|Chapters?|Tables?|points?|paragraphs?|items?|columns?|rows?|[Aa]fdeling(?:en)?|[Dd]eel|[Dd]elen|[Hh]oofdstuk(?:ken)?|[Tt]abel(?:len)?|punten|punt|onderdeel|kolom|rij|lid|leden|indent|streepje|alinea|subparagraph|sentence)\b"
                r"(?:\s+(?:\(?[A-Z]\b\)?|\(?\d+(?:\.\d+)*[a-z]?\b\)?|\(?[a-z]{1,3}\)|[IVX]+\b)(?:\.\d+)*(?:\([a-z\d]{1,4}\))*(?:\s*(?:,|and|or|to|en|of|tot en met|\s)\s*(?:\(?[A-Z]\b\)?|\(?\d+(?:\.\d+)*[a-z]?\b\)?|\(?[a-z]{1,3}\)|[IVX]+\b)(?:\([a-z\d]{1,4}\))*)*)?)*")
 BIJL_WOORD = {"en": re.compile(r"\b(?P<w>[Aa]nnex(?:es)?|ANNEX(?:ES)?)\s+" + BIJL_LIJST + BIJL_DETAIL), "nl": re.compile(r"\b(?P<w>[Bb]ijlagen?|BIJLAGEN?)\s+" + BIJL_LIJST + BIJL_DETAIL)}
-SAMEN = re.compile(r"(?:[\s,]|and/or|en/of|and|or|en|of|as well as|alsmede|juncto|evenals|(?:read )?in conjunction with|in samenhang (?:gelezen )?met|to|tot en met|de|the|respectively|onderscheidenlijk|respectievelijk|" + ZIJDELINGS + r"|in|van|with|met)*")
+SAMEN = re.compile(r"(?:[\s,]|and/or|en/of|and|or|en|of|as well as|alsmede|juncto|evenals|(?:read )?in conjunction with|in samenhang (?:gelezen )?met|to|tot en met|de|the|respectively|onderscheidenlijk|respectievelijk|" + ZIJDELINGS + r"|in|van|with|met|(?:points?|punten|punt|paragraphs?)\s+\S+\s+(?:of|in|van)\s+(?=(?:the |de |het )?(?:Section|Part|[Aa]fdeling|[Dd]eel|[Aa]nnex|[Bb]ijlage)\b)|(?:Section|Part|[Aa]fdeling|[Dd]eel)\s+[A-Z\d]+\s+(?:of|van|to|bij)\s+(?=(?:the |de |het )?(?:[Aa]nnex|[Bb]ijlage)\b))*")
 # "Articles 8, 11 to 17 and Part V, Titles 1, 2 and 3 of Regulation ...": een deel of hoofdstuk als staart van dezelfde opsomming
 STAART = re.compile(SAMEN.pattern + r"(?:[Pp]arts?|[Tt]itles?|[Cc]hapters?|[Ss]ections?|[Rr]ecitals?|[Dd]eel|[Dd]elen|[Tt]itels?|[Hh]oofdstuk(?:ken)?|[Aa]fdeling(?:en)?|[Oo]verweging(?:en)?)\s+(?:[IVXL]+[a-z]?|\d+|[A-Z])\b(?:(?:\s*,\s*(?:and |or |en |of )?|\s(?:and|or|to|en|of|tot en met)\s)(?:[IVXL]+[a-z]?|\d+|[A-Z])\b)*")
 
@@ -344,13 +364,16 @@ VERDRAG_LOS = {"en": re.compile(r"\bTreaty on the Functioning of the European Un
 
 VERDRAG_VERDER = {"en": re.compile(r"\b(?:European |United Nations |UN |[A-Z]\w+ )?Convention\b(?: (?:for|on|of|against)\b[^,;.:()]{0,120})?"), "nl": re.compile(r"\b(?:Europees |VN-)?[Vv]erdrag (?:tot|inzake|van|tegen)\b(?! de werking| betreffende)[^,;.:()]{0,120}|\bEVRM\b")}
 
+# "amending Regulations ... and (EC) No 216/2008 of the European Parliament and of the Council and Council Regulation (EEC) No 3922/91"
+TITEL_VERDER = re.compile(r"(?: of the European Parliament and of the Council| of the Council| van het Europees Parlement en de Raad| van de (?:Raad|Commissie))?,?\s+(?:and|en)\s+(?:van\s+)?(?:de\s+)?")
+
 def genoemd(t, taal):
     """Alle genoemde handelingen en verdragen, met een vlag voor wat alleen in de titel van een ander staat ('amending Regulation ...')."""
     uit = []
     vorige_titel = False
     for g in handelingen(t, taal):
         voor = t[max(0, g.b - 60):g.b]
-        titel = bool(IN_TITEL.search(voor)) or (vorige_titel and bool(re.search(r"(?:,|\band|\ben)\s+$", voor)) and g.b - uit[-1][0].e < 12)
+        titel = bool(IN_TITEL.search(voor)) or (vorige_titel and bool(re.search(r"(?:,|\band|\ben)\s+$", voor)) and (g.b - uit[-1][0].e < 12 or bool(TITEL_VERDER.fullmatch(t[uit[-1][0].e:g.b]))))
         uit.append((g, titel)); vorige_titel = titel
     for m in VERDRAG_VERDER[taal].finditer(t):
         uit.append((Genoemd(m.start(), m.end(), ZEKER_ANDERS + m.group(0)[:40], "verdrag"), False))
@@ -431,6 +454,8 @@ VOOROP = {"en": re.compile(r"(?:\s*\(\d+\))?(?:\s+of the European Parliament and
 ZIJN = {"en": re.compile(r"\b(?:its|their)\s+$"), "nl": re.compile(r"\b(?:(?:in|van|met|op|bij) zijn|haar|hun)\s+$")}
 VOOROP_WOORD = re.compile(r"in particular|notably|specifically|namely|especially|including|met name|in het bijzonder|meer bepaald|inzonderheid|namelijk|waaronder|\($|,\s*$")
 
+# "General Comment No 2(2014) – Article 9: Accessibility": het artikel staat in de titel van een ander stuk
+TITEL_NUMMER = re.compile(r"\b(?:No|nr\.?|Nr\.?)\s*\d+\s*\(\d{4}\)\s*[–—,:-]\s*$")
 NIET_EIGEN = {"artikel van meer dan een andere handeling tegelijk", "die verordening kan op meer dan een andere handeling slaan", "punt in een lijst na meer dan een andere wet",
               "wijzigingsbesluit: artikel of bijlage van een van de gewijzigde wetten"}
 BIJLAGE_WIJZIG = {"en": re.compile(r"\W*(?:(?:in|to) )?(?:the )?$|\b(?:inserted|added) as (?:the )?(?:new )?$", re.I), "nl": re.compile(r"\W*(?:(?:in|aan) )?(?:de )?$|\b(?:ingevoegd|toegevoegd) als (?:de )?(?:nieuwe )?$", re.I)}
@@ -438,6 +463,7 @@ BIJLAGE_WIJZIG = {"en": re.compile(r"\W*(?:(?:in|to) )?(?:the )?$|\b(?:inserted|
 def verwijzingen_in(regels, taal, act, plaats, titel, bestaat):
     """Alle verwijzingen in de regels van een artikel, bijlage of overweging. bestaat(celex, soort, nummer, lid) -> True, False of None (onbekend)."""
     uit = []
+    regels = [{**r, "t": gewone_letters(r["t"])} for r in regels]
     wijz = gewijzigde_wet(regels, taal, titel) if plaats != "overweging" else [None] * len(regels)
     eigen_artikelen = plaats == "bijlage" and any(not r["tabel"] and re.match(r"\s*(?:Article|Artikel|ARTICLE|ARTIKEL)\s+\d+\s*(?:$|[.:\n])", r["t"]) for r in regels)
     citaat = False
@@ -491,7 +517,9 @@ def verwijzingen_in(regels, taal, act, plaats, titel, bestaat):
                             vm = voor[-1][0]
                     zijn = ZIJN[taal].search(t[:g["b"]])
                     ander = [x_ for x_, ti in voor if x_.doc != act.celex and x_.soort != "verdrag"]
-                    if zijn and act.adequaat and plaats != "artikel":
+                    if g["soort"] == "art" and TITEL_NUMMER.search(t[:g["b"]]):
+                        doc, hoe = ZEKER_ANDERS + "stuk met een eigen nummer", "titel"
+                    elif zijn and act.adequaat and plaats != "artikel":
                         doc, hoe = ZEKER_ANDERS + "buitenlands recht", "adequaatheid"
                     elif zijn and not wijz[i]:
                         zin = max([0] + [m.end() for m in ZIN_EIND.finditer(t) if m.end() <= g["b"]])
@@ -556,6 +584,14 @@ def verwijzingen_in(regels, taal, act, plaats, titel, bestaat):
         for g in handelingen(t, taal):
             verw.append(Verw(g.b, g.e, g.b, "handeling", None, None, g.doc, "" if g.doc else "nummer van de handeling niet eenduidig", "genoemd"))
         uit.append(verw)
+    # Een nummer dat deze wet niet heeft, vlak na hetzelfde nummer met de naam van een wet erbij: een formulier dat eerst "Article 7(a)(i),
+    # (ii) or (iii) of Regulation (EU) No 910/2014" schrijft en in de vakjes eronder alleen "Article 7(a)(i)".
+    for i, l in enumerate(uit):
+        for v in l:
+            if v.doc is None and v.reden.startswith(("deze wet heeft geen", "losse vermelding")):
+                eerder = {x.doc for k in uit[max(0, i - 5):i] for x in k if x.soort == v.soort and x.n == v.n and x.doc and x.hoe == "genoemd"}
+                if len(eerder) == 1:
+                    v.doc, v.reden, v.hoe = eerder.pop(), "", "eerder genoemd"
     # Noemt dit stuk ook kale artikelen met een nummer dat deze wet niet heeft (een bijlage bij een uitvoeringshandeling die over de
     # artikelen van de wet zelf gaat), dan is ook een nummer dat toevallig wel bestaat niet zeker.
     hoogste = max([int(re.match(r"art-(\d+)", u).group(1)) for u in act.eenheden if re.match(r"art-\d", u)] or [0])
@@ -632,6 +668,10 @@ def duid(q, regels, i, pos, taal, act, geciteerd, plaats):
             return ZEKER_ANDERS + "buitenlands recht", "", "adequaatheid"
         if s == "daarvan" and not genoemd(t[zin:], taal) and (DEZE[taal].search(t[zin:]) or re.search(r"\b(?:This|this|Deze|deze|Dit|dit) (?:Section|Chapter|Title|Part|afdeling|hoofdstuk|titel|deel)\b", t[zin:])):
             return act.celex, "", "eigen"   # "does not comply with this Directive, in particular Articles 21 and 23 thereof"
+        if s == "daarvan":   # "a service falling within the scope of this Regulation, in particular in relation to Articles 4 and 5 thereof": het dichtstbij genoemde
+            deze = [m.end() for m in DEZE[taal].finditer(t, zin)]
+            if deze and deze[-1] > max([g.e for g, _ in genoemd(t, taal)] + [0]):
+                return (geciteerd or act.celex), "", "eigen"
         d, reden = terugwijzing(regels, i, pos, taal, soort, bij)
         if reden == "die verordening kan op meer dan een handeling slaan" and act.celex not in {g.doc for g, _ in genoemd(t[zin:], taal)} and not DEZE[taal].search(t[zin:]):
             reden = "die verordening kan op meer dan een andere handeling slaan"
@@ -963,8 +1003,9 @@ def taalvergelijk(per_eenheid, bestaat):
     for sleutel, talen in per_eenheid.items():
         if len(talen) < 2:
             continue
-        zeker = {}
+        zeker, twijfel = {}, {}
         for t, (act, verw) in talen.items():
+            twijfel[t] = {(v.soort, v.n) for l in verw for v in l if v.soort != "handeling" and v.doc is None and not v.reden.startswith(("deze wet", "lid bestaat", "'the Regulation'", "thereof zonder"))}
             z = defaultdict(set); kaal = defaultdict(int)
             for l in verw:
                 for v in l:
@@ -989,6 +1030,9 @@ def taalvergelijk(per_eenheid, bestaat):
                         continue
                     o = ander.get((v.soort, v.n))
                     if not o:
+                        # de andere taal noemt hetzelfde artikel, maar laat zien dat het niet zeker van de eigen wet is
+                        if v.hoe.startswith("kaal") and v.doc == act.celex and (v.soort, v.n) in twijfel["nl" if t == "en" else "en"]:
+                            v.doc, v.reden = None, "in de andere taal is niet zeker van welke wet dit artikel is"
                         continue
                     docs = {d for d, k in o}
                     if v.hoe == "wijziging":
@@ -1021,7 +1065,7 @@ def hoort_bij(verw, b, e, t):
         return min(art, key=lambda v: v.nb)
     return min((v for v in raak if v.soort == "handeling"), key=lambda v: abs(v.b - b), default=None)
 
-VOORZETSEL = re.compile(r"(?:pursuant to|under|referred to in|in accordance with|provided for in|laid down in|set out in|within the meaning of|op grond van|krachtens|overeenkomstig|uit hoofde van|in de zin van|bedoeld in)(?: de| het| the)?\s*$")
+VOORZETSEL = re.compile(r"(?:pursuant to|defined in|gedefinieerd in|omschreven in|under|referred to in|in accordance with|provided for in|laid down in|set out in|within the meaning of|op grond van|krachtens|overeenkomstig|uit hoofde van|in de zin van|bedoeld in)(?: de| het| the)?\s*$")
 
 SAMEN_LOS = re.compile(r"(?:,? (?:lid|leden|punten?|onder|points?)\s[^,;.]{1,12})*[\s,]*(?:(?:and|en|or|of)\s+)?(?:(?:the|de)\s+)?")
 
@@ -1066,6 +1110,8 @@ def zelfde_opsomming(alles):
                     vorige = v
                     continue
                 vz = VOORZETSEL.search(t[:v.b])
+                # "corruption as defined in Article 4(2) and misappropriation as defined in Article 4(3) of that Directive": ook als niet vaststaat welke
+                later += [x for x in l if x.soort == "art" and v.e < x.b < eind and x.doc is None and x.niet == act.celex]
                 for x in later:
                     vz2 = VOORZETSEL.search(t[:x.b])
                     if vz and vz2 and vz.group(0).split()[0] == vz2.group(0).split()[0] and re.match(r"(?:, (?:and |en )?(?:of|van) | (?:and|en) (?!\d|Article|artikel))", t[groep_eind(l, v, t):x.b]) and not re.search(r"\b(?:shall|may|should|is|are|kan|kunnen|moet|moeten|zijn|wordt|worden|stelt|stellen)\b|;", t[v.e:x.b]):
@@ -1145,18 +1191,18 @@ def controleer_paneel(w, delen, bekend):
                 bron = "reg" if x["k"] == "r" else x["src"]
                 gevonden, plekken = None, 0
                 at = x.get("at") or ""
-                for u, t, plek, vs, heel in teksten[bron, taal]:
-                    if x["k"] == "r" and u != x["src"]:
-                        continue
-                    if x["k"] == "d" and at.startswith(bron + "-art") and u != at[len(bron) + 1:] and not at[len(bron) + 1:].startswith(u + "-"):
-                        continue
-                    # het citaat kan over meer regels lopen: zoek met zoveel tekst ervoor en erna als in deze regel past
-                    for v_, n_ in ((60, 40), (60, 0), (12, 12), (0, 40), (0, 12), (12, 0)):
+                # het citaat kan over meer regels lopen: zoek eerst in elke regel met veel tekst ervoor en erna, dan met steeds minder
+                for v_, n_ in ((60, 40), (60, 0), (12, 12), (0, 40), (0, 12), (12, 0), (6, 1)):
+                    for u, t, plek, vs, heel in teksten[bron, taal]:
+                        if x["k"] == "r" and u != x["src"]:
+                            continue
+                        if x["k"] == "d" and at.startswith(bron + "-art") and u != at[len(bron) + 1:] and not at[len(bron) + 1:].startswith(u + "-"):
+                            continue
                         p = t.find(voor[-v_:] + kern + na[:n_]) if v_ else t.find(kern + na[:n_])
                         if p >= 0 and kern:
                             b = p + (len(voor[-v_:]) if v_ else 0)
-                            vv = hoort_bij(vs, plek[b], plek[b + len(kern) - 1] + 1, heel)
-                            gevonden, plekken = vv or gevonden, plekken + 1
+                            gevonden, plekken = hoort_bij(vs, plek[b], plek[b + len(kern) - 1] + 1, heel) or gevonden, plekken + 1
+                        if gevonden:
                             break
                     if gevonden:
                         break
@@ -1225,27 +1271,6 @@ def controleer_bwb(map_, delen, w):
 
 # ================================================================ Cellar
 
-def vraag_cellar(nummers):
-    """{CELEX: ELI-pad of ''} voor de nummers die bestaan; een vraag per 150 nummers aan het SPARQL-punt van het Publicatiebureau."""
-    uit = {}
-    for i in range(0, len(nummers), 150):   # geen naam of adres van de maker in het verzoek
-        q = ("PREFIX cdm:<http://publications.europa.eu/ontology/cdm#> PREFIX xsd:<http://www.w3.org/2001/XMLSchema#> SELECT ?c ?eli WHERE { VALUES ?c { "
-             + " ".join(f'"{c}"^^xsd:string' for c in nummers[i:i + 150]) + " } ?w cdm:resource_legal_id_celex ?c . OPTIONAL { ?w cdm:resource_legal_eli ?eli } }")
-        for poging in range(4):
-            try:
-                r = urllib.request.Request("http://publications.europa.eu/webapi/rdf/sparql", urllib.parse.urlencode({"query": q}).encode(),
-                                           {"Accept": "application/sparql-results+json", "User-Agent": "python-urllib"})
-                d = json.load(urllib.request.urlopen(r, timeout=90)); break
-            except Exception:
-                if poging == 3:
-                    raise
-                time.sleep(5 * (poging + 1))
-        for x in d["results"]["bindings"]:
-            m = re.search(r"/eli/([a-z_]+/\d{4}/\d+)", x.get("eli", {}).get("value", ""))
-            uit[x["c"]["value"]] = (m.group(1) if m else "") or uit.get(x["c"]["value"], "")
-        time.sleep(1)
-    return uit
-
 def alle_celex(paginas, w):
     """Elk CELEX-nummer dat in de teksten wordt genoemd."""
     uit = {a.celex for a in w.per_celex.values() if re.match(r"3\d{4}[A-Z]", a.celex)}
@@ -1253,7 +1278,7 @@ def alle_celex(paginas, w):
         for hid, taal, stand, regels in delen:
             if taal:
                 for r in regels:
-                    uit |= {g.doc for g in handelingen(r["t"], taal) if g.doc}
+                    uit |= {g.doc for g in handelingen(gewone_letters(r["t"]), taal) if g.doc}
                     uit |= {m.group(2) for m in (EUR.match(l[2]) for l in r["links"]) if m and m.group(2)[0] == "3"}
     return uit
 
@@ -1285,13 +1310,8 @@ def main():
     bekend = json.load(open(BEKEND, encoding="utf-8")) if os.path.exists(BEKEND) else {}
     nieuw = sorted(alle_celex(paginas, w) - set(bekend))
     if ophalen and nieuw:
-        gevonden = vraag_cellar(nieuw)
-        bekend.update({c: gevonden.get(c) for c in nieuw})
-        # bestaat een nummer niet, dan kan de wet de verkeerde soort noemen: vraag hetzelfde nummer ook voor de andere soorten
-        bekend.update(vraag_cellar(sorted({c[:5] + x + c[6:] for c in nieuw if c not in gevonden and re.fullmatch(r"3\d{4}[RLD]\d{4}", c) for x in "RLD"} - set(bekend))))
-        with open(BEKEND, "w", encoding="utf-8") as f:
-            f.write("{\n" + ",\n".join(f"{json.dumps(c)}: {json.dumps(bekend[c])}" for c in sorted(bekend)) + "\n}\n")
-        print(f"  celex_bekend.json: {len(nieuw)} nummers opgevraagd, {len(nieuw) - len(gevonden)} bestaan niet")
+        celex_nazoeken.vul_aan(nieuw)
+        bekend = celex_nazoeken.lees()
     elif nieuw:
         print(f"LET OP test_links: {len(nieuw)} CELEX-nummers staan niet in celex_bekend.json (draai met --ophalen): {' '.join(nieuw[:8])}")
     w.per_eli = {e: c for c, e in bekend.items() if e}

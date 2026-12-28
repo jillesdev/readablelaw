@@ -12,10 +12,6 @@ import html, json, os, re
 LINK = re.compile(r'<a class="xref" href="#((?:art|annex)-[^"]+)">(.*?)</a>', re.S)
 RUIM = 150          # tekens voor en na de link in het citaat
 
-# TIJDELIJK UIT: de link in de tekst klopt en staat aan, maar test_links.py vindt dit citaat in het paneel niet terug (artikel 45 septies,
-# lid 1, punt a). Weg zodra de test het herkent.
-NIET_BEVESTIGD = ("die van <b>bijlage VII</b>;",)
-
 def kaal(h):
     h = re.sub(r'<sup class="fn">.*?</sup>', "", h)
     return html.unescape(re.sub(r"<[^>]+>", "", h))
@@ -56,7 +52,7 @@ def maak(bron, uitmap):
     refs = {"en": {}, "nl": {}}
     def zet(taal, k, src, at, lab, h):
         for doel, s in citaten(h):
-            if doel in eenheid and eenheid[doel] != src and not any(x in s for x in NIET_BEVESTIGD):
+            if doel in eenheid and eenheid[doel] != src:
                 refs[taal].setdefault(eenheid[doel], []).append({"k": k, "src": src, "at": at, "lab": lab, "tgt": doel, "s": s})
     tekst = lambda segs: " ".join(s["h"] for s in segs if not s.get("del"))
     for u in data["units"]:

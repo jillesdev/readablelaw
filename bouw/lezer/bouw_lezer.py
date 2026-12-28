@@ -6,7 +6,7 @@ Gebruik: python3 bouw/lezer/bouw_lezer.py NAAM [--ophalen]
   --ophalen  eerst de teksten opnieuw ophalen bij Cellar
 
 Stappen: ophalen.py (optioneel) naar bouw/alle-NAAM/, bouwen.py naar bouw/gegevens-NAAM/,
-naar_lezer.py, de pagina samenstellen uit template.html, lezer.css en lezer.js, en controle.py.
+naar_lezer.py, de links (lezer_links.py; na het ophalen vult celex_nazoeken.py onbekende CELEX-nummers aan), de pagina samenstellen uit template.html, lezer.css en lezer.js, en controle.py.
 Schrijft site/<map>/index.html. Zie de README, "Twee soorten leesversies".
 """
 import html, json, os, re, subprocess, sys
@@ -81,6 +81,7 @@ def main():
     blok = os.path.join(BOUW, f"lezer-{naam}.json")
     sys.path.insert(0, BOUW)
     from ophalen_nodig import nodig
+    import celex_nazoeken
     bwb = json.load(open(cfg, encoding="utf-8")).get("bron") == "bwb"
     ophaler = os.path.join(BOUW, "ophalen_bwb.py" if bwb else "ophalen.py")
     bronnaam = "overheid.nl (BWB)" if bwb else "Cellar"
@@ -107,9 +108,14 @@ def main():
     # links in de tekst, ook naar wetten die in een andere leesversie op deze site staan (links.py)
     w = json.loads(lees(blok))
     if not bwb:
-        n, tegen, meld = lezer_links.zet_links(w, andere_leesversies(site, lv))
+        andere = andere_leesversies(site, lv)
+        n, tegen, adressen = lezer_links.zet_links(w, andere)
+        # nieuwe teksten noemen soms een handeling die nog niet in celex_bekend.json staat: nazoeken en de links opnieuw bepalen
+        if opgehaald and adressen.mist and celex_nazoeken.vul_aan(adressen.mist):
+            w = json.loads(lees(blok))
+            n, tegen, adressen = lezer_links.zet_links(w, andere)
         print(f"Links: {n}" + (f"; {tegen} keer geen link omdat Engels en Nederlands elkaar tegenspreken" if tegen else ""))
-        for m in meld:
+        for m in adressen.melding():
             print(m)
     # toelichtingen: per artikel het aantal in de pagina, de tekst in een los bestand dat pas bij een klik laadt
     if os.path.exists(toel) and json.load(open(cfg, encoding="utf-8")).get("toelichtingen"):
