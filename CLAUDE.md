@@ -17,7 +17,7 @@ Leesbare versies van wetgeving op https://readablelaw.eu: de actuele tekst, wijz
 1. **Openbaar.** De repository en de site zijn openbaar. Geen enkel spoor naar de werkgever van de maker: niet in pagina's, commits, README of code. De verboden termen staan in `VERBODEN` in `bouw/controle.py`. Alleen in de wettekst zelf mag de werkgever voorkomen (`--wettekst`, nu alleen bij het Handelsregister). Geen geheimen of tokens in de repository.
 2. **De eigen werkdocumenten nooit committen**: `Werknotitie.md`, `Plan.md`, `Verloop.md` en `Andere sites.md`. Ze staan in `.gitignore` en dat blijft zo.
 3. **Geen ETSI-tekst**, alleen nummer, titel en link naar etsi.org (auteursrecht). ARF-tekst mag, onder CC BY 4.0 met naamsvermelding.
-4. **eIDAS blijft gelijk.** Na elke wijziging in de gedeelde bouwstraat (`bouwen.py`, `omzetten.py`, `koppelen.py`, `markeren.py`, `ophalen.py`, `eu_wetgeving.py`) bouw je eIDAS opnieuw en vergelijk je `site/eidas/index.html` byte voor byte met de versie van vóór de wijziging. Een verschil is alleen goed als het bedoeld is, en dan meld je het.
+4. **eIDAS blijft gelijk.** Na elke wijziging in de gedeelde bouwstraat (`bouwen.py`, `omzetten.py`, `koppelen.py`, `markeren.py`, `ophalen.py`, `eu_wetgeving.py`, `celex_nazoeken.py`, `links.py`, `verwezen_vanuit.py`, `definities.py` met `definities.json`, `definities_eidas.py`) bouw je eIDAS opnieuw en vergelijk je `site/eidas/index.html` byte voor byte met de versie van vóór de wijziging. Een verschil is alleen goed als het bedoeld is, en dan meld je het.
 5. **Twee interfaces gelijk houden.** eIDAS (`bouw/interface/`) en de algemene lezer (`bouw/lezer/`) delen huisstijl, kopbalk en opmaak. Een wijziging in de een pas je in de ander mee aan, of je meldt waarom niet. Wat beide nodig hebben (kleuren, thema, taal, zijpaneel, definitiepopup, wisselmenu, kopbalkknoppen) staat in `bouw/gedeeld/`; de startpagina leest het palet daar ook; zet het daar en niet opnieuw in een van beide. Let op: de gedeelde opmaak staat vóór de eigen opmaak, dus een eigen regel met dezelfde specificiteit wint.
 6. **Altijd de nieuwste tekst**, ook als die pas later van toepassing wordt. Een eigen consolidatie heet nooit officieel: de lezer meldt het en heeft een vinkje voor alleen de officiële tekst.
 7. **Bronnen.** EU-wetgeving komt van het Publicatiebureau (Cellar), niet van EUR-Lex. Nederlandse wetgeving komt uit het Basiswettenbestand (repository.officiele-overheidspublicaties.nl). Toelichtingen komen uit de officiële bekendmakingen (SRU van repository.overheid.nl).
@@ -33,6 +33,8 @@ Leesbare versies van wetgeving op https://readablelaw.eu: de actuele tekst, wijz
 .venv/bin/python bouw/test_leesversies.py        # controle van de gebouwde site; --eidas OUD.html voor regel 4
 .venv/bin/python bouw/test_tekst.py              # tekst van elke leesversie woord voor woord tegen de bron
 .venv/bin/python bouw/test_browser.py [MAP]      # elke pagina in de browser (Playwright, lokaal met Chrome), 2 minuten
+.venv/bin/python bouw/test_links.py [MAP]        # elke link: juiste wet en juist artikel; --stand legt het aantal links opnieuw vast
+.venv/bin/python bouw/test_definities.py [MAP]   # elk begrip met een stippellijn: geldt die definitie daar
 python3 -m http.server 8765 --bind 127.0.0.1 -d site   # bekijken op http://localhost:8765
 ```
 
@@ -42,7 +44,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 -d site   # bekijken op http://loca
 - Elke bouw eindigt met `controle.py`. Een bouw die daar stopt, gaat niet online. Los de oorzaak op en zet de controle nooit uit.
 - Bekijk een wijziging in de lezer in Engels, Nederlands en EN+NL, op desktop en op telefoonbreedte (390 px), in licht en donker. Bekijk het resultaat zelf voordat je zegt dat het klaar is.
 - Lees het bouwverslag op regels met **LET OP**: daar staan onderdelen die niet automatisch zijn verwerkt.
-- Na een wijziging in de bouwstraat: draai `test_leesversies.py`. Een fout die je oplost, krijgt een geval in `test_omzetten.py`, zodat hij niet terugkomt.
+- Na een wijziging in de bouwstraat: draai `test_leesversies.py`, `test_links.py` en `test_definities.py`. De laatste twee gebruiken bewust niet de herkenning van `links.py` en `definities.py`, zodat ze elkaars fouten zien. Een fout die je oplost, krijgt een geval in `test_omzetten.py`, zodat hij niet terugkomt.
 
 ## Git en publiceren
 
