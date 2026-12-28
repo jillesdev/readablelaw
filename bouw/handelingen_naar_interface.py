@@ -14,6 +14,9 @@ import json, os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from omzetten import omzetten, normaliseren
 from koppelen import koppel
+import links, verwezen_vanuit
+
+EIDAS = "32014R0910"
 
 ROM = {"I": 1, "V": 5, "X": 10}
 
@@ -23,35 +26,39 @@ def esc(t):
 def did_van(celex):
     return f"cir-{celex[1:5]}-{int(celex[6:10])}"
 
+# de vormen waarbij de hele verwijzing een link is: "Article 5a(5), point (a), of Regulation (EU) No 910/2014"; niet bij meer leden tegelijk
+STAART = {"en": re.compile(r"(?:\([a-z0-9]+\))*(?:,? (?:(?:first|second|third) subparagraph, )?points? \([a-z0-9]+\)(?: (?:and|to) \([a-z0-9]+\))?,?)? of "),
+          "nl": re.compile(r"(?:, (?:punt|onder) [a-z0-9]+\)?)?,? van ")}
+
 class Linker:
-    def __init__(self, docs, etsi):
-        self.docs, self.etsi = docs, etsi
+    """Zet een tekst om naar html met links: "Article 5a(5) of Regulation (EU) No 910/2014" naar dat artikel of lid op de pagina,
+    een andere uitvoeringshandeling naar haar tekst, een ETSI-norm naar het normpaneel. De herkenning staat in links.py."""
+    def __init__(self, docs, etsi, ankers):
+        self.docs, self.etsi, self.ankers = docs, etsi, ankers
     def __call__(self, t, taal):
-        t = re.sub(r"\s*\{fn:(\d+)\}", r" (\1)", t)
-        # artikelen van eIDAS
-        if taal == "en":
-            pat = r"Article (\d+[a-z]?)((?:\(\d+[a-z]?\))?)((?:\([a-z0-9]+\))*)(?:,? (?:(?:first|second|third) subparagraph, )?points? \([a-z0-9]+\)(?: (?:and|to) \([a-z0-9]+\))?,?)? of Regulation \(EU\) No 910/2014"
-            def rep(m):
-                doel = "art-" + m.group(1) + (("-" + m.group(2)[1:-1]) if m.group(2) else "")
-                return f'<a class="xref" href="#{doel}">{m.group(0)}</a>'
-        else:
-            LAT = {"bis": "a", "ter": "b", "quater": "c", "quinquies": "d", "sexies": "e", "septies": "f", "octies": "g", "nonies": "h", "decies": "i", "undecies": "j", "duodecies": "k", "terdecies": "l"}
-            pat = r"artikel (\d+)(?: (bis|ter|quater|quinquies|sexies|septies|octies|nonies|decies|undecies|duodecies|terdecies))?(?:, lid (\d+)(?: (bis|ter|quater))?)?(?:, (?:punt|onder) [a-z0-9]+\)?)?,? van Verordening \(EU\) nr\. 910/2014"
-            def rep(m):
-                doel = "art-" + m.group(1) + LAT.get(m.group(2) or "", "") + (("-" + m.group(3) + LAT.get(m.group(4) or "", "")) if m.group(3) else "")
-                return f'<a class="xref" href="#{doel}">{m.group(0)}</a>'
-        t = re.sub(pat, rep, t)
-        # andere uitvoeringshandelingen
-        def hand(m):
-            d = f"cir-{m.group(2)}-{int(m.group(3))}"
-            return f'<a class="xref" href="#doc/{d}">{m.group(0)}</a>' if d in self.docs else m.group(0)
-        t = re.sub(r"(Implementing (?:Regulation|Decision)|Uitvoerings(?:verordening|besluit)) \((?:EU)\) (\d{4})/(\d+)", hand, t)
-        # ETSI-normen: naar het normpaneel
-        def norm(m):
+        p, plek = links.plat(t)
+        uit = []
+        def zet(b, e, tag):
+            uit.append((plek[b], plek[e - 1] + 1, tag))
+        namen = list(links.NAAM[taal].finditer(p))
+        refs = [r for r in links.ontleed(p, taal) if r.soort == "art"]
+        for i, r in enumerate(refs):
+            laatste = i + 1 == len(refs) or refs[i + 1].keten != r.keten
+            if not (laatste and r.hoofd and r.doc == ("celex", EIDAS) and re.match(r"[Aa]rti(?:cle|kel) ", p[r.wb:])):
+                continue
+            n = next((m for m in namen if m.start() >= r.e), None)
+            anker = self.ankers.get(f"art-{r.nr}")
+            if n and anker is not None and STAART[taal].fullmatch(p, r.e, n.start()):
+                zet(r.wb, n.end(), f'<a class="xref" href="#{anker.get(r.lid, f"art-{r.nr}")}">')
+        for m in namen + list(links.NAAM["nl" if taal == "en" else "en"].finditer(p)):    # Engelse namen staan ook in Nederlandse bijlagen
+            d = did_van(links.celex("R", m["a"], m["b"], False) or "3000000000") if m["a"] else None
+            if m["bij"] and m["bij"].lower() in ("implementing", "uitvoerings") and d in self.docs:
+                zet(m.start("bij"), m.end(), f'<a class="xref" href="#doc/{d}">')
+        for m in re.finditer(r"ETSI (EN|TS|TR) (\d{3} \d{3}(?:-\d+)?)", p):
             key = f"{m.group(1)} {m.group(2)}"
-            return f'<a class="xref etsi" data-etsi="{key}" href="#">{m.group(0)}</a>' if key in self.etsi else m.group(0)
-        t = re.sub(r"ETSI (EN|TS|TR) (\d{3} \d{3}(?:-\d+)?)", norm, t)
-        return t
+            if key in self.etsi:
+                zet(m.start(), m.end(), f'<a class="xref etsi" data-etsi="{key}" href="#">')
+        return links.met_links(t, uit, lambda x: esc(re.sub(r"\s*\{fn:(\d+)\}", r" (\1)", x)))
 
 from lxml import html as LH
 
@@ -85,15 +92,15 @@ def preambule_html(pad, did, link, taal, h2ids):
                 nr = _fn(cellen[0]).strip("() ")
                 ps = cellen[1].xpath('./p|./div|./table') or [cellen[1]]
                 for j, q in enumerate(ps):
-                    tx = link(esc(_fn(q)), taal)
+                    tx = link(_fn(q), taal)
                     uit.append(f"<p><strong>({nr})</strong> {tx}</p>" if j == 0 else f"<p>{tx}</p>")
             else:
-                uit.append(f"<p>{link(esc(_fn(el)), taal)}</p>")
+                uit.append(f"<p>{link(_fn(el), taal)}</p>")
             n += 1
         elif el.tag in ("p", "div"):
             tx = _fn(el)
             if tx:
-                uit.append(f"<p>{link(esc(tx), taal)}</p>")
+                uit.append(f"<p>{link(tx, taal)}</p>")
     return "\n".join(uit), n
 
 AANHEF_TITEL = re.compile(r"<(?:p|h[12])[^>]*>\s*(?:<a [^>]*>\s*)?(?:COMMISSION\s+IMPLEMENTING|COMMISSION\s+DECISION|UITVOERINGS(?:VERORDENING|BESLUIT)|BESLUIT\s+VAN\s+DE\s+COMMISSIE)")
@@ -124,7 +131,7 @@ def segs_van(p, link, taal, aid=None, met_st=False):
         for si, s in enumerate(blok):
             if s.get("del"):
                 continue
-            h = link(esc(s["t"]), taal)
+            h = link(s["t"], taal)
             g = {"d": s.get("d", 0), "h": h}
             l = (s.get("lnl") or s.get("l")) if taal == "nl" else s.get("l")
             if l:
@@ -168,9 +175,9 @@ def bijlage_html(did, u, link, taal, met_st=False, amrows=None):
                 if s.get("del"):
                     continue
                 m = " m-" + ("R" if s.get("s") == "C" else s["s"]) if met_st and s.get("s") in ("I", "R", "C") else ""
-                t = link(esc(s["t"]), taal)
+                t = link(s["t"], taal)
                 if s.get("tabel"):
-                    rijen = "".join("<tr>" + "".join(f"<td>{link(esc(c), taal)}</td>" for c in r) + "</tr>" for r in s["tabel"])
+                    rijen = "".join("<tr>" + "".join(f"<td>{link(c, taal)}</td>" for c in r) + "</tr>" for r in s["tabel"])
                     h += f'<table><tbody>{rijen}</tbody></table>'
                 elif s.get("kop"):
                     num = f'{esc(p["n"])}. ' if (eerste and p.get("n")) else ""   # kop als eerste regel van een genummerd lid (2015/1501)
@@ -283,7 +290,9 @@ def main():
     S = json.load(open(os.path.join(idata, "struct.json")))
     C = json.load(open(os.path.join(idata, "cons.json")))
     docs = json.load(open(os.path.join(idata, "docs.json")))
-    link = Linker(set(docs["docs"]), {e["key"] for e in docs["etsi"]})
+    data = json.load(open(os.path.join(uit, "data.json")))      # van naar_interface.py
+    ankers = {u["id"]: {p["n"]: p["id"] for p in u["paras"] if p.get("n") and p.get("id")} for u in data["units"]}
+    link = Linker(set(docs["docs"]), {e["key"] for e in docs["etsi"]}, ankers)
     meld = []
     for r in reg["handelingen"]:
         did = did_van(r["celex"])
@@ -337,6 +346,7 @@ def main():
     for naam, blok in (("struct", S), ("cons", C)):
         t = json.dumps(blok, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         open(os.path.join(uit, naam + ".json"), "w", encoding="utf-8").write(t)
+    verwezen_vanuit.maak(idata, uit)
     print(f"{len(meld)} meldingen")
     for m in meld:
         print(" -", m)

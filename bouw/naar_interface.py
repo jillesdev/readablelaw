@@ -13,13 +13,7 @@ Schrijft UITMAP/data.json, nl.json, tijdlijn.json, afgeleid.json en stand.json.
 import json, re, sys, html, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from koppelen import schoon
-
-LAT = ["bis", "ter", "quater", "quinquies", "sexies", "septies", "octies", "nonies", "decies",
-       "undecies", "duodecies", "terdecies"]
-NL_EN = {w: chr(ord("a") + i) for i, w in enumerate(LAT)}
-LATRE = "|".join(sorted(LAT, key=len, reverse=True))  # langste eerst: terdecies voor ter
-VREEMD = (r"(?:of|van|to|bij)\s+(?:the\s+Annex\s+to\s+|de\s+bijlage\s+bij\s+)?(?:that\s+|die\s+)?(?:Commission\s+)?"
-          r"(?:Regulation|Directive|Decision|Implementing|Recommendation|Verordening|Richtlijn|Besluit|Uitvoerings|Gedelegeerde|Aanbeveling|richtlijn|verordening)")
+import links
 
 def esc(t):
     return html.escape(t, quote=False)
@@ -31,59 +25,39 @@ def voetnoot(t, fn):
         return f' <sup class="fn"><a href="#fn-{n}" title="{titel}">{n}</a></sup>'
     return re.sub(r"\s*\{fn:(\d+)\}", rep, t)
 
-def vreemd(rest):
-    """Verwijst de verwijzing naar een andere handeling? Kijk tot de volgende puntkomma of punt."""
-    stuk = re.split(r"[;.](?:\s|$)", rest, maxsplit=1)[0][:90]
-    m = re.search(VREEMD, stuk)
-    if not m:
-        return False
-    # "of this Regulation" / "van deze verordening" is een interne verwijzing
-    return not re.match(r"(?:of|van)\s+(?:this|deze)\b", stuk[m.start():])
+EIGEN = "32014R0910"
 
-def link_en(t, ids):
-    # "Article 5c(6)", "Articles 5a(23) and 5c(6)"
-    def art(m):
-        woord, rest = m.group(1), m.group(2)
-        if vreemd(t[m.end():]):
-            return m.group(0)
-        def een(n):
-            mm = re.fullmatch(r"(\d+[a-z]?)(?:\((\d+[a-z]?)\))?", n)
-            if not mm:
-                return n
-            doel = f"art-{mm.group(1)}" + (f"-{mm.group(2)}" if mm.group(2) else "")
-            if f"art-{mm.group(1)}" not in ids:
-                return n
-            return f'<a class="xref" href="#{doel}">{n}</a>'
-        return woord + re.sub(r"\d+[a-z]?(?:\(\d+[a-z]?\))?", lambda x: een(x.group(0)), rest)
-    t = re.sub(r"\b(Articles? )((?:\d+[a-z]?(?:\(\d+[a-z]?\))?)(?:(?:, | and | or )\d+[a-z]?(?:\(\d+[a-z]?\))?)*)", art, t)
-    t = re.sub(r"\bAnnex ([IVX]+)\b", lambda m: m.group(0) if (f"annex-{m.group(1)}" not in ids or vreemd(t[m.end():])) else f'<a class="xref" href="#annex-{m.group(1)}">{m.group(0)}</a>', t)
-    return t
-
-def link_nl(t, ids):
-    def num(n):
-        m = re.fullmatch(r"(\d+)(?: (\w+))?", n.strip())
-        if not m:
-            return None
-        return m.group(1) + (NL_EN.get(m.group(2), "") if m.group(2) else "")
-    NUM = rf"\d+(?: (?:{LATRE}))?\b"
-    def een(n, lid):
-        e = num(n)
-        if not e or f"art-{e}" not in ids:
-            return None
-        doel = f"art-{e}" + (f"-{num(lid)}" if lid and num(lid) else "")
-        return doel
-    def art(m):
-        if vreemd(t[m.end():]):
-            return m.group(0)
-        woord, rest = m.group(1), m.group(2)
-        def rep(x):
-            n, lid = x.group(1), x.group(2)
-            doel = een(n, lid)
-            return f'<a class="xref" href="#{doel}">{x.group(0)}</a>' if doel else x.group(0)
-        return woord + re.sub(rf"({NUM})(?:, lid ({NUM}))?", rep, rest)
-    t = re.sub(rf"\b([Aa]rtikel(?:en)? )((?:{NUM})(?:, lid {NUM})?(?:(?:, | en | of )(?:{NUM})(?:, lid {NUM})?)*)", art, t)
-    t = re.sub(r"\b[Bb]ijlage ([IVX]+)\b", lambda m: m.group(0) if (f"annex-{m.group(1)}" not in ids or vreemd(t[m.end():])) else f'<a class="xref" href="#annex-{m.group(1)}">{m.group(0)}</a>', t)
-    return t
+def zet_links(en, nl):
+    """Zet bij elke tekst s["links"] = [(begin, eind, doel)] naar artikelen, leden en bijlagen van de verordening zelf. Een
+    artikel van een andere handeling krijgt hier geen link. De herkenning staat in links.py."""
+    anker = {u["id"]: {p["n"]: p["id"] for p in u["paras"] if p.get("n") and p.get("id")} for u in en}
+    letters = {u["id"]: {s["l"] for p in u["paras"] for b in p.get("b", []) for s in b if s.get("l")} for u in en}
+    def heeft(nr, lid):
+        a = anker.get(f"art-{nr}")
+        if a is None:
+            return False
+        if lid and lid.isalpha():
+            return lid in letters[f"art-{nr}"]
+        return True if not lid or lid in a else (None if not a else False)
+    for u in en:
+        per = {}
+        for taal, v in (("en", u), ("nl", nl.get(u["id"]))):
+            ps = [p for p in v["paras"] if p.get("k") != "x"] if v else []
+            rijen = [[s for b in p["b"] for s in b] for p in ps]
+            stuk = {"celex": EIGEN, "soort": "bijlage" if u["annex"] else "artikel", "wijzigt": False, "titel": u["title"] if taal == "en" else "", "heeft": heeft}
+            refs = links.verwijzingen([[(s.get("t") or "", s.get("d", 0)) for s in r] for r in rijen], taal, stuk)
+            for p, rij, rr in zip(ps, rijen, refs):
+                per.setdefault((p.get("k", "p"), p.get("n")), {})[taal] = (rij, rr)
+        for paar in per.values():
+            if len(paar) == 2:
+                links.vergelijk(*[[r for x in paar[t][1] for r in x] for t in ("en", "nl")], EIGEN)
+            for rij, rr in paar.values():
+                for s, x in zip(rij, rr):
+                    s["links"] = []
+                    for r in x:
+                        doel = f"art-{r.nr}" if r.soort == "art" else f"annex-{r.nr}"
+                        if r.celex == EIGEN and r.soort != "naam" and doel in anker:
+                            s["links"].append((r.b, r.e, anker[doel].get(r.lid, doel)))
 
 KLEIN = {"FOR", "AND", "THE", "OF", "TO", "IN", "ON", "BY", "OR", "A", "AN", "AS", "AT", "VAN", "DE", "EN", "HET",
          "TOT", "VOOR", "MET", "BIJ", "OP", "TE", "EEN", "DIE", "DAT", "AAN", "UIT", "OM", "NAAR", "OF"}
@@ -105,12 +79,10 @@ def zinsletters(t):
     t = " ".join(uit)
     return t[:1].upper() + t[1:]
 
-def segment(s, taal, ids, fn):
+def segment(s, taal, fn):
     if s.get("del"):
         return {"del": 1, "s": "D"}
-    h = esc(s["t"])
-    h = voetnoot(h, fn)
-    h = link_en(h, ids) if taal == "en" else link_nl(h, ids)
+    h = links.met_links(s["t"], [(b, e, f'<a class="xref" href="#{doel}">') for b, e, doel in s.get("links", [])], lambda t: voetnoot(esc(t), fn))
     uit = {"h": h, "s": s.get("s") or "B", "d": s.get("d", 0), "l": (s.get("lnl") or s.get("l")) if taal == "nl" else s.get("l")}
     if s.get("hd"):
         uit["hd"] = s["hd"]
@@ -147,7 +119,7 @@ def main():
     uitmap = sys.argv[4]; os.makedirs(uitmap, exist_ok=True)
     oud = duid["artikelen"]; leden = duid["leden"]
     en, nl = g["en"]["eenheden"], {u["id"]: u for u in g["nl"]["eenheden"]}
-    ids = {u["id"] for u in en}
+    zet_links(en, nl)
     # M-nummers van de wijzigende handelingen, op datum (zoals het Publicatiebureau ze nummert)
     wijz = {"32022L2555": "M1", "32024R1183": "M2"}
     meld = []
@@ -172,7 +144,7 @@ def main():
                 continue
             q = leden.get(p.get("id"), {})
             paras.append({"k": p.get("k", "p"), "n": p.get("n"), "id": p.get("id"),
-                          "b": [[segment(s, "en", ids, g["en"].get("voetnoten", {})) for s in b] for b in p["b"] if b],
+                          "b": [[segment(s, "en", g["en"].get("voetnoten", {})) for s in b] for b in p["b"] if b],
                           "acts": q.get("acts", []), "open": q.get("open")})
         nu["paras"] = paras
         units.append(nu)
@@ -195,7 +167,7 @@ def main():
                 meld.append(f"{u['id']} lid {p['n']}: geen Nederlandse tegenhanger")
         for p in nlp:
             groepen.append({"n": schoon(p.get("nl")) if p.get("nl") else p.get("n"), "k": p.get("k", "p"),
-                            "segs": [segment(s, "nl", ids, g["nl"].get("voetnoten", {})) for b in p["b"] for s in b]})
+                            "segs": [segment(s, "nl", g["nl"].get("voetnoten", {})) for b in p["b"] for s in b]})
         oc = {"titleHd": oud[u["id"]]["titleHdNl"]} if "titleHdNl" in oud.get(u["id"], {}) else {}
         label = ("BIJLAGE " if u["annex"] else "Artikel ") + (n.get("nl") or n["num"])
         c = {"label": label, "title": zinsletters(n["title"]), "ok": True, "rows": rows, "groups": groepen}

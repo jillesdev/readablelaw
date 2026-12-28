@@ -19,7 +19,9 @@ wat overgenomen is; de Nederlandse term en tekst komen mee voor de weergave.
 import json, os, re
 from collections import Counter, defaultdict
 
-from verwijzingen import HANDELING, FN, celex, gegevens, HOOFD, SITE
+import links
+from links import FN
+from verwijzingen import gegevens, HOOFD, SITE
 
 OVERNAME = re.compile(r"\b(as defined in|within the meaning of|has the (?:same )?meaning (?:given|assigned|set out|attributed)[^.;]{0,20}? (?:in|by)|have the (?:same )?meaning (?:given|assigned|set out)[^.;]{0,20}? (?:in|by)|as referred to in|referred to in|defined in)\b")
 ARTIKEL = re.compile(r"\bArticles? (\d+[a-z]?)")
@@ -97,13 +99,12 @@ def overname(t):
     t = FN.sub("", t)
     for m in OVERNAME.finditer(t):
         na = t[m.end():m.end() + 160]
-        h = HANDELING.search(na)
-        if not h or re.search(r"\bthis (Regulation|Directive|Decision)\b", na[:h.start()]):
+        b, e, nummer = next(iter(links.genoemde(na)), (None, None, None))
+        if nummer is None or re.search(r"\bthis (Regulation|Directive|Decision)\b", na[:b]):
             continue
-        soort, a, b, c, e = h.groups()
-        tussen = na[:h.start()]
+        tussen = na[:b]
         art, punt = ARTIKEL.search(tussen), PUNT.search(tussen)
-        v = {"h": h.group(0), "c": celex(soort, a or c, b or e), "na": art.group(1) if art else None,
+        v = {"h": na[b:e], "c": nummer, "na": art.group(1) if art else None,
              "p": punt.group(1) if punt else None}
         if "referred to" in m.group(1):
             v["s"] = "v"     # "referred to in": verwijst naar de handeling, neemt de definitie niet letterlijk over

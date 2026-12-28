@@ -10,6 +10,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 sys.path.insert(0, os.path.join(HIER, "lezer"))
 warnings.filterwarnings("ignore")
+import links
 import omzetten
 from naar_lezer import begrippen_van, kop_als_punt
 
@@ -191,6 +192,155 @@ def geen_definities_buiten_een_definitieartikel():
                                                  seg("‘positive’, where the provider complies;", 1, "a")]]}], "nl": []}
     assert termen(e, "Audit opinion") == []
 
+# ---------- links in de tekst (links.py, 28 december 2026) ----------
+
+def heeft(nr, lid):
+    """De wet in deze gevallen: artikelen 1 tot en met 20, elk met leden 1 tot en met 5 en punten a tot en met c."""
+    return nr.isdigit() and int(nr) <= 20 and (not lid or lid in "12345abc")
+
+STUK = {"celex": "32025R0100", "soort": "artikel", "wijzigt": False, "titel": "", "heeft": heeft, "hoofd": True}
+
+def gelinkt(t, taal="en", **anders):
+    """'artikel (lid) > handeling' van elke verwijzing in één stuk tekst, of in een lijst stukken (tekst, diepte) van een lid."""
+    lid = [(t, 0)] if isinstance(t, str) else t
+    return [f"{r.nr}{'(' + r.lid + ')' if r.lid else ''} > {r.celex}" for refs in links.verwijzingen([lid], taal, dict(STUK, **anders))[0]
+            for r in refs if r.soort != "naam"]
+
+def gelijk(is_, verwacht):
+    assert is_ == verwacht, f"{is_}, verwacht {verwacht}"
+
+@geval
+def link_naar_die_verordening():
+    """'Article 23 of that Regulation' ging naar artikel 23 van de wet zelf. Alleen met één kandidaat een link."""
+    gelijk(gelinkt("as established by Article 95(1) of Regulation (EU) 2025/327 for the infrastructure referred to in Article 3 of that Regulation"),
+           ["95(1) > 32025R0327", "3 > 32025R0327"])
+    gelijk(gelinkt("opgericht bij artikel 95, lid 1, van Verordening (EU) 2025/327 voor de in artikel 3 van die verordening bedoelde infrastructuur", "nl"),
+           ["95(1) > 32025R0327", "3 > 32025R0327"])
+    gelijk(gelinkt("Regulation (EU) 2016/679 and Regulation (EU) 2018/1725 apply, and Article 4 of that Regulation"), ["4 > None"])
+    gelijk(gelinkt("Verordening (EU) 2016/679 en Verordening (EU) 2018/1725, en artikel 4 van die verordening", "nl"), ["4 > None"])
+    gelijk(gelinkt("Directive (EU) 2022/2555 and Regulation (EU) 2016/679, and Article 8 of that Directive"), ["8 > 32022L2555"])
+
+@geval
+def link_met_thereof():
+    """'thereof' en 'daarvan': het laatst genoemde document, ook als dat deze wet is of een verdrag zonder nummer."""
+    gelijk(gelinkt("comply with Regulation (EU) 2016/679, and in particular Article 6(1) thereof"), ["6(1) > 32016R0679"])
+    gelijk(gelinkt("in overeenstemming met Verordening (EU) 2016/679, en met name artikel 6, lid 1, daarvan", "nl"), ["6(1) > 32016R0679"])
+    gelijk(gelinkt("Directive 96/9/EC shall not apply to data within the scope of this Regulation, in particular Articles 4 and 5 thereof"),
+           ["4 > 32025R0100", "5 > 32025R0100"])
+    gelijk(gelinkt("the United Nations Convention on the Rights of Persons with Disabilities, in particular Articles 9 and 12 thereof"), ["9 > None", "12 > None"])
+
+@geval
+def link_met_de_wet_achter_het_laatste_artikel():
+    """In een opsomming staat de wet soms pas achter het laatste artikel; elk artikel hoort dan bij die wet."""
+    gelijk(gelinkt("Article 32(1), Article 40 and Articles 5, 7(2) and 8 of Regulation (EU) No 910/2014"),
+           ["32(1) > 32014R0910", "40 > 32014R0910", "5 > 32014R0910", "7(2) > 32014R0910", "8 > 32014R0910"])
+    gelijk(gelinkt("artikel 13, lid 3, artikel 15, lid 3, of artikel 16, lid 3, van Richtlijn (EU) 2016/680", "nl"),
+           ["13(3) > 32016L0680", "15(3) > 32016L0680", "16(3) > 32016L0680"])
+
+@geval
+def link_bij_meer_handelingen_tegelijk():
+    """'Article 16 of Regulations A, B and C' hoort bij drie wetten: geen link."""
+    gelijk(gelinkt("Article 16(1) of Regulations (EU) No 1093/2010, (EU) No 1094/2010 and (EU) No 1095/2010"), ["16(1) > None"])
+    gelijk(gelinkt("artikel 16, lid 1, van de Verordeningen (EU) nr. 1093/2010, (EU) nr. 1094/2010 en (EU) nr. 1095/2010", "nl"), ["16(1) > None"])
+
+@geval
+def link_in_een_wijzigingsbepaling():
+    """In 'Regulation X is amended as follows' gaan de artikelen in de punten eronder over X, niet over deze wet."""
+    gelijk(gelinkt([("Regulation (EC) No 1060/2009 is amended as follows:", 0), ("Article 6 is replaced by the following:", 1), ("in Annex I, point 4 is deleted;", 1)]),
+           ["6 > 32009R1060", "I > None"])
+    gelijk(gelinkt([("Verordening (EG) nr. 1060/2009 wordt als volgt gewijzigd:", 0), ("artikel 6 wordt vervangen door:", 1)], "nl"), ["6 > 32009R1060"])
+    gelijk(gelinkt("Article 6 is replaced by the following:", wijzigt=True), ["6 > None"])
+
+@geval
+def link_in_een_lijst_onder_een_aanhef():
+    """'the following provisions of Regulation X:' met de artikelen als punten eronder."""
+    gelijk(gelinkt([("rights provided for in the following provisions of Regulation (EU) 2018/1725:", 0), ("Article 14 (transparent information);", 1)]), ["14 > 32018R1725"])
+    gelijk(gelinkt([("in de volgende bepalingen van Verordening (EU) 2018/1725:", 0), ("artikel 14 (transparante informatie);", 1)], "nl"), ["14 > 32018R1725"])
+
+@geval
+def link_naar_een_bijlage_van_een_andere_handeling():
+    """Bijlage I van een andere handeling ging naar de eigen bijlage I, en een artikel uit zo'n bijlage naar het eigen artikel."""
+    gelijk(gelinkt("listed in Section A of Annex I to Regulation (EU) 2024/1689"), ["I > 32024R1689"])
+    gelijk(gelinkt("de in bijlage I bij Verordening (EU) 2024/1689 vermelde wetgeving", "nl"), ["I > 32024R1689"])
+    gelijk(gelinkt("Article 2(3) of the Annex to Recommendation 2003/361/EC"), ["2(3) > 32003H0361"])
+    gelijk(gelinkt("Article 3(4) of the Annex to that Recommendation"), ["3(4) > None"])
+    gelijk(gelinkt("de technische specificaties van bijlage I bis", "nl"), ["Ia > 32025R0100"])
+
+@geval
+def link_naar_handvest_en_verdragen():
+    """Artikel 8 van het Handvest ging naar artikel 8 van de wet. Herkend: Handvest, VWEU en VEU; een ander verdrag geeft geen link."""
+    gelijk(gelinkt("Article 1, Article 3(1) and Articles 4, 7 and 8 of the Charter"), ["1 > 12016P", "3(1) > 12016P", "4 > 12016P", "7 > 12016P", "8 > 12016P"])
+    gelijk(gelinkt("artikel 8, lid 1, van het Handvest van de grondrechten van de Europese Unie en artikel 16, lid 1, VWEU", "nl"), ["8(1) > 12016P", "16(1) > 12016E"])
+    gelijk(gelinkt("the principle of subsidiarity as set out in Article 5 of the Treaty on European Union"), ["5 > 12016M"])
+    for t in ("in accordance with Article 11 of the Treaty", "Article 6 of Protocol No 21 on the position of Ireland", "Article 8 of Convention 108",
+              "Article 8 of the European Convention for the Protection of Human Rights"):
+        assert all(x.endswith("> None") for x in gelinkt(t)), (t, gelinkt(t))
+    a = links.Adressen({"12016P008": "treaty/char_2016/art_8"})
+    assert a.eurlex(links.Ref(soort="art", nr="8", celex="12016P"), "nl") == "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:12016P008"
+
+@geval
+def link_bij_buitenlands_recht():
+    """Adequaatheidsbesluiten: 'Article 15 PIPA' ging naar artikel 15 van het besluit."""
+    for t in ("Article 15 PIPA", "Article 6 of the UK GDPR", "Article 17 of the Act on Wiretapping", "pursuant to Article 12 of the Constitution"):
+        assert all(x.endswith("> None") for x in gelinkt(t)), (t, gelinkt(t))
+    gelijk(gelinkt("artikel 3 van het Statuut van de ambtenaren", "nl"), ["3 > None"])
+    gelijk(gelinkt("in accordance with Article 3", soort="bijlage", bijlage_eigen=False), ["3 > None"])
+
+@geval
+def link_in_een_uitvoeringshandeling():
+    """Een uitvoeringshandeling noemt een artikel van haar basiswet soms zonder naam: twijfel, dus geen link."""
+    gelijk(gelinkt("submissions pursuant to Article 3, requests pursuant to Article 8(3) and notifications pursuant to Articles 14 and 15 of Regulation (EU) 2022/1925", hoofd=False),
+           ["3 > None", "8(3) > None", "14 > 32022R1925", "15 > 32022R1925"])
+    gelijk(gelinkt("the list referred to in Article 2", hoofd=False), ["2 > 32025R0100"])
+
+@geval
+def link_naar_een_artikel_dat_niet_bestaat():
+    """'Article 101' in een wet met twintig artikelen gaat over iets anders. Een onbekend CELEX-nummer geeft geen link, wel een melding."""
+    gelijk(gelinkt("proceedings under Article 101"), ["101 > None"])
+    gelijk(gelinkt("Article 2 and point (a) of Article 3(1)"), ["2 > 32025R0100", "3(1) > 32025R0100"])
+    a = links.Adressen({"32016R0679": "reg/2016/679", "32018R1972": None})
+    r = lambda c: links.Ref(soort="naam", celex=c)
+    assert a.eurlex(r("32016R0679"), "en") and not a.eurlex(r("32018R1972"), "en") and not a.melding()
+    assert not a.eurlex(r("32099R0001"), "en") and "32099R0001" in a.melding()[0]
+
+@geval
+def link_met_latijnse_nummers():
+    """'artikel 126bis', '5 septies, lid 1 bis' en een los 'lid' of 'punt' erachter."""
+    ja = lambda nr, lid: True
+    gelijk(gelinkt("artikel 126bis, artikel 5 septies, lid 1 bis, en de artikelen 5 bis, 45 terdecies en 46 ter", "nl", heeft=ja),
+           ["126a > 32025R0100", "5f(1a) > 32025R0100", "5a > 32025R0100", "45l > 32025R0100", "46b > 32025R0100"])
+    gelijk(gelinkt("artikel 6, lid 1, eerste alinea, onder a), en artikel 9, lid 2, punt b), van Verordening (EU) 2016/679", "nl"), ["6(1) > 32016R0679", "9(2) > 32016R0679"])
+
+@geval
+def link_engels_en_nederlands_gelijk():
+    """Noemt het Nederlands een andere wet dan het Engels, dan in geen van beide een link. Een nummer dat niet bestaat telt niet mee."""
+    def samen(en, nl, bestaat=lambda c: True):
+        a, b = (links.verwijzingen([[(t, 0)]], taal, STUK)[0][0] for t, taal in ((en, "en"), (nl, "nl")))
+        links.vergelijk(a, b, STUK["celex"], bestaat)
+        return [[r.celex for r in x if r.soort == "art"] for x in (a, b)]
+    gelijk(samen("Article 7 of this Regulation", "artikel 7 van Verordening (EU) 2016/679"), [[None], [None]])
+    gelijk(samen("Article 2(1) of the Convention", "als bedoeld in artikel 2, lid 1, wat betreft"), [[None], [None]])
+    gelijk(samen("Article 61 of Directive (EU) 2018/1972", "artikel 61 van Verordening (EU) 2018/1972", lambda c: c != "32018R1972"), [["32018L1972"], [None]])
+
+@geval
+def link_verandert_de_tekst_niet():
+    """De links staan naast de tekst: met voetnoten en vaste spaties blijft elk teken staan."""
+    import re
+    t = "Article\u00a05(1) of Regulation (EU) 2016/679 {fn:3} and Article 7 & 8"
+    x = [(r.wb, r.e, "<a>") for r in links.verwijzingen([[(t, 0)]], "en", STUK)[0][0] if r.soort == "art" and r.celex]
+    h = links.met_links(t, x, lambda d: d)
+    assert re.sub(r"</?a>", "", h) == t and h.startswith("<a>Article\u00a05(1)</a> of "), h
+    assert [t[b:e] for b, e, _ in x][-1] == "Article 7", x
+
+@geval
+def verwezen_vanuit_volgt_de_links():
+    """eIDAS-pagina: het paneel stond vast in extra.json en noemde bij artikel 2 ook artikel 2 van andere wetten."""
+    import verwezen_vanuit as V
+    h = 'as defined in Article 2 of Regulation (EU) 2016/679 and in Article <a class="xref" href="#art-3">3</a>, point (1);'
+    assert list(V.citaten(h)) == [("art-3", "as defined in Article 2 of Regulation (EU) 2016/679 and in Article <b>3</b>, point (1);")], list(V.citaten(h))
+    ruw = '<h2 id="cir-1-annex-ii">BIJLAGE II</h2><p>zie artikel 4</p>'
+    assert list(V.uit_ruw(ruw)) == [("cir-1-annex-ii", "bijlage II", "zie artikel 4")], list(V.uit_ruw(ruw))
+
 # ---------- verwijzingen tussen de wetten ----------
 
 @geval
@@ -198,10 +348,10 @@ def verwijzingen_herkennen():
     """bouw/verwijzingen.py: nummers in drie vormen en het artikel ervoor (chorddiagram, 7 december 2026)."""
     import verwijzingen as V
     t = "personal data as defined in Article 4, point (1), of Regulation (EU) 2016/679, Regulation (EU) No 910/2014 and Directive 2002/58/EC"
-    ms = list(V.HANDELING.finditer(t))
-    assert [V.celex(m.group(1), m.group(2) or m.group(4), m.group(3) or m.group(5)) for m in ms] == ["32016R0679", "32014R0910", "32002L0058"], ms
-    voor = t[:ms[0].start()]
-    assert V.ARTIKEL_VOOR.search(voor).group(1) == "4"
+    r = [x for x in links.verwijzingen([[(t, 0)]], "en", STUK)[0][0]]
+    assert [x.celex for x in r if x.soort == "naam"] == ["32016R0679", "32014R0910", "32002L0058"], r
+    assert [(x.nr, x.celex) for x in r if x.soort == "art"] == [("4", "32016R0679")], r
+    voor = t[:r[0].e]
     assert V.DEFINITIE.search(voor)
 
 @geval

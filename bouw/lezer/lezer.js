@@ -167,76 +167,18 @@ function numT(u, t, h) {
 const numKort = x => x.replace(/ ([a-z]+)$/, (m, w) => ' ' + (LAT_KORT[w] || w));
 // "5 bis" en "45 terdecies" in het zoekveld als 5a en 45l
 const latNaarLetter = v => v.replace(new RegExp(`(\\d+)\\s+(${LAT_RE})\\b`, 'gi'), (m, n, w) => n + ROMEINS[w.toLowerCase()]);
-function eli(soort, a, b) {
-  // nieuwe nummering jaar/nummer, oude nummer/jaar
-  let jaar = a, nr = b;
-  if (!(a.length === 4 && +a >= 1950)) { jaar = b; nr = a; }
-  const sl = /^(Regulation|Verordening)/i.test(soort) ? 'reg' : /^(Directive|Richtlijn)/i.test(soort) ? 'dir' : 'dec';
-  const celex = '3' + jaar + (sl === 'reg' ? 'R' : sl === 'dir' ? 'L' : 'D') + String(nr).padStart(4, '0');
-  return { celex, url: `https://eur-lex.europa.eu/eli/${sl}/${jaar}/${nr}/oj` };
+// De links in de tekst zijn bij het bouwen bepaald (bouw/links.py): x = [[begin, eind, doel], ...], plaatsen in de tekst t.
+// Ze gaan als paar tekens (LB, LE) mee door fmt, zodat escapen, voetnoten en begrippen ze niet raken; metLinks maakt er de links van.
+const LB = '\uE020', LE = '\uE021';
+function merkLinks(t, x) {
+  let uit = '', i = 0;
+  x.forEach(([b, e]) => { uit += t.slice(i, b) + LB + t.slice(b, e) + LE; i = e; });
+  return uit + t.slice(i);
 }
-function doelHandeling(soort, a, b) {
-  const e = eli(soort, a, b); const h = PER_CELEX[e.celex];
-  if (h) return { intern: h };
-  const st = (W.site || {})[e.celex];   // dezelfde wet in een andere leesversie op deze site
-  return st ? { url: st.basis, site: st } : { url: e.url };
-}
-// Wat er tussen "Article 3" en "of Directive (EU) 2018/1673" mag staan: alleen verwijswoorden, nummers en haakjes.
-const TUSSEN_EN = String.raw`(?:\s|,|\(\w{1,4}\)|\d+[a-z]?\b|paragraphs?\b|points?\b|subparagraphs?\b|first\b|second\b|third\b|fourth\b|fifth\b|sixth\b|seventh\b|and\b|to\b|or\b)*?`;
-const TUSSEN_NL = String.raw`(?:\s|,|\(\w{1,4}\)|\b\w{1,3}\)|\d+[a-z]?\b|leden\b|lid\b|punten\b|punt\b|onder\b|alinea\b|eerste\b|tweede\b|derde\b|vierde\b|vijfde\b|zesde\b|en\b|tot\b|met\b|of\b)*?`;
-const NA_EN = new RegExp('^' + TUSSEN_EN + String.raw`\b(?:of|in) (this (?:Regulation|Directive)|(Regulation|Directive|Decision) (?:\((?:EU|EC|EU, Euratom)\) (?:No )?)?(\d{1,4})\/(\d{1,4})(?:\/(?:EU|EC|EEC))?)`);
-const NA_NL = new RegExp('^' + TUSSEN_NL + String.raw`\bvan (deze (?:verordening|richtlijn)|(Verordening|Richtlijn|Besluit) (?:\((?:EU|EG)\) (?:nr\. )?)?(\d{1,4})\/(\d{1,4})(?:\/(?:EU|EG|EEG))?)`);
-// "artikel 2, lid 3, van de bijlage bij Aanbeveling 2003/361/EG": het artikel staat in die bijlage, niet in deze wet. Een aanbeveling
-// met nummer linkt naar EUR-Lex in de taal van de tekst; is het document niet zeker ("die aanbeveling", "die bijlage"), dan geen link.
-const BIJLAGE_EN = new RegExp('^' + TUSSEN_EN + String.raw`\bof (?:that Annex\b|the Annex to (?!this\b)(?:(?:Commission |Council )?Recommendation (?:\((?:EU|EC)\) (?:No )?)?(\d{4})\/(\d{1,4}))?)`);
-const BIJLAGE_NL = new RegExp('^' + TUSSEN_NL + String.raw`\bvan (?:die bijlage\b|de bijlage bij (?!deze\b|dit\b)(?:Aanbeveling (?:\((?:EU|EG)\) (?:nr\. )?)?(\d{4})\/(\d{1,4}))?)`);
-// null: het artikel hoort niet bij de bijlage van een ander document
-function bijlageElders(rest, m, t) {
-  const b = (t === 'en' ? BIJLAGE_EN : BIJLAGE_NL).exec(rest);
-  if (!b) return null;
-  return b[1] ? `<a class="xr ext" href="https://eur-lex.europa.eu/legal-content/${t.toUpperCase()}/TXT/?uri=CELEX:3${b[1]}H${b[2].padStart(4, '0')}" target="_blank" rel="noopener">${m}</a>` : m;
-}
-function verwijzingen(html, h, t) {
-  const heeft = (act, id) => act.eenheden.some(u => u.id === id);
-  if (t === 'en') {
-    html = html.replace(/\b(Articles?) (\d+[a-z]?)((?:\(\d+[a-z]?\))?)/g, (m, w, n, lid, off, str) => {
-      const rest = str.slice(off + m.length, off + m.length + 160), elders = bijlageElders(rest, m, 'en');
-      if (elders !== null) return elders;
-      const na = NA_EN.exec(rest);
-      let act = h, url = null, site = null;
-      if (na && na[2]) { const d = doelHandeling(na[2], na[3], na[4]); if (d.intern) act = d.intern; else { url = d.url; site = d.site; } }
-      if (site) return `<a class="xr" href="${site.art.replace('{n}', n)}">${m}</a>`;
-      if (url) return `<a class="xr ext" href="${url}" target="_blank" rel="noopener">${m}</a>`;
-      if (h.wijzigt && !(na && na[2])) return m;   // in een wijzigingsbesluit gaat "Article 1" meestal over het gewijzigde besluit
-      if (!heeft(act, 'art-' + n)) return m;
-      const doel = lid && heeft(act, 'art-' + n) ? `${act.id}/art-${n}-${lid.slice(1, -1)}` : `${act.id}/art-${n}`;
-      return `<a class="xr" href="#${doel}">${m}</a>`;
-    });
-    html = html.replace(/\bAnnex ([IVXL]+)\b(?! (?:to|of) (?:Regulation|Directive|Decision))/g, (m, n) => heeft(h, 'annex-' + n) ? `<a class="xr" href="#${h.id}/annex-${n}">${m}</a>` : m);
-    html = html.replace(/\b(Regulation|Directive|Decision) (?:\((?:EU|EC|EU, Euratom)\) (?:No )?(\d{1,4})\/(\d{1,4})|(\d{4})\/(\d{1,4})\/(?:EU|EC|EEC)\b)/g, (m, soort, a, b, c, d) => link(m, doelHandeling(soort, a || c, b || d), h));
-  } else {
-    html = html.replace(new RegExp(`\\b(artikelen|artikel) (\\d+)( (?:${LAT_RE})\\b)?`, 'gi'), (m, w, n, r, off, str) => {
-      const rest = str.slice(off + m.length, off + m.length + 160), elders = bijlageElders(rest, m, 'nl');
-      if (elders !== null) return elders;
-      const na = NA_NL.exec(rest);
-      let act = h, url = null, site = null;
-      if (na && na[2]) { const d = doelHandeling(na[2], na[3], na[4]); if (d.intern) act = d.intern; else { url = d.url; site = d.site; } }
-      const nr = n + (r ? ROMEINS[r.trim().toLowerCase()] || '' : '');
-      if (site) return `<a class="xr" href="${site.art.replace('{n}', nr)}">${m}</a>`;
-      if (url) return `<a class="xr ext" href="${url}" target="_blank" rel="noopener">${m}</a>`;
-      if (h.wijzigt && !(na && na[2])) return m;
-      const id = 'art-' + nr;
-      return heeft(act, id) ? `<a class="xr" href="#${act.id}/${id}">${m}</a>` : m;
-    });
-    html = html.replace(/\b(bijlage) ([IVXL]+)\b(?! (?:bij|van) (?:Verordening|Richtlijn|Besluit))/gi, (m, w, n) => heeft(h, 'annex-' + n) ? `<a class="xr" href="#${h.id}/annex-${n}">${m}</a>` : m);
-    html = html.replace(/\b(Verordening|Richtlijn|Besluit) (?:\((?:EU|EG)\) (?:nr\. )?(\d{1,4})\/(\d{1,4})|(\d{4})\/(\d{1,4})\/(?:EU|EG|EEG)\b)/g, (m, soort, a, b, c, d) => link(m, doelHandeling(soort, a || c, b || d), h));
-  }
-  return html;
-}
-function link(tekst, d, h) {
-  if (d.intern) return d.intern === h ? tekst : `<a class="xr" href="#${d.intern.id}">${tekst}</a>`;
-  if (d.site) return `<a class="xr" href="${d.site.basis}">${tekst}</a>`;
-  return `<a class="xr ext" href="${d.url}" target="_blank" rel="noopener">${tekst}</a>`;
+const aLink = (doel, tekst) => /^https:/.test(doel) ? `<a class="xr ext" href="${esc(doel)}" target="_blank" rel="noopener">${tekst}</a>` : `<a class="xr" href="${esc(doel)}">${tekst}</a>`;
+function metLinks(html, x) {
+  let i = 0;
+  return html.replace(new RegExp(`${LB}([^${LE}]*)${LE}`, 'g'), (m, tekst) => aLink(x[i++][2], tekst));
 }
 
 // afbeeldingen: in de tekst staat \uE010naam\uE011 (omzetten.py); het bestand staat in img/ naast de pagina
@@ -253,8 +195,10 @@ const GEEN_BEGRIP = { nl: { derde: { na: /^\s+(land|landen|deel|lid|alinea|stree
   en: { subject: { na: /^(\s+(to|matter|high|of the proceedings)|-matter)(?!\p{L})/iu, voor: /data\s$/i }, subjects: { voor: /data\s$/i } } };
 const geenBegrip = (term, taal, voor, na) => { const x = (GEEN_BEGRIP[taal] || {})[term.toLowerCase()]; return !!x && ((x.na && x.na.test(na)) || (x.voor && x.voor.test(voor))) || false; };
 // opts.gezien: begrippen die in dit lid al zijn onderstreept; alleen de eerste keer krijgt een streep (besluit 19 december 2026)
+// opts.x: de links in deze tekst (zie merkLinks)
 function fmt(t, h, taal, opts) {
-  let html = esc(String(t || '').replace(/\s*\{fn:[^}]*\}/g, '')).replace(/[^\S\n]*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>');   // een regeleinde vóór een noot blijft (noten onder een tabel)
+  const x = (opts && opts.x) || [];
+  let html = esc((x.length ? merkLinks(String(t || ''), x) : String(t || '')).replace(/\s*\{fn:[^}]*\}/g, '')).replace(/[^\S\n]*\{noot:(\d+)\}/g, '<sup class="noot">$1</sup>');   // een regeleinde vóór een noot blijft (noten onder een tabel)
   const tm = !(opts && opts.geenTermen) && termen(h, taal);
   const gezien = (opts && opts.gezien) || new Set();
   if (tm) html = html.replace(tm.re, (m, voor, term, waar, heel) => {
@@ -264,16 +208,15 @@ function fmt(t, h, taal, opts) {
     return `${voor}<span class="term" data-h="${h.id}" data-t="${taal}" data-i="${i}" tabindex="0">${term}</span>`;
   });
   html = afb(html, taal);
-  if (opts && opts.geenLinks) return html;
   if (h.bwb) return html.replace(/([^]*)([^]*)/g, (m, doel, tekst) =>
     doel.startsWith('#') ? `<a class="xr" href="${doel}">${tekst}</a>` : `<a class="xr ext" href="${doel}" target="_blank" rel="noopener">${tekst}</a>`);
-  return verwijzingen(html, h, taal);
+  return metLinks(html, x);
 }
 
 // gegevenstabel uit de bron (omzetten.py, veld "tabel"): de eerste rij als kop; lege cellen blijven leeg
 function tabelHtml(rijen, spans, d, m, h, taal) {
-  // geen links naar artikelen in een tabel: in een concordantietabel gaat de linkerkolom over een andere handeling
-  const cel = (c, tag, sp) => `<${tag}${sp && sp[0] > 1 ? ` colspan="${sp[0]}"` : ''}${sp && sp[1] > 1 ? ` rowspan="${sp[1]}"` : ''}>${fmt(c, h, taal, { geenTermen: true, geenLinks: true }).replace(/\n/g, '<br>')}</${tag}>`;
+  // geen links in een tabel: in een concordantietabel gaat de linkerkolom over een andere handeling
+  const cel = (c, tag, sp) => `<${tag}${sp && sp[0] > 1 ? ` colspan="${sp[0]}"` : ''}${sp && sp[1] > 1 ? ` rowspan="${sp[1]}"` : ''}>${fmt(c, h, taal, { geenTermen: true }).replace(/\n/g, '<br>')}</${tag}>`;
   const rij = (r, i, tag) => `<tr>${r.map((c, j) => cel(c, tag, spans && spans[i] && spans[i][j])).join('')}</tr>`;
   // aantal kolommen (met colspan meegeteld), voor de verdeling op de telefoon (lezer.css)
   const k = Math.max(1, ...rijen.map((r, i) => r.reduce((n, c, j) => n + ((spans && spans[i] && spans[i][j] && spans[i][j][0]) || 1), 0)));
@@ -290,7 +233,7 @@ function parHtml(p, u, h, taal) {
     const d = Math.min(sg.d || 0, 3);
     const m = MARK && sg.s ? ` m-${sg.s}` : '';
     if (sg.tabel && !(WIJZ && sg.hd)) { binnen += tabelHtml(sg.tabel, sg.spans, d, m, h, taal); return; }
-    const inhoud = WIJZ && sg.hd ? veilig(sg.hd) : fmt(sg.t, h, taal, { geenTermen: def, gezien });
+    const inhoud = WIJZ && sg.hd ? veilig(sg.hd) : fmt(sg.t, h, taal, { geenTermen: def, gezien, x: sg.x });
     // label: (a), (1), (iv); een meerdelig nummer (6.7.3) als 6.7.3. in een bredere kolom
     const lb = !sg.l ? '' : /^\d+(\.\d+)+$/.test(sg.l) || (sg.kop && /^\d+$/.test(sg.l)) ? `<span class="lb lang">${esc(sg.l)}.</span>` : `<span class="lb">(${esc(sg.l)})</span>`;
     const kid = sg.kop && KOPT && KOPT.u === u.id && KOPT.taal === taal ? ` id="${h.id}/${u.id}-kop${KOPT.n++}"` : '';
@@ -849,6 +792,7 @@ function vulBegr(h, el) {
 }
 // overwegingen van een wijzigingsbesluit (h.owWijz, zie naar_lezer.py): eigen blok, eigen nummering en eigen ankers (rct-2024-1183-15)
 const owPref = w => w ? w.replace('/', '-') + '-' : '';
+const owFmt = (o, h, t) => fmt(o[t], h, t, { x: (o.x || {})[t] });   // de tekst van een overweging met haar links
 const owLijst = (h, w) => w ? ((h.owWijz || []).find(x => x.kort === w) || { overwegingen: [] }).overwegingen : h.overwegingen;
 function owHtml(h) {
   if (!h.overwegingen.length) return '';
@@ -862,7 +806,7 @@ function vulOw(h, el, w) {
   const t = TEKST, pref = owPref(w);
   const noot = w ? `<p class="tln">${esc(S[UI].owWijzNote.replace(/\{n\}/g, '15').replace('{x}', L(h.naam, t === 'both' ? UI : t)))}</p>` : '';
   el.innerHTML = noot + owLijst(h, w).map(o => {
-    const tekst = t === 'both' ? `<div class="kol twee"><span lang="en">${fmt(o.en, h, 'en')}</span><span lang="nl">${fmt(o.nl, h, 'nl')}</span></div>` : `<span lang="${t === 'nl' && o.nl ? 'nl' : 'en'}">${fmt(t === 'nl' && o.nl ? o.nl : o.en, h, t === 'nl' && o.nl ? 'nl' : 'en')}</span>`;
+    const tekst = t === 'both' ? `<div class="kol twee"><span lang="en">${owFmt(o, h, 'en')}</span><span lang="nl">${owFmt(o, h, 'nl')}</span></div>` : `<span lang="${t === 'nl' && o.nl ? 'nl' : 'en'}">${owFmt(o, h, t === 'nl' && o.nl ? 'nl' : 'en')}</span>`;
     return `<div class="rij" id="${h.id}/rct-${pref}${o.n}"><b>(${esc(o.n)})</b><div>${tekst}${owLinks(h, o.n, null, t === 'nl' ? 'nl' : 'en', S[UI].owBij, w)}</div></div>`;
   }).join('');
 }
@@ -926,8 +870,8 @@ function verwijsIndex() {
   W.handelingen.forEach(a => {
     const t = a.bwb ? 'nl' : 'en';
     a.eenheden.forEach(u => (u[t] || []).forEach(p => (p.b || []).forEach(bl => bl.forEach(sg => {
-      const html = a.bwb ? String(sg.t).replace(/([^]*)[^]*/g, (m, d) => `href="${d}"`) : verwijzingen(esc(sg.t), a, t);
-      for (const m of html.matchAll(/href="#([^"/]+)\/([^"]+)"/g)) {
+      const doelen = a.bwb ? Array.from(String(sg.t).matchAll(/\uE000([^\uE001]*)\uE001/g), m => m[1]) : (sg.x || []).map(x => x[2]);
+      for (const m of doelen.map(d => /^#([^/]+)\/(.+)$/.exec(d)).filter(Boolean)) {
         const doel = ACTS[m[1]]; if (!doel) continue;
         let uid = m[2];
         if (!doel.eenheden.some(x => x.id === uid)) uid = uid.replace(/-[^-]+$/, '');
@@ -1026,7 +970,7 @@ function toonOw(knop) {
   closePanel();
   const [hid, uid] = k.slice(2).split('/'), h = ACTS[hid], u = h.eenheden.find(x => x.id === uid);
   const lt = TEKST === 'nl' ? 'nl' : 'en', titel = L(u.titel, lt);
-  const tekst = o => TEKST === 'both' ? `<p lang="en">${fmt(o.en, h, 'en')}</p>${o.nl ? `<p class="owsec" lang="nl">${fmt(o.nl, h, 'nl')}</p>` : ''}` : `<p lang="${lt === 'nl' && o.nl ? 'nl' : 'en'}">${fmt(lt === 'nl' && o.nl ? o.nl : o.en, h, lt === 'nl' && o.nl ? 'nl' : 'en')}</p>`;
+  const tekst = o => TEKST === 'both' ? `<p lang="en">${owFmt(o, h, 'en')}</p>${o.nl ? `<p class="owsec" lang="nl">${owFmt(o, h, 'nl')}</p>` : ''}` : `<p lang="${lt === 'nl' && o.nl ? 'nl' : 'en'}">${owFmt(o, h, lt === 'nl' && o.nl ? 'nl' : 'en')}</p>`;
   // per besluit een groep, nooit door elkaar (overweging 15 van het wijzigingsbesluit is een andere dan overweging 15 van de hoofdtekst);
   // groepkoppen alleen als de leesversie overwegingen van een wijzigingsbesluit heeft. Een gewijzigd of ingevoegd artikel: de wijziging eerst
   const rijen = (w, ns) => { const per = {}; owLijst(h, w).forEach(o => { per[o.n] = o; });
