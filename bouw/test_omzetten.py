@@ -10,6 +10,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 sys.path.insert(0, os.path.join(HIER, "lezer"))
 warnings.filterwarnings("ignore")
+import definities
 import links
 import omzetten
 from naar_lezer import begrippen_van, kop_als_punt
@@ -463,15 +464,125 @@ def voetnoot_alleen_aan_het_begin_van_een_cel():
     assert "{noot:1} Directive" not in s["tabel"][0][1], s["tabel"][0][1]
     assert s["tabel"][1][1].startswith("{noot:1} Directive"), s["tabel"][1][1]
 
+# ---------- begrippen met een definitiepopup (bouw/definities.py) ----------
+
+def gemarkeerd(defs, en=None, nl=None, wet="proef", eigen=None):
+    """De gemarkeerde woorden in een lid, per taal. defs: [(Engels, Nederlands, bereik), ...]; en/nl: een tekst of een lijst segmenten."""
+    lijst = definities.Lijst([{"k": i, "en": d[0], "nl": d[1], "wet": wet, "geldt": d[2] if len(d) > 2 else None} for i, d in enumerate(defs)])
+    st = {t: [x] if isinstance(x, str) else x for t, x in (("en", en), ("nl", nl)) if x}
+    r = definities.markeer(lijst, {t: [definities.Plat(x) for x in xs] for t, xs in st.items()}, eigen)
+    uit = {t: [xs[j][b:e] for j, rij in enumerate(r[t]) for b, e, _ in rij] for t, xs in st.items()}
+    return uit if len(uit) > 1 else next(iter(uit.values()))
+
 @geval
-def meervoud_van_begrippen_in_de_lezer():
-    """Lezer (8 december 2026): "consumers" en "bevoegde autoriteiten" horen bij hun begrip, "data" en "gegevens" krijgen
-    geen vorm. De regels staan in lezer.js (termVormen); bouw/test_vormen.js test ze met node. Zonder node: overgeslagen."""
-    import shutil, subprocess
-    if not shutil.which("node"):
-        return
-    r = subprocess.run(["node", os.path.join(HIER, "test_vormen.js")], capture_output=True, text=True)
-    assert r.returncode == 0, r.stdout + r.stderr
+def meervoud_van_begrippen():
+    """8 december 2026: "consumers" en "bevoegde autoriteiten" horen bij hun begrip, "data" en "gegevens" krijgen geen vorm. Stond in
+    test_vormen.js, voor de regels die toen in lezer.js zaten."""
+    for term, taal, vorm in [("consumer", "en", "consumers"), ("entity", "en", "entities"), ("personal data breach", "en", "personal data breaches"),
+            ("provider of trust services", "en", "providers of trust services"), ("small enterprises", "en", "small enterprise"), ("online platform", "en", "online platforms"),
+            ("process", "en", "processes"), ("consument", "nl", "consumenten"), ("bevoegde autoriteit", "nl", "bevoegde autoriteiten"), ("lidstaat", "nl", "lidstaten"),
+            ("persoon", "nl", "personen"), ("verwerker", "nl", "verwerkers"), ("onlineplatform", "nl", "onlineplatforms"), ("handelaar", "nl", "handelaren"),
+            ("risico", "nl", "risico's"), ("instantie", "nl", "instanties"), ("elektronisch identificatiemiddel", "nl", "elektronische identificatiemiddelen"),
+            ("ondernemingen", "nl", "onderneming"), ("kwetsbaarheid", "nl", "kwetsbaarheden"), ("geavanceerd elektronisch zegel", "nl", "geavanceerde elektronische zegels"),
+            ("gekwalificeerd certificaat voor elektronische zegels", "nl", "gekwalificeerde certificaten voor elektronische zegels")]:
+        assert vorm in definities.vormen(term, taal), f"{term} mist {vorm}: {definities.vormen(term, taal)}"
+    for term, taal, vorm in [("data", "en", "datas"), ("means", "en", "mean"), ("access", "en", "acces"), ("persoonsgegevens", "nl", "persoonsgegeven"),
+            ("gegevens", "nl", "gegeven"), ("workers", "en", "worker"), ("microenterprises", "en", "microenterprise")]:
+        assert vorm not in definities.vormen(term, taal), f"{term} geeft ten onrechte {vorm}"
+
+@geval
+def begrip_alleen_binnen_zijn_bereik():
+    """Richtlijn 2017/1132: 'company' is in art. 86b, 119 en 160b telkens iets anders, elk 'for the purposes of this Chapter'."""
+    indeling = [{"niveau": 2, "items": ["art-86a", "art-86b", "art-86c"]}, {"niveau": 2, "items": ["art-118", "art-119"]}]
+    gelijk(definities.bereik("For the purposes of this Chapter:", "en", "art-86b", indeling), frozenset(["art-86a", "art-86b", "art-86c"]))
+    gelijk(definities.bereik("Voor de toepassing van deze bijlage wordt verstaan onder:", "nl", "annex", indeling), frozenset(["annex"]))
+    gelijk(definities.bereik("For the purposes of this Section:", "en", "art-9", indeling), frozenset())     # afdeling niet gevonden: nergens
+    gelijk(definities.bereik("For the purposes of this Directive:", "en", "art-2", indeling), None)
+    # twee keer hetzelfde begrip met hetzelfde bereik: niet te zeggen welke het is
+    gelijk(gemarkeerd([("control risk", "controlerisico"), ("control risk", "controlerisico")], "the control risk is high"), [])
+
+@geval
+def gewoon_woord_is_geen_begrip():
+    """'to control', 'the risk of', 'calls for' en 'derde land' kregen de definitie van control, risk, call en derde."""
+    en = lambda term, t, **k: gemarkeerd([(term, None)], t, **k)
+    nl = lambda term, t, **k: gemarkeerd([(None, term)], nl=t, **k)
+    gelijk(en("control", "Undertakings to control the use of it"), [])
+    gelijk(en("test", "Providers shall test the system"), [])
+    gelijk(en("risk", "They run the risk of a fine and are at risk"), [])
+    gelijk(en("risk", "The system presents a risk to health"), ["risk"])
+    gelijk(en("product", "for products and services"), [])
+    gelijk(en("user", "the user interface and the end-user"), [])
+    gelijk(en("user", "the rights of the user of the service"), ["user"])
+    gelijk(nl("derde", "doorgifte aan een derde land"), [])
+    gelijk(nl("derde", "gegevens van een derde, behalve"), ["derde"])
+    gelijk(gemarkeerd([("subject", "proefpersoon")], "The authority shall be subject to the rules, and subjects may object", "De autoriteit valt onder de regels"), {"en": [], "nl": []})
+    # in de andere taal staat iets anders: "zorgen" is geen "care"
+    gelijk(gemarkeerd([("care", "zorg")], "access to care and medicine", "toegang tot hulp en medicijnen"), {"en": [], "nl": []})
+
+@geval
+def begrip_in_een_langer_begrip():
+    """'data' in 'personal data' en 'provider' in 'service provider' zijn een ander begrip, ook als het langere hier niet is gedefinieerd."""
+    gelijk(gemarkeerd([("data", "gegevens"), ("personal data", "persoonsgegevens")], "the personal data, and the data of others"), ["personal data", "data"])
+    gelijk(gemarkeerd([("provider", None)], "a service provider or the provider of the system"), ["provider"])
+    gelijk(gemarkeerd([("controller", None)], "the joint controller and the controller"), ["controller"])
+    gelijk(gemarkeerd([("trust service", None)], "a qualified trust service provider"), [])
+
+@geval
+def begrip_van_een_andere_wet():
+    """De titel van een andere handeling, 'as defined in' een andere wet, een citaat, nieuwe tekst voor een andere wet en de eigen definitie."""
+    d = [("personal data", "persoonsgegevens"), ("electronic signature", "elektronische handtekening")]
+    gelijk(gemarkeerd(d, "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of personal data {fn:3} applies to personal data."), ["personal data"])
+    gelijk(gemarkeerd(d, "an electronic signature as defined in Article 3 of Regulation (EU) No 910/2014 and an electronic signature as defined in this Regulation"), ["electronic signature"])
+    gelijk(gemarkeerd(d, "the words ‘personal data’ and personal data"), ["personal data"])
+    gelijk(gemarkeerd(d, ["Article 5 is replaced by the following:", "‘1. Personal data shall be kept.", "2. The personal data are deleted.’", "personal data"]), ["personal data"])
+    gelijk(gemarkeerd(d, "‘electronic signature’ means personal data; the electronic signature", eigen={"en": {0: {1}}}), ["personal data"])
+
+@geval
+def begrip_met_een_andere_schrijfwijze():
+    """Een hoofdletter die het begrip niet heeft, is een naam; andersom ook ('de Kamer' is niet elke kamer)."""
+    gelijk(gemarkeerd([("digital service", None)], "The Digital Service Act; digital services are"), ["digital services"])
+    gelijk(gemarkeerd([(None, "Kamer")], nl="een kamer in het gebouw en de Kamer"), ["Kamer"])
+    gelijk(gemarkeerd([("trust service", None)], "Trust services are available."), ["Trust services"])      # begin van een zin
+
+@geval
+def begrippenlijst_goed_uitgelezen():
+    """Begrippen die verkeerd of niet uit de definitielijst kwamen."""
+    from naar_lezer import TERM
+    eerste = lambda t, x: next((g for g in (TERM[t].match(x) or [None, None]).groups() if g), None) if TERM[t].match(x) else None
+    gelijk(eerste("en", "‘natural person’s wallet’ means a wallet"), "natural person’s wallet")
+    gelijk(eerste("en", "the definition of ‘incident’ laid down in Article 6, point (6), of Directive (EU) 2022/2555"), "incident")
+    gelijk(eerste("en", "“group” means an ultimate parent company"), "group")
+    gelijk(eerste("nl", "“verwerking”: verwerking als gedefinieerd in"), "verwerking")
+
+@geval
+def tweede_begrippenlijst_in_een_artikel():
+    """Handelsregisterbesluit art. 1 heeft twee lijsten met een onderdeel a en b: 'handtekening' kreeg de definitie van 'wet'."""
+    from lxml import etree
+    from naar_lezer_bwb import Omzetter
+    def lid(nr, *termen):
+        return (f"<lid><lidnr>{nr}</lidnr><al>In dit besluit wordt verstaan onder:</al><lijst>" +
+                "".join(f"<li><li.nr>{l}.</li.nr><al>{t}: iets;</al></li>" for l, t in zip("abc", termen)) + "</lijst></lid>")
+    b = []
+    u = Omzetter({}).artikel(etree.fromstring(f"<artikel><kop><nr>1</nr></kop>{lid(1, 'wet', 'register')}{lid(2, 'handtekening', 'commissaris')}</artikel>"), b)
+    gelijk([(x["term"], x["n"], x.get("lid")) for x in b], [("wet", "a", None), ("register", "b", None), ("handtekening", "a", "2"), ("commissaris", "b", "2")])
+    gelijk([p.get("lid") for p in u["nl"] if p.get("k") == "d"], [None, None, "2", "2"])
+
+@geval
+def eigen_begrip_van_een_uitvoeringshandeling():
+    """eIDAS-pagina: in 2024/2977 is 'wallet user' een eigen begrip; het woord 'user' daar is dan niet zeker de gebruiker van de verordening."""
+    import definities_eidas as E
+    reg = E.paren([{"t": "user"}, {"t": "trust service"}], [{"t": "gebruiker"}, {"t": "vertrouwensdienst"}])
+    def zet(eigen, t):
+        h = {"h": t}
+        E.Zetter(eigen, reg, "proef", "e").zet({"en": [(h, "h")]}, -1)
+        return h["h"]
+    eigen = E.paren([{"t": "wallet user"}], [{"t": "portemonneegebruiker"}])
+    gelijk(zet(eigen, "The wallet user and the user of a trust service."), 'The <span data-def="e0">wallet user</span> and the user of a <span data-def="r1">trust service</span>.')
+    # de overwegingen van een uitvoeringshandeling staan samen in een stuk html: "<p><strong>(1)</strong> ..."
+    en, nl = ({"h": f"<p><strong>(1)</strong> {a}</p><p><strong>(2)</strong> {a}</p>"} for a in ("A trust service.", "Een vertrouwensdienst."))
+    assert E.overwegingen(en["h"]) == [("1", 0, 44), ("2", 44, 88)], E.overwegingen(en["h"])
+    # niet in een link, en de tekst blijft gelijk
+    gelijk(zet([], 'The <a class="xref" href="#art-3">trust service</a>.'), 'The <a class="xref" href="#art-3">trust service</a>.')
 
 @geval
 def tussenkoppen_in_een_bijlage():

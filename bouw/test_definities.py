@@ -1,0 +1,744 @@
+#!/usr/bin/env python3
+"""Definitietest: is elk woord met een stippellijn echt het begrip waarvan de popup de definitie toont?
+
+Gebruik: python3 bouw/test_definities.py [MAP ...] [--json PAD] [--site MAP]
+         (zonder MAP: alle leesversies; --site: een andere gebouwde site dan site/; nodig: pip install playwright, zie test_browser.py)
+
+De test leest de gemarkeerde woorden zoals de lezer ze op het scherm krijgt (Chromium, via Playwright), opent van elk begrip de popup, en
+oordeelt daarna uit de zin. Hij deelt geen code met de bouwstraat of de lezer: de definities herkent hij zelf in de tekst op de pagina en
+zoekt hij terug in de opgehaalde bron (bouw/alle*/), en de regels hieronder zijn geschreven vanuit de taal van wetgeving. Per markering:
+  goed     het woord is het begrip, en de popup toont de definitie die hier geldt;
+  fout     de definitie geldt hier niet, de popup klopt niet, of het woord betekent hier iets anders;
+  onzeker  uit de zin blijkt niet dat het woord het begrip is. Zo'n markering hoort er niet te staan.
+Fout en onzeker zijn allebei een FOUT: de site gaat niet online.
+
+Waar de test naar kijkt, in deze volgorde:
+  1. popup: de term en de tekst staan zo op de vindplaats die de popup noemt, en in de bron; de link in de popup bestaat;
+  2. bereik: een definitie "for the purposes of this Chapter" geldt alleen daar, en gaat daar voor een algemene definitie;
+  3. plaats: niet in de eigen definitie, in een link, tussen aanhalingstekens, in nieuwe tekst voor een andere wet, in de titel van een
+     andere handeling, of met "as defined in", "within the meaning of" of "under" een andere handeling erachter;
+  4. langer begrip: het woord is geen deel van een langer begrip dat ergens op de site is gedefinieerd, of van een vaste uitdrukking;
+  5. naam: een hoofdletter die het begrip niet heeft, is de naam van iets anders;
+  6. andere taal: staat bij een begrip van een woord in de andere taal van hetzelfde lid het begrip niet, dan is het woord iets anders;
+  7. zinsbouw, bij gewone woorden: geen werkwoord ("to access"), geen deel van een samenstelling ("user interface", "medical product").
+     Of het woord erna een zelfstandig naamwoord is, blijkt uit hoe alle teksten op de site dat woord gebruiken.
+"""
+import functools, glob, html as H, http.server, json, os, re, sys, threading, time
+from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+HOOFD = os.path.dirname(HIER)
+SITE = os.path.join(HOOFD, "site")
+
+# ================================================================ wat er op het scherm staat
+
+class Stil(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+# Per regel op het scherm: de tekst, de links en de gemarkeerde woorden met hun plaats, en waar de regel staat.
+REGELS_JS = r"""(o) => {
+  const BLOK = 'p,li,td,th,div,table,ul,ol,h1,h2,h3,h4,h5,h6,article,details,section,dl,dd,dt,blockquote,pre';
+  const uit = [], geteld = new Set(), popup = {};
+  const taalVan = el => { const n = el.closest('.nl,.en,[lang]'); return !n ? '' : n.classList.contains('nl') ? 'nl' : n.classList.contains('en') ? 'en' : (n.getAttribute('lang') || '').slice(0, 2); };
+  document.querySelectorAll(o.wortel).forEach(w => {
+    let kop = '';
+    [w, ...w.querySelectorAll(BLOK)].forEach(el => {
+      if (/^H[1-6]$/.test(el.tagName) && el.id) kop = el.id;
+      if (el.querySelector(BLOK) || el.closest(o.weg)) return;
+      let t = '', lb = ''; const links = [], marks = [];
+      const loop = n => {
+        if (n.nodeType === 3) { t += n.nodeValue; return; }
+        if (n.nodeType !== 1 || n.matches(o.over)) return;
+        if (n.matches('.lb')) { lb = n.textContent; return; }
+        if (n.tagName === 'BR') { t += '\n'; return; }
+        const b = t.length;
+        n.childNodes.forEach(loop);
+        if (n.matches('a')) links.push([b, t.length]);
+        if (n.matches(o.mark)) {
+          const k = JSON.stringify(Object.entries(n.dataset).sort());
+          marks.push([b, t.length, k]); geteld.add(n);
+          if (!popup[k]) {     // de popup zoals de lezer hem ziet
+            n.click();
+            const p = document.getElementById('defpop'), dd = p && p.classList.contains('show') && p.querySelector('.dd'), a = p && p.querySelector('.dsrc a'), b = dd && dd.querySelector('b');
+            const doel = a ? a.getAttribute('href').replace(/^#(doc\/[^/]+\/)?/, '') : '';
+            popup[k] = {tekst: dd ? dd.textContent : '', term: b ? b.textContent : '', waar: a ? a.textContent : '', doel, bestaat: !!doel && !!document.getElementById(doel)};
+            document.body.click();
+          }
+        }
+      };
+      el.childNodes.forEach(loop);
+      if (!t.trim()) return;
+      const art = el.closest('article'), rij = el.closest('.rij'), par = el.closest('.par'), pt = el.closest('.pt');
+      const pl = pt && pt.querySelector(':scope > .pl'); if (pl) lb = pl.textContent;
+      const d = /(?:^| )d(\d)/.exec((pt || el).className || '');
+      uit.push({u: art ? art.id : rij ? rij.id : kop, lid: par ? (par.querySelector('.pn') || {textContent: ''}).textContent.replace(/[\s.()]/g, '') : '', d: d ? +d[1] : 0, lb: lb.replace(/[()\s.]/g, ''),
+        taal: taalVan(el), def: !!(par && par.matches('.d,.def')), kop: /^H[1-6]$/.test(el.tagName) || el.matches('.kop'), t: t.replace(/\u00a0/g, ' '), links, marks});
+    });
+  });
+  const over = [];
+  document.querySelectorAll(o.wortel).forEach(w => w.querySelectorAll(o.mark).forEach(a => { if (!geteld.has(a)) over.push(a.outerHTML.slice(0, 160)); }));
+  return {regels: uit, over, popup};
+}"""
+LEZER = {"wortel": "#main article.u, #main details.ow:not(.begr) .rij span[lang]", "weg": ".abtns,.opdr,.anum", "over": "sup.noot,button,.pn", "mark": ".term"}
+# .vd is de vergelijking met de oude tekst, .oldblk en .gone de oude tekst zelf: daar hoort geen markering
+E_WEG = ".abtns,.anum,.anum2,.at,.uitv-wrap,.opennote,.dlhint,.delnote,.oldblk,.gonearts,.gone,.diffhint,.langtag,.ol,.pn,.amsum,.amrow,.chap,.secth"
+EIDAS = {"wortel": "#text", "weg": E_WEG, "over": "sup,button,.vd", "mark": ".dft"}
+EIDAS_DOC = {"wortel": "#docbody", "weg": E_WEG + ",details.preface,.structnote,.note,.dlang", "over": "sup,button,.vd", "mark": ".dft"}
+
+def lees_pagina(opdracht):
+    """Alle regels van een pagina, per handeling, taal en stand. Draait in een eigen proces met een eigen browser."""
+    site, map_ = opdracht
+    from playwright.sync_api import sync_playwright
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Stil, directory=site))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    delen, koppen = [], {}   # (handeling, taal, stand, regels, markeringen buiten een regel, popups)
+    with sync_playwright() as p:
+        try:
+            browser = p.chromium.launch()
+        except Exception:
+            browser = p.chromium.launch(channel="chrome")   # lokaal: de geinstalleerde Chrome
+        page = browser.new_context(viewport={"width": 1280, "height": 800}, locale="en-GB").new_page()
+        page.route(re.compile(r"^https?://(?!127\.0\.0\.1)"), lambda r: r.abort())
+        page.goto(f"http://127.0.0.1:{srv.server_address[1]}/{map_}/", wait_until="load")
+        def voeg(h, stand, r, talen=("en", "nl")):
+            for t in talen:
+                delen.append((h, t, stand, [x for x in r["regels"] if x["taal"] == t], [], r["popup"]))
+            delen.append((h, "", stand, [], r["over"] + [x["t"][:120] for x in r["regels"] if x["marks"] and x["taal"] not in ("en", "nl")], {}))     # regels in de andere taal komen in de ronde van die taal
+        if page.locator("script#wet").count():
+            d = json.loads(page.locator("script#wet").text_content())
+            for h in d["handelingen"]:
+                koppen[h["id"]] = {"indeling": h["indeling"], "celex": h["celex"], "hoofd": h["hoofd"], "bwb": bool(h.get("bwb"))}
+                if not h["eenheden"]:
+                    continue
+                page.evaluate("h => { location.hash = '#' + h; }", h["id"])
+                page.wait_for_function("h => { const a = document.querySelector('article.u'); return a && a.id.startsWith(h + '/'); }", arg=h["id"], timeout=30000)
+                standen = [""] + (["officieel"] if page.locator("#optOff").count() else [])
+                for stand in standen:
+                    if stand:
+                        page.evaluate("() => document.getElementById('optOff').click()")
+                    for t in ("nl",) if h.get("bwb") else ("en", "nl"):
+                        if page.locator(f"button[data-t='{t}']").count():
+                            page.evaluate("t => document.querySelector(`button[data-t='${t}']`).click()", t)
+                        elif not h.get("bwb"):
+                            continue
+                        page.evaluate("() => { document.querySelectorAll('details.ow:not(.begr)').forEach(d => { d.open = true; }); }")
+                        page.wait_for_function("() => [...document.querySelectorAll('details.ow:not(.begr)')].every(d => d.querySelector('.rij'))", timeout=30000)
+                        voeg(h["id"], stand, page.evaluate(REGELS_JS, LEZER), (t,))
+                if len(standen) > 1:
+                    page.evaluate("() => document.getElementById('optOff').click()")
+        elif page.locator("script#struct").count():   # de uitgebreide eIDAS-pagina
+            koppen["reg"] = {"indeling": {}, "celex": "32014R0910", "hoofd": True, "bwb": False}
+            voeg("reg", "", page.evaluate(REGELS_JS, EIDAS))
+            ids = page.evaluate("() => { const d = JSON.parse(document.getElementById('docs').textContent).docs; return Object.keys(d).filter(k => d[k].kind === 'cir'); }")
+            for taal in ("en", "nl"):   # aanhef en bijlagen staan alleen in de gekozen taal op de pagina
+                page.evaluate("t => { const b = [...document.querySelectorAll('.langsw button, #talen button')].find(b => Object.values(b.dataset).includes(t)); b.click(); }", taal)
+                for did in ids:
+                    koppen[did] = {"indeling": {}, "celex": did[4:], "hoofd": False, "bwb": False}
+                    page.evaluate("h => { location.hash = '#doc/' + h; }", did)
+                    page.wait_for_function("nr => { const a = document.querySelector('.dmeta a[data-act]'); return a && a.dataset.act === nr; }", arg=did[4:].replace("-", "/"), timeout=30000)
+                    standen = ["", "oorspronkelijk"] if page.locator("#optCons").count() else [""]
+                    for stand in standen:
+                        if stand:
+                            page.evaluate("() => document.getElementById('optCons').click()")
+                        r = page.evaluate(REGELS_JS, EIDAS_DOC)
+                        voeg(did, stand, r, (taal,))
+                    if len(standen) > 1:
+                        page.evaluate("() => document.getElementById('optCons').click()")
+        browser.close()
+    srv.shutdown()
+    return map_, delen, koppen
+
+# ================================================================ definities, zelf herkend in de tekst
+
+DEF_BEGIN = {"en": re.compile(r"^\s*(?:\(?[0-9]{1,3}[a-z]?[.)]\s*|\([a-z]{1,3}\)\s*)?(?:the definition of )?(?:(?:‘|(?=[a-z][^‘’“]{3,60}’ means))(?P<a>.{2,220}?)’|“(?P<b>[^”]{2,220})”)(?=\s*(?:\([^)]{1,30}\)\s*)?(?:of the data subject |of a (?:controller|legal person) |as regards |, [‘“]|,? (?:and|or) [‘“]|means?\b|shall mean|, hereinafter|laid down|has the|have the|refers?\b|is\b|are\b|includes\b|, (?:in|for|as|with)\b|:))"),
+             "nl": re.compile(r"^\s*(?:\(?[0-9]{1,3}[a-z]?[.)]\s*|\(?[a-z]{1,3}\)\s*)?(?:de definitie van )?[„“”\"](?P<a>[^”“\"]{1,220})[”“\"](?=\s*(?:\([^)]{1,30}\)\s*)?(?::|hierna|, |zoals|of [„“]|en [„“]|\s|$))")}
+BWB_DEF = re.compile(r"^(?P<a>[^:]{2,60}):\s")
+AANHEF = {"en": re.compile(r"\bfor the purposes? of (this|the present) (?P<w>\w+)", re.I), "nl": re.compile(r"\b(?:voor de toepassing van|in) (dit|deze) (?P<w>\w+)", re.I)}
+HEEL = {"regulation", "directive", "decision", "implementing", "delegated", "verordening", "richtlijn", "besluit", "uitvoeringsverordening", "uitvoeringsbesluit", "wet", "voorziening"}
+KOPNIVEAU = {"chapter": 2, "hoofdstuk": 2, "section": 3, "afdeling": 3, "title": 1, "titel": 1, "part": 0, "deel": 0}
+
+def gelijk(x):
+    """Tekst om te vergelijken: alleen letters en cijfers."""
+    return re.sub(r"[\W_]+", "", x).lower()
+
+class Definitie:
+    __slots__ = ("term", "u", "lid", "lb", "tekst", "kop", "plek", "bereik")
+
+def kaal_u(hid, u):
+    u = u.split("/")[-1]
+    return u[len(hid) + 1:] if u.startswith(hid + "-") else u
+
+def definities_van(hid, taal, regels, kop):
+    """De definities van een handeling, met de regels waarin ze staan en de eenheden waarvoor ze gelden (None: overal)."""
+    uit, aanhef, vorige_u = [], None, None
+    for i, r in enumerate(regels):
+        u = kaal_u(hid, r["u"])
+        if u != vorige_u:
+            aanhef, vorige_u = None, u
+        m = None if r["def"] or aanhef and DEF_BEGIN[taal].match(r["t"]) else AANHEF[taal].search(r["t"])
+        if m and re.search(r"defini|verstaan|:\s*$", r["t"]):
+            aanhef = m.group("w").lower()
+        elif not aanhef and re.search(r"\bdefinities\b.*van toepassing|\bdefinitions\b.*(?:shall )?apply|gebruikt:", r["t"]):
+            aanhef = "regulation"
+        if not (r["def"] or aanhef):
+            continue
+        b = BWB_DEF.match(r["t"]) if kop["bwb"] and r["def"] else DEF_BEGIN[taal].match(r["t"])
+        if not b:
+            continue
+        d = Definitie()
+        d.term = re.sub(r"\s+", " ", b.group("a") or b.groupdict().get("b")).strip()
+        d.kop = r["t"]
+        d.u, d.lid, d.lb = u, r["lid"], r["lb"]
+        eind = i + 1
+        while eind < len(regels) and regels[eind]["u"] == r["u"] and (r["def"] and regels[eind]["lid"] == r["lid"] or not r["def"] and regels[eind]["d"] > r["d"]):
+            eind += 1
+        d.plek = range(i, eind)
+        d.tekst = " ".join(x["t"] for x in regels[i:eind])
+        d.bereik = None
+        if aanhef in KOPNIVEAU:
+            k = [k for k in (kop["indeling"].get(taal) or []) if k["niveau"] == KOPNIVEAU[aanhef] and u in k["items"]]
+            d.bereik = set(k[-1]["items"]) if k else {u}
+        elif aanhef and aanhef not in HEEL:
+            d.bereik = {u}
+        uit.append(d)
+        for x in re.findall(r"(?:, |,? and |,? or )[‘“]([^’”]{2,100})[’”](?=.{0,120}\bmeans?\b)", r["t"][b.end():b.end() + 200]) if taal == "en" else []:   # "'a', 'b' and 'c' mean"
+            z = Definitie()
+            z.term, z.u, z.lid, z.lb, z.tekst, z.kop, z.plek, z.bereik = x, d.u, d.lid, d.lb, d.tekst, d.kop, d.plek, d.bereik
+            uit.append(z)
+    return uit
+
+def kaal_def(x):
+    """De tekst van een definitie om te vergelijken: zonder nummer ervoor, labels van punten en noten."""
+    return gelijk(re.sub(r"\(\s*\*?\d+\s*\)|(?<=\s)\(?[a-z]{1,4}\)(?=\s)|[—–]", " ", re.sub(r"^\s*\(?[0-9a-z]{1,4}[.)]\s*", "", x)))
+
+def bronteksten(opdracht):
+    """De opgehaalde bron van een leesversie als kale letters per taal, om een definitie in terug te zoeken."""
+    map_, bouw = opdracht
+    uit = {"en": [], "nl": []}
+    pad = os.path.join(HIER, "alle" if map_ == "eidas" else f"alle-{bouw}")
+    for f in sorted(glob.glob(os.path.join(pad, "*"))):
+        taal = "en" if f.endswith("_eng.xhtml") else "nl" if f.endswith(("_nld.xhtml", ".xml")) else None
+        if taal:
+            t = open(f, encoding="utf-8").read()
+            t = re.sub(r"<(script|style)\b.*?</\1>", "", t, flags=re.S)
+            uit[taal].append(gelijk(re.sub(r"\(\s*\*?\d+\s*\)", "", re.sub(r"[►▼]\s*[A-Z]\d*|◄", "", H.unescape(re.sub(r"<[^>]+>", "", t))))))
+    return map_, {t: "\n".join(x) for t, x in uit.items()}
+
+# ================================================================ taal
+
+FUNCTIE = {"en": set("""a an the any each every all both either neither no some such this that these those its their his her our your my another other same own which whose what
+ of to for by with from in on at into onto between among amongst against under over through throughout via without within towards upon per as than about concerning regarding including across after before
+ during since until till unlike beyond behind above below outside inside near and or but nor if when where whether while whereas because unless so once how then thus hence it they he she we who whom there here
+ is are was were be been being am has have had having do does did done may might shall should can could will would must cannot not only also both even just still yet already always never often however therefore
+ accordingly otherwise either itself themselves himself one two three four five more most less least many much few several etc up out off again further moreover e.g i.e""".split()),
+ "nl": set("""de het een elk elke ieder iedere alle allen geen dit dat deze die zijn haar hun ons onze ander andere anderen dezelfde hetzelfde eigen welk welke wiens wier beide sommige enige enkele enig
+ van aan voor met in op bij tot onder uit door om over naar tegen tussen via zonder binnen buiten per als dan inzake betreffende omtrent jegens tegenover namens volgens krachtens sinds tijdens na vanaf behalve rond langs wegens gedurende ten ter te
+ tenzij waarbij waarin waarvan waarop waarvoor waarmee waaraan waardoor waarover waarnaar waaruit en of maar noch indien wanneer wat wie zodat omdat doordat zowel alsook evenals hetzij alsmede aangezien terwijl zoals dus mits hoe zolang
+ zodra is was waren wordt worden werd werden heeft hebben had hadden kan kunnen mag mogen moet moeten zal zullen zou zouden niet ook alleen uitsluitend slechts er hij zij ze het men daar hier dan nog reeds al wel echter derhalve bijgevolg
+ daarom eveneens tevens toch meer meest minder veel vele meeste twee drie vier een eerste tweede hiervan daarvan ervan daarop daarbij daartoe daardoor erop""".split())}
+# bijvoeglijke woorden die van een begrip geen ander begrip maken: ze wijzen er een aan of zeggen hoeveel
+WIJST = {"en": set("""new existing relevant different certain specific particular various individual respective potential possible prospective concerned given said additional future multiple numerous remaining aforementioned first second
+ third last next single initial original current previous following necessary appropriate actual average affected competing final main whole entire""".split()),
+ "nl": set("""nieuw nieuwe bestaand bestaande relevant relevante verschillende bepaald bepaalde specifiek specifieke bijzonder bijzondere meerdere diverse individuele respectieve potentiële mogelijke mogelijk betrokken desbetreffende dergelijke dergelijk
+ zulke zulk soortgelijke voormelde genoemde bedoelde toekomstige overige aanvullende laatste oorspronkelijke voorgaande volgende noodzakelijke passende getroffen uiteindelijke gemiddelde""".split())}
+WERKWOORD_VOOR = re.compile(r"(?:allow|enabl|requir|inform|provid|offer|giv|grant|protect|prevent|support|obtain|request|ensur|reach|notify|help|assist|us|mak|affect|designat|becom|exempt|exclud|seek|involv|cover|mean|regard|represent|identif|"
+                            r"requir|oblig|prohibit|treat|target|engag|appoint|authoris|encourag|facilitat|concern|link|charg|refus|withdraw|constitut|express|receiv|process|select|accept|submit)(?:e|es|s|ed|ing|ies|ied|ying|y)?$")
+BEELD = {"en": re.compile(r"\b(?:to|shall|may|should|can|could|will|would|must|not|who|they|we)\s+$"), "nl": None}
+
+# gewone woorden: alleen het begrip als de zinsbouw dat toelaat. Alle andere begrippen van een woord zijn vaktaal van die wet.
+GEWOON = {"en": set("""access call test control subject product service group project procedure standard document programme permission permit price care template division formation consent operator provider user data risk entity company
+ component software hardware incident customer consumer enterprise undertaking trader supervisor representative recipient funds cash establishment evidence validation authentication accreditation attribute integration switching merger
+ transaction node directory coordinator sponsor intermediary regulator chip advertisement turnover ranking rank withdrawal recall importer distributor manufacturer university template informant subsidiary securities workers flags
+ processing interconnection functionality compatibility hardware consensus finality indoor outdoor back-end front-end misstatement granularity""".split()),
+ "nl": set("""toegang test zorg dienst groep norm product project procedure model programma derde melding handtekening prijs bewijs kamer gegevens risico gebruiker aanbieder entiteit onderneming vennootschap document bestand concern klant
+ consument operator exploitant oproep vergunning vestiging effecten contanten omzet zeggenschap reclame component software hardware ontvanger vertegenwoordiger betrokkene toestemming incident coördinator chip rechtspersoon commissaris
+ oprichting splitsing fusie overstappen toelating geldmiddelen verwerking handelaar toezichthouder universiteit attribuut knooppunt gebruikerslijst tussenpersoon opdrachtgever transactie integratie rangschikking validering authenticatie
+ accreditatie importeur distributeur fabrikant leverancier wet""".split())}
+
+# vaste uitdrukkingen waarin een woord iets anders is dan het begrip, per woord; ⟦ ⟧ staat om het woord
+UITDRUKKING = {"en": {
+  "access": r"⟦access⟧ to (?!networks?|facilit|associated|physical|ducts|number|the network|electronic communications n)|internet ⟦|conditional ⟦|⟦access⟧ (?:services?|points?|networks?|numbers?)|free of charge ⟦|market ⟦|equivalent ⟦|(?:have|gain|obtain|grant\w*|give|unauthorised|public|free|open) ⟦(?!access⟧ (?:and|or) interconnection)",
+  "call": r"⟦calls?⟧ (?:for|on|upon)\b", "test": r"stress ⟦|penetration ⟦|⟦tests?⟧ (?:results?|environment)", "control": r"merger ⟦|(?:internal|security|access|quality|border|under the|out of|parental|judicial|effective|market|risk) ⟦|⟦controls?⟧ (?:over (?:the|their|its|personal)? ?(?:data|personal|processing)|measures?|systems?)",
+  "subject": r"⟦subject⟧(?: to| matter|-matter|s? of the proceedings)|data ⟦", "risk": r"⟦risks?⟧[- ](?:assess|manage|mitigat|analy|based|profile|appetite|toleran|level|categor|factor)|at ⟦|systemic ⟦|high ⟦|credit ⟦|financial ⟦",
+  "group": r"(?:expert|working|cooperation|coordination|steering|target|age|user|vulnerable|social|minority|interest|advisory|consumer|cybersecurity certification|population) ⟦|⟦groups?⟧ of (?!undertakings|entities|companies)", "procedure": r"(?:examination|advisory|urgency|legislative|judicial|court|criminal|award|infringement|consultation|appeal|conformity assessment|testing|authorisation|internal|emergency|coordination|approval|notification|certification|selection|procurement|tender\w*|verification|application) ⟦|⟦procedures?⟧ (?:referred to|laid down|set out|provided for) in Article \d+(?:\(\d+\))? of|rules of ⟦|in accordance with the ⟦",
+  "service": r"(?:trust|payment|media|society|information|cloud|computing|communications?|emergency|public|financial|transport|digital|online|platform|legal|civil|customer|postal|hosting|caching|conduit|intermediary|security|ICT|social|health|banking|internet|support|universal) ⟦|into ⟦|⟦services?⟧ (?:providers?|contracts?|levels?|agreements?)|supply of ⟦|free(?:dom)? (?:to provide|movement of) ⟦|goods (?:and|or) ⟦|⟦services?⟧ (?:and|or) goods|products? (?:and|or) ⟦|to provide ⟦",
+  "data": r"personal ⟦|⟦data⟧ (?:protection|subjects?|controllers?|processors?|act|centres?|governance|economy|spaces?|sharing|strategy|breach\w*|retention|intermedia\w*)|biometric ⟦|health ⟦|statistical ⟦", "user": r"(?:end|business|wallet|professional|registered|road|spectrum) ⟦|⟦users?⟧[- ](?:interface|friendly|generated|account|centr\w+|experience|feedback|statistics)",
+  "product": r"(?:medicinal|financial|insurance|investment|agricultural|media|software|ICT|by|end|waste|cultural) ⟦|⟦products?⟧ (?:liability|safety|legislation)|(?:goods|services?) (?:and|or) ⟦", "provider": r"(?:service|payment|network|media|insurance|platform|healthcare|access|content|cloud|hosting|search engine|marketplace|training|education\w*|trust) ⟦",
+  "standard": r"(?:technical|regulatory|professional|quality|safety|accounting|ethical|minimum|high|highest|living|editorial|journalistic|protection|security|accessibility|social|labour|common) ⟦|⟦standards?⟧ (?:of (?!the European|a )|contractual|forms?|data protection|clauses?|procedures?|information|models?|terms|deviation|template)|(?:a|the|to a) (?:high )?⟦standards?⟧ of",
+  "document": r"(?:travel|identity|identification|procurement|supporting|working|guidance|reference|procedural|technical|design|programming|planning|contractual|court|title) ⟦|⟦documents?⟧ (?:referred to in|accompanying)", "programme": r"(?:support|framework|funding|research|spending|training|work|Europe|union|compliance|audit|accessib\w+) ⟦|⟦programmes?⟧ (?:established|under|for|of)",
+  "project": r"(?:research|pilot|infrastructure|investment|building|joint|funded|common interest) ⟦|⟦projects?⟧ (?:of common|funded|under)", "permission": r"(?:prior|planning|parental|without) ⟦", "permit": r"(?:data|building|residence|work|travel) ⟦", "price": r"(?:retail|wholesale|market|maximum|transfer|reference|cost|consumer|fair|reasonable) ⟦|⟦prices?⟧ (?:comparison|cap|control|squeeze|list|regulation)",
+  "care": r"(?:due|duty of|reasonable|take|taking|taken|patient|child) ⟦|⟦care⟧ (?:should|must|shall) be taken", "consent": r"⟦consent⟧ (?:to (?:the )?(?:transfer|adoption|decision|appointment|merger|division)|of the (?:Member|Commission|Council|Parliament|competent|supervisory|court|operator|owner|holder))|(?:mutual|without the|parental) ⟦",
+  "entity": r"(?:legal|public|audited|affected by|financial|critical|essential|important|administration|union|reporting|contracting|supervised|obliged|private) ⟦", "company": r"(?:limited liability|parent|holding|investment|management|insurance|subsidiary|acquiring|merging|recipient|private|public|liability|listed|single-member|associate\w*|EU|affiliated|new|trust or|group) ⟦",
+  "recipient": r"⟦recipients?⟧ of (?:the |a |an )?(?:service|intermediary|union fund|fund|online|information society|digital|goods|payment|grant|support|public)", "representative": r"(?:legal|consumer|worker\w*|employee\w*|union|alternate|high|joint|permanent|appointed|authorised|user|elected|management) ⟦|⟦representatives?⟧ (?:of (?:the )?(?:Member States?|Commission|consumers?|workers|employees|national|competent|supervisory|civil|industry|data subjects)|actions?|bodies|sample|organisations?|associations?)",
+  "establishment": r"⟦establishment⟧ (?:of (?:a|an|the|such|business|common|legal|their)|and (?:operation|functioning|management|maintenance|use))|main ⟦|freedom of ⟦|the ⟦establishment⟧ of|right of ⟦|place of ⟦|state of ⟦|coordinator of ⟦", "evidence": r"(?:scientific|audit|empirical|sufficient|documentary|best available|statistical|electronic|criminal|as) ⟦|⟦evidence⟧ (?:that (?!is\b|are\b|has\b|have\b|can\b|may\b|the user)|of (?!the|a )|based|providers?|requesters?|brokers?|types?)|no ⟦",
+  "undertaking": r"(?:insurance|investment|public|parent|media|micro|affiliated|associated|group of|linked|partner|small|medium) ⟦", "enterprise": r"(?:partner|linked|medium-sized|small|micro|social|autonomous|public|media|large|leasing) ⟦|⟦enterprises?⟧ (?:network|agreement|register)", "component": r"(?:safety|software|hardware|key|essential|national|core|network|common|building|system|integral) ⟦",
+  "operator": r"(?:economic|network|market|website|platform|human|telecom\w*|system|infrastructure|media|node|essential|tour|cable|transport|ferry|train|private|public|machine|crisis) ⟦|⟦operators?⟧ of (?:essential|critical|node|large|a (?:node|website|platform|critical|payment))", "incident": r"(?:security|ICT|ICT-related|payment|serious|major|significant|safety|cybersecurity|personal data|operational|near|large-scale\w*) ⟦|⟦incidents?⟧ (?:response|handling|report\w+|management|notification|review|classification)",
+  "software": r"(?:open-source|surveillance|open source|spyware|application) ⟦|⟦software⟧ (?:components?|bill|products?|applications?|development|developers?|stewards?|tools?|updates?|engineer\w*|licen\w+)", "validation": r"⟦validation⟧ (?:data|dataset|testing|of (?:the )?(?:data|identity|AI|training|high))|training, ⟦|(?:testing|training) and ⟦", "template": r"(?:common|standard|reporting|notification|data|report) ⟦", "authentication": r"(?:multi-factor|two-factor|strong|customer|continuous|user|website|domain|mutual|message|dynamic|factor|cross-border) ⟦|⟦authentication⟧ (?:factors?|mechanisms?|means|level)",
+  "division": r"(?:regional|territorial|administrative|internal|class|business|trial|appeal|clear|labour) ⟦|⟦divisions?⟧ of (?:tasks|labour|responsibilit|competence|power|work|role)", "merger": r"⟦mergers? ⟧?(?:control|regulation)", "supervisor": r"data protection ⟦|(?:non-financial|financial|AML|group|lead|consolidating|banking|prudential) ⟦", "funds": r"(?:investment|pension|union|structural|public|mutual|own|cohesion|hedge|budget\w*|EU|alternative|state|private|exchange-traded) ⟦|⟦funds?⟧ (?:managers?|legislation|transfers?)|of ⟦funds?⟧ (?:under|from the)",
+  "transaction": r"(?:payment|commercial|financial|business|occasional|linked|securities) ⟦", "switching": r"(?:SIM|packet|number|provider|supplier) ⟦", "attribute": r"(?:key|healthcare|security|quality) ⟦", "accreditation": r"(?:national|scope) ⟦", "chip": r"(?:quantum|next-generation|AI) ⟦|⟦chips?⟧ (?:act|fund|joint)", "node": r"(?:technology|ledger|network|access) ⟦", "advertisement": r"(?:political|job|recruitment) ⟦",
+  "customer": r"(?:roaming|retail|wholesale|electronic|bank\w*|payment|occasional|new|due) ⟦|⟦customers?⟧ (?:due|service|relation|account)", "consumer": r"⟦consumers?⟧ (?:protection|law|organisations?|associations?|rights|terminal|credit|contract|banking|products?|electronics|radio|goods|confidence|prices?)", "coordinator": r"(?:digital services?|services?|data protection|CVD|vulnerability|european|national|sandbox|project|data) ⟦",
+  "intermediary": r"(?:insurance|crowdfunding|credit|financial|data|online|tied) ⟦|⟦intermediar(?:y|ies)⟧ (?:services?|platforms?)", "processing": r"⟦processing⟧ (?:of (?:payments?|applications?|requests?|complaints?|orders?|transactions?|claims?|notifications?)|power|capacity|time|fee|environments?)|(?:payment|remote data|order|natural language|parallel|pre-|post-) ⟦", "trader": r"(?:day|energy) ⟦", "sponsor": r"⟦sponsors?⟧ (?:of the (?:study|trial))",
+  "formation": r"⟦formation⟧ of (?:the )?(?:contract|opinion|price|a (?:european|group))|(?:price|opinion|court|judicial) ⟦", "interconnection": r"⟦interconnections?⟧ (?:of (?:registers|national|business|central|central bank|bank|databases|systems)|between registers)|system of ⟦|register\w* ⟦", "withdrawal": r"⟦withdrawal⟧ (?:of (?:consent|the consent|authorisation|recognition|the (?:notification|designation|complaint)|a member|funds|cash)|from the (?:contract|agreement|union))|right of ⟦", "recall": r"⟦recall⟧ that",
+  "turnover": r"(?:staff|personnel|employee) ⟦", "ranking": r"", "integration": r"(?:european|market|social|system|economic|vertical|horizontal|digital) ⟦", "workers": r"platform ⟦|⟦workers?⟧['’]? representatives", "directory": r"(?:data service|public|business) ⟦", "securities": r"data ⟦|(?:government|public) ⟦",
+ }, "nl": {
+  "zorg": r"⟦zorg(?:en)?⟧ (?:te dragen|ervoor|dat|draagt|dragen|voor|er)|(?:draagt?|dragen|gedragen)\b.{0,60}⟦|(?:toezicht|hulp) ⟦|(?:grote|zekere|nodige|gepaste|redelijke|passende|aanhoudende|zij|lidstaten|die|commissie|en|er|autoriteiten|moeten|zij|aanbieders) ⟦zorgen⟧|⟦zorgen⟧",
+  "derde": r"⟦derde⟧ (?:land|landen|deel|lid|alinea|streepje|zin|punt|keer|jaar|aanbieder\w*|partij\w*|kwartaal|maand|fase|kalender\w*|pijler)|(?:twee|een|tweede|van de) ⟦derde⟧ (?:van|deel)|tweede en ⟦|eerste, tweede", "model": r"(?:gemeenschappelijk\w*|standaard\w*|volgens het|taal|bedrijfs\w*|AI\W?) ⟦|⟦model(?:len)?⟧ (?:voor algemene|dat|van de AI)",
+  "programma": r"(?:het|van het) ⟦programma⟧ (?:digitaal|horizon|voor|europa)|(?:kader|werk|steun)\W?⟦|⟦programma⟧ (?:Digitaal|Horizon)", "bestand": r"⟦bestand⟧ (?:tegen|zijn tegen|is tegen|te zijn)", "wet": r"", "norm": r"(?:technische|regulerings|geharmoniseerde|hoge|sociale|ethische|professionele|minimum|strenge\w*|hoogste|internationale) ⟦|⟦norm(?:en)?⟧ (?:inzake|voor gegevens)",
+  "bewijs": r"⟦bewijs⟧ (?:van naleving|dat|te leveren|leveren|voor (?:de|het|een))|(?:wetenschappelijk|leveren|levert|als|elektronisch|voldoende|geen) ⟦", "risico": r"(?:systeem\w*|hoog|hoge) ⟦|⟦risico⟧ lopen", "test": r"", "dienst": r"(?:vertrouwens|aanbestedende|bevoegde|in|openbare|publieke|onderwijs) ⟦|⟦dienst⟧ (?:van de informatiemaatschappij|van algemeen|voor (?:elektronisch|gemeenschappelijk|de informatie|het beheer))", "groep": r"(?:samenwerkings|deskundigen|kwetsbare|specifieke|bepaalde|maatschappelijke|europese|leeftijds|sociale) ⟦|⟦groep(?:en)?⟧ (?:van (?:personen|deskundigen|consumenten|gebruikers|natuurlijke)|voor|personen|natuurlijke)",
+  "product": r"(?:genees|financiële|cryptografische|landbouw|verbonden|samengesteld) ⟦|diensten (?:en|of) ⟦|⟦product(?:en)?⟧ (?:en|of) diensten", "procedure": r"(?:onderzoeks|raadplegings|gerechtelijke|raadgevende|buitengerechtelijke|wetgevings|strafrechtelijke|administratieve|interne) ⟦|⟦procedures?⟧ (?:van artikel|bedoeld in artikel|voor (?:de|het) (?:conformiteits|beoord|sluit))|volgens de ⟦|overeenkomstig de ⟦",
+  "toegang": r"⟦toegang⟧ (?:tot (?!netwerk|faciliteit|elektronischecomm|bijbehor|fysieke|kabelgoot)|krijg|heb|heeft|verkr)|(?:onbevoegde|vrije|openbare|gelijkwaardige|gemakkelijke) ⟦", "prijs": r"(?:kost|redelijke|consumenten|maximum) ⟦|⟦prijs⟧ (?:per|van)", "handtekening": r"(?:elektronische|gekwalificeerde|geavanceerde|digitale) ⟦", "melding": r"⟦meldingen?⟧ (?:van (?:een )?(?:inbreuk|incident)|aan)", "kamer": r"", "concern": r"", "overstappen": r"⟦overstappen⟧ (?:op|naar) (?:een )?(?:andere )?(?:vervo|elektr)",
+  "gegevens": r"⟦gegevens⟧ (?:betreffende|over de (?!grens))|(?:persoonlijke|biometrische|genetische|statistische|onder) ⟦|bescherming van (?:de )?⟦", "vertegenwoordiger": r"(?:wettelijke|permanente|hoge|gezamenlijke) ⟦|⟦vertegenwoordigers?⟧ van (?:de )?(?:lidstaten|lidstaat|Commissie|consumenten|werknemers|toezicht|bevoegde|maatschappelijk|nationale|betrokkenen)", "ontvanger": r"⟦ontvangers?⟧ van (?:de |een )?(?:dienst|steun|digitale|financi)", "effecten": r"(?:nadelige|negatieve|positieve|schadelijke|grensoverschrijdende|de|mogelijke|gevolgen en) ⟦effecten⟧ (?:van|op|hebben|voor)",
+  "component": r"(?:veiligheids|software|hardware|belangrijke|essentiële) ⟦", "incident": r"(?:ernstig\w*|significant\w*|grootschalig\w*|groot|beveiligings) ⟦", "onderneming": r"(?:kleine|middelgrote|media|midden|partner|verbonden) ⟦|kleine en middelgrote ⟦", "vestiging": r"vrijheid van ⟦|recht van ⟦|\bde ⟦vestiging⟧ van (?:een|de)", "toestemming": r"⟦toestemming⟧ van (?:de|het) (?:lidstaat|commissie|bevoegde|toezicht|rechter|autoriteit)|(?:voorafgaande|ouderlijke|schriftelijke) ⟦",
+  "operator": r"", "document": r"(?:reis|identiteits|elektronisch|technische|bewijs) ⟦", "omzet": r"⟦omzet⟧ (?:in|om) ", "commissaris": r"(?:europees|europese) ⟦|⟦commissaris⟧ (?:voor|van de commissie)", "validering": r"(?:training|testen) en ⟦", "betrokkene": r"", "splitsing": r"", "contanten": r"", "oproep": r"⟦oproep(?:en)?⟧ (?:tot (?!stand)|voor|aan)", "rechtspersoon": r"(?:publiekrechtelijke|privaatrechtelijke|buitenlandse) ⟦|natuurlijke personen? (?:of|en) ⟦", "entiteit": r"(?:juridische|belangrijke|essentiële|kritieke|financiële|openbare|overheids|publieke) ⟦", "oprichting": r"⟦oprichting⟧ van (?!de vennootschap|een vennootschap|vennootschap|kapitaal)",
+ }}
+
+# gelezen in de zinnen zelf: hier heeft het woord een andere betekenis dan de definitie van juist die wet; "*" is elke wet
+W = r"⟦[^⟧]*⟧"
+ELDERS_BEDOELD = {"en": {
+  ("*", "risk"): rf"\brun\w* the {W}|{W} of (?!harm\b|the actual)|{W} (?:to implementation|and quality management)",
+  ("ehds", "risk"): rf"(?:costs and|advantages,|\bcertain) {W}|{W} (?:for national|referred to in (?:paragraph 2|Article 68))",
+  ("nis2", "representative"): rf"(?:Parliament and|composed of|cooperation of their) {W}", ("gdpr", "representative"): rf"(?:data subjects or their|respective|Commission shall designate a|experts and) {W}",
+  ("chips-act", "coordinator"): rf"{W},? (?:who|serving)", ("2017-1132", "template"): rf"{W} for the digital", ("dma", "control"): W, ("dma", "consent"): rf"publishers do not provide their {W}|{W} of the (?:publisher|advertiser)",
+  ("amlr", "establishment"): rf"{W}, residence", ("amlr", "funds"): rf"{W} under management", ("eidas", "product"): rf"surveillance of {W}", ("reg", "product"): rf"surveillance of {W}",
+  ("eecc", "user"): rf"(?:new|existing|prospective|other|allowing|undertakings or) {W}|{W} to rely on a wider", ("free-flow-regulation", "processing"): rf"regard to the {W}", ("sdg", "procedure"): rf"{W} or measures", ("eaa", "service"): rf"{W} and works", ("eaa", "product"): rf"supplies \({W}",
+  ("data-act", "user"): rf"(?:multiple|providers and|formats to which the) {W}|{W} (?:of those services|and providers)",
+  ("open-data-directive", "document"): rf"(?:\baccess to|receive all) {W}", ("dora", "group"): rf"(?:individuals|entities) and {W}", ("gdpr", "third party"): rf"(?:representatives of|vis-à-vis) {W}",
+ }, "nl": {
+  ("*", "risico"): rf"\blopen het {W}|\bop (?:de )?{W} (?:gebaseerd|afgestemd)|{W} (?:van|dat|op (?!schade|feitelijke)|te \w+ dat|voor de uitvoering)\b",
+  ("ehds", "risico"): rf"(?:kosten en|voordelen,|om bepaalde|lid 2,? bedoelde) {W}|{W} voor de nationale",
+  ("nis2", "vertegenwoordiger"): rf"(?:Parlement en|bestaat uit(?: de)?|\bdat hun) {W}", ("gdpr", "vertegenwoordiger"): rf"(?:betrokkenen of hun|respectieve|Commissie wijst een|deskundigen en) {W}",
+  ("chips-act", "coördinator"): rf"{W} (?:zou|benoemen)", ("2017-1132", "model"): rf"{W} voor de digitale", ("dma", "zeggenschap"): W, ("dma", "toestemming"): rf"uitgevers geen {W}|{W} van de (?:uitgever|adverteerder)",
+  ("amlr", "vestiging"): rf"{W} (?:of woonst|weigeren)", ("amlr", "geldmiddelen"): rf"{W} onder hun beheer", ("eidas", "product"): rf"(?:toezicht op|beoordeling van) {W}", ("reg", "product"): rf"(?:toezicht op|beoordeling van) {W}",
+  ("eecc", "gebruiker"): rf"(?:nieuwe|bestaande|potentiële|andere|aanbieders of|ondernemingen of|radiospectrumblokken aan) {W}", ("free-flow-regulation", "verwerking"): rf"verband met de {W}", ("sdg", "procedure"): rf"{W} of maatregelen", ("eaa", "dienst"): rf"{W} en werken", ("eaa", "product"): rf"leveringen \({W}",
+  ("data-act", "gebruiker"): rf"(?:meerdere|aanbieders en) {W}|{W} (?:van die diensten|en aanbieders|kunnen worden geëxporteerd)",
+  ("open-data-directive", "document"): rf"(?:\btoegang tot|Raad alle) {W}", ("dora", "groep"): rf"(?:individuen|entiteiten) en {W}|\bdat deze {W}", ("gdpr", "derde"): rf"(?:vertegenwoordigers van|tegenover) {W}", ("*", "de kamer"): rf"\bWet op {W}",
+ }}
+
+ACT = {"en": r"(?:Regulations?|Directives?|Decisions?|Framework Decision|Recommendation|Convention|Treaty|Charter|TFEU|TEU|Protocol)", "nl": r"(?:[Vv]erordening(?:en)?|[Rr]ichtlijn(?:en)?|[Bb]esluit(?:en)?|[Kk]aderbesluit|[Aa]anbeveling|Verdrag|Handvest|VWEU|VEU|Protocol)"}
+GENUMMERD = {t: re.compile(rf"\b(?:[Uu]itvoerings|[Gg]edelegeerde |[Kk]ader)?{a}\s(?:\([A-Z][A-Za-z, ]*\)\s*)?(?:No\.?\s|nr\.\s)?\d+/\d+(?:/[A-Z]+)?") for t, a in ACT.items()}
+ANDERE = {"en": re.compile(rf"{GENUMMERD['en'].pattern}|\b(?:that|those|the same|the said) (?:\w+ )?{ACT['en']}\b|\b(?:TFEU|TEU|Treat(?:y|ies)|Charter|Convention)\b|\bnational (?:law|legislation)\b|\bMember State(?:s|'s|’s|s’)? law\b|\bUnion (?:law|legislation)\b"),
+          "nl": re.compile(rf"{GENUMMERD['nl'].pattern}|\b(?:die|dat|dezelfde) (?:uitvoerings)?(?:verordening|richtlijn|besluit)\b|\b(?:VWEU|VEU|Verdrag(?:en)?|Handvest)\b|\bnationa(?:al|le) (?:recht|wetgeving)\b|\blidstatelijk\w* recht\b|\bUnierecht\b")}
+DEZE_WET = {"en": re.compile(r"\bthis (?:\w+ )?(?:Regulation|Directive|Decision|Article|Chapter|Section|paragraph|Annex)\b"), "nl": re.compile(r"\b(?:deze|dit|de onderhavige) (?:uitvoerings)?(?:verordening|richtlijn|besluit|artikel|hoofdstuk|afdeling|lid|bijlage)\b", re.I)}
+WIJST_WEG = {"en": re.compile(r"^,? ?(?:(?:as|which is|that is|who is|within the meaning) )?(?:defined|within the meaning|in the meaning|in the sense|referred to|designated|established|appointed|laid down|identified|set up|set out|under|pursuant to|regulated)(?: (?:in|by|under|of|pursuant to|in accordance with|for the purposes of))? "),
+             "nl": re.compile(r"^,? ?(?:(?:als|zoals|die is|dat is|die zijn) )?(?:gedefinieerd|in de zin|bedoeld|aangewezen|opgericht|ingesteld|omschreven|vastgesteld|genoemd|uit hoofde|krachtens|op grond|geregeld|onder(?! (?:meer|andere|leiding|toezicht)\b))(?: (?:in|bij|van|krachtens|op grond van|uit hoofde van|overeenkomstig))? ")}
+# "Verordening (EU) 2016/679 van het Europees Parlement en de Raad van 27 april 2016 betreffende ...", ook zonder instelling of datum
+# "paragraph 1", "point (c) of Article 6(1)": een plaats in deze wet, tenzij er direct een andere handeling op volgt
+INTERN = {"en": re.compile(r"(?:(?:points?|(?:sub)?paragraphs?|Articles?|Annex(?:es)?|Chapters?|Sections?|first|second|third|to|and|or|of|the|this|thereof|\(?[\dIVX]{1,4}[a-z]?\)?(?:\([\da-z]+\))*|\([a-z]{1,4}\))[ ,]+)+"),
+          "nl": re.compile(r"(?:(?:punt(?:en)?|lid|leden|alinea|artikel(?:en)?|bijlagen?|hoofdstuk|afdeling|onder|eerste|tweede|derde|en|of|van|tot|met|het|de|\(?[\dIVX]{1,4}(?:[a-z]| bis| ter)?\)?|[a-z]{1,2}\))[ ,]+)+")}
+TITEL = {"en": re.compile(rf"(?:{GENUMMERD['en'].pattern})(?:\s*\([^()]*\)|\s*\bof (?:the )?(?:European Parliament|Council|Commission|European Central Bank)|\s*\band (?:of )?(?:the )?(?:Council|Commission)|\s*\bof \d{{1,2}} [A-Z][a-z]+ \d{{4}}|\s*,)*\s+(?:on|laying down|amending|concerning|establishing|implementing|supplementing|with regard to|as regards|regarding|repealing|relating to|setting up|providing for)\b(?=[^.;:]*$)"),
+         "nl": re.compile(rf"(?:{GENUMMERD['nl'].pattern})(?:\s*\([^()]*\)|\s*\bvan (?:het Europees Parlement|de Raad|de Commissie|de Europese Centrale Bank)|\s*\ben (?:van )?(?:de Raad|de Commissie)|\s*\bvan \d{{1,2}} [a-z]+ \d{{4}}|\s*,)*\s+(?:betreffende|inzake|tot (?:wijziging|vaststelling|aanvulling|intrekking|instelling|oprichting|uitvoering)|met betrekking tot|houdende|wat betreft|over)\b(?=[^.;:]*$)")}
+
+OPDRACHT = {"en": re.compile(r"\b(?:is|are) (?:hereby )?(?:amended|replaced|inserted|added)\b"), "nl": re.compile(r"\b(?:wordt|worden) (?:als volgt )?(?:gewijzigd|vervangen|ingevoegd|toegevoegd)\b")}
+
+def meervoud(w, taal):
+    """De mogelijke andere getalsvormen van een woord, ruim genomen."""
+    l = w.lower(); uit = {l}
+    if taal == "en":
+        uit |= {l + "s", l + "es", re.sub(r"y$", "ies", l), re.sub(r"ies$", "y", l), re.sub(r"s$", "", l), re.sub(r"es$", "", l)}
+    else:
+        uit |= {l + "s", l + "en", l + "n", l + "'s", re.sub(r"s$", "", l), re.sub(r"en$", "", l), re.sub(r"n$", "", l), re.sub(r"'s$", "", l), re.sub(r"heid$", "heden", l), re.sub(r"um$", "a", l), re.sub(r"ief$", "iva", l), re.sub(r"a$", "um", l)}
+        def dicht(x):    # persoon -> person, stelsel -> stelsell, bedrijf -> bedrijv
+            y = {re.sub(r"([aeou])\1([^aeiou])$", r"\1\2", x), x + x[-1:], re.sub(r"f$", "v", x), re.sub(r"s$", "z", x)}
+            return {a for b in y for a in (b, re.sub(r"([aeou])\1([^aeiou])$", r"\1\2", b))}
+        uit |= {x + "en" for x in dicht(l)}
+        if l.endswith("en"):
+            s = l[:-2]
+            uit |= {re.sub(r"([^aeiou])\1$", r"\1", s), re.sub(r"([^aeiou])([aeou])([^aeiou])$", r"\1\2\2\3", s), re.sub(r"v$", "f", s), re.sub(r"z$", "s", s), re.sub(r"([aeou])v$", r"\1\1f", s)}
+    return uit
+
+# een andere getalsvorm die een ander woord is, of (Nederlands) alleen het eerste deel van een samenstelling met een streepje
+ANDER_WOORD = {"en": {("funds", "fund"), ("securities", "security"), ("workers", "worker"), ("software", "softwares"), ("access", "accesses"), ("care", "cares")},
+               "nl": {("effecten", "effect"), ("effecten", "effects"), ("zorg", "zorgen"), ("zorg", "zorgs"), ("testen", "test"), ("test", "testen"), ("toegang", "toegangs"), ("toegang", "toegangen"), ("verwerking", "verwerkings"),
+                      ("witwassen", "witwas"), ("groep", "groeps"), ("incident", "incidents"), ("interoperabiliteit", "interoperabiliteits"), ("cyberbeveiliging", "cyberbeveiligings"), ("overstappen", "overstap"), ("overstappen", "overstaps"),
+                      ("contanten", "contant"), ("derde", "derd")}}
+
+def zelfde_begrip(term, woord, taal):
+    """Is het gemarkeerde woord het begrip, of het enkelvoud of meervoud ervan? Alleen het hoofdwoord (en in het Engels ook het woord achter
+    een voorzetsel) mag van getal verschillen, in het Nederlands ook een bijvoeglijk naamwoord met of zonder -e."""
+    a, b = (re.sub(r"\s+", " ", x.replace("’", "'")).strip().lower() for x in (term, woord))
+    A, B = a.split(" "), b.split(" ")
+    if a == b:
+        return True
+    if len(A) != len(B):
+        return False
+    hoofd = {len(A) - 1} | {i - 1 for i, x in enumerate(A) if x in ("of", "for", "on", "in", "with", "to", "by", "from", "performing", "providing", "having", "exempted", "concerned", "over", "van", "voor", "in", "op", "met", "tot", "aan", "bij", "die", "dat") and i}
+    for i, (x, y) in enumerate(zip(A, B)):
+        if x == y:
+            continue
+        if (x, y) in ANDER_WOORD[taal]:
+            return False
+        if i in hoofd and (y in meervoud(x, taal) or x in meervoud(y, taal)):
+            continue
+        if taal == "nl" and len(A) > 1 and (x + "e" == y or y + "e" == x or y in meervoud(x, taal) and y.endswith("e")):
+            continue
+        return False
+    return True
+
+class Woordsoort:
+    """Hoe vaak een woord in alle teksten achter een lidwoord staat en zelf door een voegwoord, voorzetsel of leesteken wordt gevolgd: dan is het
+    een zelfstandig naamwoord."""
+    def __init__(s, teksten):
+        s.naam, s.alle = Counter(), Counter()
+        for taal, t in teksten:
+            if taal != "en":
+                continue
+            ws = re.findall(r"[\w’'-]+|[^\w\s]", t.lower())
+            for a, b, c in zip(ws, ws[1:], ws[2:]):
+                s.alle[b] += 1
+                if a in ("a", "an", "the", "any", "each", "its", "their", "such", "this", "of", "and", "or", "other") and (c in FUNCTIE["en"] or not c[0].isalnum()):
+                    s.naam[b] += 1
+    def naamwoord(s, w):
+        w = w.lower()
+        if w in FUNCTIE["en"] or re.search(r"ly$", w) or w.isdigit():
+            return False
+        if re.search(r"(?:ed|wn|ught|ing)$", w) and s.naam[w] < 0.35 * max(1, s.alle[w]):
+            return False
+        return s.alle[w] < 5 or s.naam[w] > 0.12 * s.alle[w]
+
+# een werkwoord dat er als een meervoud uitziet: "the user requests", "a provider offers"
+WERKWOORD_S = set("""requests offers uses controls processes provides makes takes meets needs intends relies holds places sells supplies acts considers complies fulfils demonstrates carries becomes determines infringes engages requires receives belongs applies
+ relates ensures exercises informs enters obtains submits fails wishes chooses decides agrees knows gives directs allows believes identifies notifies operates remains results contains has does plans seeks finds sets keeps participates benefits exposes collects
+ accesses switches withdraws lodges enjoys lacks bears represents owns develops puts grants refuses pays shows opposes proves performs falls forms issues qualifies""".split())
+
+WERKWOORD_M = {w[:-1] for w in WERKWOORD_S} | {"have", "do", "engage"}      # "undertakings exercise"
+
+class Wereld:
+    """Alles wat over de hele site bekend is: de definities per handeling, alle begrippen van alle wetten, en de woordsoorten."""
+    def __init__(s, paginas, bronnen):
+        s.defs, s.kop, s.bron = {}, {}, bronnen
+        alle = {"en": set(), "nl": set()}
+        teksten = {}
+        for map_, delen, koppen in paginas:
+            for hid, taal, stand, regels, over, popup in delen:
+                if not taal:
+                    continue
+                s.kop[map_, hid] = koppen[hid]
+                ds = definities_van(hid, taal, regels, koppen[hid])
+                s.defs[map_, hid, taal, stand] = ds
+                alle[taal] |= {re.sub(r"^(?:de|het|een) ", "", d.term) for d in ds}
+                if map_ != "eidas":
+                    for r in regels:
+                        teksten[taal, r["t"]] = 1
+        s.alle = alle
+        s.soort = Woordsoort(teksten)
+        s.lang = {}
+        for taal in alle:      # per woord de langere begrippen waar het in zit
+            per = defaultdict(set)
+            for x in alle[taal] | {x for x in LANGER[taal]}:
+                ws = x.lower().replace("’", "'").split(" ")
+                if len(ws) > 1:
+                    for w in ws:
+                        for v in meervoud(w, taal):
+                            per[v].add(x)
+            s.lang[taal] = per
+
+    def eigen_nummer(s, map_, hid, x):
+        """Is het genoemde nummer dat van deze handeling zelf, of (bij een uitvoeringshandeling) van de verordening waar ze bij hoort?"""
+        nrs = set()
+        for h in {hid} | {h for m, h in s.kop if m == map_ and s.kop[m, h]["hoofd"]}:
+            c = re.match(r"3(\d{4})[A-Z](\d{4})$", s.kop[map_, h]["celex"] or "")
+            if c:
+                nrs |= {f"{c.group(1)}/{int(c.group(2))}", f"{int(c.group(2))}/{c.group(1)}"}
+        m = re.search(r"\d+/\d+", x)
+        return bool(m) and m.group(0) in nrs
+
+# langere begrippen die (hier) niet zijn gedefinieerd, maar wel een eigen betekenis hebben
+LANGER = {"en": ["special category of personal data", "data protection officer", "data protection impact assessment", "service provider", "third party", "joint controller", "standard contractual clauses", "competition authority", "lead supervisory authority", "security service", "cloud service", "online service",
+                 "payment service provider", "payment service", "electronic signature", "electronic seal", "limited liability company", "internal control", "human resources", "payment institution", "access control", "financial product", "medical device", "public service", "civil service", "legal entity", "legal person", "electronic health record exchange format"],
+          "nl": ["functionaris voor gegevensbescherming", "derde partij", "derde land", "gezamenlijke verwerkingsverantwoordelijke", "leidende toezichthoudende autoriteit", "naamloze vennootschap", "besloten vennootschap"]}
+
+# een langer begrip dat het kortere alleen nader bepaalt: "the lead supervisory authority" is een toezichthoudende autoriteit
+NADER = {"en": re.compile(r"^(?:qualified|advanced|certified|very large|significant|major|national|lead|joint|professional|cross-border|special categor\w+ of|provision of|providers? of|users of|active recipients? of|recipients? of|withdrawal of|recall of|performance of|supply of)\b"),
+         "nl": re.compile(r"^(?:gekwalificeerde?|geavanceerde?|zeer grote?|significante?|ernstige?|nationale?|leidende|gezamenlijke|professionele|grensoverschrijdende|bijzondere categorie\w* van|aanbieders? van|gebruikers? van|afnemers? van|terugroepen van|prestaties van)\b")}
+
+# ================================================================ het oordeel
+
+def zin_om(t, b, e):
+    grens = [0] + [m.end() for m in re.finditer(r"(?<!\bNo)(?<!\bnr)(?<!\bArt)(?<!\bart)[.;](?=\s)|\n", t)] + [len(t)]
+    i, j = max(g for g in grens if g <= b), min(g for g in grens if g >= e)
+    return t[i:j].strip().replace("\n", " "), b - i - (len(t[i:j]) - len(t[i:j].lstrip()))
+
+def citaten(regels):
+    """Per regel de stukken tussen aanhalingstekens; nieuwe tekst in een wijzigingsopdracht loopt over regels door."""
+    uit, open_, vorige, opdracht = [], False, None, False
+    for r in regels:
+        t, taal = r["t"], r["taal"]
+        if (r["u"], r["lid"]) != vorige:
+            open_, vorige = False, (r["u"], r["lid"])
+            opdracht = False
+        opdracht = opdracht or bool(OPDRACHT[taal].search(t))
+        plek = [m.span() for m in re.finditer(r"‘[^‘’\n]{1,200}’(?!\w)|[“„][^“”„\n]{1,400}”|\"[^\"\n]{1,400}\"", t)]
+        if opdracht:
+            b0 = 0 if open_ else None
+            for m in re.finditer(r"[‘“„]|[’”](?!\w)", t):
+                if m.group(0) in "‘“„":
+                    b0 = m.start() if b0 is None else b0
+                elif b0 is not None:
+                    plek.append((b0, m.end())); b0 = None
+            if b0 is not None:
+                plek.append((b0, len(t)))
+            open_ = b0 is not None
+        uit.append(plek)
+    return uit
+
+def term_re(term, taal):
+    ws = term.replace("’", "'").split(" ")
+    return re.compile(r"(?<![\w-])" + r"\s+".join("(?:" + "|".join(sorted((re.escape(v).replace("'", "['’]") for v in meervoud(w, taal) if len(v) > 1), key=len, reverse=True)) + ")" for w in ws) + r"(?![\w-])", re.I)
+term_re = functools.lru_cache(None)(term_re)
+
+def oordeel(w, map_, hid, taal, r, b, e, pop, defs, i, cit, anders):
+    """goed, fout of onzeker, met de reden en de soort. defs: de definities die op deze plek horen; anders: de tekst van hetzelfde lid in de andere taal
+    (of None) en de definities daar."""
+    t, woord = r["t"], r["t"][b:e]
+    u = kaal_u(hid, r["u"])
+    # 1. de popup
+    if not pop["tekst"]:
+        return "fout", "de popup is leeg", "popup"
+    kop = w.kop[map_, hid]
+    bwb = kop["bwb"]
+    m = DEF_BEGIN[taal].match(pop["tekst"])
+    term = pop["term"] or (re.sub(r"\s+", " ", m.group("a") or m.groupdict().get("b")) if m else pop["tekst"].split(":")[0])
+    kand = [d for d, van in defs if gelijk(d.term) == gelijk(term)]
+    kand.sort(key=lambda d: not re.search(rf"(?<![\w-]){re.escape(d.u)}(?![\w])", pop["doel"]))     # bij gelijke tekst: de plek die de popup noemt
+    if not kand:
+        langer = [d for d, van in defs if gelijk(d.tekst)[:60] == gelijk(pop["tekst"])[:60] or term and gelijk(d.term).startswith(gelijk(term))]
+        return "fout", f"'{term}' is hier geen gedefinieerd begrip" + (f"; de definitie gaat over '{langer[0].term}'" if langer else ""), "begrip verkeerd uitgelezen"
+    pt = kaal_def(pop["tekst"].rstrip("…"))
+    d = next((d for d in kand if kaal_def(d.tekst).startswith(pt[:400]) or pt.startswith(kaal_def(d.tekst)[:400])), None)
+    if d is None:
+        return "fout", "de popup toont een andere tekst dan de definitie in de wet", "popup"
+    if not pop["bestaat"]:
+        return "fout", f"de link in de popup ({pop['doel']}) bestaat niet", "popup: plek"
+    if d.lid and d.lb == "" and not re.search(rf"(?<!\w){re.escape(d.lid)}(?!\w)", re.sub(r"(\d) ([a-z]+)", r"\1\2", pop["waar"])):
+        return "fout", f"de popup noemt {pop['waar']}, de definitie staat bij {d.u} {d.lid}", "popup: plek"
+    if not zelfde_begrip(d.term, woord, taal):
+        return "fout", f"'{woord}' is geen vorm van '{d.term}'", "andere vorm"
+    # 2. bereik
+    if d.bereik is not None and u not in d.bereik:
+        ander = [x for x in kand if x.bereik is not None and u in x.bereik]
+        return "fout", f"de definitie geldt alleen in {min(d.bereik)} tot en met {max(d.bereik)}" + ("; hier geldt een andere definitie van hetzelfde begrip" if ander else ""), "bereik"
+    lokaal = [x for x in kand if x.bereik is not None and u in x.bereik and x is not d]
+    if d.bereik is None and lokaal:
+        return "fout", f"hier geldt de definitie in {lokaal[0].u}", "bereik"
+    dubbel = [x for x in kand if x is not d and x.u == d.u and x.bereik == d.bereik]
+    if dubbel:
+        return "onzeker", f"'{d.term}' is in deze wet twee keer gedefinieerd", "dubbel gedefinieerd"
+    # 3. plaats
+    if any(d is x and i in d.plek for x, van in defs if van == hid):
+        return "fout", "het woord staat in zijn eigen definitie", "eigen definitie"
+    if any(b < y and e > x for x, y in r["links"]):
+        return "fout", "de markering loopt door een link", "in een link"
+    if any(x <= b and e <= y for x, y in cit):
+        return "fout", "tussen aanhalingstekens: een citaat, een naam of nieuwe tekst voor een andere wet", "citaat"
+    m = TITEL[taal].search(t[:b])
+    if m and not re.search(r"\b(?:shall|should|must|may|is|are|was|has|have|applies|apply|provides?|lays|requires?|moet|moeten|dient|dienen|is|zijn|geldt|gelden|wordt|worden|voorziet|bevat|heeft|kan|kunnen|mag|mogen)\b", t[m.end():b]):
+        return "fout", "in de titel van een andere handeling", "titel van een andere handeling"
+    na, voor = t[e:], t[:b]
+    m = WIJST_WEG[taal].match(na)
+    if m:
+        rest = re.split(r"[;:]|\.\s|,(?! (?:point|lid|punt|onder|first|second|eerste))", na[m.end():m.end() + 160])[0]
+        a, z, intern = ANDERE[taal].search(rest), DEZE_WET[taal].search(rest), INTERN[taal].match(rest)
+        if a and intern and re.search(r"\d|[IVX]", intern.group(0)) and a.start() > intern.end():
+            a = None
+        # een definitie die zelf naar die andere wet verwijst, geeft het woord dezelfde betekenis
+        if a and w.eigen_nummer(map_, hid, a.group(0)):       # de wet noemt zichzelf bij het nummer
+            a = None
+        if a and not (z and z.start() < a.start()) and not (GENUMMERD[taal].match(a.group(0)) and a.group(0) in d.tekst):
+            return "fout", f"het woord volgt een andere wet: '{(m.group(0) + rest)[:70].strip()}'", "volgt een andere wet"
+    # 4. langer begrip
+    eigen = {gelijk(x.term) for x, van in defs}
+    for x in w.lang[taal].get(woord.lower().split()[-1], set()) | w.lang[taal].get(woord.lower().split()[0], set()):
+        if len(x.split()) <= len(d.term.split()):
+            continue
+        for m in term_re(x, taal).finditer(t):
+            if m.start() <= b and m.end() >= e and m.end() - m.start() > e - b:
+                if gelijk(x) in eigen:
+                    y = next(y for y, van in defs if gelijk(y.term) == gelijk(x))
+                    if y.bereik is None or u in y.bereik:
+                        return "fout", f"deel van het langere begrip '{x}'", "deel van een langer begrip"
+                kern = m.group(0)[b - m.start() + (e - b):].strip()       # wat er na het woord nog bij het langere begrip hoort
+                if NADER[taal].match(x.lower()) and not kern:
+                    continue
+                if " " in d.term and not kern:
+                    continue                                              # "public electronic communications network": nog steeds dat netwerk
+                return "fout", f"deel van '{x}', een ander begrip dat hier niet is gedefinieerd", "deel van een langer begrip"
+    # 5. een naam
+    begin = not voor.strip() or bool(re.search(r"(?:[.;:!?(]|[‘’“”„—–]|^\s*\(?\w{1,3}[.)])\s*$", voor))
+    tw, ww = d.term.split(" "), re.split(r"\s+", woord)
+    for n, (x, y) in enumerate(zip(tw, ww)):
+        if x[:1].islower() and y[:1].isupper() and not (n == 0 and begin) or len(x) > 1 and x.isupper() != y.isupper() and not (x.isupper() and y[:-1].isupper()) or x[:1].isupper() and y[:1].islower() and not (n == 0 and x[1:].islower() and len(tw) > 1):
+            return "onzeker", f"'{woord}' is anders geschreven dan het begrip '{d.term}': een naam?", "naam"
+    # 6. de andere taal
+    een = " " not in d.term
+    laag = d.term.lower()
+    if een and anders is not None:
+        tekst2, regel2, defs2 = anders
+        zus = [x for x, van in defs2 if x.u == d.u and x.lid == d.lid and x.lb == d.lb]
+        if zus:
+            if not any(term_re(x.term, "nl" if taal == "en" else "en").search(tekst2) for x in zus):
+                return "fout", f"in de andere taal staat hier niet '{zus[0].term}'", "ander woord in de andere taal"
+            if laag in GEWOON[taal] and regel2 is not None and not any(term_re(x.term, "nl" if taal == "en" else "en").search(regel2) for x in zus):
+                return "onzeker", f"in de andere taal staat in dit onderdeel niet '{zus[0].term}'", "ander woord in de andere taal"
+    # 7. zinsbouw
+    om = voor[-150:] + "⟦" + woord + "⟧" + na[:150]
+    for v in {laag, woord.lower()}:
+        p = UITDRUKKING[taal].get(v)
+        if p and re.search(p.replace(f"⟦{laag}⟧", f"⟦{re.escape(woord)}⟧"), om, re.I):
+            m = re.search(p.replace(f"⟦{laag}⟧", f"⟦{re.escape(woord)}⟧"), om, re.I)
+            return "fout", f"vaste uitdrukking of ander begrip: '{m.group(0)}'", "andere betekenis"
+    for wet in ("*", hid):
+        p = ELDERS_BEDOELD[taal].get((wet, laag))
+        m = p and re.search(p, om, re.I)
+        if m:
+            return "fout", f"hier niet het begrip van deze wet: '{m.group(0)}'", "andere betekenis"
+    if laag in GEWOON[taal]:
+        vw = re.search(r"([\w’'-]+)\s*$", voor); nw = re.match(r"\s*([\w’'-]+)", na)
+        vw = "" if begin or not vw or re.search(r"[^\w\s’'-]\s*$", voor) else vw.group(1).lower(); nw = nw.group(1).lower() if nw and re.match(r"\s", na) else ""
+        if taal == "en" and vw in ("to", "shall", "may", "should", "can", "could", "will", "would", "must", "not", "who", "they", "we") and woord.lower() in ("access", "process", "control", "test", "document", "group", "permit", "price", "fund", "subject", "call", "recall", "project", "care", "sponsor", "risk", "rank", "flag", "template", "transact", "service") and nw not in ("of", "is", "shall", "may", "and", "or", ""):
+            return "fout", "werkwoord", "werkwoord"
+        if taal == "en" and nw in ("a", "an", "the", "any", "its", "their", "his", "this", "such", "all") and laag in ("access", "process", "control", "test", "document", "group", "permit", "price", "risk", "rank", "flag", "project", "care", "sponsor", "chip", "fund", "consent", "service") and not re.match(r"\s*the \w+ of which", na):
+            return "fout", "werkwoord met een lijdend voorwerp", "werkwoord"
+        if vw and vw not in FUNCTIE[taal] and vw not in WIJST[taal] and not vw.isdigit() and not (taal == "en" and WERKWOORD_VOOR.match(vw)) and not (taal == "nl" and re.search(r"(?:t|en)$", vw) and not vw.endswith("ste")):
+            return "onzeker", f"'{vw} {woord}' kan iets anders zijn dan '{d.term}'", "ander woord ervoor"
+        if nw and taal == "en" and not (nw in WERKWOORD_S and not woord.lower().endswith("s")) and not (woord.lower().endswith("s") and nw in WERKWOORD_M) and w.soort.naamwoord(nw):
+            return "onzeker", f"'{woord} {nw}' is een samenstelling", "samenstelling"
+    return "goed", "", ""
+
+def beoordeel(paginas, w, werk):
+    """Alle markeringen van alle pagina's."""
+    uit, fouten = [], []
+    for map_, delen, koppen in paginas:
+        per = {(hid, taal, stand): regels for hid, taal, stand, regels, over, popup in delen if taal}
+        gezien = set()
+        for hid, taal, stand, regels, over, popup in delen:
+            if not taal:
+                fouten += [f"{map_} {hid} {stand}: markering buiten de lopende tekst: {x}" for x in over[:3]]
+                continue
+            def defs_van(tl):
+                eigen = [(d, hid) for d in w.defs.get((map_, hid, tl, stand)) or []]
+                if map_ == "eidas" and hid != "reg":     # een uitvoeringshandeling: eigen definities eerst, dan die van de verordening
+                    al = {gelijk(d.term) for d, _ in eigen}
+                    eigen += [(d, "reg") for d in w.defs.get((map_, "reg", tl, "")) or [] if gelijk(d.term) not in al]
+                return eigen
+            defs, ander = defs_van(taal), "nl" if taal == "en" else "en"
+            defs2 = defs_van(ander)
+            sleutel = lambda r: (kaal_u(hid, r["u"]), r["lid"], (re.match(r"\s*\((\d+)\)\s", r["t"]) or [None, ""])[1] if map_ == "eidas" and hid != "reg" and not kaal_u(hid, r["u"]).startswith(("art", "annex")) else "")
+            lid1, lid2 = defaultdict(list), defaultdict(list)
+            for i, r in enumerate(regels):
+                if not r["kop"]:
+                    lid1[sleutel(r)].append(i)
+            for r in per.get((hid, ander, stand)) or []:
+                if r["kop"]:
+                    continue
+                lid2[sleutel(r)].append(r["t"])
+            cits = citaten(regels)
+            in_lid = defaultdict(set)
+            for i, r in enumerate(regels):
+                if not r["marks"]:
+                    continue
+                k = sleutel(r)
+                r2 = lid2.get(k)
+                anders = None
+                if r2:
+                    j = lid1[k].index(i) if i in lid1[k] else 0
+                    anders = ("\n".join(r2), r2[j] if len(r2) == len(lid1[k]) else None, defs2)
+                for b, e, key in r["marks"]:
+                    if (hid, k, taal, r["t"], b) in gezien:     # dezelfde regel in een andere stand
+                        continue
+                    gezien.add((hid, k, taal, r["t"], b))
+                    pop = popup[key]
+                    o, reden, soort = oordeel(w, map_, hid, taal, r, b, e, pop, defs, i, cits[i], anders)
+                    if o == "goed" and (key, stand) in in_lid[k] and map_ != "eidas":
+                        o, reden, soort = "fout", "hetzelfde begrip is in dit lid al gemarkeerd", "dubbel in een lid"
+                    in_lid[k].add((key, stand))
+                    zin, pos = zin_om(r["t"], b, e)
+                    uit.append({"pagina": map_, "handeling": hid, "plaats": kaal_u(hid, r["u"]) + (f" lid {r['lid']}" if r["lid"] else "") + (f" punt {r['lb']}" if r["lb"] else ""), "stand": stand, "taal": taal,
+                                "zin": zin, "positie": pos, "woord": r["t"][b:e], "begrip": pop["term"], "definitieplek": pop["waar"].rstrip(" →"), "oordeel": o, "reden": reden, "soort_fout": soort})
+    return uit, fouten
+
+def controleer_definities(w, bouw):
+    """Staat elke definitie die de test op de pagina herkent ook in de opgehaalde bron?"""
+    mis, n = [], 0
+    for (map_, hid, taal, stand), ds in w.defs.items():
+        bron = w.bron.get(map_, {}).get(taal)
+        for d in ds:
+            n += 1
+            if not bron:
+                mis.append(f"{map_}: geen opgehaalde bron ({taal})"); break
+            k = gelijk(re.sub(r"\(\s*\*?\d+\s*\)", "", re.sub(r"^\s*\(?[0-9a-z]{1,4}[.)]\s*", "", d.kop)))[:50]
+            if k not in bron:
+                mis.append(f"{map_} {hid} {d.u} ({taal}): definitie van '{d.term}' staat niet zo in de bron")
+    return mis, n
+
+# ================================================================ verslag
+
+def main():
+    global SITE
+    args = sys.argv[1:]
+    pad = args.pop(args.index("--json") + 1) if "--json" in args else None
+    if "--site" in args:
+        SITE = os.path.abspath(args.pop(args.index("--site") + 1))
+    args = [a for a in args if not a.startswith("-")]
+    cfg = json.load(open(os.path.join(HOOFD, "site.json"), encoding="utf-8"))
+    bouw = {l["map"]: l.get("bouw", l["map"]) for l in cfg["leesversies"]}
+    alle = [l["map"] for l in cfg["leesversies"]] + (["eidas"] if os.path.exists(os.path.join(SITE, "eidas", "index.html")) else [])
+    mappen = [m for m in dict.fromkeys(alle) if not args or m in args]
+    fouten = []
+    def fout(x):
+        fouten.append(x); print("FOUT " + x, flush=True)
+    for m in args:
+        if m not in alle:
+            fout(f"{m}: geen leesversie")
+    for m in list(mappen):
+        if not os.path.exists(os.path.join(SITE, m, "index.html")):
+            fout(f"{m}: pagina niet gebouwd"); mappen.remove(m)
+    t0 = time.time()
+    mappen.sort(key=lambda m: -os.path.getsize(os.path.join(SITE, m, "index.html")) * (3 if m == "eidas" else 1))   # de zwaarste eerst
+    with ProcessPoolExecutor(max(1, min(int(os.environ.get("BROWSERS", 6)), os.cpu_count() or 2, len(mappen) or 1))) as pool:
+        bronnen = pool.map(bronteksten, [(m, bouw.get(m, m)) for m in mappen])
+        paginas = list(pool.map(lees_pagina, [(SITE, m) for m in mappen]))
+        bronnen = dict(bronnen)
+    t1 = time.time()
+    w = Wereld(paginas, bronnen)
+    marks, los = beoordeel(paginas, w, bouw)
+    for x in los[:10]:
+        fout(x)
+    mis, n_defs = controleer_definities(w, bouw)
+    for x in mis[:10]:
+        fout(x)
+    # zelfcontrole: ziet de test nog wat er te zien is?
+    per_pagina = Counter((x["pagina"], x["taal"]) for x in marks)
+    for map_, delen, koppen in paginas:
+        for taal in {t for h, t, st, regels, *_ in delen if t and regels}:
+            nd = sum(len(ds) for (m, h, t, st), ds in w.defs.items() if m == map_ and t == taal and not st)
+            if nd < 5:
+                fout(f"{map_} {taal}: maar {nd} definities herkend; de controle zelf werkt niet meer")
+            if per_pagina[map_, taal] < 20:
+                fout(f"{map_} {taal}: maar {per_pagina[map_, taal]} markeringen gevonden; de controle zelf of de markering werkt niet meer")
+    if not args and (len(marks) < 15000 or n_defs < 2000):
+        fout(f"maar {len(marks)} markeringen en {n_defs} definities op de hele site; de controle zelf werkt niet meer")
+    if pad:
+        with open(pad, "w", encoding="utf-8") as f:
+            json.dump(marks, f, ensure_ascii=False, indent=0)
+    per = defaultdict(list)
+    for x in marks:
+        if x["oordeel"] != "goed":
+            per[x["oordeel"], x["soort_fout"]].append(x)
+    for (o, soort), xs in sorted(per.items(), key=lambda y: -len(y[1])):
+        fout(f"{o}: {soort}: {len(xs)} markeringen, bijvoorbeeld")
+        for x in xs[:: max(1, len(xs) // 4)][:4]:
+            z, p = x["zin"], x["positie"]
+            print(f"     {x['pagina']} {x['handeling']} {x['plaats']} ({x['taal']}): \"{z[max(0, p - 60):p]}[{x['woord']}]{z[p + len(x['woord']):p + len(x['woord']) + 60]}\" ({x['reden']})")
+    tel = defaultdict(Counter)
+    for x in marks:
+        tel["eIDAS uitgebreid" if x["pagina"] == "eidas" else "lezer", x["taal"]][x["oordeel"]] += 1
+    for (g, t), c in sorted(tel.items()):
+        print(f"  {g:18} {t}: {sum(c.values()):6} markeringen, goed {c['goed']}, fout {c['fout']}, onzeker {c['onzeker']}")
+    c = Counter(x["oordeel"] for x in marks)
+    print(f"test_definities: {len(marks)} markeringen op {len(mappen)} pagina's, {n_defs} definities: goed {c['goed']}, fout {c['fout']}, onzeker {c['onzeker']} ({t1 - t0:.0f} s lezen, {time.time() - t1:.0f} s beoordelen)")
+    return 1 if fouten else 0
+
+if __name__ == "__main__":
+    sys.exit(main())

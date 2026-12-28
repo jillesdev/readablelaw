@@ -151,7 +151,10 @@ def overwegingen(s):
         uit[d["id"][4:]] = t
     return uit
 
-TERM = {"en": re.compile(r"^‘([^’]+)’"), "nl": re.compile(r"^[“„\"]([^”\"]+)[”\"]")}
+# "‘term’ means", ook met een apostrof in het begrip ("‘workers’ representatives’ means"), met dubbele aanhalingstekens, na "the
+# definition of" (EHDS-handelingen) en met een vergeten of verkeerd aanhalingsteken in de bron (Dataverordening punt 41, Chipsverordening punt 20)
+TERM = {"en": re.compile(r"^(?:the definition of )?(?:‘([^‘]+?)’(?=\s+(?:\([^)]*\)\s+)?(?:means?|and|or|has|have|refers?|laid|in|of|as|for|is|are|shall|includes?)\b|\s*[,:(])|‘([^’]+)’|“([^”]+)”|([a-z][^‘’“”.;:]{3,60})’(?= means ))"),
+        "nl": re.compile(r"^(?:de definitie van )?[“„”\"]([^”\"]+)[”\"]")}
 DEFART = re.compile(r"^(Definitions?|Definities)$")   # artikel met definities, op de Engelse titel
 DEFZIN = re.compile(r"following definitions (shall )?apply", re.I)
 NRTEKST = re.compile(r"^\s*\(?([0-9]+[a-z]*|[a-z]{1,4})(?:\)|\.(?=\s))\s*")   # nummer in de tekst: "(1) ", "1) ", "1. ", "(a) "
@@ -311,14 +314,14 @@ def begrippen_van(e, titel):
             if p.get("k") == "d" and p["b"] and p["b"][0]:
                 m = TERM[taal].match(p["b"][0][0].get("t", ""))
                 if m:
-                    uit.append({"taal": taal, "term": m.group(1), "id": e["id"], "n": p.get("n")})
+                    uit.append({"taal": taal, "term": next(x for x in m.groups() if x), "id": e["id"], "n": p.get("n")})
             elif defart and p.get("k") != "x":
                 for si, sg in enumerate(x for blok in p.get("b", []) for x in blok):
                     t = sg.get("t", "")
                     mn = NRTEKST.match(t)
                     m = TERM[taal].match(t[mn.end():] if mn else t)
                     if m:
-                        uit.append({"taal": taal, "term": m.group(1), "id": e["id"], "n": p.get("n"),
+                        uit.append({"taal": taal, "term": next(x for x in m.groups() if x), "id": e["id"], "n": p.get("n"),
                                     "p": sg.get("l") or (mn.group(1) if mn else None), "pi": pi, "si": si})
     return uit
 

@@ -71,6 +71,8 @@ jobs:
           python3 bouw/test_browser.py 2>&1 | tee -a bouwlog.txt
           # linktest: gaat elke link naar de wet en het artikel dat de zin noemt; een FOUT houdt de site offline
           python3 bouw/test_links.py 2>&1 | tee -a bouwlog.txt
+          # definitietest: is elk woord met een definitiepopup echt dat begrip; een FOUT houdt de site offline
+          python3 bouw/test_definities.py 2>&1 | tee -a bouwlog.txt
 
       - name: Verslag
         if: always()

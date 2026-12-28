@@ -124,11 +124,14 @@ class Omzetter:
                     segs = self.segmenten(li, 0)
                     if not segs:
                         continue
-                    paras.append({"k": "d", "n": ln, "b": [segs]})
+                    rec = {"k": "d", "n": ln, "b": [segs]}
+                    if n and any(p.get("k") == "d" and p.get("n") == ln for p in paras):     # een tweede lijst in dit artikel: ook daar een onderdeel a
+                        rec["lid"] = n
+                    paras.append(rec)
                     kaal = re.sub(f"{BEGIN}[^{MIDDEN}]*{MIDDEN}([^{EIND}]*){EIND}", r"\1", segs[0]["t"])
                     m = re.match(r"^([^:;]{2,80}):\s", kaal)
                     if m:
-                        begrippen.append({"taal": "nl", "term": m.group(1).strip(), "id": uid, "n": ln})
+                        begrippen.append({"taal": "nl", "term": m.group(1).strip(), "id": uid, "n": ln, **({"lid": n} if "lid" in rec else {})})
                 na = [{"t": self.inline(k).strip()} for k in lid.findall("al")[len(voor):] if k.getprevious() is not None and k.getprevious().tag == "lijst"]
                 if na:
                     paras.append({"b": [na]})

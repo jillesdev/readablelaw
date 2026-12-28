@@ -14,7 +14,7 @@ import json, os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from omzetten import omzetten, normaliseren
 from koppelen import koppel
-import links, verwezen_vanuit
+import links, definities_eidas, verwezen_vanuit
 
 EIDAS = "32014R0910"
 
@@ -347,6 +347,7 @@ def main():
         t = json.dumps(blok, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         open(os.path.join(uit, naam + ".json"), "w", encoding="utf-8").write(t)
     verwezen_vanuit.maak(idata, uit)
+    definities_eidas.maak(idata, uit)     # als laatste: de begrippen in de tekst
     print(f"{len(meld)} meldingen")
     for m in meld:
         print(" -", m)

@@ -6,14 +6,14 @@ Gebruik: python3 bouw/lezer/bouw_lezer.py NAAM [--ophalen]
   --ophalen  eerst de teksten opnieuw ophalen bij Cellar
 
 Stappen: ophalen.py (optioneel) naar bouw/alle-NAAM/, bouwen.py naar bouw/gegevens-NAAM/,
-naar_lezer.py, de links (lezer_links.py; na het ophalen vult celex_nazoeken.py onbekende CELEX-nummers aan), de pagina samenstellen uit template.html, lezer.css en lezer.js, en controle.py.
+naar_lezer.py, de links (lezer_links.py; na het ophalen vult celex_nazoeken.py onbekende CELEX-nummers aan), de gedefinieerde begrippen (lezer_definities.py), de pagina samenstellen uit template.html, lezer.css en lezer.js, en controle.py.
 Schrijft site/<map>/index.html. Zie de README, "Twee soorten leesversies".
 """
 import html, json, os, re, subprocess, sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HIER), "gedeeld"))
-import gedeeld, lezer_links
+import gedeeld, lezer_definities, lezer_links
 BOUW = os.path.dirname(HIER)
 HOOFD = os.path.dirname(BOUW)
 
@@ -117,6 +117,8 @@ def main():
         print(f"Links: {n}" + (f"; {tegen} keer geen link omdat Engels en Nederlands elkaar tegenspreken" if tegen else ""))
         for m in adressen.melding():
             print(m)
+    n = lezer_definities.zet_definities(w)
+    print("Begrippen gemarkeerd: " + ", ".join(f"{x} {t.upper()}" for t, x in n.items() if x))
     # toelichtingen: per artikel het aantal in de pagina, de tekst in een los bestand dat pas bij een klik laadt
     if os.path.exists(toel) and json.load(open(cfg, encoding="utf-8")).get("toelichtingen"):
         per = json.load(open(toel, encoding="utf-8"))["per"]
