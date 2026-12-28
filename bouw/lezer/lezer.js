@@ -1044,8 +1044,9 @@ function herteken() {
   const f = document.activeElement, fid = f && f.id && f.closest('#filterbar') ? f.id : null;   // de balk wordt opnieuw opgebouwd: de focus blijft op hetzelfde vinkje
   HUIDIG = null; render(h); RL.wijzMenu.herstel();
   if (fid) { const n = document.getElementById(fid); if (n) n.focus({ preventScroll: true }); }
-  open.forEach(id => { const d = document.getElementById(id); if (!d) return; const begr = d.classList.contains('begr');
-    if (d.classList.contains('ow') && !d.dataset.vol) { (begr ? vulBegr : vulOw)(h, $(begr ? '.begrin' : '.owin', d)); d.dataset.vol = 1; } d.open = true; });
+  open.forEach(id => { const d = document.getElementById(id); if (!d) return;
+    if (!d.classList.contains('begr')) { if (d.classList.contains('ow')) vulOwBlok(h, d); }   // elk blok zijn eigen overwegingen: van de wet of van een wijzigingsbesluit
+    else if (!d.dataset.vol) { vulBegr(h, $('.begrin', d)); d.dataset.vol = 1; } d.open = true; });
   plek();
 }
 function zetTekst(t) {

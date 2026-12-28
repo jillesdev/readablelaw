@@ -15,6 +15,8 @@ Per pagina, op desktop (1280 px, licht) en telefoon (390 px, donker):
     Nederlands, en op de uitgebreide eIDAS-pagina ook met het vinkje Geconsolideerd uit;
   - "artikel 2 van de bijlage bij Aanbeveling 2003/361/EG" linkt naar die aanbeveling op EUR-Lex, in de taal van de tekst, en
     nooit naar artikel 2 van de wet op de pagina; bij "die aanbeveling" of "die bijlage" staat er geen link;
+  - een opengeklapt blok "Overwegingen bij de wijziging door ..." toont in het Engels, het Nederlands en EN+NL de overwegingen van
+    dat wijzigingsbesluit, ook na het wisselen van taal, en niet die van de wet zelf;
   - begrippenkaart en verbandenpagina: elke link naar een leesversie wijst naar een eenheid die bestaat.
 Verzoeken naar andere hosts (de bezoekersteller) worden geblokkeerd. Elke fout is een FOUT; de site gaat niet online.
 """
@@ -144,6 +146,34 @@ BIJLAGE_JS = r"""() => {
 }"""
 BIJLAGEN = Counter()   # gecontroleerde plekken per pagina
 
+# de overwegingen van elk blok zoals ze op het scherm staan: {id van het blok: {id van de overweging: {taal: tekst}}}
+OW_JS = """() => Object.fromEntries([...document.querySelectorAll('details.ow:not(.begr)')].map(d => [d.id, {open: d.open,
+  rijen: Object.fromEntries([...d.querySelectorAll('.rij[id]')].map(r => [r.id, Object.fromEntries([...r.querySelectorAll('span[lang]')].map(s => [s.lang, s.textContent]))]))}]))"""
+
+def overwegingen_per_blok(page, waar, h):
+    """Klap alle blokken met overwegingen open en wissel van taal: elk blok houdt zijn eigen overwegingen (herteken() in lezer.js)."""
+    kaal = lambda t: re.sub(r"[\W_]+", "", re.sub(r"\{(?:fn|noot):[^}]*\}", "", t))
+    blokken = {f"{h['id']}/recitals": ("", h["overwegingen"])}
+    for w in h["owWijz"]:
+        pref = w["kort"].replace("/", "-") + "-"
+        blokken[f"{h['id']}/recitals-{pref[:-1]}"] = (pref, w["overwegingen"])
+    kies_taal(page, "en")
+    page.evaluate("() => document.querySelectorAll('details.ow:not(.begr)').forEach(d => { d.open = true; })")
+    page.wait_for_timeout(200)
+    for taal in ("en", "nl", "ennl", "en"):
+        kies_taal(page, taal)
+        page.wait_for_timeout(200)
+        er = page.evaluate(OW_JS)
+        for bid, (pref, lijst) in blokken.items():
+            b = er.get(bid) or {"open": False, "rijen": {}}
+            if not b["open"] or list(b["rijen"]) != [f"{h['id']}/rct-{pref}{o['n']}" for o in lijst]:
+                fout(f"{waar} {taal}", f"blok {bid}: {len(b['rijen'])} overwegingen ({' '.join(list(b['rijen'])[:2])}), verwacht {len(lijst)} van {pref[:-1] or 'de wet zelf'}"); continue
+            for o in lijst:
+                rij = b["rijen"][f"{h['id']}/rct-{pref}{o['n']}"]
+                for t in (("en", "nl") if taal == "ennl" else (taal,)):
+                    if o.get(t) and not kaal(rij.get(t, "")).startswith(kaal(o[t])[:80]):
+                        fout(f"{waar} {taal}", f"blok {bid}, overweging {o['n']}: '{rij.get(t, '')[:60]}' is niet de tekst uit de gegevens"); break
+
 def eurlex_lezer(page, waar, h, taal):
     """De bronlink boven een handeling: naar de getoonde versie, in de taal van de interface."""
     a = page.evaluate("() => [...document.querySelectorAll('.hkop .bron a')].map(a => [a.getAttribute('href'), a.textContent.trim()])")
@@ -199,7 +229,8 @@ def lezer_controle(page, waar, d, scherm):
     hids = [h["id"] for h in d["handelingen"]]
     # desktop: elke handeling in alle drie de talen; telefoon: hoofdtekst in alle talen (breedte), de rest in het Engels
     for i, hid in enumerate(hids):
-        if not next(h for h in d["handelingen"] if h["id"] == hid)["eenheden"]:
+        handeling = next(h for h in d["handelingen"] if h["id"] == hid)
+        if not handeling["eenheden"]:
             if scherm == "desktop":
                 print(f"LET OP test_browser: {waar} {hid}: handeling zonder artikelen of bijlagen, de pagina toont geen tekst", flush=True)
             continue
@@ -210,6 +241,8 @@ def lezer_controle(page, waar, d, scherm):
             eerste = page.evaluate("() => (document.querySelector('article.u') || {}).id")
             fout(f"{waar} {hid} {scherm}", f"handeling opent niet via #{hid} (eerste artikel op het scherm: {eerste})")
             continue
+        if scherm == "desktop" and handeling.get("owWijz"):
+            overwegingen_per_blok(page, f"{waar} {hid}", handeling)
         talen = ("en", "nl", "ennl") if scherm == "desktop" or i == 0 else ("en",)
         for taal in talen:
             kies_taal(page, taal)

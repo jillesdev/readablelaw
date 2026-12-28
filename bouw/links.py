@@ -99,10 +99,12 @@ STAART_BIJLAGE = {
 
 # ---------- het document achter een verwijzing ----------
 DIT = {"en": re.compile(r"(?:this|the present) (?:(?:Implementing|Delegated|Framework) )?(Regulation|Directive|Decision|Recommendation)\b"),
-       "nl": re.compile(r"(?:deze|dit|de onderhavige|het onderhavige|onderhavige) (?:uitvoerings|gedelegeerde )?(verordening|richtlijn|besluit|beschikking|aanbeveling)\b", re.I)}
+       "nl": re.compile(r"(?:deze|dit|de onderhavige|het onderhavige|onderhavige?) (?:uitvoerings|gedelegeerde )?(verordening|richtlijn|besluit|beschikking|aanbeveling)\b", re.I)}
 DIE = {"en": re.compile(r"(?:that|the said|the same|the latter|the aforementioned|the abovementioned|the above-mentioned) (?:(Implementing|Delegated|Framework) )?([Rr]egulation|[Dd]irective|[Dd]ecision|[Rr]ecommendation)\b"),
        "nl": re.compile(r"(?:die|dat|(?:de |het )?(?:genoemde?|voornoemde?|bovengenoemde?|bovenvermelde?|laatstgenoemde?|eerdergenoemde?)|dezelfde|hetzelfde|laatstbedoelde?) (uitvoerings|gedelegeerde )?(verordening|richtlijn|besluit|beschikking|aanbeveling)\b", re.I)}
 DAARVAN = {"en": re.compile(r"[\s,]*thereof\b"), "nl": re.compile(r"[\s,]*(?:daarvan|ervan)\b")}
+DELEN = re.compile(r"\b(?:and|or|en|of) (?:any |een )?(?:parts?|delen|deel)\Z")    # "Annex VII or parts thereof": de delen van de bijlage zelf
+BIJLAGE_DAARBIJ = re.compile(r"\s*(?:de |het )?(?:bijlagen?|aanhangsel) (?:daarbij|daarvan|ervan|erbij)\b")    # "Artikel 5 en de bijlage daarbij"
 VZ = {"en": re.compile(r"\s*(?:\([a-z][^()]{4,120}\)\s*)?(of|in)\s+"), "nl": re.compile(r"\s*(?:\([a-z][^()]{4,120}\)\s*)?(van)\s+")}
 VZ_BIJLAGE = {"en": re.compile(r"\s*(of|in|to)\s+"), "nl": re.compile(r"\s*(van|bij)\s+")}
 VAN_BIJLAGE = {"en": re.compile(r"(?:the )?(?:Annex(?:es)?(?: [IVXL]+[a-z]?\b)?|Appendix) (?:to|of) "),
@@ -126,6 +128,8 @@ def _doc(t, pos, taal, bijlage=False):
         pos = len(t[:pos].rstrip(" ,"))
     m = DAARVAN[taal].match(t, pos)
     if m:
+        return ("kaal",) if DELEN.search(t, 0, pos) else ("daarvan",)
+    if taal == "nl" and EN_VERDER[taal].search(t, 0, pos) and BIJLAGE_DAARBIJ.match(t, pos):
         return ("daarvan",)
     if bijlage and re.compile(r"\s*(?:thereto|daarbij)\b").match(t, pos):
         return ("daarvan",)
@@ -135,6 +139,11 @@ def _doc(t, pos, taal, bijlage=False):
     na = m.end()
     v = (VZ_BIJLAGE if bijlage else VZ)[taal].match(t, na)
     if not v:
+        if not bijlage:             # "Article 2 to this Regulation"
+            d = re.compile(r"(?:to|bij)\s+").match(t, na)
+            d = d and DIT[taal].match(t, d.end())
+            if d:
+                return ("dit", SOORT[taal][d.group(1).lower()])
         # zonder voorzetsel: "Article 8(3) Directive (EU) 2022/2555", "artikel 114 VWEU", "Article 8 CPPA", "Article 12-2"
         if re.compile(r"-\d").match(t, pos) or (na == pos and re.compile(r"[-§]\w").match(t, pos)):
             return ("ander",)
@@ -215,9 +224,9 @@ def _lid(x, taal):
 
 class Ref:
     """Een verwijzing: soort 'art', 'bijlage' of 'naam'; b en e in de tekst; nr en lid; doc (zie _doc) en later celex.
-    hoofd: het eerste nummer na 'Article(s)'. In de lezer is de linktekst '[Article 5(1)]' (wb tot e, zonder lid in het
+    aan: staat in aangehaalde nieuwe tekst voor een andere wet. hoofd: het eerste nummer na 'Article(s)'. In de lezer is de linktekst '[Article 5(1)]' (wb tot e, zonder lid in het
     Nederlands), op de eIDAS-pagina elk nummer apart (b tot e)."""
-    __slots__ = ("soort", "wb", "b", "en", "e", "nr", "lid", "doc", "celex", "hoofd", "keten", "bron")
+    __slots__ = ("soort", "wb", "b", "en", "e", "nr", "lid", "doc", "celex", "hoofd", "keten", "bron", "aan")
     def __init__(self, **k):
         for x in self.__slots__:
             setattr(self, x, k.get(x))
@@ -284,13 +293,24 @@ def ontleed(t, taal):
 # een wijzigingsopdracht begint met de gewijzigde wet, of met een onderdeel daarvan: "In Article 8 of Directive 2014/90/EU, the
 # following paragraph is added"; ergens anders in een zin zegt "wordt gewijzigd" daar niets over
 OPDRACHTBEGIN = {
-    "en": re.compile(r"[\W\d]*(?:(?:In|To|At|The|of|and|or|Annex(?:es)?|Articles?|(?:sub)?points?|(?:sub)?paragraphs?|Sections?|Parts?|Chapters?|Titles?|title|introductory|wording|[IVXL]+[a-z]?|\(?\w{1,4}\)?|"
-                     + RANG["en"] + r")\b[\s,()]*)*", re.I),
-    "nl": re.compile(rf"[\W\d]*(?:(?:In|Aan|Op|Bij|De|Het|van|en|of|bijlagen?|artikel(?:en)?|leden|lid|(?:sub)?punt(?:en)?|onder|alinea[’']?s?|afdeling(?:en)?|deel|delen|hoofdstuk(?:ken)?|titels?|aanhef|{LATRE}|[IVXL]+|\(?\w{{1,4}}\)?|"
-                     + RANG["nl"] + r")\b[\s,()]*)*", re.I)}
+    "en": re.compile(r"[\W\d]*(?:(?:In|To|At|The|of|and|or|Annex(?:es)?|Articles?|(?:sub)?points?|(?:sub)?paragraphs?|Sections?|Parts?|Chapters?|Titles?|title|introductory|wording|tables?|entr(?:y|ies)|rows?|columns?|[IVXL]+[a-z]?|\(?\w{1,4}\)?|"
+                     + RANG["en"] + r")\b(?:[\s,()]|\.(?=\d))*)*", re.I),      # "Point V.1 of Annex V to ..."
+    "nl": re.compile(rf"[\W\d]*(?:(?:In|Aan|Op|Bij|De|Het|van|en|of|bijlagen?|artikel(?:en)?|leden|lid|(?:sub)?punt(?:en)?|onder|alinea[’']?s?|afdeling(?:en)?|deel|delen|hoofdstuk(?:ken)?|titels?|aanhef|tabel(?:len)?|vermelding(?:en)?|rij(?:en)?|kolom(?:men)?|{LATRE}|[IVXL]+|\(?\w{{1,4}}\)?|"
+                     + RANG["nl"] + r")\b(?:[\s,()]|\.(?=\d))*)*", re.I)}
 GEWIJZIGD = {
     "en": re.compile(r"\b(?:is|are|shall be) (?:hereby )?(?:amended|corrected|replaced|deleted)\b|\bthe following\b[^.;:]{0,90}\b(?:is|are|shall be) (?:added|inserted)\b"),
     "nl": re.compile(r"\bword(?:t|en)\b(?:[^.;]{0,160}\b)?(?:gewijzigd|gerectificeerd|ingevoegd|toegevoegd|vervangen|geschrapt)\b|\bkom(?:t|en) (?:als volgt )?te luiden\b")}
+# "Decision 2009/766/EC is hereby repealed. Its Article 5 ...": de volgende zin gaat over die wet
+VERVALLEN = {"en": re.compile(r"\b(?:is|are|shall be) (?:hereby )?(?:repealed|amended|corrected|replaced|deleted)\b"),
+             "nl": re.compile(r"\bword(?:t|en)\b[^.;]{0,160}\b(?:ingetrokken|gewijzigd|gerectificeerd|vervangen|geschrapt)\b")}
+# "shall be construed as references to this Directive and shall be read in accordance with the correlation table in Annex XIII"
+CONCORDANTIE = {"en": re.compile(r"\bcorrelation tables? (?:(?:set out|laid down|contained|provided) )?in $"),
+                "nl": re.compile(r"\bconcordantietabel(?:len)? (?:(?:zoals )?(?:opgenomen|vermeld|vastgesteld) )?in (?:de )?$")}
+# in een uitvoeringshandeling: "the services listed in Annex III and referred to in Article 7 of Regulation (EU) 2018/1724", "de in bijlage
+# III vermelde diensten, waarnaar in artikel 7 van Verordening (EU) 2018/1724 wordt verwezen"; wiens bijlage III is niet zeker
+SAMEN = {"en": re.compile(r"[^.;]{0,60}\b(?:and|or) (?:(?:as|which (?:is|are)|that (?:is|are)) )?(?:referred to|listed|set out|laid down|specified|provided for|defined|mentioned|covered|described) (?:in|by|under) (?:the )?"),
+         "nl": re.compile(r"[^.;]{0,120}(?:\bwaarnaar in|\b(?:en|of) (?:(?:als|zoals) )?(?:bedoeld|genoemd|vermeld|vastgesteld|opgenomen|omschreven|bepaald) in|(?:de|len|nen|gen|ven|ten) (?:en|of) in) (?:de )?")}
+
 WIJZIGTITEL = {"en": re.compile(r"\bAmendments? (?:to|of)\b|\bCorrections? to\b"), "nl": re.compile(r"\b(?:Wijziging(?:en)?|Rectificaties?) (?:van|in)\b")}
 # een punt in een opsomming dat met de verwijzing begint: "(d) Article 77 (Record retention)"
 LIJSTBEGIN = {"en": re.compile(r"[\W\d]*(?:(?:the|of|in|and|or|(?:sub)?points?|(?:sub)?paragraphs?|sentences?|indents?|\(?\w{1,5}\)|" + RANG["en"] + r")\b[\s,()]*)*", re.I),
@@ -306,14 +326,16 @@ ANDER_IN_OVERWEGING = {"en": re.compile(r"\b(?:Convention|Treaty|Charter|Protoco
 
 def _zinbegin(t, pos):
     b = 0
-    for m in ZINEIND.finditer(t, 0, pos):
+    for m in ZINEIND.finditer(t):   # niet tot pos zoeken: een zin die met de verwijzing begint, telt ook
+        if m.end() > pos:
+            break
         b = m.end()
     return b
 
 # "thereof" kan ook over deze wet gaan ("falling within the scope of this Regulation, in particular Articles 4 and 5 thereof") of
 # over een document zonder nummer ("the United Nations Convention ..., in particular Articles 9 and 21 thereof")
 DEZE = {"en": re.compile(r"\b[Tt]his (?:(?:Implementing|Delegated) )?(?:Regulation|Directive|Decision|Section|Chapter|Title)\b"),
-        "nl": re.compile(r"\b(?:[Dd]eze (?:uitvoerings|gedelegeerde )?(?:verordening|richtlijn|afdeling|titel)|[Dd]it (?:uitvoerings)?(?:besluit|hoofdstuk))\b")}
+        "nl": re.compile(r"\b(?:(?:[Dd]eze|onderhavige) (?:uitvoerings|gedelegeerde )?(?:verordening|richtlijn|afdeling|titel)|(?:[Dd]it|onderhavige?) (?:uitvoerings)?(?:besluit|hoofdstuk))\b")}
 ZONDERNR = {"en": re.compile(r"\b(?:Convention|Agreement|Protocol|Statutes?|Treaty(?! on)|Constitution|Regulations?|Directives?|Decisions?)\b(?! \(|(?: No)? \d)"),
             "nl": re.compile(r"\b(?:Verdrag(?! betreffende)|Overeenkomst|EER-overeenkomst|[Pp]rotocol|[Ss]tatuten|Statuut|Conventie)\b")}
 
@@ -328,9 +350,18 @@ def _daarvan(t, pos, taal, eigen, voor):
     c += [(m.start(), m.end(), _die(t, m.start(), taal, SOORT[taal][m.group(2).lower()], "", voor)) for m in DIE[taal].finditer(t, zin, pos)]
     c += [(m.start(), m.end(), None) for m in ZONDERNR[taal].finditer(t, zin, pos) if not any(b <= m.start() < e for b, e, _ in c)]
     if not c:
-        return None
+        return _vervallen(t, zin, taal)
     b, e, d = max(c)
     return d if pos - e < 120 or len({x[2] for x in c}) == 1 else None
+
+def _vervallen(t, zin, taal):
+    """De wet die in de zin hiervoor wordt ingetrokken of gewijzigd, als dat de enige is die daar staat."""
+    if not zin:
+        return None
+    b = _zinbegin(t, zin - 1)
+    c = [x for x in _namen(t, taal) if b <= x[0] and x[1] <= zin]
+    ok = c and OPDRACHTBEGIN[taal].fullmatch(t, b, c[0][0]) and VERVALLEN[taal].search(t, c[0][1], zin)
+    return _een(x[2] for x in c) if ok else None
 
 def _die(t, pos, taal, letter, bij, voor):
     """Het document van "that Regulation": het enige van die soort in de zin, of anders in de laatste zin die er een noemt."""
@@ -378,13 +409,18 @@ def verwijzingen(leden, taal, stuk):
             if wijz:
                 grens = [(m.start(), m.group(1) is not None) for m in CITAAT[taal].finditer(t)]
                 for r in refs:
-                    if r.doc[0] == "dit":
-                        r.doc += (next((o for p, o in reversed(grens) if p < r.b), citaat),)
+                    r.aan = next((o for p, o in reversed(grens) if p < r.b), citaat)
                 citaat = grens[-1][1] if grens else citaat
             eerste = refs[0].wb if refs else 0
             lijst = next((s[1] for s in reversed(stapel) if s[1]), None)
             for r in refs:
                 r.celex, r.bron = _bepaal(r, t, voor, namen, taal, stuk, eigen, wijz, lijst, genoemd, eerste)
+            for i, r in enumerate(refs):
+                if r.bron == "kaal" and r.celex and not stuk.get("hoofd", True):
+                    x = next((x for x in refs[i + 1:] if x.keten != r.keten and x.soort != "naam"), None)
+                    if x and x.doc[0] == "celex" and x.celex != eigen and SAMEN[taal].fullmatch(t, r.e, x.wb):
+                        r.celex, r.bron = None, "samen"
+            for r in refs:
                 r.keten = ((li, si, _zinbegin(t, r.wb)), r.keten)
                 r.wb, r.b, r.en, r.e = plek[r.wb], plek[r.b], plek[r.en - 1] + 1, plek[r.e - 1] + 1
             rij.append(refs)
@@ -427,14 +463,21 @@ def _bepaal(r, t, voor, namen, taal, stuk, eigen, wijz, lijst, genoemd, eerste):
     if d[0] in ("meer", "ander"):
         return None, d[0]
     if d[0] == "dit":
-        if wijz and d[-1] is True:  # in de nieuwe tekst van een andere wet is "this Regulation" die andere wet
+        if wijz and r.aan:          # in de nieuwe tekst van een andere wet is "this Regulation" die andere wet
             return (wijz if wijz[5:6] == d[1] else None), "wijziging"
+        if stuk["wijzigt"] and stuk["soort"] == "bijlage":      # de bijlage van een wijzigingsbesluit is meestal nieuwe tekst voor de gewijzigde wet
+            return None, "wijziging"
         return (eigen if eigen[5:6] == d[1] and not (stuk["soort"] == "bijlage" and not stuk.get("bijlage_eigen", True)) else None), "dit"
-    if d[0] == "daarvan" or (d[0] == "kaal" and taal == "en" and t[:r.wb].endswith(" its ")):
+    if d[0] == "daarvan" or (d[0] == "kaal" and taal == "en" and re.search(r"\b[Ii]ts $", t[:r.wb])):
         return _daarvan(t, r.wb, taal, eigen, voor), "daarvan"
     if d[0] == "die":
         return _die(t, r.wb, taal, d[1], d[2], voor), "die"
     # kaal: geen document achter het artikel
+    zin = _zinbegin(t, r.wb)
+    if r.soort == "bijlage" and not r.aan and CONCORDANTIE[taal].search(t, zin, r.wb) and DEZE[taal].search(t, zin, r.wb):
+        return eigen, "dit"
+    if _vervallen(t, zin, taal) or (taal == "en" and re.search(r"\b[Tt]heir $", t[:r.wb])):
+        return None, "vervallen"
     if stuk["wijzigt"]:
         return None, "kaal"
     vlak = [x for x in namen if x[1] <= r.wb]
@@ -445,7 +488,6 @@ def _bepaal(r, t, voor, namen, taal, stuk, eigen, wijz, lijst, genoemd, eerste):
         w = WIJZIGEND[taal].search(t)
         return _een(x[2] for x in vlak if not w or x[0] < w.start()), "met name"
     if wijz:
-        zin = _zinbegin(t, r.wb)
         return (None if wijz == "?" or r.soort == "bijlage" or any(x[0] >= zin and x[2] != wijz for x in vlak) else wijz), "wijziging"
     if lijst and LIJSTBEGIN[taal].fullmatch(t, 0, eerste):
         return (None if lijst == "?" else lijst), "lijst"
@@ -478,8 +520,12 @@ def vergelijk(en, nl, eigen, bestaat=lambda c: True):
     for k in a.keys() & b.keys():
         ca, cb = ({r.celex for r in x if r.celex} for x in (a[k], b[k]))
         if ca and cb and not ca & cb:
-            for r in a[k] + b[k]:
-                r.celex = None; r.bron = "talen"
+            # "of this Regulation" zegt het zelf; "die verordening" of "daarvan" in de andere taal is afgeleid en verliest
+            zeker = [{r.bron for r in x if r.celex} for x in (a[k], b[k])]
+            for x, dit, ander in ((a[k], *zeker), (b[k], *reversed(zeker))):
+                if not (dit == {"dit"} and not ander & {"dit", "genoemd"}):
+                    for r in x:
+                        r.celex = None; r.bron = "talen"
             n += 1
             continue
         for x, y in ((a[k], b[k]), (b[k], a[k])):

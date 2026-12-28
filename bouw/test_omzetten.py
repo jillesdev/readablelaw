@@ -338,7 +338,85 @@ def link_engels_en_nederlands_gelijk():
         return [[r.celex for r in x if r.soort == "art"] for x in (a, b)]
     gelijk(samen("Article 7 of this Regulation", "artikel 7 van Verordening (EU) 2016/679"), [[None], [None]])
     gelijk(samen("Article 2(1) of the Convention", "als bedoeld in artikel 2, lid 1, wat betreft"), [[None], [None]])
+    # "of this Regulation" zegt het zelf; "die verordening" is afgeleid (2024/1774 art. 36)
+    gelijk(samen("under Regulation (EU) 2022/2554 in accordance with Article 7 of this Regulation", "uit hoofde van Verordening (EU) 2022/2554 overeenkomstig artikel 7 van die verordening"),
+           [["32025R0100"], [None]])
     gelijk(samen("Article 61 of Directive (EU) 2018/1972", "artikel 61 van Verordening (EU) 2018/1972", lambda c: c != "32018R1972"), [["32018L1972"], [None]])
+
+@geval
+def link_bijlage_samen_met_een_artikel_van_een_andere_wet():
+    """2020/1121 art. 1: 'listed in Annex III and referred to in Article 7 of Regulation (EU) 2018/1724' ging naar de eigen bijlage III."""
+    for t, taal in (("services listed in Annex III and referred to in Article 7 of Regulation (EU) 2018/1724", "en"),
+                    ("de in bijlage III vermelde diensten voor ondersteuning, waarnaar in artikel 7 van Verordening (EU) 2018/1724 wordt verwezen", "nl"),
+                    ("de diensten vermeld in bijlage III en bedoeld in artikel 7 van Verordening (EU) 2018/1724", "nl")):
+        gelijk(gelinkt(t, taal, hoofd=False), ["III > None", "7 > 32018R1724"])
+    gelijk(gelinkt("use the template laid down in Annex I to submit the report referred to in Article 19(4) of Regulation (EU) 2022/2554", hoofd=False),
+           ["I > 32025R0100", "19(4) > 32022R2554"])
+
+@geval
+def link_in_de_zin_na_een_intrekking():
+    """2022/173 art. 7: 'Decision 2009/766/EC is hereby repealed. Its Article 5 ...' ging naar artikel 5 van het besluit zelf."""
+    gelijk(gelinkt("Decision 2009/766/EC is hereby repealed. Its Article 5 and its Annex shall remain applicable."), ["5 > 32009D0766"])
+    gelijk(gelinkt("Beschikking 2009/766/EG van de Commissie wordt ingetrokken. Artikel 5 en de bijlage daarbij blijven van toepassing.", "nl"), ["5 > 32009D0766"])
+    gelijk(gelinkt("Decision 2009/766/EC is hereby repealed. Article 5 shall remain applicable."), ["5 > None"])
+    gelijk(gelinkt("Beschikking 2009/766/EG wordt ingetrokken. Artikel 5 blijft van toepassing.", "nl"), ["5 > None"])
+    gelijk(gelinkt("Article 5 and Article 6 apply. Its Article 7 applies."), ["5 > 32025R0100", "6 > 32025R0100", "7 > None"])
+
+@geval
+def link_in_nieuwe_tekst_voor_een_andere_wet():
+    """2025/2462 bijlage V: na 'Point V.1 of Annex V to Implementing Regulation (EU) 2024/482 is replaced by the following:' is 'this Regulation' 2024/482."""
+    kop = {"en": ["Point V.1 of Annex V to Implementing Regulation (EU) 2024/482 is replaced by the following:",
+                  "In the table in Annex II to Implementing Regulation (EU) 2024/482, the entry ‘Starting’ is replaced by the following:",
+                  "In Part C1, in the table, of Annex II to Implementing Regulation (EU) 2024/482, the following entry is added:",
+                  "Section 2 of Annex II to Implementing Regulation (EU) 2024/482 is deleted and replaced by the following:"],
+           "nl": ["Punt V.1 van bijlage V bij Uitvoeringsverordening (EU) 2024/482 wordt vervangen door:",
+                  "In de tabel in bijlage II bij Uitvoeringsverordening (EU) 2024/482 wordt de vermelding “Starten” vervangen door:",
+                  "In deel IV.3 van bijlage IV bij Uitvoeringsverordening (EU) 2024/482 worden de punten 5 en 6 vervangen door:",
+                  "Artikel 4 van Uitvoeringsverordening (EU) 2024/482 komt te luiden:"]}
+    for taal, tekst in (("en", ["‘V.1 Certification report", "as referred to in Article 4 of this Regulation, and point V.2 of Annex V to this Regulation.’"]),
+                        ("nl", ["“V.1 Certificeringsrapport", "als bedoeld in artikel 4 van deze verordening, en punt V.2 van bijlage V bij deze verordening.”"])):
+        for k in kop[taal]:
+            gelijk(gelinkt([(k, 0)] + [(t, 0) for t in tekst], taal, soort="bijlage", wijzigt=True, hoofd=False)[-2:], ["4 > 32024R0482", "V > 32024R0482"])
+        # de opdracht staat in het artikel, de bijlage zelf is alleen nieuwe tekst: van wie "deze verordening" is, is niet zeker
+        gelijk(gelinkt(tekst[1], taal, soort="bijlage", wijzigt=True, hoofd=False), ["4 > None", "V > None"])
+    gelijk(gelinkt("Annex I is replaced by the text in Annex I to this Regulation;", wijzigt=True, hoofd=False), ["I > None", "I > 32025R0100"])
+
+@geval
+def link_met_deze_wet_erbij():
+    """'Article 2 to this Regulation', 'onderhavig besluit' en 'Annex VII or parts thereof' gaven ten onrechte geen link."""
+    gelijk(gelinkt("the deadline for publication set out in Article 2 to this Regulation applies"), ["2 > 32025R0100"])
+    gelijk(gelinkt("overeenkomstig artikel 6 van onderhavig besluit", "nl", celex="32025D0100"), ["6 > 32025D0100"])
+    gelijk(gelinkt("the procedure referred to in Annex VII or parts thereof"), ["VII > 32025R0100"])
+    gelijk(gelinkt("de procedure als bedoeld in bijlage VII of delen daarvan", "nl"), ["VII > 32025R0100"])
+
+@geval
+def link_naar_de_concordantietabel():
+    """EECC art. 125: na 'Article 5 of Decision No 243/2012/EU is deleted' verviel de link naar de eigen concordantietabel."""
+    gelijk(gelinkt([("Article 5 of Decision No 243/2012/EU is deleted with effect from 21 December 2020.", 0),
+                    ("References to the repealed Directives shall be construed as references to this Regulation and shall be read in accordance with the correlation table in Annex XIII.", 0)]),
+           ["5 > 32012D0243", "XIII > 32025R0100"])
+    gelijk(gelinkt([("Artikel 5 van Besluit nr. 243/2012/EU wordt geschrapt.", 0),
+                    ("Verwijzingen naar de ingetrokken richtlijnen gelden als verwijzingen naar de onderhavige verordening en worden gelezen volgens de concordantietabel in bijlage XIII.", 0)], "nl"),
+           ["5 > 32012D0243", "XIII > 32025R0100"])
+
+@geval
+def link_naar_het_lid():
+    """'Article 3(2)' gaat in het Engels naar lid 2 (#wet/art-3-2) en een definitie naar art-2-def-1; vervallen de ankers, dan valt dit geval om."""
+    from lezer_links import zet_links
+    par = lambda n, t, **k: {"n": n, "b": [[{"t": t}]], **k}
+    def eenheid(i, en, nl, **k):
+        return {"id": i, "titel": {"en": "", "nl": ""}, "en": [par(n, t, **k) for n, t in en], "nl": [par(n, t, **k) for n, t in nl]}
+    h = {"id": "wet", "celex": "32025R0100", "hoofd": True, "wijzigt": False, "titel": {"en": "Regulation", "nl": "Verordening"}, "overwegingen": [], "eenheden": [
+        eenheid("art-2", [("1", "‘data’ means data")], [("1", "„data”: data")], k="d"),
+        eenheid("art-3", [("1", "One."), ("2", "Two.")], [("1", "Een."), ("2", "Twee.")]),
+        eenheid("art-4", [("1", "As referred to in Article 3(2) and Article 2(1), and in Article 3.")], [("1", "Als bedoeld in artikel 3, lid 2, en artikel 2, punt 1, en in artikel 3.")])]}
+    w = {"handelingen": [h, {"id": "uitv", "celex": "32025R0200", "hoofd": False, "wijzigt": False, "titel": {"en": "Implementing Regulation", "nl": "Uitvoeringsverordening"},
+                             "overwegingen": [], "eenheden": [eenheid("art-1", [("1", "Article 3(1) of Regulation (EU) 2025/100")], [("1", "artikel 3, lid 1, van Verordening (EU) 2025/100")])]}]}
+    zet_links(w, {})
+    doelen = lambda u, taal: [x[2] for p in u[taal] for b in p["b"] for s in b for x in s.get("x", [])]
+    gelijk(doelen(h["eenheden"][2], "en"), ["#wet/art-3-2", "#wet/art-2-def-1", "#wet/art-3"])
+    gelijk(doelen(h["eenheden"][2], "nl"), ["#wet/art-3", "#wet/art-2", "#wet/art-3"])
+    gelijk(doelen(w["handelingen"][1]["eenheden"][0], "en")[0], "#wet/art-3-1")
 
 @geval
 def link_verandert_de_tekst_niet():
