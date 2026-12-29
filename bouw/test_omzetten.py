@@ -973,6 +973,22 @@ def enige_bijlage_in_de_tekstvergelijking():
     gelijk([bronsleutel({"id": i}, bt) for i, bt in (("annex", {"annex-1": ""}), ("annex", {"annex": "", "annex-1": ""}), ("annex-2", {"annex-1": ""}), ("annex", {"annex-I": ""}), ("art-1", {"art-1": ""}))],
            ["annex-1", "annex", None, None, "art-1"])
 
+@geval
+def woord_in_plaats_van_puntnummer():
+    """‘Act’, resident_address en AIP 0102 stonden met haakjes in de smalle kolom voor puntnummers en braken midden in het woord af (29 december 2026)."""
+    from omzetten import label
+    from koppelen import koppel
+    from naar_lezer import woord_als_label
+    gelijk([label(x) for x in ("‘Act’", "„Wet”", '"General Rules"', "‘(a)", "(a)", "‘1.", "a bis)")], ["‘Act’", "„Wet”", '"General Rules"', "a", "a", "1", "a bis"])
+    b = lambda l: [{"id": "annex", "num": "", "annex": True, "paras": [{"n": None, "k": "p", "b": [[seg("x", 1, l)]]}]}]
+    gelijk(koppel(b("„Wet”"), b("‘Act’"))[0][0]["paras"][0]["b"][0][0]["lnl"], "„Wet”")
+    w = lambda *ls: [s["l"] for s in woord_als_label([{"b": [[seg("x", d, l) for d, l in ls]]}])[0]["b"][0] if s.get("w")]
+    gelijk(w((1, "—"), (2, "sex"), (2, "email_address")), ["sex", "email_address"])
+    gelijk(w((1, "AIA Code"), (1, "AIP 0102")), ["AIA Code", "AIP 0102"])
+    gelijk(w((1, "[1]")), ["[1]"])
+    gelijk([s.get("w") for blok in woord_als_label([{"b": [[seg("x", 1, "‘Act’")], [seg("x", 1, "1")]]}])[0]["b"] for s in blok], [1, None])
+    gelijk(w((1, "a"), (1, "b bis"), (2, "xviii"), (1, "2.1"), (1, "5.a"), (1, "3b"), (1, "1°"), (2, "—")), [])
+
 def main():
     fout = 0
     for f in GEVALLEN:

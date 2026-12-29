@@ -27,8 +27,13 @@ def klassen(el):
 
 AANHALING = "‘'“„\""
 
+TERM = re.compile(r"[‘“„\"][^\W\d][^()]+[’”\"]")   # een aangehaald woord vooraan een rij: ‘Act’, „Wet”
+
 def label(raw):
-    raw = kaal(raw).lstrip(AANHALING).strip()
+    raw = kaal(raw).strip()
+    if TERM.fullmatch(raw):
+        return raw   # 2019/419 bijlage 1: een term met zijn aanhalingstekens, geen puntnummer
+    raw = raw.lstrip(AANHALING).strip()
     m = re.fullmatch(r"\((\w+)\)", raw) or re.fullmatch(r"(\w+(?: [a-z]+)?)\)", raw)
     if m:
         return m.group(1)

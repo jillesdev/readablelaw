@@ -10,6 +10,7 @@ Of als script:       python3 koppelen.py NL.json EN.json UIT.json
 UIT krijgt de Nederlandse eenheden met Engelse id's en nummers in 'n', de Nederlandse vorm in 'nl'.
 """
 import json, re, sys
+from omzetten import TERM
 
 LAT = ["bis", "ter", "quater", "quinquies", "sexies", "septies", "octies", "nonies", "decies",
        "undecies", "duodecies", "terdecies", "quaterdecies", "quindecies", "sexdecies",
@@ -61,7 +62,7 @@ def koppel(nl, en):
             if n:
                 pid = f"{uid}-def-{n}" if p.get("k") == "d" else f"{uid}-{n}"
             q = dict(p, n=n, id=pid, nl=p["n"])
-            q["b"] = [[dict(s, l=nl_naar_en(s["l"]) if s.get("l") else s.get("l"), **({"lnl": schoon(s["l"])} if s.get("l") else {})) for s in blok] for blok in p["b"]]
+            q["b"] = [[dict(s, l=nl_naar_en(s["l"]) if s.get("l") else s.get("l"), **({"lnl": s["l"] if TERM.fullmatch(s["l"]) else schoon(s["l"])} if s.get("l") else {})) for s in blok] for blok in p["b"]]
             v["paras"].append(q)
         uit.append(v)
     # leden per eenheid vergelijken

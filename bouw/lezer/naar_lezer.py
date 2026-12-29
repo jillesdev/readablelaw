@@ -259,6 +259,21 @@ def paras(eenheid):
         uit.append(rec)
     return uit
 
+NUMMER = re.compile(r"[—–−•-]|\d+(?:\.\w+)*[°.]?|[^\W\d_]{1,2}|[ivxlc]+|[IVXLC]+|\d+[a-z]{1,2}|\w{1,6} [a-z]+")   # 1, 2.1, 5.a, a, aa, viii, 3bis, "b bis"
+
+def woord_als_label(ps):
+    """Een woord of code vooraan een rij in plaats van een puntnummer: ‘Act’ (2019/419 bijlage 1), resident_address (2026/1731
+    bijlage I), AIP 0102 (AI-verordening bijlage XIV), [1]. Krijgt w=1: de lezer toont het zoals het in de bron staat, zonder
+    haakjes en niet in de smalle kolom voor puntnummers. Staat er zo een in de rij, dan geldt het voor alle labels op dat niveau
+    in hetzelfde blok ("sex" tussen de andere gegevens), niet voor de rest van het lid: een bijlage kan één lid zijn."""
+    for blok in (b for p in ps for b in p.get("b", [])):
+        segs = [s for s in blok if s.get("l")]
+        diep = {s.get("d", 0) for s in segs if not NUMMER.fullmatch(str(s["l"]))}
+        for s in segs:
+            if s.get("d", 0) in diep and not re.fullmatch(r"[—–−•-]", str(s["l"])):
+                s["w"] = 1
+    return ps
+
 def kop_als_punt(ps):
     """Een kop die de bron als genummerd punt geeft, in bijlagen in ETSI-stijl (2024/2982 bijlage II: "(2) 2.1 Normative
     references", daaronder de eisen): label alleen cijfers (1, 2.1, 4.2.13), korte tekst met een hoofdletter en zonder
@@ -367,7 +382,7 @@ def main():
                  "en": paras(u), "nl": paras(v) if v else []}
             if e["annex"]:
                 for taal in ("en", "nl"):
-                    kop_als_punt(e[taal])
+                    kop_als_punt(woord_als_label(e[taal]))
             if u.get("tekst"):
                 e["tekst"] = True   # een besluit zonder artikelen als één eenheid (2022/480)
             # alleen gerectificeerd (geen wijziging): eigen kleur, zoals op de eIDAS-pagina
