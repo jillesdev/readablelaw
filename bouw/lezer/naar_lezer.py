@@ -13,7 +13,7 @@ omzetten.py (dat ook eIDAS bedient) daarvoor niet hoeft te veranderen.
 """
 import json, os, re, sys, warnings
 from bs4 import BeautifulSoup
-import grondslagen
+import etsi_normen, grondslagen
 warnings.filterwarnings("ignore")
 
 TAAL = {"en": "eng", "nl": "nld"}
@@ -453,6 +453,8 @@ def main():
         if mist:
             meldingen.append(f"{h['celex']}: geen Nederlandse tekst voor {', '.join(mist)}")
     grondslagen.koppel(handelingen, aanheffen, meldingen)
+    if cfg.get("etsi"):
+        etsi_normen.zet_normen(handelingen, meldingen)
     # ingangen: verwijzen naar een hoofdstuk, afdeling of hele handeling
     per_celex = {x["celex"]: x for x in handelingen}
     ingangen = []

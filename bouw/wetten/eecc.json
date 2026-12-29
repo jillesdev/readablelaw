@@ -7,6 +7,7 @@
     "eng",
     "nld"
   ],
+  "etsi": true,
   "titel": {
     "en": "European Electronic Communications Code",
     "nl": "Europees wetboek voor elektronische communicatie (EECC)"

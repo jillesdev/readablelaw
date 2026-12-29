@@ -69,6 +69,8 @@ jobs:
           python3 bouw/test_tekst.py 2>&1 | tee -a bouwlog.txt
           # uitvoeringshandelingen bij het artikel: elke koppeling tegen de aanhef in de bron, in beide richtingen; een FOUT houdt de site offline
           python3 bouw/test_uitvoeringshandelingen.py 2>&1 | tee -a bouwlog.txt
+          # ETSI-normen: elk nummer, elke versie en elke vindplaats tegen de bron, in beide richtingen; een FOUT houdt de site offline
+          python3 bouw/test_etsi.py 2>&1 | tee -a bouwlog.txt
           # browsertest: elke pagina in Chromium op 1280 en 390 px, getoonde tekst tegen de gegevens; een FOUT houdt de site offline
           python3 bouw/test_browser.py 2>&1 | tee -a bouwlog.txt
           # linktest: gaat elke link naar de wet en het artikel dat de zin noemt, en verdwijnt er geen; een FOUT houdt de site offline.
@@ -112,9 +114,9 @@ jobs:
               r.pop("opgehaald", None)
               json.dump(r, open(doel, "w"), ensure_ascii=False, indent=1, sort_keys=True)
           EOF
-          # ook de CELEX-nummers die bij het ophalen zijn nagezocht, voor een volgende bouw zonder ophalen, en het aantal links per
-          # handeling (test_links.py). Is de tekst niet veranderd, dan zijn beide bestanden gelijk; anders mag de site ook online.
-          git add stand/ bouw/celex_bekend.json bouw/links_stand.json
+          # ook de CELEX-nummers en ETSI-normen die bij het ophalen zijn nagezocht, voor een volgende bouw zonder ophalen, en het aantal
+          # links per handeling (test_links.py). Is de tekst niet veranderd, dan zijn deze bestanden gelijk; anders mag de site ook online.
+          git add stand/ bouw/celex_bekend.json bouw/etsi_bekend.json bouw/links_stand.json
           if git diff --cached --quiet; then
             echo "veranderd=nee" >> "$GITHUB_OUTPUT"
           else

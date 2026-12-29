@@ -11,6 +11,8 @@ sys.path.insert(0, HIER)
 sys.path.insert(0, os.path.join(HIER, "lezer"))
 warnings.filterwarnings("ignore")
 import definities
+import etsi_nazoeken
+import etsi_normen
 import grondslagen
 import links
 import omzetten
@@ -876,6 +878,66 @@ def meldingen_bij_een_grondslag():
     from bs4 import BeautifulSoup   # een besluit van het Parlement schrijft "whereas" met een kleine letter (2022/480)
     gelijk(grondslagen.aanhef(BeautifulSoup("<p>having regard to Article 226 TFEU,</p><p>whereas there have been</p>", "lxml")), ["having regard to Article 226 TFEU,"])
     gelijk(proef([en + ", and in particular Articles 5 to 7 thereof,"], [nl + ", en met name de artikelen 5 tot en met 7,"]), (None, None, [True, True]))
+
+@geval
+def schrijfwijzen_van_etsi_normen():
+    """Elke schrijfwijze van een ETSI-norm in de handelingen bij eIDAS en de EECC (29 december 2026)."""
+    for t, verwacht in (
+            ("ETSI TS 119 472-2 V1.2.1 (2026-03)", [("TS 119 472-2", "1.2.1")]),
+            ("ETSI EN 319 142 -1 V1.2.1 (2024-01)", [("EN 319 142-1", "1.2.1")]),
+            ("of ETSI\xa0EN\xa0319\xa0411\u20111 [2], clause 6.3.3 shall apply", [("EN 319 411-1", "")]),
+            ("ETSI TS 119612 v.2.4.1, the", [("TS 119 612", "2.4.1")]),                          # 2025/2162
+            ("ETSI TS 119 612 (V2.3.1) ‘Electronic", [("TS 119 612", "2.3.1")]),                 # 2025/1946
+            ("ETSI TS 119 472-3, V1.1.1, March 2026.", [("TS 119 472-3", "1.1.1")]),             # 2026/1731
+            ("ETSI EN 319.401 [1] aangevraagde", [("EN 319 401", "")]),                          # 2025/1929 NL
+            ("‘ETSI EN 3191 22-1 V1.3.1 (2023-06)", [("EN 319 122-1", "1.3.1")]),                # tikfout in 2024/2979 EN
+            ("ETSI EN 319 403 version 2.2.2, or earlier", [("EN 319 403", "2.2.2")]),
+            ("ETSI EN 319 522-4-1 V1.2.1 (2019-01) (‘ETSI EN 319 522-4-1’)", [("EN 319 522-4-1", "1.2.1"), ("EN 319 522-4-1", "")]),
+            ("met name EN 301 502, EN 301 511 en 301 908-18, met", [("EN 301 502", ""), ("EN 301 511", ""), ("EN 301 908-18", "")]),   # 2022/173 NL
+            ("Het versienummer van ETSI Europese Gemeenschap 202 057-1 is 1.3.1 (juli 2008).", [("EG 202 057-1", "1.3.1")]),   # EECC NL
+            ("Standard ETSI TS 119 612 has been updated to version 2.4.1, and", [("TS 119 612", "2.4.1")]),                     # 2025/2164
+            ("norm ETSI TS 119 612 bij te werken naar de nieuwere versie 2.4.1.", [("TS 119 612", "2.4.1")]),
+            ("{noot:1}EN 319 421 – Electronic Signatures; Policy for Time Stamps, V1.3.1.", [("EN 319 421", "1.3.1")]),          # 2025/1929
+            ("ETSI TS 119 461\n— ETSI EN 319 401", [("TS 119 461", ""), ("EN 319 401", "")]),
+            # een versie die bij iets anders hoort, wordt nooit ingevuld
+            ("ETSI TS 119 612 clause 5.3.9.", [("TS 119 612", "")]),
+            ("ETSI EN 319 401 and ETSI EN 319 421 V1.3.1", [("EN 319 401", ""), ("EN 319 421", "1.3.1")]),
+            # geen norm van ETSI
+            ("EN 419 211 Part 5 and 419 211 Part 6, CEN/TS 419261:2015, defined in TS 419261 [6]", []),
+            ("the number ‘116000’, 116 111 and EUR 5 000 000", []),
+            ("https://www.etsi.org/deliver/etsi_en/319100_319199/31913201/01.03.01_60/en_31913201v010301p.pdf.", [])):
+        gelijk([x[:2] for x in etsi_normen.lees(t)[0]], verwacht)
+
+@geval
+def etsi_norm_in_een_taal_en_eerdere_tekst():
+    """Noemt maar een taal de versie, dan staat alleen die taal erbij en komt er een LET OP; z telt dezelfde tekst ervoor (29 december 2026)."""
+    e = {"id": "annex", "titel": {"en": "", "nl": ""}, "en": [{"b": [[seg("ETSI EN 319 421 V1.3.1 (‘ETSI EN 319 421’)")]]}, {"k": "x", "was": "ETSI EN 319 422"}],
+         "nl": [{"b": [[seg("ETSI EN 319 421 (“ETSI EN 319 421”)")]]}]}
+    h, m = {"celex": "x", "overwegingen": [], "eenheden": [e]}, []
+    etsi_normen.zet_normen([h], m)
+    gelijk(h["etsi"], [{"n": "EN 319 421", "v": [
+        {"v": "1.3.1", "p": [{"u": "annex", "k": {"en": 1}, "r": {"en": "ETSI EN 319 421 V1.3.1"}}]},
+        {"v": "", "p": [{"u": "annex", "k": {"en": 1, "nl": 2}, "r": {"en": "ETSI EN 319 421", "nl": "ETSI EN 319 421"}, "z": {"en": 1}}]}]}])
+    gelijk(["LET OP" in x for x in m], [True])
+
+@geval
+def etsi_nazoeken_bij_een_storing():
+    """Is etsi.org niet bereikbaar, dan blijft etsi_bekend.json gelijk; wat er al staat, wordt niet opnieuw gevraagd (29 december 2026)."""
+    import contextlib, io, tempfile
+    rij = {"titel": "T", "url": "https://x", "v": {"1.1.1": {"titel": "T", "url": "https://x"}}}
+    with tempfile.TemporaryDirectory() as m, contextlib.redirect_stdout(io.StringIO()) as uit:
+        pad = os.path.join(m, "b.json")
+        etsi_nazoeken.schrijf({"EN 319 401": rij}, pad)
+        def storing(n, v):
+            raise OSError
+        gelijk(etsi_nazoeken.vul_aan({"EN 319 401": {"", "1.1.1"}}, pad, storing), False)
+        gelijk(uit.getvalue(), "")
+        gelijk(etsi_nazoeken.vul_aan({"EN 319 401": {"1.2.1"}}, pad, storing), False)
+        assert "LET OP" in uit.getvalue()
+        gelijk(etsi_nazoeken.lees(pad), {"EN 319 401": rij})
+        gelijk(etsi_nazoeken.vul_aan({"EN 319 401": {"1.2.1"}, "EN 319 999": {""}}, pad,
+                                     lambda n, v: None if n == "EN 319 999" else {"titel": "Nieuw", "url": "https://y", "v": {x: None for x in v}}), True)
+        gelijk(etsi_nazoeken.lees(pad), {"EN 319 401": {**rij, "v": {**rij["v"], "1.2.1": None}}, "EN 319 999": None})
 
 def main():
     fout = 0
