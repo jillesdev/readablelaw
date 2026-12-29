@@ -16,7 +16,8 @@ try { MARK = localStorage.getItem('markering') !== '0'; WIJZ = localStorage.getI
 const ALLEEN_NL = Array.isArray(W.talen) && W.talen.length === 1 && W.talen[0] === 'nl';
 if (ALLEEN_NL) { UI = 'nl'; TEKST = 'nl'; }
 const S = {
-  en: { art: 'Article', annex: 'Annex', tekst: 'Text', recitals: 'Recitals', owNote: 'Recitals linked to this article by content, with the help of AI (Claude). Not official.', owOok: 'Also with', owBij: 'With', owVan: 'Recitals of', owWijzKop: 'Recitals of the amendment by', owWijzNote: 'An amending act has its own recitals with their own numbering: recital {n} below is not recital {n} of {x}.', owBijW: 'With the amendment', owOrig: 'Original text', contents: 'Contents', goto: 'Article…', top: 'Title and recitals',
+  en: { art: 'Article', annex: 'Annex', tekst: 'Text', recitals: 'Recitals', owNote: 'Recitals linked to this article by content, with the help of AI (Claude). Not official.', owOok: 'Also with', owBij: 'With', owVan: 'Recitals of', owWijzKop: 'Recitals of the amendment by', owWijzNote: 'An amending act has its own recitals with their own numbering: recital {n} below is not recital {n} of {x}.', owBijW: 'With the amendment', owOrig: 'Original text',
+        uhNote: 'Acts in this reading version that name this article as a legal basis in their preamble. Read from the preambles automatically. This says nothing about what an act means for the article.', uhGrond: 'Legal basis according to the preamble:', contents: 'Contents', goto: 'Article…', top: 'Title and recitals',
         oj: 'Text: Official Journal of the European Union', cons: 'Consolidated version of', nocons: 'There is no consolidated version yet.',
         eurlex: 'Open on EUR-Lex', eurlexOff: 'Open the latest official version on EUR-Lex', notnl: 'This part is not in the Dutch version of the Official Journal. The English text is shown.',
         notnl2: 'Not in the Dutch version of the Official Journal.', defin: 'Definition in', all: 'whole act', checked: 'Texts checked on',
@@ -36,7 +37,8 @@ const S = {
         toelGeen: 'No explanation per article found. The explanation is in the document as a whole.', toelLees: 'Read on officielebekendmakingen.nl', toelFout: 'The explanatory notes could not be loaded. Reload the page or try again later.',
         meer: 'Show all', minder: 'Show less',
         via: { nummer: 'on this article', onderdeel: 'on the part of the amending act', artikel: 'on the amending article', vermeld: 'mentions this article', regeling: 'on the amendment of this regulation', doc: 'document' } },
-  nl: { art: 'Artikel', annex: 'Bijlage', tekst: 'Tekst', recitals: 'Overwegingen', owNote: 'Overwegingen die op inhoud aan dit artikel zijn gekoppeld, met hulp van AI (Claude). Niet officieel.', owOok: 'Ook bij', owBij: 'Bij', owVan: 'Overwegingen van', owWijzKop: 'Overwegingen bij de wijziging door', owWijzNote: 'Een wijzigingsbesluit heeft eigen overwegingen met een eigen nummering: overweging {n} hieronder is niet overweging {n} van {x}.', owBijW: 'Bij de wijziging', owOrig: 'Oorspronkelijke tekst', contents: 'Inhoud', goto: 'Artikel…', top: 'Titel en overwegingen',
+  nl: { art: 'Artikel', annex: 'Bijlage', tekst: 'Tekst', recitals: 'Overwegingen', owNote: 'Overwegingen die op inhoud aan dit artikel zijn gekoppeld, met hulp van AI (Claude). Niet officieel.', owOok: 'Ook bij', owBij: 'Bij', owVan: 'Overwegingen van', owWijzKop: 'Overwegingen bij de wijziging door', owWijzNote: 'Een wijzigingsbesluit heeft eigen overwegingen met een eigen nummering: overweging {n} hieronder is niet overweging {n} van {x}.', owBijW: 'Bij de wijziging', owOrig: 'Oorspronkelijke tekst',
+        uhNote: 'Handelingen in deze leesversie die dit artikel in hun aanhef als grondslag noemen. Automatisch uit de aanhef gelezen. Dit zegt niets over wat een handeling voor het artikel betekent.', uhGrond: 'Grondslag volgens de aanhef:', contents: 'Inhoud', goto: 'Artikel…', top: 'Titel en overwegingen',
         oj: 'Tekst: Publicatieblad van de Europese Unie', cons: 'Geconsolideerde versie van', nocons: 'Er is nog geen geconsolideerde versie.',
         eurlex: 'Openen op EUR-Lex', eurlexOff: 'Laatste officiële versie openen op EUR-Lex', notnl: 'Dit deel staat niet in de Nederlandse versie van het Publicatieblad. De Engelse tekst staat hieronder.',
         notnl2: 'Staat niet in de Nederlandse versie van het Publicatieblad.', defin: 'Definitie in', all: 'hele handeling', checked: 'Teksten gecontroleerd op',
@@ -212,7 +214,7 @@ function eenheidHtml(u, h) {
   let body;
   if (TEKST === 'nl' && !u.nl.length) body = `<div class="mist" lang="nl">${esc(S.nl.notnl)}</div><div class="txt" lang="en">${kolom(u, h, 'en')}</div>`;
   else body = `<div class="txt" lang="${TEKST}">${kolom(u, h, TEKST)}</div>`;
-  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}" data-st="${u.st || 'B'}"><div class="ah"><div class="anum" lang="${lt}"><a class="self" href="#${h.id}/${u.id}" title="${esc(s('link'))}">${label}</a>${herkomst(u, lt)}</div><div class="abtns">${owKnop(u, h)}${u.tl ? `<button type="button" class="abtn tlk" data-k="${h.id}/${u.id}" aria-expanded="false">${esc(S[UI].toel)} <b>${u.tl}</b></button>` : ''}</div>${titel ? `<h3 class="at" lang="${tTaal}">${titel}</h3>` : ''}</div>${opdrHtml(u, lt)}${body}</article>`;
+  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}" data-st="${u.st || 'B'}"><div class="ah"><div class="anum" lang="${lt}"><a class="self" href="#${h.id}/${u.id}" title="${esc(s('link'))}">${label}</a>${herkomst(u, lt)}</div><div class="abtns">${owKnop(u, h)}${uhKnop(u, h)}${u.tl ? `<button type="button" class="abtn tlk" data-k="${h.id}/${u.id}" aria-expanded="false">${esc(S[UI].toel)} <b>${u.tl}</b></button>` : ''}</div>${titel ? `<h3 class="at" lang="${tTaal}">${titel}</h3>` : ''}</div>${opdrHtml(u, lt)}${body}</article>`;
 }
 // EN+NL: twee gelijke kolommen in rijen, zodat elk lid in beide talen op dezelfde hoogte begint (zoals op de eIDAS-pagina)
 function eenheidDuo(u, h, ub) {
@@ -226,7 +228,7 @@ function eenheidDuo(u, h, ub) {
     const l = nl[i] ? parHtml(nl[i], u, h, 'nl') : (i === 0 && !nl.length ? `<div class="mist" lang="nl">${esc(S.nl.notnl2)}</div>` : '');
     rijen += `<div class="pr"><div class="txt" lang="en">${r}</div><div class="txt" lang="nl">${l}</div></div>`;
   }
-  return `<article class="u duo${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}" data-st="${u.st || 'B'}"><div class="pr kopr">${kop('en')}<div class="nlk">${kop('nl')}<div class="abtns">${owKnop(u, h)}</div></div></div><div class="pr titr">${tit('en')}${tit('nl')}</div>${opdrHtml(u, UI)}${rijen}</article>`;
+  return `<article class="u duo${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}" data-st="${u.st || 'B'}"><div class="pr kopr">${kop('en')}<div class="nlk">${kop('nl')}<div class="abtns">${owKnop(u, h)}${uhKnop(u, h)}</div></div></div><div class="pr titr">${tit('en')}${tit('nl')}</div>${opdrHtml(u, UI)}${rijen}</article>`;
 }
 
 // ---------- indeling ----------
@@ -316,6 +318,7 @@ function soortVan(h) {
   if (/Implementing Decision/i.test(n)) return 'ub';
   return 'overig';
 }
+const naarSoort = hs => GROEPEN.map(g => [g, hs.filter(h => soortVan(h) === g)]).filter(([, l]) => l.length);   // [[soort, handelingen], ...]
 const overige = () => W.handelingen.filter(h => !h.hoofd);
 const onderwerpVan = h => (h.onderwerp && (h.onderwerp[UI] || h.onderwerp.en)) || '';
 function tabs() {
@@ -346,7 +349,7 @@ function toonHmenu(knop) {
   sluitHmenu();
   const rest = overige(), w = HW[UI], hoofd = knop.id === 'hmob' ? W.handelingen.filter(h => h.hoofd) : [];
   const rij = h => `<a role="menuitem" href="#${esc(h.id)}"${h === HUIDIG ? ' aria-current="true"' : ''} data-z="${esc((h.kort + ' ' + kortVan(h) + ' ' + onderwerpVan(h) + ' ' + (h.titel && h.titel[UI] || '')).toLowerCase())}"><b>${esc(kortVan(h))}</b><span>${esc(onderwerpVan(h))}</span></a>`;
-  const groepen = GROEPEN.map(g => [g, rest.filter(h => soortVan(h) === g)]).filter(([, l]) => l.length);
+  const groepen = naarSoort(rest);
   const kop = groepen.length > 1 || rest.length > 6 || hoofd.length;
   HMENU = document.createElement('div'); HMENU.className = 'hmenu'; HMENU.setAttribute('role', 'menu');
   HMENU.innerHTML = (rest.length > 10 ? `<input class="hzk" type="search" placeholder="${esc(w.zoek)}" aria-label="${esc(w.zoek)}">` : '')
@@ -849,7 +852,7 @@ const closePanel = () => RL.paneel.sluit();
 RL.paneel.naSluiten(() => document.querySelectorAll('.abtns button.aan, button.vwknop.aan').forEach(b => { b.classList.remove('aan'); b.setAttribute('aria-expanded', 'false'); }));
 function markeerPanelKnop() {
   const PANK = RL.paneel.sleutel; if (!PANK || PANK === 'hulp') return;
-  const v = PANK.startsWith('v:'), b = document.querySelector(PANK.startsWith('o:') ? `button.owk[data-k="${CSS.escape(PANK)}"]` : `button.${v ? 'verw' : 'tlk'}[data-k="${CSS.escape(v ? PANK.slice(2) : PANK)}"]`);
+  const v = PANK.startsWith('v:'), b = document.querySelector(/^[ou]:/.test(PANK) ? `button.${PANK[0] === 'o' ? 'owk' : 'uhk'}[data-k="${CSS.escape(PANK)}"]` : `button.${v ? 'verw' : 'tlk'}[data-k="${CSS.escape(v ? PANK.slice(2) : PANK)}"]`);
   if (b) { b.classList.add('aan'); b.setAttribute('aria-expanded', 'true'); }
 }
 function toonToel(knop) {
@@ -903,6 +906,22 @@ function toonOw(knop) {
   if (u.ow) { const g = (h.owWijz ? kop(S[UI].owOrig, L(h.naam, nt), u.ow.length) : '') + rijen('', u.ow); if (/^[IRC]$/.test(u.st || '')) groepen.push(g); else groepen.unshift(g); }
   const b = `<p class="tln">${esc(S[UI].owNote)}</p>` + groepen.join('');
   openPanel(S[UI].recitals, `${owLab(u, lt, h)}${titel ? ' · ' + zin(titel) : ''}`, b, k);
+  markeerPanelKnop();
+}
+// uitvoeringshandelingen bij een artikel: de handelingen die het in hun aanhef als grondslag noemen (uh en grond uit lezer/grondslagen.py)
+const uhKnop = (u, h) => (u.uh || []).length ? `<button type="button" class="abtn uhk" data-k="u:${h.id}/${u.id}" aria-expanded="false">${esc(HW[UI].uitv)} <b>${u.uh.length}</b></button>` : '';
+function toonUh(knop) {
+  const k = knop.dataset.k;
+  if (RL.paneel.sleutel === k) { closePanel(); return; }
+  closePanel();
+  const [hid, uid] = k.slice(2).split('/'), h = ACTS[hid], u = h.eenheden.find(x => x.id === uid);
+  const lt = TEKST === 'nl' ? 'nl' : 'en', titel = L(u.titel, lt);
+  // de grondslag letterlijk, in de taal van de tekst; bij EN+NL beide
+  const grond = a => (TEKST === 'both' ? ['en', 'nl'] : [lt]).map(t => `<div class="rfs" lang="${t}">${esc(S[t].uhGrond)} ${esc(a.grond[hid][t])}</div>`).join('');
+  const naam = a => { const n = L(a.naam, UI); return /\d\/\d/.test(n) ? n : `${n} ${a.kort}`; };   // zonder nummer in de bron: "Uitvoeringsbesluit" (2019/419 NL)
+  const rij = a => `<div class="rf"><div class="rfh"><a href="#${esc(a.id)}">${esc(naam(a))} ${esc(L(a.datum, UI))}</a><span class="rft">${esc(onderwerpVan(a))}</span></div>${grond(a)}</div>`;
+  const b = `<p class="tln">${esc(S[UI].uhNote)}</p>` + naarSoort(u.uh.map(id => ACTS[id])).map(([g, l]) => `<div class="rgrp">${esc(HW[UI].g[g])} · ${l.length}</div>${l.map(rij).join('')}`).join('');
+  openPanel(HW[UI].uitv, `${owLab(u, lt, h)}${titel ? ' · ' + zin(titel) : ''}`, b, k);
   markeerPanelKnop();
 }
 function toonVerw(knop) {
@@ -1024,6 +1043,8 @@ document.addEventListener('click', e => {
   if (tk) { toonToel(tk); return; }
   const ok = e.target.closest('button.owk');
   if (ok) { toonOw(ok); return; }
+  const uk = e.target.closest('button.uhk');
+  if (uk) { toonUh(uk); return; }
   const tm = e.target.closest('button.tlmeer');
   if (tm) { const t = tm.previousElementSibling; const open = t.classList.toggle('clip'); tm.textContent = open ? S[UI].meer : S[UI].minder; return; }
   const vk = e.target.closest('button.verw');
@@ -1113,7 +1134,8 @@ function hulpHtml() {
   const li = (k, t) => `<li><b>${k}.</b> ${t}</li>`;
   // Nederlandse regelingen (Handelsregister) hebben geen overwegingen: de hulp noemt ze alleen als ze er zijn
   const ow = H.some(h => h.overwegingen.length), bwb = HUIDIG && HUIDIG.bwb;
-  const erbij = ow ? (nl ? 'overwegingen' : 'recitals') : W.toel ? (nl ? 'de toelichting' : 'the explanatory notes') : '';
+  const uh = H.some(h => h.eenheden.some(e => (e.uh || []).length));   // artikelen met een knop "Uitvoeringshandelingen"
+  const erbij = [ow ? (nl ? 'overwegingen' : 'recitals') : W.toel ? (nl ? 'de toelichting' : 'the explanatory notes') : '', uh ? (nl ? 'uitvoeringshandelingen' : 'implementing acts') : ''].filter(Boolean).join(', ');
   const r = [], snel = [
     nl ? li('Een bepaling vinden', `Druk op <kbd>/</kbd> of tik op het zoekveld en typ een artikel, zoals 6 of ${HUIDIG && HUIDIG.bwb ? '18 lid 1' : '6 lid 1 onder f'}, of een woord. Enter gaat erheen.`) : li('Find a provision', `Press <kbd>/</kbd> or tap the search box and type an article, such as 6 or ${bwb ? '18(1)' : '6(1)(f)'}${ow ? ', a recital (recital 47)' : ''}, or a word. Press Enter to go there.`),
     nl ? li('De context bekijken', `De knoppen rechts boven een artikel openen ernaast wat erbij hoort, zoals ${erbij ? erbij + ' of ' : ''}verwijzingen. Een begrip met een stippellijn toont zijn definitie.`) : li('See the context', `The buttons at the top right of an article open what belongs to it alongside, such as ${erbij ? erbij + ' or ' : ''}references. A term with a dotted underline shows its definition.`),
@@ -1127,8 +1149,8 @@ function hulpHtml() {
     ...(W.toel ? [li('Een inschatting', 'Welke toelichting bij een artikel hoort. Dat leidt een script af uit artikelnummers en koppen, en het is niet officieel.')] : []),
     li('Een controle kan iets missen', 'De officiële tekst geldt.'),
   ] : [
-    nl ? li('Automatisch gecontroleerd', `Bij elke bouw van de site: de tekst van de artikelen, woord voor woord tegen de officiële bron${nlDeels ? ' (de Nederlandse tekst voor een deel)' : ''}${eigen ? ', behalve onze eigen consolidatie' : ''}; elke link in de tekst, op de juiste wet en het juiste artikel (buiten deze site opent meestal de hele wet); elk begrip met een stippellijn, op de definitie die daar geldt. Bij twijfel staat er geen link of stippellijn.`)
-      : li('Checked automatically', `Every time the site is built: the text of the articles, word for word against the official source${nlDeels ? ' (the Dutch text in part)' : ''}${eigen ? ', except our own consolidation' : ''}; every link in the text, for the right act and the right article (outside this site, usually the whole act opens); every term with a dotted underline, for the definition that applies there. If in doubt, there is no link or underline.`),
+    nl ? li('Automatisch gecontroleerd', `Bij elke bouw van de site: de tekst van de artikelen, woord voor woord tegen de officiële bron${nlDeels ? ' (de Nederlandse tekst voor een deel)' : ''}${eigen ? ', behalve onze eigen consolidatie' : ''}; elke link in de tekst, op de juiste wet en het juiste artikel (buiten deze site opent meestal de hele wet); elk begrip met een stippellijn, op de definitie die daar geldt${uh ? '; elke uitvoeringshandeling bij een artikel, op de grondslag in haar aanhef' : ''}. Bij twijfel staat er geen link${uh ? ', uitvoeringshandeling' : ''} of stippellijn.`)
+      : li('Checked automatically', `Every time the site is built: the text of the articles, word for word against the official source${nlDeels ? ' (the Dutch text in part)' : ''}${eigen ? ', except our own consolidation' : ''}; every link in the text, for the right act and the right article (outside this site, usually the whole act opens); every term with a dotted underline, for the definition that applies there${uh ? '; every implementing act shown with an article, against the legal basis in its preamble' : ''}. If in doubt, there is no link${uh ? ', implementing act' : ''} or underline.`),
     ...(H.some(h => h.eenheden.some(e => e.ow)) ? [nl ? li('Een inschatting', 'Welke overwegingen bij een artikel horen. Dat is met hulp van AI bepaald en niet officieel.') : li('An estimate', 'Which recitals belong to an article. This was worked out with the help of AI and is not official.')] : []),
     nl ? li('Een controle kan iets missen', 'De officiële tekst geldt.') : li('A check can miss something', 'The official text prevails.'),
   ];
@@ -1142,6 +1164,7 @@ function hulpHtml() {
   r.push(nl ? li('Inhoudsopgave', 'Klik op een hoofdstuk of afdeling om die in of uit te klappen, of gebruik Alles dicht en Alles open. Op een smal scherm opent de knop linksboven de inhoudsopgave; Escape of een tik ernaast sluit hem.') : li('Contents', 'Click a chapter or section to fold it in or out, or use Collapse all and Expand all. On a narrow screen the button at the top left opens the contents; Escape or a tap outside closes them.'));
   if (H.some(h => h.begrippen && h.begrippen.length)) r.push(nl ? li('Begrippen', 'Een gedefinieerd begrip heeft een stippellijn, de eerste keer in elk lid. Wijs het aan (op een telefoon: tik erop, met het toetsenbord: Enter) voor de definitie. De lijst van alle begrippen staat boven de tekst.') : li('Definitions', 'A defined term has a dotted underline the first time it appears in a paragraph. Point at it (on a phone: tap it; with the keyboard: press Enter) to see the definition. The list of all definitions is above the text.'));
   r.push(nl ? li('Verwezen vanuit', 'De knop bij een artikel toont rechts waar de tekst naar dat artikel verwijst, ook vanuit de andere handelingen.') : li('Referred to from', 'The button at an article shows on the right where the text refers to that article, also from the other acts.'));
+  if (uh) r.push(nl ? li('Uitvoeringshandelingen', 'De knop bij een artikel toont rechts de handelingen in deze leesversie die dat artikel in hun aanhef als grondslag noemen, met de grondslag letterlijk uit de aanhef. Een klik op de naam opent de handeling.') : li('Implementing acts', 'The button at an article shows on the right the acts in this reading version that name that article as a legal basis in their preamble, with the legal basis quoted from the preamble. Click the name to open the act.'));
   if (W.toel) r.push(li(nl ? 'Toelichting' : 'Explanatory notes', nl ? 'De knop bij een artikel toont rechts de passages uit de toelichting bij dat artikel, nieuwste eerst, met een link naar officielebekendmakingen.nl.' : 'The button at an article shows on the right the passages from the explanatory notes on that article, newest first, with a link to officielebekendmakingen.nl.'));
   if (H.some(h => h.gewijzigd)) r.push(nl ? li('Wijzigingen', 'De knop "Wijzigingen" opent drie vinkjes. "Gewijzigde tekst markeren" zet een streep bij ingevoegde (doorgetrokken, groenblauw), gewijzigde (gestreept, oranje) en gerectificeerde (gestippeld, paars) tekst; het label boven het artikel zegt welke wijziging het is. "Geschrapte tekst tonen" laat de oude tekst zien, doorgehaald. "Alleen gewijzigde artikelen" toont alleen ingevoegde en gewijzigde artikelen.') : li('Amendments', 'The "Amendments" button opens three tick boxes. "Mark amended text" puts a bar next to inserted (solid, teal), amended (dashed, orange) and corrected (dotted, purple) text; the label above the article names the amendment. "Show deleted text" shows the old text, struck through. "Amended articles only" shows only inserted and amended articles.'));
   if (H.some(h => h.eigen && h.eigen.length)) r.push(nl ? li('Eigen consolidatie', 'Een blauwe melding zegt welke wijzigingen deze leesversie zelf heeft verwerkt. Dat is geen officiële tekst. Met de knop "Alleen officiële tekst" zie je alleen de officiële consolidatie.') : li('Own consolidation', 'A blue notice says which amendments this reading version has incorporated itself. That is not an official text. The "Official text only" button shows the official consolidated version only.'));

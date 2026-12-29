@@ -11,6 +11,7 @@ sys.path.insert(0, HIER)
 sys.path.insert(0, os.path.join(HIER, "lezer"))
 warnings.filterwarnings("ignore")
 import definities
+import grondslagen
 import links
 import omzetten
 from naar_lezer import begrippen_van, kop_als_punt
@@ -842,6 +843,39 @@ def tussenkoppen_in_een_bijlage():
                  [{"t": "Surname", "d": 1, "l": "4"}, {"t": "Given name", "d": 1, "l": "5"}]]}]
     kop_als_punt(ps)
     assert [sg["t"] for b in ps[0]["b"] for sg in b if sg.get("kop")] == ["Scope", "Normative references"], ps
+
+# ---------- uitvoeringshandelingen bij het artikel (lezer/grondslagen.py) ----------
+
+@geval
+def artikelen_in_een_grondslag():
+    """De grondslag in een aanhef: "15(3) and 24(6)" zijn twee artikelen, "leden 6 en 7" zijn leden, en een reeks is niet zeker (29 december 2026)."""
+    for en, nl, art in (
+            ("Articles 15(3) and 24(6)", "de artikelen 15, lid 3, en 24, lid 6", ["15", "24"]),
+            ("Articles 45d(5), 45e(2), 45f(6) and 45f(7)", "artikel 45 quinquies, lid 5, artikel 45 sexies, lid 2, en artikel 45 septies, leden 6 en 7", ["45d", "45e", "45f"]),
+            ("Article 16, paragraph (2)", "artikel 16, lid 2", ["16"]),
+            ("Article 5a(23)", "artikel 5 bis, lid 23", ["5a"])):
+        gelijk(grondslagen.artikelen(en, "en"), art)
+        gelijk(grondslagen.artikelen(nl, "nl"), art)
+    gelijk(grondslagen.artikelen("Articles 5 to 7", "en"), None)
+    gelijk(grondslagen.artikelen("de artikelen 5 tot en met 7", "nl"), None)
+
+@geval
+def meldingen_bij_een_grondslag():
+    """LET OP alleen als er iets na te kijken is: niet als de aanhef de hoofdtekst niet of zonder artikel noemt, zoals 2019/235 bij de EECC (29 december 2026)."""
+    def proef(en, nl):
+        wet = {"id": "wet", "celex": "32018L1972", "hoofd": True, "eenheden": [{"id": "art-5"}]}
+        h, m = {"id": "h", "celex": "32019D0235", "hoofd": False}, []
+        grondslagen.koppel([wet, h], {"32019D0235": {"en": en, "nl": nl}}, m)
+        return wet["eenheden"][0].get("uh"), h.get("grond"), ["LET OP" in x for x in m]
+    en, nl = "Having regard to Directive (EU) 2018/1972 of the European Parliament", "Gezien Richtlijn (EU) 2018/1972 van het Europees Parlement"
+    gelijk(proef([en + ", and in particular Article 5(1) thereof,"], [nl + ", en met name artikel 5, lid 1,"]),
+           (["h"], {"wet": {"en": "Article 5(1)", "nl": "artikel 5, lid 1"}}, []))
+    gelijk(proef([en + ","], [nl + ","]), (None, None, [False]))
+    gelijk(proef(["Having regard to the Treaty,"], ["Gezien het Verdrag,"]), (None, None, [False]))
+    gelijk(proef([], [nl + ","])[2], [True])
+    from bs4 import BeautifulSoup   # een besluit van het Parlement schrijft "whereas" met een kleine letter (2022/480)
+    gelijk(grondslagen.aanhef(BeautifulSoup("<p>having regard to Article 226 TFEU,</p><p>whereas there have been</p>", "lxml")), ["having regard to Article 226 TFEU,"])
+    gelijk(proef([en + ", and in particular Articles 5 to 7 thereof,"], [nl + ", en met name de artikelen 5 tot en met 7,"]), (None, None, [True, True]))
 
 def main():
     fout = 0

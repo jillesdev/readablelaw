@@ -13,6 +13,7 @@ omzetten.py (dat ook eIDAS bedient) daarvoor niet hoeft te veranderen.
 """
 import json, os, re, sys, warnings
 from bs4 import BeautifulSoup
+import grondslagen
 warnings.filterwarnings("ignore")
 
 TAAL = {"en": "eng", "nl": "nld"}
@@ -334,7 +335,7 @@ def main():
     volgorde = [cfg["hoofdtekst"]] + cfg.get("ook", [])
     recs = {r["celex"]: r for r in [register["hoofdtekst"]] + register["handelingen"]}
     items = sorted(index["handelingen"], key=lambda h: (volgorde.index(h["celex"]) if h["celex"] in volgorde else 99, h["celex"]))
-    handelingen, meldingen = [], []
+    handelingen, meldingen, aanheffen = [], [], {}
     for h in items:
         rec = recs.get(h["celex"], {})
         if rec.get("geldig") is False and h["celex"] not in volgorde:
@@ -349,6 +350,7 @@ def main():
         naam, titel, datum = {}, {}, {}
         for t in ("en", "nl"):
             naam[t], datum[t], titel[t] = kop(so[t], t)
+        aanheffen[h["celex"]] = {t: grondslagen.aanhef(so[t]) for t in ("en", "nl")}
         jaar, nr = re.match(r"\d(\d{4})[A-Z](\d{4})", h["celex"]).groups()
         sleutel = (kort.get(h["celex"]) or f"{jaar}/{int(nr)}").lower().replace("/", "-").replace(" ", "-")
         en = {u["id"]: u for u in d["en"]["eenheden"]}
@@ -450,6 +452,7 @@ def main():
         })
         if mist:
             meldingen.append(f"{h['celex']}: geen Nederlandse tekst voor {', '.join(mist)}")
+    grondslagen.koppel(handelingen, aanheffen, meldingen)
     # ingangen: verwijzen naar een hoofdstuk, afdeling of hele handeling
     per_celex = {x["celex"]: x for x in handelingen}
     ingangen = []

@@ -9,7 +9,7 @@ handelingen_naar_interface.py (uitvoeringshandelingen), zonder_etsi.py, interfac
 celex_nazoeken.py (alleen met --ophalen: welke handelingen bestaan inmiddels), controle.py (stopt als er iets in staat dat niet online mag). Vooraf: test_omzetten.py (bekende lastige gevallen).
 Na site.py: test_leesversies.py (controle van de gebouwde site) en test_tekst.py (tekst woord voor woord tegen de bron);
 daarna test_browser.py (elke pagina in de browser), test_links.py (elke link tegen wat de zin zegt, en of er geen verdwijnen) en test_definities.py (elk woord met
-een definitiepopup). De workflow draait ze alle vijf.
+een definitiepopup) en test_uitvoeringshandelingen.py (elke uitvoeringshandeling bij een artikel tegen haar aanhef). De workflow draait ze alle zes.
 Daarna elke leesversie uit site.json met "lezer": "algemeen" via lezer/bouw_lezer.py
 (zie de README, "Twee soorten leesversies"). Met een DOEL wordt alleen eIDAS gebouwd.
 """
