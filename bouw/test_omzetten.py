@@ -914,11 +914,28 @@ def etsi_norm_in_een_taal_en_eerdere_tekst():
     e = {"id": "annex", "titel": {"en": "", "nl": ""}, "en": [{"b": [[seg("ETSI EN 319 421 V1.3.1 (‘ETSI EN 319 421’)")]]}, {"k": "x", "was": "ETSI EN 319 422"}],
          "nl": [{"b": [[seg("ETSI EN 319 421 (“ETSI EN 319 421”)")]]}]}
     h, m = {"celex": "x", "overwegingen": [], "eenheden": [e]}, []
-    etsi_normen.zet_normen([h], m)
+    etsi_normen.zet_normen([h], m, {})
     gelijk(h["etsi"], [{"n": "EN 319 421", "v": [
         {"v": "1.3.1", "p": [{"u": "annex", "k": {"en": 1}, "r": {"en": "ETSI EN 319 421 V1.3.1"}}]},
         {"v": "", "p": [{"u": "annex", "k": {"en": 1, "nl": 2}, "r": {"en": "ETSI EN 319 421", "nl": "ETSI EN 319 421"}, "z": {"en": 1}}]}]}])
     gelijk(["LET OP" in x for x in m], [True])
+
+@geval
+def etsi_norm_in_een_voetnoot_die_de_lezer_niet_toont():
+    """2024/2979, bijlage Ib: de versie van TS 119 472-3 staat alleen in voetnoot 5, die niet op de pagina staat (29 december 2026)."""
+    from bs4 import BeautifulSoup
+    noot = '<p>see ETSI TS 119 472-3 (<a href="#E5" id="src.E5">5</a>)</p><p class="footnote">(<a href="#src.E5" id="E5"> <span>5</span> </a>) ETSI, JAdES, ETSI TS 119 472-3, V1.1.1, March 2026.</p>'
+    noten = etsi_normen.voetnoten(BeautifulSoup(noot, "lxml"))
+    gelijk(noten, [("5", "ETSI, JAdES, ETSI TS 119 472-3, V1.1.1, March 2026.", "")])
+    def proef(noten):
+        e = {"id": "annex-Ib", "titel": {}, **{t: [{"b": [[seg("see ETSI TS 119 472-3 {fn:5}")]]}] for t in ("en", "nl")}}
+        h, m = {"celex": "x", "overwegingen": [], "eenheden": [e]}, []
+        etsi_normen.zet_normen([h], m, {"x": {t: {"tekst": noten, "ow": []} for t in ("en", "nl")}})
+        return [(v["v"], [(p["u"], p.get("noot"), p["k"]) for p in v["p"]]) for v in h["etsi"][0]["v"]], m
+    een = {"en": 1, "nl": 1}
+    gelijk(proef(noten), ([("1.1.1", [("annex-Ib", 1, een)]), ("", [("annex-Ib", None, een)])], []))
+    zonder, m = proef(noten + [("5", "Another note.", "")])      # twee voetnoten 5: niet zeker welke
+    gelijk((zonder, len(m), "LET OP" in m[0]), ([("", [("annex-Ib", None, een)])], 2, True))
 
 @geval
 def etsi_nazoeken_bij_een_storing():

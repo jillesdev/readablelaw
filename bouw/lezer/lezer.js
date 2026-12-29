@@ -214,7 +214,7 @@ function eenheidHtml(u, h) {
   let body;
   if (TEKST === 'nl' && !u.nl.length) body = `<div class="mist" lang="nl">${esc(S.nl.notnl)}</div><div class="txt" lang="en">${kolom(u, h, 'en')}</div>`;
   else body = `<div class="txt" lang="${TEKST}">${kolom(u, h, TEKST)}</div>`;
-  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}" data-st="${u.st || 'B'}"><div class="ah"><div class="anum" lang="${lt}"><a class="self" href="#${h.id}/${u.id}" title="${esc(s('link'))}">${label}</a>${herkomst(u, lt)}</div><div class="abtns">${owKnop(u, h)}${uhKnop(u, h)}${u.tl ? `<button type="button" class="abtn tlk" data-k="${h.id}/${u.id}" aria-expanded="false">${esc(S[UI].toel)} <b>${u.tl}</b></button>` : ''}</div>${titel ? `<h3 class="at" lang="${tTaal}">${titel}</h3>` : ''}</div>${opdrHtml(u, lt)}${body}</article>`;
+  return `<article class="u${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}" data-st="${u.st || 'B'}"><div class="ah"><div class="anum" lang="${lt}"><a class="self" href="#${h.id}/${u.id}" title="${esc(s('link'))}">${label}</a>${herkomst(u, lt)}</div><div class="abtns">${owKnop(u, h)}${uhKnop(u, h)}${esKnop(u, h)}${u.tl ? `<button type="button" class="abtn tlk" data-k="${h.id}/${u.id}" aria-expanded="false">${esc(S[UI].toel)} <b>${u.tl}</b></button>` : ''}</div>${titel ? `<h3 class="at" lang="${tTaal}">${titel}</h3>` : ''}</div>${opdrHtml(u, lt)}${body}</article>`;
 }
 // EN+NL: twee gelijke kolommen in rijen, zodat elk lid in beide talen op dezelfde hoogte begint (zoals op de eIDAS-pagina)
 function eenheidDuo(u, h, ub) {
@@ -228,7 +228,7 @@ function eenheidDuo(u, h, ub) {
     const l = nl[i] ? parHtml(nl[i], u, h, 'nl') : (i === 0 && !nl.length ? `<div class="mist" lang="nl">${esc(S.nl.notnl2)}</div>` : '');
     rijen += `<div class="pr"><div class="txt" lang="en">${r}</div><div class="txt" lang="nl">${l}</div></div>`;
   }
-  return `<article class="u duo${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}" data-st="${u.st || 'B'}"><div class="pr kopr">${kop('en')}<div class="nlk">${kop('nl')}<div class="abtns">${owKnop(u, h)}${uhKnop(u, h)}</div></div></div><div class="pr titr">${tit('en')}${tit('nl')}</div>${opdrHtml(u, UI)}${rijen}</article>`;
+  return `<article class="u duo${ub ? ' ub' : ''}${u.vervallen ? ' verv' : ''}" id="${h.id}/${u.id}" data-st="${u.st || 'B'}"><div class="pr kopr">${kop('en')}<div class="nlk">${kop('nl')}<div class="abtns">${owKnop(u, h)}${uhKnop(u, h)}${esKnop(u, h)}</div></div></div><div class="pr titr">${tit('en')}${tit('nl')}</div>${opdrHtml(u, UI)}${rijen}</article>`;
 }
 
 // ---------- indeling ----------
@@ -560,8 +560,9 @@ function balkHtml(h) {
   rechts.push(chip('optHits', HITS, esc(s('kHits')), s('tHits'), ' id="hitsChip" hidden'));
   // verbonden wetten: opent het zijpaneel voor de hele leesversie (niet in de werkset)
   const hoofd = W.handelingen.find(x => x.hoofd) || h;
-  const vw = openbaar() ? `<span class="fsep" aria-hidden="true"></span><button type="button" class="vwknop" data-h="${hoofd.id}" title="${esc(VW[UI].uitleg)}"><span aria-hidden="true">⇄</span>${esc(VW[UI].knop)}</button>` : '';
-  return `<div class="filterbar" id="filterbar" role="toolbar" aria-label="${esc(s('balk'))}">${links.join('')}${links.length && rechts.length > 1 ? '<span class="fsep" aria-hidden="true"></span>' : ''}${rechts.join('')}${vw}<span class="count" id="count" aria-live="polite"></span></div>`;
+  const vw = openbaar() ? `<button type="button" class="vwknop" data-h="${hoofd.id}" title="${esc(VW[UI].uitleg)}"><span aria-hidden="true">⇄</span>${esc(VW[UI].knop)}</button>` : '';
+  const es = (h.etsi || []).length ? `<button type="button" class="vwknop esk" data-k="e:${h.id}" title="${esc(ES[UI].tip)}" aria-expanded="false">${esc(ES[UI].knop)} <b>${h.etsi.length}</b></button>` : '';
+  return `<div class="filterbar" id="filterbar" role="toolbar" aria-label="${esc(s('balk'))}">${links.join('')}${links.length && rechts.length > 1 ? '<span class="fsep" aria-hidden="true"></span>' : ''}${rechts.join('')}${es || vw ? '<span class="fsep" aria-hidden="true"></span>' : ''}${es}${vw}<span class="count" id="count" aria-live="polite"></span></div>`;
 }
 // opbouwbalk: een vak per hoofdstuk (of titel, als er genoeg zijn), een streepje per artikel; een klik gaat erheen
 function sbarHtml(h) {
@@ -852,7 +853,7 @@ const closePanel = () => RL.paneel.sluit();
 RL.paneel.naSluiten(() => document.querySelectorAll('.abtns button.aan, button.vwknop.aan').forEach(b => { b.classList.remove('aan'); b.setAttribute('aria-expanded', 'false'); }));
 function markeerPanelKnop() {
   const PANK = RL.paneel.sleutel; if (!PANK || PANK === 'hulp') return;
-  const v = PANK.startsWith('v:'), b = document.querySelector(/^[ou]:/.test(PANK) ? `button.${PANK[0] === 'o' ? 'owk' : 'uhk'}[data-k="${CSS.escape(PANK)}"]` : `button.${v ? 'verw' : 'tlk'}[data-k="${CSS.escape(v ? PANK.slice(2) : PANK)}"]`);
+  const v = PANK.startsWith('v:'), b = document.querySelector(/^[oue]:/.test(PANK) ? `button.${{ o: 'owk', u: 'uhk', e: 'esk' }[PANK[0]]}[data-k="${CSS.escape(PANK)}"]` : `button.${v ? 'verw' : 'tlk'}[data-k="${CSS.escape(v ? PANK.slice(2) : PANK)}"]`);
   if (b) { b.classList.add('aan'); b.setAttribute('aria-expanded', 'true'); }
 }
 function toonToel(knop) {
@@ -924,6 +925,105 @@ function toonUh(knop) {
   openPanel(HW[UI].uitv, `${owLab(u, lt, h)}${titel ? ' · ' + zin(titel) : ''}`, b, k);
   markeerPanelKnop();
 }
+// ETSI-normen (h.etsi en W.etsi, uit lezer/etsi_normen.py): per handeling in de balk en per artikel of bijlage; hetzelfde paneel
+const ES = {
+  en: { knop: 'ETSI standards', tip: 'ETSI standards named in the text of this act',
+        uitleg: 'Numbers and versions are read from the text automatically; titles and links come from etsi.org. How a standard applies, and with which adaptations, is in the text. If the law names several versions, they are side by side: this site does not choose.',
+        geen: 'no version number', alle: 'all versions on etsi.org', noot: 'in a footnote that this reading version does not show', alleen: { en: 'only in the English text', nl: 'only in the Dutch text' },
+        elders: 'Also in other acts', hier: 'Other version in this act', anders: 'other version', n: 'acts' },
+  nl: { knop: 'ETSI-normen', tip: 'ETSI-normen die in de tekst van deze handeling staan',
+        uitleg: 'Nummers en versies zijn automatisch uit de tekst gelezen; titels en links komen van etsi.org. Hoe een norm geldt en met welke aanpassingen, staat in de tekst. Noemt de wet meer versies, dan staan ze naast elkaar: de site kiest niet.',
+        geen: 'zonder versienummer', alle: 'alle versies op etsi.org', noot: 'in een voetnoot die deze leesversie niet toont', alleen: { en: 'alleen in de Engelse tekst', nl: 'alleen in de Nederlandse tekst' },
+        elders: 'Ook in andere handelingen', hier: 'Andere versie in deze handeling', anders: 'andere versie', n: 'handelingen' },
+};
+// de normen van een eenheid (uid) of van de hele handeling: [{ n, v: [{ v, p }] }]
+const esVan = (h, uid) => !uid ? h.etsi || [] : (h.etsi || []).map(x => ({ n: x.n, v: x.v.map(v => ({ v: v.v, p: v.p.filter(p => p.u === uid) })).filter(v => v.p.length) })).filter(x => x.v.length);
+const esKnop = (u, h) => { const n = esVan(h, u.id).length; return n ? `<button type="button" class="abtn esk" data-k="e:${h.id}/${u.id}" aria-expanded="false">${esc(ES[UI].knop)} <b>${n}</b></button>` : ''; };
+function esPlekNaam(h, uid) {   // "Bijlage I", "Artikel 3", "Overweging 15 (2024/1183)"
+  const m = /^rct-(?:(\d{4})-(\d+)-)?(.+)$/.exec(uid);
+  if (m) return `${UI === 'nl' ? 'Overweging' : 'Recital'} ${m[3]}${m[1] ? ` (${m[1]}/${m[2]})` : ''}`;
+  const u = h.eenheden.find(x => x.id === uid);
+  return u.tekst ? S[UI].tekst : `${u.annex ? S[UI].annex : S[UI].art} ${numT(u, UI, h)}`.trim();
+}
+// een vindplaats: de klik springt naar de vermelding zelf (ESDOEL, zie ga)
+const esLink = (h, n, v, p, tekst) => `<a href="#${esc(h.id)}/${esc(p.u)}" data-es="${esc([h.id, n, v, p.u, p.noot || 0].join('|'))}">${esc(tekst)}</a>`;
+function esPlek(h, n, v, p) {
+  const k = Math.max(...Object.values(p.k)), t = Object.keys(p.k), bij = [p.noot ? ES[UI].noot : '', t.length === 1 && !ALLEEN_NL ? ES[UI].alleen[t[0]] : ''].filter(Boolean).join(', ');
+  return `<span class="esp">${esLink(h, n, v, p, esPlekNaam(h, p.u))}${k > 1 ? ` <small>${k}×</small>` : ''}${bij ? ` <small>(${esc(bij)})</small>` : ''}</span>`;
+}
+const esVersie = v => v ? `V${v}` : ES[UI].geen;
+function esNorm(h, uid, x) {
+  const w = (W.etsi || {})[x.n] || { v: {} }, mijn = new Set(x.v.map(v => v.v).filter(Boolean)), titel = t => t ? `<div class="est" lang="en">${esc(t)}</div>` : '';
+  // een titel voor alle versies samen als die gelijk is, anders per versie; zonder versie de titel van de nieuwste
+  const titels = new Set([...mijn].map(v => (w.v[v] || {}).titel || '')), een = titels.size < 2;
+  const extern = (url, tekst) => `<a class="ext" href="${esc(url)}" target="_blank" rel="noopener">${esc(tekst)}</a>`;
+  const rijen = x.v.map(v => {
+    const e = v.v ? w.v[v.v] || {} : w;
+    const kop = v.v ? (e.url ? extern(e.url, esVersie(v.v)) : esc(esVersie(v.v))) : `${esc(ES[UI].geen)}${e.url ? ` <small>${extern(e.url, ES[UI].alle)}</small>` : ''}`;
+    return `<div class="esv" data-v="${esc(v.v)}"><span class="esn${v.v ? '' : ' los'}">${kop}</span><span class="esps">${v.p.map(p => esPlek(h, x.n, v.v, p)).join(', ')}</span>${v.v && !een ? titel(e.titel) : ''}</div>`;
+  }).join('');
+  // bij een artikel: een andere versie elders in deze handeling
+  const heel = uid ? (h.etsi || []).find(y => y.n === x.n).v.filter(v => v.v && !mijn.has(v.v)) : [];
+  const hier = heel.length ? `<div class="eso"><b>${esc(ES[UI].hier)}:</b> ${heel.map(v => `<span class="esg"><span class="esw">${esc(esVersie(v.v))}</span> ${v.p.map(p => esPlek(h, x.n, v.v, p)).join(', ')}</span>`).join(' ')}</div>` : '';
+  // andere handelingen, per versie; een andere versie eerst en altijd uitgeklapt. Zonder versienummer alleen als die handeling er nergens een noemt
+  const per = new Map();
+  W.handelingen.forEach(a => { if (a === h) return; const y = (a.etsi || []).find(z => z.n === x.n); if (!y) return;
+    const vs = y.v.filter(v => v.v); (vs.length ? vs : y.v).forEach(v => { if (!per.has(v.v)) per.set(v.v, []); per.get(v.v).push(esLink(a, x.n, v.v, v.p[0], kortVan(a))); }); });
+  const af = v => v && mijn.size && !mijn.has(v), orde = [...per].sort((a, b) => (af(b[0]) ? 1 : 0) - (af(a[0]) ? 1 : 0) || (a[0] ? 0 : 1) - (b[0] ? 0 : 1) || a[0].localeCompare(b[0], 'en', { numeric: true }));
+  const elders = orde.length ? `<div class="eso"><b>${esc(ES[UI].elders)}</b>${orde.map(([v, l]) => {
+    const kop = `<span class="esw${v ? '' : ' los'}">${esc(esVersie(v))}</span>${af(v) ? ` <span class="esa">${esc(ES[UI].anders)}</span>` : ''}`;
+    return l.length > 6 && !af(v) ? `<details class="esg"><summary>${kop} · ${l.length} ${esc(ES[UI].n)}</summary>${l.join(', ')}</details>` : `<div class="esg">${kop} ${l.join(', ')}</div>`; }).join('')}</div>` : '';
+  return `<div class="rf es" data-n="${esc(x.n)}"><h4>${esc(x.n)}</h4>${een ? titel([...titels][0] || (mijn.size ? '' : w.titel)) : ''}${rijen}${hier}${elders}</div>`;
+}
+function toonEs(knop) {
+  const k = knop.dataset.k;
+  if (RL.paneel.sleutel === k) { closePanel(); return; }
+  closePanel();
+  const [hid, uid] = k.slice(2).split('/'), h = ACTS[hid], u = uid && h.eenheden.find(x => x.id === uid);
+  const titel = u ? L(u.titel, UI) : '';
+  openPanel(ES[UI].knop, u ? `${esPlekNaam(h, uid)}${titel ? ' · ' + zin(titel) : ''}` : kortVan(h), `<p class="tln">${esc(ES[UI].uitleg)}</p>${esVan(h, uid).map(x => esNorm(h, uid, x)).join('')}`, k);
+  markeerPanelKnop();
+}
+// de plek van een vermelding in de getoonde tekst: het voorkomen z+1 van de letterlijke tekst r, als Range; null als dat niet te vinden is
+let ESDOEL = null;
+function esZoek(el, p, t) {
+  if (!p.r || !p.r[t]) return null;
+  const vlak = x => x.replace(/\s+/g, ' '), r = vlak(p.r[t]);
+  const vakken = el.matches('article.u') ? [...el.querySelectorAll(`h3.at[lang="${t}"], .txt[lang="${t}"]`)] : [...el.querySelectorAll(`span[lang="${t}"]`)];
+  let s = '', blok = null; const plek = [];   // per teken van s: [tekstknoop, plaats]
+  vakken.forEach(vak => {
+    const w = document.createTreeWalker(vak, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.pn,.lb,.noot,.weg,.door,del,button') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    while (w.nextNode()) {
+      const n = w.currentNode, b = n.parentElement.closest('p,td,th,h3') || vak;
+      if (b !== blok) { blok = b; s += '\n'; plek.push(null); }
+      for (let i = 0; i < n.data.length; i++) { const c = /\s/.test(n.data[i]) ? ' ' : n.data[i]; if (c === ' ' && s.endsWith(' ')) continue; s += c; plek.push([n, i]); }
+    }
+  });
+  let i = -1;
+  for (let j = 0; j <= ((p.z || {})[t] || 0); j++) { i = s.indexOf(r, i < 0 ? 0 : i + r.length); if (i < 0) return null; }
+  const van = plek[i], tot = plek[i + r.length - 1], g = document.createRange();
+  g.setStart(van[0], van[1]); g.setEnd(tot[0], tot[1] + 1);
+  return g;
+}
+const esMerk = gs => { if (window.CSS && CSS.highlights && window.Highlight) { if (gs.length) CSS.highlights.set('es', new Highlight(...gs)); else CSS.highlights.delete('es'); } };
+// naar de vermelding ESDOEL in doel (een artikel, bijlage of overweging); false als de tekst er niet zo staat
+function naarVermelding(doel) {
+  const p = ESDOEL; ESDOEL = null; esMerk([]);
+  if (!p || p.u !== doel.id.slice(doel.id.indexOf('/') + 1)) return false;
+  for (let d = doel.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+  // EN+NL: beide kolommen gemarkeerd; het Engels staat links, en dus niet achter het paneel
+  const gs = (TEKST === 'nl' ? ['nl', 'en'] : TEKST === 'en' ? ['en'] : ['en', 'nl']).map(t => esZoek(doel, p, t)).filter(Boolean), g = gs[0];
+  if (!g) { doel.scrollIntoView({ block: 'start' }); return false; }
+  const q = g.startContainer.parentElement.closest('p,td,th,h3,.rij');
+  naarMidden(g); esMerk(gs);
+  if (q) { q.classList.remove('flits'); void q.offsetWidth; q.classList.add('flits'); }
+  return true;
+}
+function gaVermelding(a) {
+  const [hid, n, v, u, noot] = a.dataset.es.split('|'), x = ((ACTS[hid] || {}).etsi || []).find(y => y.n === n), w = x && x.v.find(y => y.v === v);
+  ESDOEL = (w && w.p.find(p => p.u === u && String(p.noot || 0) === noot)) || null;
+  const hs = a.getAttribute('href'); if (decodeURIComponent(location.hash) === hs) ga(hs); else location.hash = hs;
+}
 function toonVerw(knop) {
   const k = knop.dataset.k, pk = 'v:' + k;
   if (RL.paneel.sleutel === pk) { closePanel(); return; }
@@ -953,10 +1053,21 @@ function wisZoek() {
   document.querySelectorAll('#main mark.zk').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
   $('#main').normalize(); ZK.treffers = []; ZK.i = -1; ZK.q = ''; pasFilters();
 }
+// De zoekopdracht als patroon. Staat er een normnummer in ("119 472-2", "TS 119612"), dan tellen verschillen in witruimte, punt en
+// streepje in dat nummer niet: ook "119 472 -2", "319.401" en "3191 22" (tikfout in 2024/2979). Anders letterlijk.
+const letterlijk = q => q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const NORMNR = /(^|[^\d.,/-])(\d{3})[\s.]?(\d{3})(?![\d/]|[.,]\d)((?:\s?[-\u2010-\u2015\u2212]\s?\d{1,2}(?!\d))*)/;
+function zoekRe(q) {
+  const m = NORMNR.exec(q);
+  if (!m) return new RegExp(letterlijk(q), 'gi');
+  const [a, b] = [m[2], m[3]], voor = m.index + m[1].length, rand = x => letterlijk(x).replace(/\s+/g, '\\s+');
+  const deel = (m[4].match(/\d+/g) || []).map(d => `\\s?[-\\u2010-\\u2015\\u2212]\\s?${d}`).join('');
+  return new RegExp(`${rand(q.slice(0, voor))}(?:${a}[\\s.]?${b}|${a}${b[0]}\\s${b.slice(1)})${deel}${rand(q.slice(m.index + m[0].length))}`, 'gi');
+}
 // treffers in de taal die nu niet in beeld is, geteld in de gegevens (dus zonder die tekst op te bouwen)
 function anderTreffers(q, t) {
   if (TEKST === 'both' || ALLEEN_NL || HUIDIG.bwb) return 0;
-  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), tel1 = x => (plat(x).match(re) || []).length;
+  const re = zoekRe(q), tel1 = x => (plat(x).match(re) || []).length;
   let n = 0;
   HUIDIG.eenheden.forEach(u => { if (u.weg) return; n += tel1((u.titel || {})[t]); (u[t] || []).forEach(p => (p.b || []).flat().forEach(sg => { n += sg.tabel ? sg.tabel.flat(2).reduce((k, c) => k + (typeof c === 'string' ? tel1(c) : 0), 0) : tel1(sg.t); })); });
   HUIDIG.overwegingen.concat(...(HUIDIG.owWijz || []).map(w => w.overwegingen)).forEach(o => { n += tel1(o[t]); });
@@ -966,9 +1077,9 @@ function tel() { const el = $('#zkTel'); if (el) el.textContent = ZK.q ? (ZK.tre
 function zoek(q, spring) {
   wisZoek(); if (q.length < 3) return;
   document.querySelectorAll('details.ow:not(.begr)').forEach(ow => vulOwBlok(HUIDIG, ow));
-  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  const re = zoekRe(q), norm = NORMNR.test(q);
   const w = document.createTreeWalker($('#main'), NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.pop,button,summary,.sbar') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
-  const knopen = []; while (w.nextNode()) if (re.test(w.currentNode.data)) knopen.push(w.currentNode);
+  const knopen = []; while (w.nextNode()) { if (norm) re.lastIndex = 0; if (re.test(w.currentNode.data)) knopen.push(w.currentNode); }   // het patroon onthoudt zijn plaats: zonder terugzetten valt een korte tekst na een treffer weg (bij andere zoekopdrachten nog zo)
   knopen.forEach(n => {
     const frag = document.createDocumentFragment(); let laatst = 0; re.lastIndex = 0; let m;
     while ((m = re.exec(n.data))) { frag.append(n.data.slice(laatst, m.index)); const mk = document.createElement('mark'); mk.className = 'zk'; mk.textContent = m[0]; frag.append(mk); ZK.treffers.push(mk); laatst = m.index + m[0].length; }
@@ -1016,6 +1127,7 @@ function ga(hash, schuif) {
       const art = doel.closest('article.u') || doel;
       tocActief(art.id);
       if (schuif !== false) doel.scrollIntoView({ block: 'start' });
+      if (naarVermelding(doel)) return void document.body.classList.remove('toc-open');
       // een letter uit het zoekveld (6(1)(f)): dat onderdeel in het midden en even gemarkeerd
       if (PUNT) { const l = [...doel.querySelectorAll('.lb')].find(x => x.textContent.trim().toLowerCase() === `(${PUNT})`); PUNT = null; if (l) { const q = l.closest('p') || l; naarMidden(q); q.classList.remove('flits'); void q.offsetWidth; q.classList.add('flits'); return void document.body.classList.remove('toc-open'); } }
       art.classList.remove('flits'); void art.offsetWidth; art.classList.add('flits');
@@ -1027,6 +1139,8 @@ window.addEventListener('hashchange', () => ga(location.hash));
 function sluitToc(focus) { document.body.classList.remove('toc-open'); $('#tocBtn').setAttribute('aria-expanded', 'false'); if (focus) $('#tocBtn').focus({ preventScroll: true }); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('toc-open')) sluitToc($('#toc').contains(document.activeElement)); });
 document.addEventListener('click', e => {
+  const ek = e.target.closest('button.esk');
+  if (ek) { toonEs(ek); return; }
   const vk0 = e.target.closest('button.vwknop');
   if (vk0) { toonVerbonden(vk0); return; }
   const hk = e.target.closest('#hknop,#hmob');
@@ -1037,6 +1151,8 @@ document.addEventListener('click', e => {
   const tl = e.target.closest('#talen button');
   if (tl) { if (window.innerWidth <= 720) { zetTekst(RL.volgendeTaal(TEKST)); } else zetTekst(tl.dataset.t); return; }
   if (e.target.closest('#pbody a') && window.innerWidth <= 720) closePanel();
+  const ea = e.target.closest('a[data-es]');
+  if (ea && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); gaVermelding(ea); return; }
   const an = e.target.closest('button.andertaal');
   if (an) { zetTekst(an.dataset.t); RL.plekLos(); volgende(1); return; }
   const tk = e.target.closest('button.tlk');
@@ -1135,7 +1251,8 @@ function hulpHtml() {
   // Nederlandse regelingen (Handelsregister) hebben geen overwegingen: de hulp noemt ze alleen als ze er zijn
   const ow = H.some(h => h.overwegingen.length), bwb = HUIDIG && HUIDIG.bwb;
   const uh = H.some(h => h.eenheden.some(e => (e.uh || []).length));   // artikelen met een knop "Uitvoeringshandelingen"
-  const erbij = [ow ? (nl ? 'overwegingen' : 'recitals') : W.toel ? (nl ? 'de toelichting' : 'the explanatory notes') : '', uh ? (nl ? 'uitvoeringshandelingen' : 'implementing acts') : ''].filter(Boolean).join(', ');
+  const es = H.some(h => (h.etsi || []).length);   // handelingen die ETSI-normen noemen
+  const erbij = [ow ? (nl ? 'overwegingen' : 'recitals') : W.toel ? (nl ? 'de toelichting' : 'the explanatory notes') : '', uh ? (nl ? 'uitvoeringshandelingen' : 'implementing acts') : '', es ? (nl ? 'ETSI-normen' : 'ETSI standards') : ''].filter(Boolean).join(', ');
   const r = [], snel = [
     nl ? li('Een bepaling vinden', `Druk op <kbd>/</kbd> of tik op het zoekveld en typ een artikel, zoals 6 of ${HUIDIG && HUIDIG.bwb ? '18 lid 1' : '6 lid 1 onder f'}, of een woord. Enter gaat erheen.`) : li('Find a provision', `Press <kbd>/</kbd> or tap the search box and type an article, such as 6 or ${bwb ? '18(1)' : '6(1)(f)'}${ow ? ', a recital (recital 47)' : ''}, or a word. Press Enter to go there.`),
     nl ? li('De context bekijken', `De knoppen rechts boven een artikel openen ernaast wat erbij hoort, zoals ${erbij ? erbij + ' of ' : ''}verwijzingen. Een begrip met een stippellijn toont zijn definitie.`) : li('See the context', `The buttons at the top right of an article open what belongs to it alongside, such as ${erbij ? erbij + ' or ' : ''}references. A term with a dotted underline shows its definition.`),
@@ -1149,8 +1266,8 @@ function hulpHtml() {
     ...(W.toel ? [li('Een inschatting', 'Welke toelichting bij een artikel hoort. Dat leidt een script af uit artikelnummers en koppen, en het is niet officieel.')] : []),
     li('Een controle kan iets missen', 'De officiële tekst geldt.'),
   ] : [
-    nl ? li('Automatisch gecontroleerd', `Bij elke bouw van de site: de tekst van de artikelen, woord voor woord tegen de officiële bron${nlDeels ? ' (de Nederlandse tekst voor een deel)' : ''}${eigen ? ', behalve onze eigen consolidatie' : ''}; elke link in de tekst, op de juiste wet en het juiste artikel (buiten deze site opent meestal de hele wet); elk begrip met een stippellijn, op de definitie die daar geldt${uh ? '; elke uitvoeringshandeling bij een artikel, op de grondslag in haar aanhef' : ''}. Bij twijfel staat er geen link${uh ? ', uitvoeringshandeling' : ''} of stippellijn.`)
-      : li('Checked automatically', `Every time the site is built: the text of the articles, word for word against the official source${nlDeels ? ' (the Dutch text in part)' : ''}${eigen ? ', except our own consolidation' : ''}; every link in the text, for the right act and the right article (outside this site, usually the whole act opens); every term with a dotted underline, for the definition that applies there${uh ? '; every implementing act shown with an article, against the legal basis in its preamble' : ''}. If in doubt, there is no link${uh ? ', implementing act' : ''} or underline.`),
+    nl ? li('Automatisch gecontroleerd', `Bij elke bouw van de site: de tekst van de artikelen, woord voor woord tegen de officiële bron${nlDeels ? ' (de Nederlandse tekst voor een deel)' : ''}${eigen ? ', behalve onze eigen consolidatie' : ''}; elke link in de tekst, op de juiste wet en het juiste artikel (buiten deze site opent meestal de hele wet); elk begrip met een stippellijn, op de definitie die daar geldt${uh ? '; elke uitvoeringshandeling bij een artikel, op de grondslag in haar aanhef' : ''}${es ? '; elke ETSI-norm, op nummer, versie en vindplaats in de officiële bron, in beide talen' : ''}. Bij twijfel staat er geen link${uh ? ', uitvoeringshandeling' : ''} of stippellijn.`)
+      : li('Checked automatically', `Every time the site is built: the text of the articles, word for word against the official source${nlDeels ? ' (the Dutch text in part)' : ''}${eigen ? ', except our own consolidation' : ''}; every link in the text, for the right act and the right article (outside this site, usually the whole act opens); every term with a dotted underline, for the definition that applies there${uh ? '; every implementing act shown with an article, against the legal basis in its preamble' : ''}${es ? '; every ETSI standard, for its number, version and place in the official source, in both languages' : ''}. If in doubt, there is no link${uh ? ', implementing act' : ''} or underline.`),
     ...(H.some(h => h.eenheden.some(e => e.ow)) ? [nl ? li('Een inschatting', 'Welke overwegingen bij een artikel horen. Dat is met hulp van AI bepaald en niet officieel.') : li('An estimate', 'Which recitals belong to an article. This was worked out with the help of AI and is not official.')] : []),
     nl ? li('Een controle kan iets missen', 'De officiële tekst geldt.') : li('A check can miss something', 'The official text prevails.'),
   ];
@@ -1165,6 +1282,7 @@ function hulpHtml() {
   if (H.some(h => h.begrippen && h.begrippen.length)) r.push(nl ? li('Begrippen', 'Een gedefinieerd begrip heeft een stippellijn, de eerste keer in elk lid. Wijs het aan (op een telefoon: tik erop, met het toetsenbord: Enter) voor de definitie. De lijst van alle begrippen staat boven de tekst.') : li('Definitions', 'A defined term has a dotted underline the first time it appears in a paragraph. Point at it (on a phone: tap it; with the keyboard: press Enter) to see the definition. The list of all definitions is above the text.'));
   r.push(nl ? li('Verwezen vanuit', 'De knop bij een artikel toont rechts waar de tekst naar dat artikel verwijst, ook vanuit de andere handelingen.') : li('Referred to from', 'The button at an article shows on the right where the text refers to that article, also from the other acts.'));
   if (uh) r.push(nl ? li('Uitvoeringshandelingen', 'De knop bij een artikel toont rechts de handelingen in deze leesversie die dat artikel in hun aanhef als grondslag noemen, met de grondslag letterlijk uit de aanhef. Een klik op de naam opent de handeling.') : li('Implementing acts', 'The button at an article shows on the right the acts in this reading version that name that article as a legal basis in their preamble, with the legal basis quoted from the preamble. Click the name to open the act.'));
+  if (es) r.push(nl ? li('ETSI-normen', 'De knop in de balk toont rechts alle ETSI-normen die de open handeling noemt; de knop bij een artikel of bijlage alleen die van dat deel. Per versie zie je waar hij staat, en welke andere handelingen dezelfde norm noemen. Een klik op een vindplaats gaat naar de vermelding, een klik op een versie opent die versie op etsi.org. Zoeken op een normnummer let niet op spaties, punten en streepjes: 119 472-2 vindt ook 119 472 -2.') : li('ETSI standards', 'The button in the bar shows on the right every ETSI standard named in the open act; the button at an article or annex shows only those in that part. For each version you see where it is named, and which other acts name the same standard. Click a place to go to the mention, or a version to open it on etsi.org. Searching for a standard number ignores spaces, full stops and hyphens: 119 472-2 also finds 119 472 -2.'));
   if (W.toel) r.push(li(nl ? 'Toelichting' : 'Explanatory notes', nl ? 'De knop bij een artikel toont rechts de passages uit de toelichting bij dat artikel, nieuwste eerst, met een link naar officielebekendmakingen.nl.' : 'The button at an article shows on the right the passages from the explanatory notes on that article, newest first, with a link to officielebekendmakingen.nl.'));
   if (H.some(h => h.gewijzigd)) r.push(nl ? li('Wijzigingen', 'De knop "Wijzigingen" opent drie vinkjes. "Gewijzigde tekst markeren" zet een streep bij ingevoegde (doorgetrokken, groenblauw), gewijzigde (gestreept, oranje) en gerectificeerde (gestippeld, paars) tekst; het label boven het artikel zegt welke wijziging het is. "Geschrapte tekst tonen" laat de oude tekst zien, doorgehaald. "Alleen gewijzigde artikelen" toont alleen ingevoegde en gewijzigde artikelen.') : li('Amendments', 'The "Amendments" button opens three tick boxes. "Mark amended text" puts a bar next to inserted (solid, teal), amended (dashed, orange) and corrected (dotted, purple) text; the label above the article names the amendment. "Show deleted text" shows the old text, struck through. "Amended articles only" shows only inserted and amended articles.'));
   if (H.some(h => h.eigen && h.eigen.length)) r.push(nl ? li('Eigen consolidatie', 'Een blauwe melding zegt welke wijzigingen deze leesversie zelf heeft verwerkt. Dat is geen officiële tekst. Met de knop "Alleen officiële tekst" zie je alleen de officiële consolidatie.') : li('Own consolidation', 'A blue notice says which amendments this reading version has incorporated itself. That is not an official text. The "Official text only" button shows the official consolidated version only.'));

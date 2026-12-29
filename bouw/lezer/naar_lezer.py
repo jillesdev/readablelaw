@@ -335,7 +335,7 @@ def main():
     volgorde = [cfg["hoofdtekst"]] + cfg.get("ook", [])
     recs = {r["celex"]: r for r in [register["hoofdtekst"]] + register["handelingen"]}
     items = sorted(index["handelingen"], key=lambda h: (volgorde.index(h["celex"]) if h["celex"] in volgorde else 99, h["celex"]))
-    handelingen, meldingen, aanheffen = [], [], {}
+    handelingen, meldingen, aanheffen, noten_bron = [], [], {}, {}
     for h in items:
         rec = recs.get(h["celex"], {})
         if rec.get("geldig") is False and h["celex"] not in volgorde:
@@ -350,6 +350,8 @@ def main():
         naam, titel, datum = {}, {}, {}
         for t in ("en", "nl"):
             naam[t], datum[t], titel[t] = kop(so[t], t)
+        if cfg.get("etsi"):
+            noten_bron[h["celex"]] = {t: {"tekst": etsi_normen.voetnoten(s[t]), "ow": etsi_normen.voetnoten(so[t])} for t in ("en", "nl")}
         aanheffen[h["celex"]] = {t: grondslagen.aanhef(so[t]) for t in ("en", "nl")}
         jaar, nr = re.match(r"\d(\d{4})[A-Z](\d{4})", h["celex"]).groups()
         sleutel = (kort.get(h["celex"]) or f"{jaar}/{int(nr)}").lower().replace("/", "-").replace(" ", "-")
@@ -454,7 +456,7 @@ def main():
             meldingen.append(f"{h['celex']}: geen Nederlandse tekst voor {', '.join(mist)}")
     grondslagen.koppel(handelingen, aanheffen, meldingen)
     if cfg.get("etsi"):
-        etsi_normen.zet_normen(handelingen, meldingen)
+        etsi_normen.zet_normen(handelingen, meldingen, noten_bron)
     # ingangen: verwijzen naar een hoofdstuk, afdeling of hele handeling
     per_celex = {x["celex"]: x for x in handelingen}
     ingangen = []

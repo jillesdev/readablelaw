@@ -8,10 +8,12 @@ Nederlands. Los van lezer/etsi_normen.py: de bron wordt hier met lxml gelezen (a
 test_tekst.py) en elk getal van zes cijfers wordt van binnen naar buiten bekeken: eerst het getal, dan wat ervoor en erachter staat.
   - pagina -> bron en bron -> pagina: per eenheid en taal dezelfde normen en versies, en even vaak;
   - de getoonde tekst van een vermelding staat op die plek in de eenheid en is die norm in die versie;
+  - een norm in een voetnoot die de lezer niet toont, staat als zodanig ("noot") bij de eenheid waar naar die noot wordt verwezen, en
+    andersom; die eenheid wordt gevonden met de woorden voor de verwijzing;
   - titel en adres komen uit etsi_bekend.json, en een adres wijst naar het nummer en de versie die ernaast staan;
   - een adres naar een norm in de tekst zelf noemt een norm die daar ook staat.
 Een verschil is een FOUT (de site gaat niet online). LET OP: een getal van deze vorm dat geen bekende norm, telefoonnummer of
-bedrag is, een norm in de bron buiten de tekst die de pagina toont (een voetnoot), en een norm of versie in maar een taal.
+bedrag is, een norm in de bron die niet bij een eenheid of voetnoot te plaatsen is, en een norm of versie in maar een taal.
 """
 import json, os, re, sys, time, urllib.request
 from collections import Counter
@@ -115,6 +117,34 @@ def overwegingen(pad):
     b = boom(pad)
     return {} if b is None else {e.get("id")[4:]: alles(e) for e in b.iter("div") if re.fullmatch(r"rct_\d+", e.get("id") or "")}
 
+def noten_met_norm(pad, alleen_ow=False):
+    """[(normen in de voetnoot, tekst van de voetnoot, woorden voor de verwijzing)] voor elke voetnoot die een norm noemt."""
+    b = boom(pad)
+    uit = []
+    for p in b.iter("p") if b is not None else ():
+        if (p.get("class") or "") not in ("footnote", "oj-note", "note"):
+            continue
+        a = next((x for x in p.iter("a") if x.get("id") and (x.get("href") or "").startswith("#")), None)
+        ref = next((x for x in b.iter("a") if a is not None and x.get("id") == a.get("href")[1:]), None)
+        ns = normen(alles(p))[0]
+        if ref is None or not ns:
+            continue
+        ow = any(re.fullmatch(r"rct_\d+", x.get("id") or "") for x in ref.iterancestors())
+        if alleen_ow != ow:
+            continue
+        blok = next(x for x in ref.iterancestors() if x.tag in BLOK)
+        voor = []
+        for ev, e in etree.iterwalk(blok, events=("start", "end")):
+            if e is ref:
+                break
+            nummer = any(x.tag == "a" and (x.get("href") or "").startswith("#") for x in [e, *e.iterancestors()])   # een eerdere noot in dezelfde alinea
+            voor.append((e.text or "") if ev == "start" and not nummer else (e.tail or "") if ev == "end" and (not nummer or e.tag == "a") else "")
+        uit.append((ns, kaal(re.sub(r"^\s*\(?\s*\d+\s*\)?", "", alles(p))), kaal("".join(voor))[-40:]))
+    return uit
+
+def kaal(t):
+    return re.sub(r"[\W_]+", "", re.sub(r"\{(?:fn|noot):[^}]*\}", "", t)).lower()
+
 # ---------- pagina ----------
 def delen(u, taal):
     """De teksten van een eenheid op de pagina."""
@@ -141,19 +171,19 @@ def eenheden(h):
     return uit
 
 def genoemd(h, waar):
-    """anker -> taal -> Counter van (nummer, versie) volgens de pagina; meldt een dubbele regel."""
-    uit = {}
+    """anker -> taal -> Counter van (nummer, versie) volgens de pagina, en hetzelfde voor de niet-getoonde voetnoten; meldt een dubbele regel."""
+    uit, noten = {}, {}
     for x in h.get("etsi") or []:
         for v in x["v"]:
             for p in v["p"]:
                 for t, k in p["k"].items():
-                    c = uit.setdefault(p["u"], {}).setdefault(t, Counter())
+                    c = (noten if p.get("noot") else uit).setdefault(p["u"], {}).setdefault(t, Counter())
                     if (x["n"], v["v"]) in c or k < 1:
                         fout(f"{waar} {p['u']} {t}: {x['n']} {v['v']} staat er dubbel of met aantal {k}")
                     c[x["n"], v["v"]] = k
-                if set(p["k"]) != set(p["r"]) or set(p.get("z") or {}) - set(p["k"]):
+                if set(p["k"]) != set(p["k"] if p.get("noot") else p["r"]) or set(p.get("z") or {}) - set(p["k"]):
                     fout(f"{waar} {p['u']}: {x['n']} {v['v']}: aantal en tekst noemen niet dezelfde talen")
-    return uit
+    return uit, noten
 
 def noem(c):
     return ", ".join(f"{n} {'V' + v if v else 'zonder versie'}{f' ({k} keer)' if k > 1 else ''}" for (n, v), k in sorted(c.items()))
@@ -166,10 +196,10 @@ def controleer(map_, d, bron):
         return os.path.join(bron, os.path.basename((best or {}).get(TALEN[t]) or "-"))
     for h in d["handelingen"]:
         rec, waar = recs[h["celex"]], f"{map_} {h['celex']}"
-        op, er = genoemd(h, waar), eenheden(h)
-        for a in set(op) - set(er):
+        (op, op_noot), er = genoemd(h, waar), eenheden(h)
+        for a in (set(op) | set(op_noot)) - set(er):
             fout(f"{waar}: vindplaats '{a}' bestaat niet op de pagina")
-        tel["handelingen"] += bool(op)
+        tel["handelingen"] += bool(op or op_noot)
         per_taal = {}
         for t in TALEN:
             tekst = os.path.join(bron, f"{h.get('tekst') or h['celex']}_{TALEN[t]}.xhtml")
@@ -207,10 +237,26 @@ def controleer(map_, d, bron):
                 per_taal.setdefault(a, {})[t] = set(b)
                 tel[t] += sum(toont.values())
                 tel["plekken " + t] += len(toont)
+            # voetnoten die de lezer niet toont: van de getoonde tekst, en van de overwegingen in het Publicatieblad
+            verborgen, tekst_van = {}, {a: kaal(" ".join(x[1][t])) for a, x in er.items()}
+            for ns, noot, voor in noten_met_norm(tekst) + noten_met_norm(pad(rec.get("origineel") or rec.get("bestanden"), t), True):
+                bij = [a for a, x in tekst_van.items() if voor and voor in x]
+                if any(noot[:60] in tekst_van[a] for a in bij):
+                    continue               # de noot staat op de pagina: al geteld als tekst
+                if len(bij) != 1:
+                    letop(f"{waar} {t}: voetnoot met {noem(Counter(ns))} hoort niet zeker bij een eenheid ({len(bij)} mogelijk)")
+                    continue
+                verborgen.setdefault(bij[0], Counter()).update(ns)
+                geplaatst.update(ns)
+            for a in set(verborgen) | set(op_noot):
+                b, toont = verborgen.get(a, Counter()), op_noot.get(a, {}).get(t, Counter())
+                if b != toont:
+                    fout(f"{waar} {a} {t}: normen in een niet-getoonde voetnoot: in de bron {noem(b) or 'geen'}, op de pagina {noem(toont) or 'geen'}")
+                tel["voetnoot " + t] += sum(toont.values())
             if boom(tekst) is not None:
                 rest = Counter(normen(alles(boom(tekst)))[0]) - geplaatst
                 if rest:
-                    letop(f"{waar} {t}: in de bron, maar niet in de tekst die de pagina toont (voetnoot of slot): {noem(rest)}")
+                    letop(f"{waar} {t}: in de bron, maar niet in de tekst die de pagina toont (slot, of een voetnoot): {noem(rest)}")
         for a, x in per_taal.items():
             for n, v in sorted(x["en"] ^ x["nl"]):
                 letop(f"{waar} {a}: alleen in het {'Engels' if (n, v) in x['en'] else 'Nederlands'}: {noem({(n, v): 1})}")
@@ -218,8 +264,9 @@ def controleer(map_, d, bron):
         for x in h.get("etsi") or []:
             for v in x["v"]:
                 for p in v["p"]:
-                    for t, r in p["r"].items():
-                        s = "\n".join(er[p["u"]][1][t]) if p["u"] in er else ""
+                    for t, r in (p.get("r") or {}).items():
+                        r = " ".join(r.split())       # witruimte telt als een spatie, zoals in de lezer
+                        s = "\n".join(re.sub(r"\s+", " ", x) for x in er[p["u"]][1][t]) if p["u"] in er else ""
                         i = -1
                         for _ in range((p.get("z") or {}).get(t, 0) + 1):
                             i = s.find(r, 0 if i < 0 else i + len(r))
@@ -311,7 +358,7 @@ def main():
                     fout(f"etsi.org geeft {u} niet: {reden}")
         print(f"test_etsi: {len(urls)} adressen opgevraagd bij etsi.org")
     print(f"test_etsi: {len(nummers)} ETSI-normen in {tel['handelingen']} handelingen, {tel['en']} vermeldingen in het Engels en {tel['nl']} in het "
-          f"Nederlands vergeleken met de bron, {len(FOUTEN)} fout(en) ({time.time() - t0:.0f} s)")
+          f"Nederlands vergeleken met de bron, {tel['voetnoot en']} en {tel['voetnoot nl']} in een niet-getoonde voetnoot, {len(FOUTEN)} fout(en) ({time.time() - t0:.0f} s)")
     return 1 if FOUTEN else 0
 
 if __name__ == "__main__":

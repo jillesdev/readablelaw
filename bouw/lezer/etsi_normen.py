@@ -8,7 +8,8 @@ Titel en adres komen van etsi.org (etsi_nazoeken.py). bouw/test_etsi.py controle
 handeling["etsi"] = [{"n": "EN 319 142-1", "v": [{"v": "1.2.1" of "", "p": [{"u": "annex-I" of "rct-3" (het anker op de pagina),
     "k": {"en": 2, "nl": 2} (aantal vermeldingen), "r": {"en": "ETSI EN 319 142 -1 V1.2.1", ...} (de eerste vermelding, letterlijk),
     "z": {"en": 1} (zo vaak staat die tekst al eerder in de eenheid, als deel van een andere vermelding; ontbreekt bij 0)}]}]}]
-Een taal die de norm of de versie daar niet noemt, ontbreekt in "k" en "r".
+Een taal die de norm of de versie daar niet noemt, ontbreekt in "k" en "r". Witruimte telt bij "z" als een spatie.
+Een norm in een voetnoot die de lezer niet toont ({fn:5}), staat apart: "noot": 1 bij het anker van de verwijzing, zonder "r" en "z".
 """
 import re
 
@@ -29,6 +30,9 @@ NOOTSLOT = re.compile(r"\s[–—]\s(?:(?!\d{3}[\s.]?\d{3}).)*?, V" + VERSIE)
 REEKS = {"EN": "3", "TS": "1", "TR": "1", "ES": "2", "EG": "2"}
 WEB = re.compile(r"https?://\S+|\ue010[^\ue011]*\ue011")              # adressen en namen van afbeeldingen
 GETAL = re.compile(r"(?<![\d.,/])\d{3}[\s.]?\d{3}(?![\d/])")
+
+def vlak(t):
+    return re.sub(r"\s+", " ", t)
 
 def lees(t):
     """De vermeldingen in een tekst als [(nummer, versie of "", begin, eind)], en de getallen van dezelfde vorm die geen
@@ -81,16 +85,44 @@ def plekken(h):
         if not e.get("weg"):
             yield e["id"], {t: list(stukken(e["titel"].get(t), e[t])) for t in ("en", "nl")}
 
+def voetnoten(s):
+    """De voetnoten in de bron (soep) als [(nummer, tekst, anker van de overweging waar de verwijzing staat, of "")]."""
+    uit = []
+    for a in s.select("p.footnote a[id], p.oj-note a[id], p.note a[id]") if s else []:
+        ref = s.find("a", href="#" + a["id"])
+        if not ref or not re.fullmatch(r"\s*\(?\s*\d+\s*\)?\s*", a.get_text()):
+            continue
+        ow = ref.find_parent("div", id=re.compile(r"^rct_\d+$"))
+        p = a.find_parent("p").get_text()
+        uit.append((re.search(r"\d+", a.get_text()).group(), re.sub(r"^\s*\(?\s*\d+\s*\)?\s*", "", p), "rct-" + ow["id"][4:] if ow else ""))
+    return uit
+
+def verborgen(u, delen, noten, meldingen, waar):
+    """De normen uit voetnoten waarnaar deze eenheid of overweging verwijst en die de lezer niet toont. noten: zie voetnoten().
+    Het nummer van een voetnoot kan vaker voorkomen; noemt dan maar een deel een norm, dan is niet zeker welke het is: LET OP."""
+    if u.startswith("rct-"):
+        teksten = [t for _, t, a in noten if a == u]
+    else:
+        teksten = []
+        for nr in dict.fromkeys(re.findall(r"\{fn:(\d+)\}", "\n".join(delen))):
+            kan = [t for n, t, a in noten if n == nr and not a]
+            if len(kan) > 1 and any(lees(t)[0] for t in kan):
+                meldingen.append(f"LET OP: {waar} {u}: voetnoot {nr} staat {len(kan)} keer in de bron, normen daaruit niet opgenomen")
+            elif kan:
+                teksten.append(kan[0])
+    return [x[:2] for t in teksten for x in lees(t)[0]]
+
 def volgorde(n):
     soort, cijfers = n.split(" ", 1)
-    return [int(x) for x in re.findall(r"\d+", cijfers)], soort
+    return soort, [int(x) for x in re.findall(r"\d+", cijfers)]
 
-def zet_normen(handelingen, meldingen):
-    """Zet "etsi" op elke handeling die een ETSI-norm noemt. LET OP als een nummer of versie op een plek maar in een taal staat."""
+def zet_normen(handelingen, meldingen, noten):
+    """Zet "etsi" op elke handeling die een ETSI-norm noemt. LET OP als een nummer of versie op een plek maar in een taal staat.
+    noten: {celex: {taal: {"tekst": voetnoten van de getoonde tekst, "ow": die van de overwegingen}}}."""
     for h in handelingen:
         per, overig = {}, {}
         for u, tekst in plekken(h):
-            hier = {}
+            hier, onder = {}, {}
             for t, delen in tekst.items():
                 plat = "\n".join(delen)
                 begin = 0
@@ -101,17 +133,20 @@ def zet_normen(handelingen, meldingen):
                         p["k"][t] = p["k"].get(t, 0) + 1
                         if t not in p["r"]:
                             p["r"][t] = d[a:b]
-                            if (eerder := plat.count(d[a:b], 0, begin + a)):
+                            if (eerder := vlak(plat[:begin + a]).count(vlak(d[a:b]))):
                                 p["z"][t] = eerder
                     for g, a in rest:
                         overig.setdefault(re.sub(r"\s+", " ", d[max(0, a - 12):a + len(g)]), []).append(f"{u} {t}")
                     begin += len(d) + 1
-            for (n, v), p in hier.items():
+                for x in verborgen(u, delen, noten.get(h["celex"], {}).get(t, {}).get("ow" if u.startswith("rct-") else "tekst", []), meldingen, f"{h['celex']} {t}"):
+                    p = onder.setdefault(x, {"u": u, "k": {}, "noot": 1})
+                    p["k"][t] = p["k"].get(t, 0) + 1
+            for (n, v), p in [*hier.items(), *onder.items()]:
                 for t, ander in (("en", "nl"), ("nl", "en")):
                     if t not in p["k"]:
                         meldingen.append(f"LET OP: {h['celex']} {u}: alleen {'Engels' if ander == 'en' else 'Nederlands'} noemt {n} "
-                                         f"{'versie ' + v if v else 'zonder versie'}: {p['r'][ander]}")
-                if not p["z"]:
+                                         f"{'versie ' + v if v else 'zonder versie'}: {p['r'][ander] if 'r' in p else '(voetnoot)'}")
+                if not p.get("z", True):
                     del p["z"]
                 per.setdefault(n, {}).setdefault(v, []).append(p)
         if per:
