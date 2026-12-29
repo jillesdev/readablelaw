@@ -181,7 +181,9 @@ def genoemd(h, waar):
                     if (x["n"], v["v"]) in c or k < 1:
                         fout(f"{waar} {p['u']} {t}: {x['n']} {v['v']} staat er dubbel of met aantal {k}")
                     c[x["n"], v["v"]] = k
-                if set(p["k"]) != set(p["k"] if p.get("noot") else p["r"]) or set(p.get("z") or {}) - set(p["k"]):
+                if not p.get("noot") and not p.get("r"):
+                    fout(f"{waar} {p['u']}: {x['n']} {v['v']}: geen tekst van de vermelding, en niet gemerkt als voetnoot die de lezer niet toont")
+                elif set(p["k"]) != set(p["k"] if p.get("noot") else p["r"]) or set(p.get("z") or {}) - set(p["k"]):
                     fout(f"{waar} {p['u']}: {x['n']} {v['v']}: aantal en tekst noemen niet dezelfde talen")
     return uit, noten
 

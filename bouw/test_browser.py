@@ -26,7 +26,7 @@ Per pagina, op desktop (1280 px, licht) en telefoon (390 px, donker):
     hun grondslag, in de taal van de tekst, en opent de link de handeling;
   - ETSI-normen: de knop per handeling en per artikel of bijlage staat er met het juiste aantal, en nergens anders; het paneel toont in het
     Engels, het Nederlands en EN+NL de nummers, versies, titels, adressen en vindplaatsen uit de gegevens; elke vindplaats springt naar
-    die vermelding in beeld; zoeken op een nummer vindt ook een andere schrijfwijze ("119 472 -2"), evenveel als in de gegevens geteld;
+    die vermelding in beeld, ook als het adres al op dat artikel of die bijlage stond; zoeken op een nummer vindt ook een andere schrijfwijze ("119 472 -2"), evenveel als in de gegevens geteld;
   - begrippenkaart en verbandenpagina: elke link naar een leesversie wijst naar een eenheid die bestaat.
 Verzoeken naar andere hosts (de bezoekersteller) worden geblokkeerd. Elke fout is een FOUT; de site gaat niet online.
 """
@@ -375,8 +375,8 @@ ES_PANEEL_JS = """k => { const b = document.querySelector(`.esk[data-k="${CSS.es
     normen: [...document.querySelectorAll('#pbody .es')].map(x => ({n: x.querySelector('h4').textContent, titels: [...x.querySelectorAll('.est')].map(t => t.lang + ':' + t.textContent),
       v: [...x.querySelectorAll('.esv')].map(v => { const a = v.querySelector('a.ext'); return [v.dataset.v, v.querySelector('.esn').firstChild.textContent.trim(), a ? a.getAttribute('href') + ' ' + a.target + ' ' + a.rel : '', links(v, '.esps a'), v.querySelector('.esps').textContent]; }),
       elders: [...x.querySelectorAll('.eso .esg')].flatMap(g => [...g.querySelectorAll('a')].map(a => [g.querySelector('.esw').textContent, a.getAttribute('href').slice(1), a.getClientRects().length > 0]))}))}; }"""
-# een klik op de zoveelste vindplaats: de gemarkeerde tekst (CSS-highlight es), wat erna staat en of hij in beeld is
-ES_SPRONG_JS = """async i => { document.querySelectorAll('#pbody .esv .esps a')[i].click(); await new Promise(r => setTimeout(r, 0));
+# een klik op de zoveelste vindplaats, en na het wachten (ms): de gemarkeerde tekst (CSS-highlight es), wat erna staat en of hij in beeld is
+ES_SPRONG_JS = """async ([i, wacht]) => { document.querySelectorAll('#pbody .esv .esps a')[i].click(); await new Promise(r => setTimeout(r, wacht));
   const hl = CSS.highlights.get('es'); if (!hl) return null;
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   return [...hl].map((g, j) => { const b = g.getBoundingClientRect(), na = document.createRange(), blok = g.endContainer.parentElement.closest('p,td,th,h3,span[lang]'); na.setStart(g.endContainer, g.endOffset); na.setEndAfter(blok.lastChild);
@@ -405,6 +405,20 @@ def etsi(page, waar, d, h, taal, scherm):
     geen = {"en": "no version number", "nl": "zonder versienummer"}[ui]
     label = lambda v: f"V{v}" if v else geen
     top = max(per, key=lambda a: len(per[a]), default=None)
+    los = lambda t: " ".join(t.split())
+    def springt(i, n, v, q, wacht=0, geval=""):
+        """Vindplaats i van het open paneel springt naar de juiste vermelding, en die is (ook na het wachten) in beeld."""
+        g = page.evaluate(ES_SPRONG_JS, [i, wacht])
+        ETSI["vindplaatsen"] += 1
+        if q.get("noot"):
+            if g is not None or page.evaluate("() => location.hash.slice(1)") != f"{h['id']}/{q['u']}":
+                fout(waar, f"{n} V{v} in een voetnoot: de link gaat niet gewoon naar {q['u']}")
+            return
+        talen = [t for t in (("en", "nl") if taal == "ennl" else (taal,)) if t in q["r"]]
+        if g is None or [x["taal"] for x in g] != talen or any(los(x["t"]) != los(q["r"][x["taal"]]) or x["plek"] != f"{h['id']}/{q['u']}" or not x["zicht"] for x in g):
+            fout(waar, f"vindplaats van {n} {label(v)} in {q['u']}{geval} springt naar {g}, verwacht {q['r']}")
+        elif not v and any(re.match(r"\s*,?\s*\(?(?:v|version |versie )\.?\s?\d+\.\d+\.\d+", x["na"], re.I) or re.match(r"-\d", x["na"].strip()) for x in g):
+            fout(waar, f"vindplaats van {n} zonder versie in {q['u']}{geval} springt naar een vermelding met een versie: {g}")
     for eenheid in [None] + ([top.split("/", 1)[1]] if top else []):
         mijn = [(x, [(v, [q for q in v["p"] if eenheid in (None, q["u"])]) for v in x["v"]]) for x in normen]
         mijn = [(x, [(v, p) for v, p in vs if p]) for x, vs in mijn]
@@ -441,18 +455,7 @@ def etsi(page, waar, d, h, taal, scherm):
         plekken = [(x["n"], v["v"], q) for x, vs in mijn for v, p in vs for q in p]
         doen = [] if eenheid else list(enumerate(plekken)) if scherm == "desktop" else [next((i, q) for i, q in enumerate(plekken) if not q[2].get("noot"))]
         for i, (n, v, q) in doen:
-            g = page.evaluate(ES_SPRONG_JS, i)
-            ETSI["vindplaatsen"] += 1
-            if q.get("noot"):
-                if g is not None or page.evaluate("() => location.hash.slice(1)") != f"{h['id']}/{q['u']}":
-                    fout(waar, f"{n} V{v} in een voetnoot: de link gaat niet gewoon naar {q['u']}")
-                continue
-            talen = [t for t in (("en", "nl") if taal == "ennl" else (taal,)) if t in q["r"]]
-            los = lambda t: " ".join(t.split())
-            if g is None or [x["taal"] for x in g] != talen or any(los(x["t"]) != los(q["r"][x["taal"]]) or x["plek"] != f"{h['id']}/{q['u']}" or not x["zicht"] for x in g):
-                fout(waar, f"vindplaats van {n} {label(v)} in {q['u']} springt naar {g}, verwacht {q['r']}")
-            elif not v and any(re.match(r"\s*,?\s*\(?(?:v|version |versie )\.?\s?\d+\.\d+\.\d+", x["na"], re.I) or re.match(r"-\d", x["na"].strip()) for x in g):
-                fout(waar, f"vindplaats van {n} zonder versie in {q['u']} springt naar een vermelding met een versie: {g}")
+            springt(i, n, v, q)
         dicht = scherm == "telefoon" and doen
         if page.evaluate("() => document.body.classList.contains('panel-open')") == bool(dicht):
             fout(waar, f"paneel {knop}: na een vindplaats {'nog open op de telefoon' if dicht else 'niet meer open'}")
@@ -460,6 +463,18 @@ def etsi(page, waar, d, h, taal, scherm):
             page.keyboard.press("Escape")
         if page.evaluate("() => document.body.classList.contains('panel-open') || !!document.querySelector('.esk[aria-expanded=true]')"):
             fout(waar, f"paneel {knop} sluit niet")
+    # Het adres staat al op de eenheid (dan komt er geen hashchange): de laatste vindplaats en daarna de eerste, meteen na het openen. Het
+    # paneel houdt bij openen en sluiten 400 ms de leesplek vast; na 600 ms moet de vermelding er nog staan. Desktop: alleen in het Engels.
+    if top and (scherm == "telefoon" or taal == "en"):
+        uid = top.split("/", 1)[1]
+        hier = [(i, y) for i, y in enumerate((x["n"], v["v"], q) for x in normen for v in x["v"] for q in v["p"] if q["u"] == uid) if not y[2].get("noot")]
+        page.evaluate("async a => { location.hash = '#'; await new Promise(r => setTimeout(r, 50)); location.hash = '#' + a; await new Promise(r => setTimeout(r, 150)); }", top)
+        for nr, (i, y) in enumerate([hier[-1], hier[0]] if len(hier) > 1 else hier):
+            if nr == 0 or scherm == "telefoon":
+                page.evaluate(ES_PANEEL_JS, f"e:{top}")
+            springt(i, *y, wacht=600, geval=" (adres stond er al op)")
+            ETSI["sprongen op hetzelfde adres"] += 1
+        page.keyboard.press("Escape")
     if scherm == "desktop" and taal != "ennl":
         etsi_zoeken(page, waar, h, taal)
 

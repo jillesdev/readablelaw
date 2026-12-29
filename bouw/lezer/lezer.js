@@ -1022,6 +1022,7 @@ function naarVermelding(doel) {
 function gaVermelding(a) {
   const [hid, n, v, u, noot] = a.dataset.es.split('|'), x = ((ACTS[hid] || {}).etsi || []).find(y => y.n === n), w = x && x.v.find(y => y.v === v);
   ESDOEL = (w && w.p.find(p => p.u === u && String(p.noot || 0) === noot)) || null;
+  RL.plekLos();   // het paneel houdt bij openen en sluiten de leesplek nog even vast; staat het adres er al, dan maakt geen hashchange dat los
   const hs = a.getAttribute('href'); if (decodeURIComponent(location.hash) === hs) ga(hs); else location.hash = hs;
 }
 function toonVerw(knop) {
