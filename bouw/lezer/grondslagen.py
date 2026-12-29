@@ -8,7 +8,7 @@ koppeling en een melding. bouw/test_uitvoeringshandelingen.py controleert dit me
 """
 import re
 
-EINDE = re.compile(r"(Whereas|Overwegende|HAS ADOPTED|HAVE ADOPTED|HEEFT|HEBBEN)\b")   # hier houdt de aanhef op
+EINDE = re.compile(r"([Ww]hereas|[Oo]verwegende|HAS ADOPTED|HAVE ADOPTED|HEEFT|HEBBEN)\b")   # hier houdt de aanhef op; kleine letter: 2022/480
 # soort handeling aan het begin van de zin; het Nederlandse "Gezien" ontbreekt soms in de bron (2026/2099)
 BEGIN = {"en": re.compile(r"^Having regard to (?:Council )?(?:(?:Delegated|Implementing) )?(Regulation|Directive)\b"),
          "nl": re.compile(r"^(?:Gezien )?(?:de )?(?:(?:Gedelegeerde |Uitvoerings)?([Vv]erordening|[Rr]ichtlijn))\b")}
@@ -30,26 +30,26 @@ def aanhef(s):
         uit.append(t)
     return []
 
+def wet_van(z, hoofd):
+    """De hoofdtekst die een zin als eerste noemt, of None."""
+    nr = re.search(r"\d+/\d+", z)
+    return next((c for c in hoofd if nr and nr.group() in (f"{c[1:5]}/{int(c[6:])}", f"{int(c[6:])}/{c[1:5]}")), None)
+
 def grondslagen_in(zinnen, taal, hoofd):
     """{celex hoofdtekst: letterlijke grondslag} uit de zinnen van een aanhef. Een wet die zonder "met name" /
     "in particular" wordt genoemd, krijgt geen grondslag."""
     uit = {}
     for z in zinnen:
         m = BEGIN[taal].match(z)
-        nr = re.search(r"\d+/\d+", z) if m else None
-        if not nr:
+        c = wet_van(z, hoofd) if m else None
+        if not c or c[5] != ("L" if m.group(1).lower() in ("directive", "richtlijn") else "R"):
             continue
-        soort = "L" if m.group(1).lower() in ("directive", "richtlijn") else "R"
-        for c in hoofd:
-            j, s, n = c[1:5], c[5], int(c[6:])
-            if s != soort or nr.group() not in (f"{j}/{n}", f"{n}/{j}"):
-                continue
-            plekken = list(NAMELIJK[taal].finditer(z))
-            if not plekken:
-                continue
-            g = z[plekken[-1].end():].strip(" ,;.")
-            g = re.sub(r",? thereof$", "", g).strip(" ,;.")
-            uit[c] = f"{uit[c]}; {g}" if c in uit else g
+        plekken = list(NAMELIJK[taal].finditer(z))
+        if not plekken:
+            continue
+        g = z[plekken[-1].end():].strip(" ,;.")
+        g = re.sub(r",? thereof$", "", g).strip(" ,;.")
+        uit[c] = f"{uit[c]}; {g}" if c in uit else g
     return uit
 
 def artikelen(g, taal):
@@ -90,20 +90,29 @@ def artikelen(g, taal):
 def koppel(handelingen, aanheffen, meldingen):
     """Zet op elke andere handeling "grond" (per hoofdtekst de letterlijke grondslag in beide talen) en op elk
     artikel van de hoofdtekst "uh" (de handelingen die het noemen, in de volgorde van de pagina).
-    aanheffen: {celex: {"en": [...], "nl": [...]}}."""
+    aanheffen: {celex: {"en": [...], "nl": [...]}}.
+    LET OP als de aanhef niet te lezen is, of als er na "met name" bij de hoofdtekst geen artikel zeker te lezen is.
+    Noemt de aanhef de hoofdtekst niet, of zonder artikel, dan is er geen koppeling en een gewone melding."""
     hoofd = {h["celex"]: h for h in handelingen if h["hoofd"]}
     for h in handelingen:
         if h["hoofd"]:
             continue
         g = {t: grondslagen_in(aanheffen[h["celex"]][t], t, hoofd) for t in ("en", "nl")}
-        grond, raak = {}, False
+        for t in ("en", "nl"):
+            zinnen = aanheffen[h["celex"]][t]
+            if not zinnen:
+                meldingen.append(f"LET OP: {h['celex']}: aanhef niet te lezen ({t})")
+            for z in zinnen:   # de hoofdtekst met een artikel, in een zin die BEGIN niet kent
+                if NAMELIJK[t].search(z) and wet_van(z, hoofd) and wet_van(z, hoofd) not in g[t]:
+                    meldingen.append(f"LET OP: {h['celex']}: grondslag niet herkend ({t}): {z[:120]}")
+        grond = {}
         for c, wet in hoofd.items():
             tekst = {t: g[t].get(c) for t in ("en", "nl")}
             if not any(tekst.values()):
                 continue
             art = {t: artikelen(tekst[t], t) if tekst[t] else [] for t in ("en", "nl")}
             for t in ("en", "nl"):
-                if art[t] is None:
+                if tekst[t] and not art[t]:
                     meldingen.append(f"LET OP: {h['celex']}: grondslag niet zeker te lezen ({t}): {tekst[t]}")
                     art[t] = []
             anders = sorted(set(art["en"]) ^ set(art["nl"]))
@@ -120,8 +129,7 @@ def koppel(handelingen, aanheffen, meldingen):
                     continue
                 e.setdefault("uh", []).append(h["id"])
                 grond[wet["id"]] = tekst
-                raak = True
         if grond:
             h["grond"] = grond
-        if not raak:
-            meldingen.append(f"LET OP: {h['celex']}: geen artikel van de hoofdtekst als grondslag gevonden in de aanhef")
+        elif all(aanheffen[h["celex"]].values()) and not any(g.values()):
+            meldingen.append(f"{h['celex']}: de aanhef noemt geen artikel van de hoofdtekst als grondslag")

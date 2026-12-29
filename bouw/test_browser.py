@@ -21,6 +21,9 @@ Per pagina, op desktop (1280 px, licht) en telefoon (390 px, donker):
     op de uitgebreide eIDAS-pagina, elk tabblad, elke handeling en het paneel met overwegingen;
   - het hulppaneel zegt wat automatisch is gecontroleerd en wat een inschatting is, zichtbaar zonder uitklappen: in de lezer in de taal
     van de interface, op de uitgebreide eIDAS-pagina in het Nederlands en het Engels. Wat er staat, past bij de pagina;
+  - bij elk artikel dat een uitvoeringshandeling in haar aanhef als grondslag noemt, staat de knop "Uitvoeringshandelingen" met het
+    juiste aantal, en bij geen ander artikel; bij het artikel met de meeste handelingen toont het paneel precies die handelingen met
+    hun grondslag, in de taal van de tekst, en opent de link de handeling;
   - begrippenkaart en verbandenpagina: elke link naar een leesversie wijst naar een eenheid die bestaat.
 Verzoeken naar andere hosts (de bezoekersteller) worden geblokkeerd. Elke fout is een FOUT; de site gaat niet online.
 """
@@ -261,6 +264,7 @@ def hulpblok(page, waar, talen, d=None):
     hs = d["handelingen"]
     # de woord-voor-woordvergelijking van test_tekst.py: niet voor Nederlandse wetgeving, een eigen consolidatie en Nederlandse bronnen zonder artikelnummers
     for klopt, zin in ((not any(x.get("bwb") for x in hs), {"nl": "de tekst van de artikelen, woord voor woord", "en": "the text of the articles, word for word"}[t]),
+                       (any(u.get("uh") for x in hs for u in x["eenheden"]), {"nl": "op de grondslag in haar aanhef", "en": "against the legal basis in its preamble"}[t]),
                        (any(x.get("eigen") for x in hs), {"nl": "behalve onze eigen consolidatie", "en": "except our own consolidation"}[t]),
                        (any(x.get("nl_ongelezen") for x in hs), {"nl": "(de Nederlandse tekst voor een deel)", "en": "(the Dutch text in part)"}[t])):
         if (zin in tekst) != klopt:
@@ -316,6 +320,47 @@ def eurlex_eidas(page, waar):
             page.evaluate("() => document.getElementById('optCons').click()")   # weer aan
     if n < 30:
         fout(waar, f"maar {n} EUR-Lex-links gecontroleerd")
+
+def uitvoeringshandelingen(page, waar, d, h, taal):
+    """De knop bij elk artikel met het juiste aantal; bij een artikel (dat met de meeste handelingen) het paneel, en de link naar de laatste handeling."""
+    uh = {f"{h['id']}/{u['id']}": u["uh"] for u in h["eenheden"] if u.get("uh")}
+    if not uh:
+        return
+    er = page.evaluate("() => Object.fromEntries([...document.querySelectorAll('article.u')].filter(a => a.querySelector('.abtns .uhk')).map(a => [a.id, a.querySelector('.uhk').textContent.trim()]))")
+    woord = {"en": "Implementing acts", "nl": "Uitvoeringshandelingen"}
+    ui = taal if taal != "ennl" else page.evaluate("() => document.documentElement.lang")
+    goed = {a: f"{woord[ui]} {len(x)}" for a, x in uh.items()}
+    if er != goed:
+        fout(waar, f"knop {woord[ui]}: {[(a, er.get(a), goed.get(a)) for a in sorted(er.keys() | goed.keys()) if er.get(a) != goed.get(a)][:4]} (artikel, op de pagina, verwacht)"); return
+    a = max(uh, key=lambda x: len(uh[x]))
+    r = page.evaluate("""a => { const b = document.getElementById(a).querySelector('.uhk'); b.click();
+      return {zicht: b.getClientRects().length > 0, open: document.body.classList.contains('panel-open') && b.getAttribute('aria-expanded') === 'true',
+        rijen: [...document.querySelectorAll('#pbody .rf')].map(x => [x.querySelector('a').getAttribute('href').slice(1), x.querySelector('a').textContent, [...x.querySelectorAll('.rfs')].map(y => [y.lang, y.textContent])])}; }""", a)
+    per = {x["id"]: x for x in d["handelingen"]}
+    kop = {"en": "Legal basis according to the preamble: ", "nl": "Grondslag volgens de aanhef: "}
+    verwacht = {i: [[t, kop[t] + per[i]["grond"][h["id"]][t]] for t in (("en", "nl") if taal == "ennl" else (taal,))] for i in uh[a]}
+    if not r["zicht"] or not r["open"] or len(r["rijen"]) != len(verwacht) or {i: g for i, _, g in r["rijen"]} != verwacht:
+        fout(waar, f"paneel bij {a} (zichtbaar {r['zicht']}, open {r['open']}) toont {r['rijen'][:3]}, verwacht {list(verwacht.items())[:3]}"); return
+    for i, naam, _ in r["rijen"]:   # de naam noemt het nummer, ook als dat in de titel van de bron ontbreekt (2019/419 NL)
+        jaar, nr = per[i]["celex"][1:5], str(int(per[i]["celex"][6:]))
+        if not re.search(rf"\b(?:{jaar}/{nr}|{nr}/{jaar})\b", naam):
+            fout(waar, f"paneel bij {a}: '{naam}' noemt het nummer van {i} niet")
+    page.keyboard.press("Escape")
+    if page.evaluate("a => document.body.classList.contains('panel-open') || document.getElementById(a).querySelector('.uhk').getAttribute('aria-expanded') !== 'false'", a):
+        fout(waar, f"Escape sluit het paneel bij {a} niet")
+    page.evaluate("a => { document.getElementById(a).querySelector('.uhk').click(); [...document.querySelectorAll('#pbody .rf a')].pop().click(); }", a)
+    for doel in (r["rijen"][-1][0], h["id"]):   # de handeling, en terug naar de wet
+        if doel == h["id"]:
+            page.evaluate("h => { location.hash = '#' + h; }", doel)
+        try:
+            page.wait_for_function("h => { const a = document.querySelector('article.u'); return a && a.id.startsWith(h + '/'); }", arg=doel, timeout=15000)
+        except Exception:
+            fout(waar, f"de link in het paneel bij {a} opent {doel} niet")
+    if page.evaluate("() => { const x = document.querySelector('.panel .x'); if (document.body.classList.contains('panel-open')) x.click(); return document.body.classList.contains('panel-open'); }"):
+        fout(waar, "het paneel sluit niet met het kruisje")
+    UITVOERING[waar.split()[0]] += 1
+
+UITVOERING = Counter()   # gecontroleerde panelen per pagina
 
 def lezer_controle(page, waar, d, scherm):
     hids = [h["id"] for h in d["handelingen"]]
@@ -375,6 +420,7 @@ def lezer_controle(page, waar, d, scherm):
                 b = page.evaluate(BREEDTE_JS)
                 if b:
                     fout(f"{waar} {hid} {scherm} {taal}", f"pagina {b['breed']} px breed op een scherm van {b['scherm']} px: {'; '.join(b['te'])}")
+            uitvoeringshandelingen(page, f"{waar} {hid} {scherm} {taal}", d, handeling, taal)
         kies_taal(page, "en")
     # inhoudsopgave: elke link naar een artikel van deze pagina bestaat in de gegevens
     ids = {f"{h['id']}/{u['id']}" for h in d["handelingen"] for u in h["eenheden"]} | set(hids)
@@ -473,6 +519,7 @@ def main():
     if "nis2" in [p[0] for p in paginas] and not BIJLAGEN["nis2"]:
         fout("nis2", "geen enkel artikel uit de bijlage bij Aanbeveling 2003/361 gevonden: de controle zelf werkt niet meer")
     print(f"  artikelen uit de bijlage van een ander document: {sum(BIJLAGEN.values())} plekken gecontroleerd")
+    print(f"  uitvoeringshandelingen bij het artikel: {sum(UITVOERING.values())} keer het paneel gecontroleerd op {len(UITVOERING)} pagina's")
     print(f"test_browser: {n} pagina's geladen (desktop en telefoon), {len(FOUTEN)} fout(en)")
     return 1 if FOUTEN else 0
 
