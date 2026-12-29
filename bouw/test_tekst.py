@@ -10,6 +10,8 @@ Vergeleken worden woorden (letters en cijfers), zonder hoofdletters, leestekens 
   - voetnoten en voetnootverwijzingen ( (1), {fn:1} ), consolidatietekens (►M1, ◄, ▼) en de labels van punten (a), (i);
   - eenheden van een eigen consolidatie (die wijken bewust af van de bron, zie wijzigen.py) en geschrapte eenheden;
   - Nederlandse wetgeving (andere bron, eigen controle).
+Ook andersom: een artikel of bijlage met tekst in de bron dat niet op de pagina staat, is een FOUT. Een eenheid op de pagina die niet
+in de bron is terug te vinden, komt als LET OP in het verslag en telt mee onder "niet vergeleken"; niets valt stil weg.
 Een verschil is een FOUT (de site gaat niet online), tenzij het in bouw/test_tekst_uitzonderingen.json staat met een
 reden. Het verslag noemt per eenheid de ontbrekende en de extra woorden.
 """
@@ -170,6 +172,14 @@ def verschil(bw, pw, weg):
     extra_set = [w for w in extra if w not in set(bw)]
     return mist, extra, mist_set, extra_set
 
+def bronsleutel(u, bt):
+    """Onder welk id de eenheid van de pagina in de bron staat, of None. Een enige bijlage heet op de pagina 'annex', in de bron anx_1."""
+    if u["id"] in bt:
+        return u["id"]
+    return "annex-1" if u["id"] == "annex" and "annex-1" in bt else None
+
+NIET = {}   # soort -> aantal eenheden (per taal) dat niet is vergeleken
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
     cfg = json.load(open(os.path.join(HOOFD, "site.json"), encoding="utf-8"))
@@ -197,17 +207,30 @@ def main():
                     b = b and os.path.join(alle, os.path.basename(b))
                 bt = bron(b) if b and os.path.exists(b) else None
                 # de hulp zegt welke artikelen worden vergeleken (hulpHtml in lezer.js); een artikel dat stil buiten de vergelijking valt, maakt dat onwaar
-                los = [u["id"] for u in h["eenheden"] if u["id"].startswith("art-") and u.get(taal) and not (u.get("weg") or u.get("off") or u.get("nieuw")) and u["id"] not in (bt or {})]
-                if los and not (taal == "nl" and h.get("nl_ongelezen")):
-                    print(f'LET OP test_tekst: {l["map"]} {h.get("kort")} {taal}: {len(los)} artikelen niet vergeleken ({" ".join(los[:5])}), maar de hulp zegt van wel')
+                mee = [u for u in h["eenheden"] if not (u.get("weg") or u.get("off") or u.get("nieuw"))]
+                sleutel = {u["id"]: bronsleutel(u, bt or {}) for u in h["eenheden"]}
+                los = [u for u in mee if u.get(taal) and not sleutel[u["id"]]]
+                for soort, us in (("in een besluit zonder artikelen", [u for u in los if u.get("tekst")]),
+                                  ("in een Nederlandse bron zonder artikelnummers", [u for u in los if not u.get("tekst") and taal == "nl" and h.get("nl_ongelezen")])):
+                    if us:
+                        NIET[soort] = NIET.get(soort, 0) + len(us)
+                    los = [u for u in los if u not in us]
+                if los:
+                    NIET["onverwacht"] = NIET.get("onverwacht", 0) + len(los)
+                    print(f'LET OP test_tekst: {l["map"]} {h.get("kort")} {taal}: {len(los)} artikelen of bijlagen niet vergeleken ({" ".join(u["id"] for u in los[:5])}), maar de hulp zegt van wel')
                 if not bt:
                     continue
-                for u in h["eenheden"]:
-                    if u.get("weg") or u.get("off") or u.get("nieuw") or u["id"] not in bt:
+                for k in bt.keys() - set(sleutel.values()):   # in de bron, niet op de pagina
+                    if woorden(bt[k]):
+                        w = woorden(bt[k])
+                        rapport.append({"m": l["map"], "h": h.get("kort"), "u": k, "taal": taal, "bron": len(w), "mist": w, "extra": [], "ms": w, "es": []})
+                for u in mee:
+                    if not sleutel[u["id"]]:
                         continue
-                    bw = woorden(bt[u["id"]])
+                    tekst = bt[sleutel[u["id"]]]
+                    bw = woorden(tekst)
                     weg = labels(u, taal)
-                    if re.search(r"\{(?:fn|noot):", json.dumps(u.get(taal), ensure_ascii=False)) or VOETNOOT.search(bt[u["id"]]):
+                    if re.search(r"\{(?:fn|noot):", json.dumps(u.get(taal), ensure_ascii=False)) or VOETNOOT.search(tekst):
                         weg |= {str(i) for i in range(1, 100)}   # voetnootnummers staan op de pagina en in de bron anders
                     mist, extra, ms, es = min((verschil(bw, woorden(paginatekst(u, taal, t)), weg) for t in (True, False)),
                                               key=lambda v: len(v[0]) + len(v[1]))
@@ -237,7 +260,8 @@ def verslag():
         print(f)
     for k in oud:
         print(f"LET OP test_tekst: uitzondering '{k}' komt niet meer voor; haal hem weg uit test_tekst_uitzonderingen.json")
-    print(f"test_tekst: {len(r)} artikelen en bijlagen vergeleken met de bron, {len(fouten)} fout(en), {bekend} bekend (test_tekst_uitzonderingen.json)")
+    print(f"test_tekst: {len(r)} artikelen en bijlagen vergeleken met de bron, {len(fouten)} fout(en), {bekend} bekend (test_tekst_uitzonderingen.json)"
+          + (f'; niet vergeleken: {", ".join(f"{n} {s}" for s, n in NIET.items())}' if NIET else ""))
     return 1 if fouten else 0
 
 if __name__ == "__main__":

@@ -956,6 +956,23 @@ def etsi_nazoeken_bij_een_storing():
                                      lambda n, v: None if n == "EN 319 999" else {"titel": "Nieuw", "url": "https://y", "v": {x: None for x in v}}), True)
         gelijk(etsi_nazoeken.lees(pad), {"EN 319 401": {**rij, "v": {**rij["v"], "1.2.1": None}}, "EN 319 999": None})
 
+@geval
+def bijlage_met_een_cijfer_als_nummer():
+    """2019/419: bijlage 1 heet in de bron anx_1 en kreeg in het Engels 'annex' en in het Nederlands 'annex-1'; de pagina toonde geen Nederlandse tekst (29 december 2026)."""
+    from koppelen import koppel
+    b = lambda i, n: {"id": i, "num": n, "annex": True, "paras": [{"n": None, "k": "p", "b": [[seg("x")]]}]}
+    uit, m = koppel([b("annex", "1"), b("annex-2", "2")], [b("annex", "1"), b("annex-2", "2")])
+    gelijk(([u["id"] for u in uit], m), (["annex", "annex-2"], []))
+    uit, m = koppel([b("annex", "1")], [b("annex-2", "2")])      # geen bijlage met dat nummer: melden, niet gokken
+    gelijk((uit[0]["id"], len(m)), ("annex-1", 1))
+
+@geval
+def enige_bijlage_in_de_tekstvergelijking():
+    """test_tekst.py sloeg een enige bijlage over: 'annex' op de pagina, 'annex-1' in de bron (29 december 2026)."""
+    from test_tekst import bronsleutel
+    gelijk([bronsleutel({"id": i}, bt) for i, bt in (("annex", {"annex-1": ""}), ("annex", {"annex": "", "annex-1": ""}), ("annex-2", {"annex-1": ""}), ("annex", {"annex-I": ""}), ("art-1", {"art-1": ""}))],
+           ["annex-1", "annex", None, None, "art-1"])
+
 def main():
     fout = 0
     for f in GEVALLEN:
