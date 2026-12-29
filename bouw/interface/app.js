@@ -449,7 +449,7 @@ document.addEventListener('click', e => {
     if (href === '#') { e.preventDefault(); return; }
     document.body.classList.remove('toc-open');
     if (window.innerWidth <= 1340 && x.closest('#panel')) closePanel();
-    if (href === location.hash) { e.preventDefault(); route(); }
+    if (href === location.hash) { e.preventDefault(); RL.plekLos(); route(); }   // geen hashchange: zelf de leesplek loslaten die het paneel bij sluiten vasthoudt
   }
 });
 

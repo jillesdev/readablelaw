@@ -27,6 +27,10 @@ Per pagina, op desktop (1280 px, licht) en telefoon (390 px, donker):
   - ETSI-normen: de knop per handeling en per artikel of bijlage staat er met het juiste aantal, en nergens anders; het paneel toont in het
     Engels, het Nederlands en EN+NL de nummers, versies, titels, adressen en vindplaatsen uit de gegevens; elke vindplaats springt naar
     die vermelding in beeld, ook als het adres al op dat artikel of die bijlage stond; zoeken op een nummer vindt ook een andere schrijfwijze ("119 472 -2"), evenveel als in de gegevens geteld;
+  - gewoon zoeken vindt elke plaats: de drie woorden die het vaakst voorkomen (en "ETSI") geven in de hoofdtekst evenveel treffers als er op
+    de pagina staan, in het Engels en het Nederlands;
+  - een link in het zijpaneel ("Verwezen vanuit", "Overwegingen", "Ook bij") springt ook als het adres al op die plek staat, op desktop en
+    telefoon, in de lezer en op de uitgebreide eIDAS-pagina;
   - begrippenkaart en verbandenpagina: elke link naar een leesversie wijst naar een eenheid die bestaat.
 Verzoeken naar andere hosts (de bezoekersteller) worden geblokkeerd. Elke fout is een FOUT; de site gaat niet online.
 """
@@ -528,6 +532,51 @@ def etsi_zoeken(page, waar, h, taal):
                 ETSI["andere schrijfwijze"] += 1
     page.evaluate("() => { const i = document.getElementById('ga'); i.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true})); }")
 
+ZOEKEN, SPRONG = Counter(), Counter()   # gecontroleerde zoekopdrachten per pagina, en sprongen per soort link
+
+# een zoekopdracht via het zoekveld; daarna, zonder de markeringen, zelf geteld per stuk tekst dat de lezer doorzoekt
+ZOEK_JS = """() => { const veld = document.getElementById('ga'), toets = k => veld.dispatchEvent(new KeyboardEvent('keydown', {key: k, bubbles: true}));
+  const stukken = () => { const uit = [], w = document.createTreeWalker(document.getElementById('main'), 4); while (w.nextNode()) if (!w.currentNode.parentElement.closest('.pop,button,summary,.sbar')) uit.push(w.currentNode.data.toLowerCase()); return uit; };
+  const per = new Map(); stukken().forEach(t => (t.match(/[a-z]{5,}/g) || []).forEach(x => per.set(x, (per.get(x) || 0) + 1)));
+  return [...[...per].sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]), 'ETSI'].map(q => { veld.value = q; toets('Enter');
+    const n = document.querySelectorAll('mark.zk').length; toets('Escape');
+    return [q, n, stukken().reduce((k, t) => k + t.split(q.toLowerCase()).length - 1, 0)]; }); }"""
+
+def zoeken(page, waar):
+    for q, n, telling in page.evaluate(ZOEK_JS):
+        ZOEKEN[waar.split()[0]] += bool(telling)
+        if n != telling:
+            fout(waar, f"zoeken op '{q}' geeft {n} treffers, op de pagina staan er {telling}")
+
+# knop -> paneel -> link, terwijl het adres al op het doel van die link staat; 700 ms later moet het doel in beeld zijn
+SPRONG_JS = """async ([knop, link, max, begin]) => { const wacht = ms => new Promise(r => setTimeout(r, ms)), uit = [];
+  for (const k of [...document.querySelectorAll(knop)].filter(x => x.getClientRects().length)) {
+    if (uit.length >= max) break;
+    const zoek = () => [...document.querySelectorAll('#pbody ' + link)].find(a => a.getClientRects().length && a.getAttribute('href').startsWith(begin) && a.getAttribute('href').length > 1);
+    k.scrollIntoView({block: 'center'}); k.click(); let a = zoek();
+    if (!a) { document.getElementById('pclose').click(); continue; }
+    const h = decodeURIComponent(a.getAttribute('href')); document.getElementById('pclose').click();
+    location.hash = h; await wacht(150);
+    const k2 = document.contains(k) ? k : null; if (!k2 || !k2.getClientRects().length) continue;
+    document.querySelectorAll('main details').forEach(d => { if (!d.contains(k2)) d.open = false; });
+    k2.scrollIntoView({block: 'center'}); k2.click(); a = zoek(); if (!a || decodeURIComponent(a.getAttribute('href')) !== h) { uit.push([h, 'de link is er niet meer']); continue; }
+    a.click(); await wacht(700);
+    const el = document.getElementById(h.slice(1)), r = el && el.getBoundingClientRect();
+    uit.push([h, !el ? 'het doel bestaat niet' : r.height > 0 && r.top >= 0 && r.top < innerHeight - 20 ? '' : `het doel staat op ${Math.round(r.top)} px, hoogte ${Math.round(r.height)}`]);
+    if (document.body.classList.contains('panel-open')) document.getElementById('pclose').click();
+  }
+  return uit; }"""
+
+def sprongen(page, waar, soorten, max_=1, begin="#"):
+    """begin: alleen links die zo beginnen, in de lezer die binnen dezelfde handeling."""
+    for naam, knop, link in soorten:
+        for h, mis in page.evaluate(SPRONG_JS, [knop, link, max_, begin]):
+            SPRONG[naam] += 1
+            if mis:
+                fout(waar, f"link uit '{naam}' naar {h}, terwijl het adres daar al op staat: {mis}")
+
+LEZER_SPRONG = [("Verwezen vanuit", "button.verw", ".rf a"), ("Overwegingen", "button.owk", "a.own"), ("Ook bij", "button.owk", ".owr a:not(.own)")]
+
 def lezer_controle(page, waar, d, scherm):
     hids = [h["id"] for h in d["handelingen"]]
     # desktop: elke handeling in alle drie de talen; telefoon: hoofdtekst in alle talen (breedte), de rest in het Engels
@@ -588,6 +637,8 @@ def lezer_controle(page, waar, d, scherm):
                     fout(f"{waar} {hid} {scherm} {taal}", f"pagina {b['breed']} px breed op een scherm van {b['scherm']} px: {'; '.join(b['te'])}")
             uitvoeringshandelingen(page, f"{waar} {hid} {scherm} {taal}", d, handeling, taal)
             etsi(page, f"{waar} {hid} {scherm} {taal}", d, handeling, taal, scherm)
+            if i == 0 and scherm == "desktop" and taal != "ennl":
+                zoeken(page, f"{waar} {hid} {taal}")
         kies_taal(page, "en")
     # inhoudsopgave: elke link naar een artikel van deze pagina bestaat in de gegevens
     ids = {f"{h['id']}/{u['id']}" for h in d["handelingen"] for u in h["eenheden"]} | set(hids)
@@ -595,6 +646,11 @@ def lezer_controle(page, waar, d, scherm):
                    if h and "/" in h and h not in ids and not any(h.startswith(i + "-") for i in ids)})
     if dood:
         fout(f"{waar} {scherm}", f"{len(dood)} links in de inhoudsopgave zonder artikel: {' '.join(dood[:6])}")
+    # als laatste, want het laat een ander adres en een ander paneel achter
+    if next(h for h in d["handelingen"] if h["id"] == hids[0])["eenheden"]:
+        page.evaluate("h => { location.hash = '#' + h; }", hids[0])
+        page.wait_for_function("h => { const a = document.querySelector('article.u'); return a && a.id.startsWith(h + '/'); }", arg=hids[0], timeout=15000)
+        sprongen(page, f"{waar} {hids[0]} {scherm}", LEZER_SPRONG, begin=f"#{hids[0]}/")
 
 def gegevens_ids(map_):
     pad = os.path.join(SITE, map_, "index.html")
@@ -668,6 +724,8 @@ def main():
                         page.evaluate("t => document.querySelector(`button[data-lang='${t}']`).click()", t)
                         eidas_codes(page, f"{waar} {t}")
                     eurlex_eidas(page, waar)
+                if naam == "eidas":
+                    sprongen(page, waar, [("Verwezen vanuit (eIDAS uitgebreid)", "[data-refs]", "a[href^='#']")], 3)
                 elif naam in ("begrippen", "verbanden") and scherm == "desktop":
                     if naam == "begrippen":
                         page.locator("details").evaluate_all("ds => ds.forEach(d => d.open = true)")
@@ -689,6 +747,9 @@ def main():
     print(f"  uitvoeringshandelingen bij het artikel: {sum(UITVOERING.values())} keer het paneel gecontroleerd op {len(UITVOERING)} pagina's")
     if "eidas-regulation" in [p[0] for p in paginas] and not ETSI["andere schrijfwijze"]:
         fout("eidas-regulation", "geen enkel normnummer in een andere schrijfwijze gezocht: de controle zelf werkt niet meer")
+    if len(paginas) > 30 and not (sum(ZOEKEN.values()) > 100 and len(SPRONG) == 4):
+        fout("zoeken en springen", f"te weinig gecontroleerd ({sum(ZOEKEN.values())} zoekopdrachten, {dict(SPRONG)}): de controle zelf werkt niet meer")
+    print(f"  gewoon zoeken: {sum(ZOEKEN.values())} zoekopdrachten; sprong op hetzelfde adres: " + (", ".join(f"{n} uit '{k}'" for k, n in SPRONG.items()) or "geen"))
     print("  ETSI-normen: " + (", ".join(f"{n} {k}" for k, n in ETSI.items()) or "geen") + " gecontroleerd")
     print(f"test_browser: {n} pagina's geladen (desktop en telefoon), {len(FOUTEN)} fout(en)")
     return 1 if FOUTEN else 0

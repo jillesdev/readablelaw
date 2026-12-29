@@ -36,6 +36,7 @@ Leesbare versies van wetgeving op https://readablelaw.eu: de actuele tekst, wijz
 .venv/bin/python bouw/test_browser.py [MAP]      # elke pagina in de browser (Playwright, lokaal met Chrome), 2 minuten
 .venv/bin/python bouw/test_links.py [MAP]        # elke link: juiste wet en juist artikel; --stand legt het aantal links opnieuw vast
 .venv/bin/python bouw/test_definities.py [MAP]   # elk begrip met een stippellijn: geldt die definitie daar
+.venv/bin/python bouw/test_etsi.py [MAP] [--links]   # elke ETSI-norm, versie en vindplaats tegen de bron; --links vraagt elk adres op bij etsi.org
 python3 -m http.server 8765 --bind 127.0.0.1 -d site   # bekijken op http://localhost:8765
 ```
 

@@ -1078,9 +1078,9 @@ function tel() { const el = $('#zkTel'); if (el) el.textContent = ZK.q ? (ZK.tre
 function zoek(q, spring) {
   wisZoek(); if (q.length < 3) return;
   document.querySelectorAll('details.ow:not(.begr)').forEach(ow => vulOwBlok(HUIDIG, ow));
-  const re = zoekRe(q), norm = NORMNR.test(q);
+  const re = zoekRe(q);
   const w = document.createTreeWalker($('#main'), NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.pop,button,summary,.sbar') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
-  const knopen = []; while (w.nextNode()) { if (norm) re.lastIndex = 0; if (re.test(w.currentNode.data)) knopen.push(w.currentNode); }   // het patroon onthoudt zijn plaats: zonder terugzetten valt een korte tekst na een treffer weg (bij andere zoekopdrachten nog zo)
+  const knopen = []; while (w.nextNode()) { re.lastIndex = 0; if (re.test(w.currentNode.data)) knopen.push(w.currentNode); }   // het patroon onthoudt zijn plaats: zonder terugzetten valt een korte tekst na een treffer weg
   knopen.forEach(n => {
     const frag = document.createDocumentFragment(); let laatst = 0; re.lastIndex = 0; let m;
     while ((m = re.exec(n.data))) { frag.append(n.data.slice(laatst, m.index)); const mk = document.createElement('mark'); mk.className = 'zk'; mk.textContent = m[0]; frag.append(mk); ZK.treffers.push(mk); laatst = m.index + m[0].length; }
@@ -1125,6 +1125,7 @@ function ga(hash, schuif) {
     }
     if (!doel) doel = document.getElementById(`${h.id}/${m[2].replace(/-[^-]+$/, '')}`);
     if (doel) {
+      for (let d = doel.parentElement.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;   // een overweging in een dichtgeklapt blok
       const art = doel.closest('article.u') || doel;
       tocActief(art.id);
       if (schuif !== false) doel.scrollIntoView({ block: 'start' });
@@ -1151,9 +1152,12 @@ document.addEventListener('click', e => {
   if (tab) { location.hash = tab.dataset.h; return; }
   const tl = e.target.closest('#talen button');
   if (tl) { if (window.innerWidth <= 720) { zetTekst(RL.volgendeTaal(TEKST)); } else zetTekst(tl.dataset.t); return; }
-  if (e.target.closest('#pbody a') && window.innerWidth <= 720) closePanel();
+  const pa = e.target.closest('#pbody a');
+  if (pa && window.innerWidth <= 720) closePanel();
   const ea = e.target.closest('a[data-es]');
   if (ea && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); gaVermelding(ea); return; }
+  // staat het adres er al, dan komt er geen hashchange: zelf de vastgehouden leesplek loslaten en springen (ook naar een dichte overweging)
+  if (pa && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { const hs = pa.getAttribute('href') || ''; if (hs.length > 1 && hs[0] === '#' && decodeURIComponent(location.hash) === decodeURIComponent(hs)) { e.preventDefault(); RL.plekLos(); ga(hs); } }
   const an = e.target.closest('button.andertaal');
   if (an) { zetTekst(an.dataset.t); RL.plekLos(); volgende(1); return; }
   const tk = e.target.closest('button.tlk');
