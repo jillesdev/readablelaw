@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Browsertest: laadt elke pagina van de gebouwde site in een echte browser (Chromium, via Playwright).
 
-Gebruik: python3 bouw/test_browser.py [MAP ...]   (zonder MAP: alle pagina's; nodig: pip install playwright, en
-         lokaal Chrome of `python -m playwright install chromium`)
+Gebruik: python3 bouw/test_browser.py [MAP ...] [--deel K/N] [--telling PAD]
+         (zonder MAP: alle pagina's; nodig: pip install playwright, en lokaal Chrome of `python -m playwright install chromium`)
+  --deel K/N     alleen de pagina's van dat deel (verdeling.py). De workflow draait alle delen tegelijk. Controles over de hele site ("er
+                 is genoeg gezocht en gesprongen") kan een deel niet doen: test_verdeling.py doet ze daarna over de tellingen samen.
+  --telling PAD  schrijft op welke pagina's zijn geladen en hoeveel er is gecontroleerd (JSON)
 
 Per pagina, op desktop (1280 px, licht) en telefoon (390 px, donker):
   - geen JavaScript-fout en geen foutmelding in de console;
@@ -34,8 +37,9 @@ Per pagina, op desktop (1280 px, licht) en telefoon (390 px, donker):
   - begrippenkaart en verbandenpagina: elke link naar een leesversie wijst naar een eenheid die bestaat.
 Verzoeken naar andere hosts (de bezoekersteller) worden geblokkeerd. Elke fout is een FOUT; de site gaat niet online.
 """
-import functools, http.server, json, os, re, sys, threading
+import functools, http.server, json, os, re, sys, threading, time
 from collections import Counter
+import verdeling
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 HOOFD = os.path.dirname(HIER)
@@ -660,6 +664,11 @@ def lezer_controle(page, waar, d, scherm):
     if next(h for h in d["handelingen"] if h["id"] == hids[0])["eenheden"]:
         page.evaluate("h => { location.hash = '#' + h; }", hids[0])
         page.wait_for_function("h => { const a = document.querySelector('article.u'); return a && a.id.startsWith(h + '/'); }", arg=hids[0], timeout=15000)
+        # de lezer zet de knoppen "Verwezen vanuit" pas neer als de browser niets te doen heeft; zonder wachten sloeg de test die sprong soms stil over
+        try:
+            page.wait_for_function("() => document.querySelector('button.verw')", timeout=5000)
+        except Exception:
+            print(f"LET OP test_browser: {waar} {hids[0]} {scherm}: geen knop 'Verwezen vanuit', die sprong is niet gecontroleerd", flush=True)
         sprongen(page, f"{waar} {hids[0]} {scherm}", LEZER_SPRONG, begin=f"#{hids[0]}/")
 
 def gegevens_ids(map_):
@@ -695,16 +704,44 @@ def links_naar_leesversies(page, waar):
         fout(waar, f"{len(dood)} van {len(set(hrefs))} links wijzen naar een artikel dat niet bestaat: {' '.join(dood[:6])}")
     return len(set(hrefs))
 
+def telling(geladen):
+    """Wat er is gecontroleerd, als gewone gegevens: tellingen van een paar delen kunnen worden opgeteld (test_verdeling.py)."""
+    return {"geladen": geladen, "bijlagen": dict(BIJLAGEN), "uitvoering": dict(UITVOERING), "zoeken": dict(ZOEKEN), "sprong": dict(SPRONG), "etsi": dict(ETSI), "fouten": len(FOUTEN)}
+
+def zelfcontrole(paginas, t):
+    """Is er genoeg gecontroleerd? paginas: de namen waarover de telling t gaat. Geeft de fouten, en print de aantallen."""
+    uit = []
+    if "nis2" in paginas and not t["bijlagen"].get("nis2"):
+        uit.append(("nis2", "geen enkel artikel uit de bijlage bij Aanbeveling 2003/361 gevonden: de controle zelf werkt niet meer"))
+    print(f"  artikelen uit de bijlage van een ander document: {sum(t['bijlagen'].values())} plekken gecontroleerd")
+    print(f"  uitvoeringshandelingen bij het artikel: {sum(t['uitvoering'].values())} keer het paneel gecontroleerd op {len(t['uitvoering'])} pagina's")
+    if "eidas-regulation" in paginas and not t["etsi"].get("andere schrijfwijze"):
+        uit.append(("eidas-regulation", "geen enkel normnummer in een andere schrijfwijze gezocht: de controle zelf werkt niet meer"))
+    if len(paginas) > 30 and not (sum(t["zoeken"].values()) > 100 and len(t["sprong"]) == 4):
+        uit.append(("zoeken en springen", f"te weinig gecontroleerd ({sum(t['zoeken'].values())} zoekopdrachten, {t['sprong']}): de controle zelf werkt niet meer"))
+    print(f"  gewoon zoeken: {sum(t['zoeken'].values())} zoekopdrachten; sprong op hetzelfde adres: " + (", ".join(f"{n} uit '{k}'" for k, n in t["sprong"].items()) or "geen"))
+    print("  ETSI-normen: " + (", ".join(f"{n} {k}" for k, n in t["etsi"].items()) or "geen") + " gecontroleerd", flush=True)
+    return uit
+
 def main():
     from playwright.sync_api import sync_playwright
-    args = [a for a in sys.argv[1:] if not a.startswith("-")]
-    cfg = json.load(open(os.path.join(HOOFD, "site.json"), encoding="utf-8"))
-    paginas = [("start", ""), ("begrippen", "begrippen/"), ("verbanden", "verbanden/")] + \
-              [(l["map"], l["map"] + "/") for l in cfg["leesversies"]]
-    if args:
+    args = sys.argv[1:]
+    schrijf = args.pop(args.index("--telling") + 1) if "--telling" in args else None
+    deel = args.pop(args.index("--deel") + 1) if "--deel" in args else None
+    args = [a for a in args if not a.startswith("-")]
+    paginas = verdeling.paginas()
+    for a in args:
+        if a not in [p[0] for p in paginas]:
+            fout(a, "geen pagina van de site")
+    if deel:
+        k, n = map(int, deel.split("/"))
+        if not 1 <= k <= n:
+            sys.exit(f"Fout: deel {deel} bestaat niet")
+        args = verdeling.delen(n)[k - 1]
+    if args or deel:
         paginas = [p for p in paginas if p[0] in args]
     srv, basis = server()
-    n = 0
+    n, geladen, t0 = 0, [], time.time()
     with sync_playwright() as p:
         try:
             browser = p.chromium.launch()
@@ -748,20 +785,17 @@ def main():
                     fout(waar, m)
                 ctx.close()
                 n += 1
+                geladen.append([naam, scherm])
             print(f"  {naam}", flush=True)
         browser.close()
     srv.shutdown()
-    if "nis2" in [p[0] for p in paginas] and not BIJLAGEN["nis2"]:
-        fout("nis2", "geen enkel artikel uit de bijlage bij Aanbeveling 2003/361 gevonden: de controle zelf werkt niet meer")
-    print(f"  artikelen uit de bijlage van een ander document: {sum(BIJLAGEN.values())} plekken gecontroleerd")
-    print(f"  uitvoeringshandelingen bij het artikel: {sum(UITVOERING.values())} keer het paneel gecontroleerd op {len(UITVOERING)} pagina's")
-    if "eidas-regulation" in [p[0] for p in paginas] and not ETSI["andere schrijfwijze"]:
-        fout("eidas-regulation", "geen enkel normnummer in een andere schrijfwijze gezocht: de controle zelf werkt niet meer")
-    if len(paginas) > 30 and not (sum(ZOEKEN.values()) > 100 and len(SPRONG) == 4):
-        fout("zoeken en springen", f"te weinig gecontroleerd ({sum(ZOEKEN.values())} zoekopdrachten, {dict(SPRONG)}): de controle zelf werkt niet meer")
-    print(f"  gewoon zoeken: {sum(ZOEKEN.values())} zoekopdrachten; sprong op hetzelfde adres: " + (", ".join(f"{n} uit '{k}'" for k, n in SPRONG.items()) or "geen"))
-    print("  ETSI-normen: " + (", ".join(f"{n} {k}" for k, n in ETSI.items()) or "geen") + " gecontroleerd")
-    print(f"test_browser: {n} pagina's geladen (desktop en telefoon), {len(FOUTEN)} fout(en)")
+    t = telling(geladen)
+    for waar, wat in zelfcontrole([p[0] for p in paginas], t):
+        fout(waar, wat)
+    if schrijf:
+        with open(schrijf, "w", encoding="utf-8") as f:
+            json.dump({**t, "fouten": len(FOUTEN), "deel": deel}, f, ensure_ascii=False)
+    print(f"test_browser{' deel ' + deel if deel else ''}: {n} pagina's geladen (desktop en telefoon), {len(FOUTEN)} fout(en) ({time.time() - t0:.0f} s)")
     return 1 if FOUTEN else 0
 
 if __name__ == "__main__":

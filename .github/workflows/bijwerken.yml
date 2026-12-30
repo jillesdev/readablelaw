@@ -16,21 +16,21 @@ on:
     branches: [main]
     paths: ["bouw/**", "site.json", ".github/workflows/**"]
 
+# Vijf stappen: bouwen (met de snelle tests), testen (zes taken tegelijk op hetzelfde pakket), akkoord (is er niets overgeslagen, en is er iets
+# vast te leggen), vastleggen en publiceren. Die laatste twee draaien alleen op main en alleen als alles ervoor is geslaagd. Op een andere
+# branch heeft elke taak die draait alleen leesrechten.
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
+# main: een run tegelijk, de volgende wacht. Een proefrun op een andere branch heeft een eigen groep en houdt main niet op.
 concurrency:
-  group: bijwerken
+  group: ${{ github.ref == 'refs/heads/main' && 'bijwerken' || format('proef-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
   bouwen:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    outputs:
-      publiceren: ${{ steps.besluit.outputs.publiceren }}
     steps:
       - uses: actions/checkout@v4
 
@@ -39,9 +39,7 @@ jobs:
           python-version: "3.12"
 
       - name: Afhankelijkheden
-        run: |
-          pip install lxml beautifulsoup4 playwright
-          python -m playwright install --with-deps chromium
+        run: pip install lxml beautifulsoup4
 
       # De teksten van de vorige run terugzetten. Ophalen slaat bestanden over die er al zijn, en als
       # Cellar onbereikbaar is, bouwt de site met deze teksten (zie "LET OP" in het verslag).
@@ -54,57 +52,35 @@ jobs:
           key: teksten-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: teksten-
 
+      # verslag.py --draai: draait het script, bewaart uitvoer en duur, en stopt de taak bij een fout
       - name: Ophalen en bouwen
         run: |
-          set -o pipefail
           # Een push (alleen code) bouwt met de teksten uit de cache; de bron wordt alleen geraadpleegd
           # voor een wet die nieuw is of waarvan de configuratie veranderde. De geplande en de
           # handmatige run controleren alle bronnen.
           if [ "${{ github.event_name }}" = "push" ]; then OPHALEN=""; else OPHALEN="--ophalen"; fi
-          python3 bouw/bouw_alles.py $OPHALEN 2>&1 | tee bouwlog.txt
-          python3 bouw/site.py
-          # controle van de gebouwde site: een FOUT houdt de site offline, LET OP komt in het verslag
-          python3 bouw/test_leesversies.py 2>&1 | tee -a bouwlog.txt
-          # tekstvergelijking: elk artikel en elke bijlage woord voor woord tegen de bron; een FOUT houdt de site offline
-          python3 bouw/test_tekst.py 2>&1 | tee -a bouwlog.txt
-          # uitvoeringshandelingen bij het artikel: elke koppeling tegen de aanhef in de bron, in beide richtingen; een FOUT houdt de site offline
-          python3 bouw/test_uitvoeringshandelingen.py 2>&1 | tee -a bouwlog.txt
-          # ETSI-normen: elk nummer, elke versie en elke vindplaats tegen de bron, in beide richtingen; een FOUT houdt de site offline
-          python3 bouw/test_etsi.py 2>&1 | tee -a bouwlog.txt
-          # browsertest: elke pagina in Chromium op 1280 en 390 px, getoonde tekst tegen de gegevens; een FOUT houdt de site offline
-          python3 bouw/test_browser.py 2>&1 | tee -a bouwlog.txt
-          # linktest: gaat elke link naar de wet en het artikel dat de zin noemt, en verdwijnt er geen; een FOUT houdt de site offline.
-          # --bijhouden legt het aantal links alleen vast als er geen fout is
-          python3 bouw/test_links.py --bijhouden 2>&1 | tee -a bouwlog.txt
-          # definitietest: is elk woord met een definitiepopup echt dat begrip; een FOUT houdt de site offline
-          python3 bouw/test_definities.py 2>&1 | tee -a bouwlog.txt
+          python3 bouw/verslag.py --draai bouwen bouw/bouw_alles.py $OPHALEN
+          python3 bouw/verslag.py --draai bouwen bouw/site.py
 
-      - name: Verslag
-        if: always()
+      - name: Snelle tests
         run: |
-          {
-            echo "### Bouwverslag"
-            echo '```'
-            grep -E "LET OP|Toelichtingen:|meldingen| - |wijzigingen nog niet|geldt vanaf|Controle|FOUT|Gebouwd|handelingen,|test_" bouwlog.txt || true
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          # verdeling van de browsertest: elke pagina in precies een taak; een FOUT houdt de site offline (geldt voor elke test hieronder)
+          python3 bouw/verslag.py --draai bouwen bouw/test_verdeling.py --streng
+          # controle van de gebouwde site: LET OP komt in het verslag
+          python3 bouw/verslag.py --draai bouwen bouw/test_leesversies.py
+          # tekstvergelijking: elk artikel en elke bijlage woord voor woord tegen de bron
+          python3 bouw/verslag.py --draai bouwen bouw/test_tekst.py
+          # uitvoeringshandelingen bij het artikel: elke koppeling tegen de aanhef in de bron, in beide richtingen
+          python3 bouw/verslag.py --draai bouwen bouw/test_uitvoeringshandelingen.py
+          # ETSI-normen: elk nummer, elke versie en elke vindplaats tegen de bron, in beide richtingen
+          python3 bouw/verslag.py --draai bouwen bouw/test_etsi.py
 
-      - name: Opgehaalde teksten bewaren voor de volgende run
-        if: success()
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            bouw/alle
-            bouw/alle-*
-          key: teksten-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: Veranderd bij de bron?
-        id: stand
+      # eIDAS in stand/register.json, de andere leesversies in stand/<naam>.json
+      - name: Stand klaarzetten
         run: |
           mkdir -p stand
           python3 - <<'EOF'
           import glob, json, os
-          # eIDAS in stand/register.json, de andere leesversies in stand/<naam>.json
           paren = [("bouw/alle/register.json", "stand/register.json")]
           paren += [(p, f"stand/{p.split('/')[1][5:]}.json") for p in sorted(glob.glob("bouw/alle-*/register.json"))]
           for bron, doel in paren:
@@ -114,45 +90,273 @@ jobs:
               r.pop("opgehaald", None)
               json.dump(r, open(doel, "w"), ensure_ascii=False, indent=1, sort_keys=True)
           EOF
+          tar --zstd -cf teksten.tar.zst bouw/alle bouw/alle-*
+
+      # het pakket voor GitHub Pages: de testtaken pakken dit uit, dus online komt precies wat is getest
+      - name: Site inpakken
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Opgehaalde teksten doorgeven
+        uses: actions/upload-artifact@v4
+        with:
+          name: teksten
+          path: teksten.tar.zst
+          compression-level: 0
+          retention-days: 1
+          overwrite: true
+
+      - name: Stand doorgeven
+        uses: actions/upload-artifact@v4
+        with:
+          name: stand
+          path: |
+            stand/
+            bouw/celex_bekend.json
+            bouw/etsi_bekend.json
+          retention-days: 1
+          overwrite: true
+
+      - name: Verslag doorgeven
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verslag-bouwen
+          path: verslag/
+          retention-days: 7
+          overwrite: true
+
+  testen:
+    needs: bouwen
+    name: testen (${{ matrix.naam }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false   # ook na een fout de andere tests afmaken: het verslag toont dan alles in een keer
+      matrix:
+        include:
+          # browsertest: elke pagina in Chromium op 1280 en 390 px, getoonde tekst tegen de gegevens. De verdeling staat in bouw/verdeling.py;
+          # test_verdeling.py bewaakt dat hier alle delen staan
+          - {naam: browser-1, test: test_browser.py --deel 1/4 --telling verslag/telling-1.json}
+          - {naam: browser-2, test: test_browser.py --deel 2/4 --telling verslag/telling-2.json}
+          - {naam: browser-3, test: test_browser.py --deel 3/4 --telling verslag/telling-3.json}
+          - {naam: browser-4, test: test_browser.py --deel 4/4 --telling verslag/telling-4.json}
+          # linktest: gaat elke link naar de wet en het artikel dat de zin noemt, en verdwijnt er geen.
+          # --bijhouden legt het aantal links alleen vast als er geen fout is
+          - {naam: links, test: test_links.py --bijhouden, teksten: ja}
+          # definitietest: is elk woord met een definitiepopup echt dat begrip
+          - {naam: definities, test: test_definities.py, teksten: ja}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Afhankelijkheden
+        run: pip install lxml playwright
+
+      - name: Chromium
+        run: python -m playwright install --with-deps --only-shell chromium
+
+      - name: Gebouwde site
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+
+      - name: Gebouwde site uitpakken
+        run: mkdir -p site verslag && tar -xf artifact.tar -C site
+
+      - name: Opgehaalde teksten
+        if: matrix.teksten == 'ja'
+        uses: actions/download-artifact@v4
+        with:
+          name: teksten
+
+      - name: Opgehaalde teksten uitpakken
+        if: matrix.teksten == 'ja'
+        run: tar --zstd -xf teksten.tar.zst
+
+      - name: Test
+        run: python3 bouw/verslag.py --draai ${{ matrix.naam }} bouw/${{ matrix.test }}
+
+      - name: Aantal links doorgeven
+        if: matrix.naam == 'links'
+        uses: actions/upload-artifact@v4
+        with:
+          name: links-stand
+          path: bouw/links_stand.json
+          retention-days: 1
+          overwrite: true
+
+      - name: Verslag doorgeven
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verslag-${{ matrix.naam }}
+          path: verslag/
+          retention-days: 7
+          overwrite: true
+
+  # Alleen als bouwen en alle zes de tests zijn geslaagd. Beslist, maar verandert niets: op een proefbranch is dit de laatste taak.
+  akkoord:
+    needs: [bouwen, testen]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      veranderd: ${{ steps.stand.outputs.veranderd }}
+      publiceren: ${{ steps.besluit.outputs.publiceren }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tellingen van de browsertest
+        uses: actions/download-artifact@v4
+        with:
+          pattern: verslag-browser-*
+          path: tellingen
+
+      - name: Is elke pagina een keer getest?
+        run: python3 bouw/verslag.py --draai akkoord bouw/test_verdeling.py --tellingen tellingen
+
+      - name: Stand
+        uses: actions/download-artifact@v4
+        with:
+          name: stand
+
+      - name: Aantal links
+        uses: actions/download-artifact@v4
+        with:
+          name: links-stand
+          path: bouw
+
+      - name: Veranderd bij de bron?
+        id: stand
+        run: |
           # ook de CELEX-nummers en ETSI-normen die bij het ophalen zijn nagezocht, voor een volgende bouw zonder ophalen, en het aantal
           # links per handeling (test_links.py). Is de tekst niet veranderd, dan zijn deze bestanden gelijk; anders mag de site ook online.
           git add stand/ bouw/celex_bekend.json bouw/etsi_bekend.json bouw/links_stand.json
-          if git diff --cached --quiet; then
-            echo "veranderd=nee" >> "$GITHUB_OUTPUT"
-          else
-            echo "veranderd=ja" >> "$GITHUB_OUTPUT"
-            git -c user.name="Leesversie bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -m "Bronnen bijgewerkt $(date +%F)"
-            # een eerdere run kan intussen ook iets hebben vastgelegd
-            git pull --rebase --autostash origin main
-            git push
-          fi
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "veranderd=nee"; else echo "veranderd=ja"; fi | tee -a "$GITHUB_OUTPUT"
 
       - name: Publiceren of niet
         id: besluit
         run: |
           if [ "${{ steps.stand.outputs.veranderd }}" = "ja" ] || [ "${{ github.event_name }}" = "push" ] || \
              { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.altijd_publiceren }}" = "true" ]; }; then
-            echo "publiceren=ja" >> "$GITHUB_OUTPUT"
+            echo "publiceren=ja"
           else
-            echo "publiceren=nee" >> "$GITHUB_OUTPUT"
-            echo "Geen wijziging bij de bron: de site blijft zoals hij is." >> "$GITHUB_STEP_SUMMARY"
-          fi
+            echo "publiceren=nee"
+          fi | tee -a "$GITHUB_OUTPUT"
 
-      - name: Site klaarzetten voor GitHub Pages
-        if: steps.besluit.outputs.publiceren == 'ja'
-        uses: actions/upload-pages-artifact@v3
+      - name: Vast te leggen bestanden doorgeven
+        uses: actions/upload-artifact@v4
         with:
-          path: site
+          name: vast-te-leggen
+          path: |
+            stand/
+            bouw/celex_bekend.json
+            bouw/etsi_bekend.json
+            bouw/links_stand.json
+          retention-days: 1
+          overwrite: true
+
+      - name: Verslag doorgeven
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verslag-akkoord
+          path: verslag/
+          retention-days: 7
+          overwrite: true
+
+  vastleggen:
+    needs: [bouwen, testen, akkoord]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Alleen op main
+        run: test "$GITHUB_REF" = refs/heads/main
+
+      - uses: actions/checkout@v4
+
+      - name: Opgehaalde teksten
+        uses: actions/download-artifact@v4
+        with:
+          name: teksten
+
+      - name: Opgehaalde teksten uitpakken
+        run: tar --zstd -xf teksten.tar.zst && rm teksten.tar.zst
+
+      - name: Opgehaalde teksten bewaren voor de volgende run
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            bouw/alle
+            bouw/alle-*
+          key: teksten-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Vast te leggen bestanden
+        if: needs.akkoord.outputs.veranderd == 'ja'
+        uses: actions/download-artifact@v4
+        with:
+          name: vast-te-leggen
+
+      - name: Stand vastleggen
+        if: needs.akkoord.outputs.veranderd == 'ja'
+        run: |
+          git add stand/ bouw/celex_bekend.json bouw/etsi_bekend.json bouw/links_stand.json
+          git -c user.name="Leesversie bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Bronnen bijgewerkt $(date +%F)"
+          # een eerdere run kan intussen ook iets hebben vastgelegd
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
 
   publiceren:
-    needs: bouwen
-    if: needs.bouwen.outputs.publiceren == 'ja'
+    needs: [akkoord, vastleggen]
+    if: github.ref == 'refs/heads/main' && needs.akkoord.outputs.publiceren == 'ja'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - name: Alleen op main
+        run: test "$GITHUB_REF" = refs/heads/main
+
       - name: Publiceren op GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v4
+
+  # Het hele verslag op een plek (het tabblad Summary van de run), ook als er iets is mislukt
+  verslag:
+    needs: [bouwen, testen, akkoord, vastleggen, publiceren]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: verslag-*
+          path: verslagen
+
+      - name: Bouwverslag
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: mkdir -p verslagen && python3 bouw/verslag.py verslagen | tee -a "$GITHUB_STEP_SUMMARY"

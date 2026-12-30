@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Bouwt een leesversie met de algemene lezer, van ophalen tot controle.
 
-Gebruik: python3 bouw/lezer/bouw_lezer.py NAAM [--ophalen]
+Gebruik: python3 bouw/lezer/bouw_lezer.py NAAM [--ophalen | --niet-ophalen]
   NAAM       de leesversie zoals in site.json (map) en bouw/wetten/NAAM.json, bijvoorbeeld aml
   --ophalen  eerst de teksten opnieuw ophalen bij Cellar
+  --niet-ophalen  stoppen als er iets opgehaald zou moeten worden (bouw_alles.py, voor leesversies die naast elkaar worden gebouwd)
 
 Stappen: ophalen.py (optioneel) naar bouw/alle-NAAM/, bouwen.py naar bouw/gegevens-NAAM/,
 naar_lezer.py, de links (lezer_links.py; na het ophalen vult celex_nazoeken.py onbekende CELEX-nummers aan), de gedefinieerde begrippen (lezer_definities.py), titel en adres van ETSI-normen (etsi_nazoeken.py, bij "etsi" in de configuratie), de pagina samenstellen uit template.html, lezer.css en lezer.js, en controle.py.
@@ -87,6 +88,8 @@ def main():
     bronnaam = "overheid.nl (BWB)" if bwb else "Cellar"
     opgehaald = False
     if nodig(cfg, alle, "--ophalen" in sys.argv):
+        if "--niet-ophalen" in sys.argv:
+            sys.exit(f"Fout: de teksten van {naam} moeten eerst worden opgehaald. Dat kan niet naast andere leesversies.")
         try:
             stap(ophaler, cfg, alle)
             opgehaald = True

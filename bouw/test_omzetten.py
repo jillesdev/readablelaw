@@ -996,6 +996,74 @@ def opsommingsteken_zonder_haakjes():
     b = [[seg("vervoer van:"), seg("gas,", 1, "—"), seg("water,", 1, "•"), seg("warmte.", 1, "a")]]
     gelijk(tekst({"nl": [{"k": "d", "n": "1", "b": b}]}, {"n": "1"}, "nl"), "vervoer van: — gas, • water, (a) warmte.")
 
+# ---------- volgorde van bouwen en verdeling van de tests ----------
+
+def bouw_na(kapot=()):
+    """Draait leesversies() uit bouw_alles.py met een nagemaakte bouw_lezer.py: a tot en met f, waarvan b en e nog geen teksten hebben.
+    Geeft (exitmelding, uitvoer, [(naam, argumenten, begin, eind)])."""
+    import subprocess, tempfile
+    with tempfile.TemporaryDirectory() as t:
+        for m in ["lezer", "wetten"] + ["alle-" + n for n in "acdf"]:
+            os.mkdir(os.path.join(t, m))
+        for n in "abcdef":
+            open(os.path.join(t, "wetten", n + ".json"), "w").write("{}")
+        for n in "acdf":
+            open(os.path.join(t, f"alle-{n}", "register.json"), "w").write('{"config": {}}')
+        open(os.path.join(t, "lezer", "bouw_lezer.py"), "w").write(f"""
+import sys, time
+n, begin = sys.argv[1], time.time()
+print("begin", n); time.sleep(0.3 if n in "be" else 0.1); print("eind", n)
+open("log-" + n, "w").write(repr((n, sys.argv[2:], begin, time.time())))
+sys.exit(3 if n in {tuple(kapot)!r} else 0)
+""")
+        r = subprocess.run([sys.executable, "-c", f"import sys; sys.path.insert(0, {HIER!r}); import bouw_alles as b; b.HIER = {t!r}; b.leesversies(list('abcdef'), False)"],
+                           capture_output=True, text=True)
+        logs = [eval(open(os.path.join(t, x)).read()) for x in os.listdir(t) if x.startswith("log-")]
+    return r.stderr.strip(), r.stdout, sorted(logs, key=lambda x: x[2])
+
+@geval
+def ophalen_eerst_en_na_elkaar():
+    """Leesversies worden naast elkaar gebouwd, maar wie ophaalt schrijft in celex_bekend.json en etsi_bekend.json: eerst en na elkaar (30 december 2026)."""
+    fout, uit, logs = bouw_na()
+    gelijk(fout, "")
+    gelijk([x[0] for x in logs[:2]], ["b", "e"])
+    assert logs[0][3] <= logs[1][2] and all(logs[1][3] <= x[2] for x in logs[2:]), logs
+    gelijk(sorted((x[0], x[1]) for x in logs), [(n, [] if n in "be" else ["--niet-ophalen"]) for n in "abcdef"])
+    gelijk([r for r in uit.splitlines() if r.startswith(("begin", "eind"))], [f"{w} {n}" for n in "beacdf" for w in ("begin", "eind")])
+
+@geval
+def mislukte_leesversie_stopt_de_bouw():
+    """Mislukt een leesversie, dan stopt de bouw en noemt hij welke; ook bij het ophalen (30 december 2026)."""
+    for n in "db":
+        fout, uit, logs = bouw_na([n])
+        gelijk(fout, f"FOUT: het bouwen van leesversie {n} is mislukt (code 3). De hele bouw stopt.")
+        gelijk(uit.splitlines()[-2:], [f"begin {n}", f"eind {n}"])
+    gelijk([x[0] for x in logs], ["b"])   # b haalt op: daarna wordt er niets meer gebouwd
+
+@geval
+def verdeling_van_de_browsertest():
+    """Een pagina die in geen of in twee delen zit, of een deel dat niet draait, is een FOUT (30 december 2026)."""
+    import contextlib, io
+    import test_verdeling as tv
+    import verdeling
+    cfg = verdeling.config()
+    delen, namen = verdeling.delen(4, cfg), [p[0] for p in verdeling.paginas(cfg)]
+    wf = "\n".join([f"          - {{naam: browser-{i}, test: test_browser.py --deel {i}/4 --telling x}}" for i in (1, 2, 3, 4)] + ["          - {naam: links, test: test_links.py --bijhouden, teksten: ja}",
+                    "          - {naam: definities, test: test_definities.py, teksten: ja}"])
+    gebouwd = [p[1] + "index.html" for p in verdeling.paginas(cfg)]
+    n = lambda d=delen, w=wf, c=cfg: len(tv.vooraf(c, d, w, gebouwd)[0])
+    nieuw = {**cfg, "leesversies": cfg["leesversies"] + [{"map": "nieuwe-wet"}]}
+    gelijk([n(), n([d[1:] for d in delen[:1]] + delen[1:]), n(delen[:3] + [delen[3] + ["gdpr"]]), n(w=wf.replace("3/4", "2/4")), n(w=wf.replace("test_links.py", "test_links.py aml")), n(c=nieuw)], [0, 2, 1, 2, 2, 1])
+    gelijk(n(verdeling.delen(4, nieuw), c=nieuw), 0)
+    gelijk(tv.vooraf(cfg, delen, wf, gebouwd + ["x/index.html"])[1], ["x/index.html"])
+    leeg = {"bijlagen": {"nis2": 1}, "uitvoering": {}, "zoeken": {}, "sprong": {}, "etsi": {"andere schrijfwijze": 1}, "fouten": 0}
+    t = [{**leeg, "deel": f"{i}/4", "geladen": [[p, s] for p in d for s in ("desktop", "telefoon")]} for i, d in enumerate(delen, 1)]
+    t[0].update(zoeken={"a": 101}, sprong=dict.fromkeys("abcd", 1))
+    def na(x):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return len(tv.achteraf(cfg, 4, x)[0])
+    gelijk([na(t), na(t[:3]) > len(delen[3]), na(t + t[3:]) > len(delen[3]), na([{**t[0], "geladen": t[0]["geladen"][1:]}] + t[1:]), na([{**t[0], "sprong": {}}] + t[1:]), na([{**t[0], "fouten": 1}] + t[1:])], [0, True, True, 1, 1, 1])
+
 def main():
     fout = 0
     for f in GEVALLEN:
