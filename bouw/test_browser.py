@@ -107,7 +107,9 @@ TEKST_JS = r"""(taal) => {
     }
   }
   // een label dat in de smalle kolom voor puntnummers over meer regels breekt ("(res|ide|nt_|add|ress)"); alleen als het langer is dan een hele regel mag dat
+  // of een opsommingsteken tussen haakjes ("(—)")
   for (const e of document.querySelectorAll('article.u .lb')) {
+    if (/^\([^\p{L}\p{N}]*\)$/u.test(e.textContent)) { uit.labels.push(e.textContent); continue; }
     if (e.textContent.length < 4) continue;
     const r = new Range(); r.selectNodeContents(e);
     if (new Set([...r.getClientRects()].map(q => Math.round(q.top))).size > 1 && e.offsetWidth < e.parentElement.offsetWidth * .6) uit.labels.push(e.textContent);
@@ -623,7 +625,7 @@ def lezer_controle(page, waar, d, scherm):
             for m in r["mist"][:5]:
                 fout(f"{waar} {hid} {scherm} {taal}", f"woorden uit de gegevens niet op het scherm: {m}")
             if r["labels"]:
-                fout(f"{waar} {hid} {scherm} {taal}", f"{len(r['labels'])} labels breken af in de smalle kolom: {' '.join(r['labels'][:5])}")
+                fout(f"{waar} {hid} {scherm} {taal}", f"{len(r['labels'])} labels breken af in de smalle kolom, of zijn een opsommingsteken tussen haakjes: {' '.join(r['labels'][:5])}")
             # Nederlandse nummers van ingevoegde EU-artikelen: "Artikel 5 bis", niet "Artikel 5a"; "artikel 45 terdecies" linkt naar 45l, niet naar 45b ("45 ter")
             if taal != "en" and not next(h for h in d["handelingen"] if h["id"] == hid).get("bwb"):
                 nr = page.evaluate(NL_NUM_JS)

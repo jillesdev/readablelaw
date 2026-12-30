@@ -147,6 +147,7 @@ function tabelHtml(rijen, spans, d, m, h, taal) {
   return `<div class="tbl d${d}${m}"><table style="--k:${k}">${rijen.length ? `<thead>${rij(rijen[0], 0, 'th')}</thead>` : ''}<tbody>${rijen.slice(1).map((r, i) => rij(r, i + 1, 'td')).join('')}</tbody></table></div>`;
 }
 // ---------- tekst van een eenheid ----------
+const STREEP = /^[—–−•-]$/;   // een opsommingsteken is geen nummer: zonder haakjes, zoals in de bron en op de eIDAS-pagina
 function parHtml(p, u, h, taal) {
   if (p.k === 'x') return WIJZ ? `<div class="par weg"><span class="pn">${esc(p.was || '')}</span><div><p class="gone">${veilig(String(p.gone || '').replace(/^\s*(?:<b>)?\s*\(?[0-9a-z]{1,4}[.)]\s*(?:<\/b>)?\s*/i, ''))}</p><p class="door">${esc(S[taal === 'nl' ? 'nl' : 'en'].weg)} ${esc(p.door)}</p></div></div>` : '';
   const def = p.k === 'd';
@@ -162,7 +163,7 @@ function parHtml(p, u, h, taal) {
     // een woord of code (sg.w, zie woord_als_label in naar_lezer.py) zoals in de bron, en "(b bis)" en "(xiv)": zo breed als nodig; van drie
     // tekens passen alleen iii, vii en xii in de kolom van 2em. Met een echte spatie, anders plakt het label bij kopiëren aan de tekst
     const breed = sg.l && (sg.w || sg.l.length > 2 && !/^(iii|vii|xii)$/.test(sg.l));
-    const lb = !sg.l ? '' : /^\d+(\.\d+)+$/.test(sg.l) || (sg.kop && /^\d+$/.test(sg.l)) ? `<span class="lb lang">${esc(sg.l)}.</span>` : breed ? `<span class="lb breed">${esc(sg.w ? sg.l : `(${sg.l})`)}</span> ` : `<span class="lb">(${esc(sg.l)})</span>`;
+    const lb = !sg.l ? '' : /^\d+(\.\d+)+$/.test(sg.l) || (sg.kop && /^\d+$/.test(sg.l)) ? `<span class="lb lang">${esc(sg.l)}.</span>` : breed ? `<span class="lb breed">${esc(sg.w ? sg.l : `(${sg.l})`)}</span> ` : `<span class="lb">${esc(STREEP.test(sg.l) ? sg.l : `(${sg.l})`)}</span>`;
     const kid = sg.kop && KOPT && KOPT.u === u.id && KOPT.taal === taal ? ` id="${h.id}/${u.id}-kop${KOPT.n++}"` : '';
     binnen += `<p class="d${d}${m}${sg.kop ? ' kop' : ''}"${kid}${m && sg.door ? ` title="${esc((sg.s === 'I' ? S[UI].ins : S[UI].gew) + ' ' + sg.door)}"` : m && sg.s === 'C' ? ` title="${esc(S[UI].cor)}"` : ''}>${lb}${inhoud}</p>`;
   }));
@@ -700,7 +701,7 @@ function defSegs(h, d, t) {
 }
 function defTekst(h, d, t) {
   const segs = defSegs(h, d, t);
-  return segs ? segs.map(sg => (sg.l && !(d.si != null && sg === segs[0]) ? (sg.w ? `${sg.l} ` : `(${sg.l}) `) : '') + (sg.t || '')).join(' ').replace(/[^]*([^]*)/g, '$1').replace(/\s*\{(fn|noot):[^}]*\}/g, '') : '';   // zonder nootcodes
+  return segs ? segs.map(sg => (sg.l && !(d.si != null && sg === segs[0]) ? (sg.w || STREEP.test(sg.l) ? `${sg.l} ` : `(${sg.l}) `) : '') + (sg.t || '')).join(' ').replace(/[^]*([^]*)/g, '$1').replace(/\s*\{(fn|noot):[^}]*\}/g, '') : '';   // zonder nootcodes
 }
 // adres en vindplaats van een definitie
 function defAnker(h, d) { return d.si != null ? (d.n ? `${h.id}/${d.id}-${d.n}` : `${h.id}/${d.id}`) : `${h.id}/${d.id}${d.lid ? `-${d.lid}` : ''}-def-${d.n}`; }
@@ -1387,7 +1388,7 @@ function citeTekst(P, pt, stijl) {
       else if (aan && !sg.l && (sg.d || 0) < d0) aan = false;
     }
     if (!aan) return;
-    const lab = sg.l ? (sg.w ? sg.l + ' ' : sg.l === '—' || sg.l === '–' ? '— ' : stijl === 'en' ? '(' + sg.l + ') ' : stijl === 'bwb' ? sg.l + '. ' : sg.l + ') ') : '';
+    const lab = sg.l ? (sg.w || STREEP.test(sg.l) ? sg.l + ' ' : stijl === 'en' ? '(' + sg.l + ') ' : stijl === 'bwb' ? sg.l + '. ' : sg.l + ') ') : '';
     regels.push('  '.repeat(Math.max(0, (sg.d || 0) - (pt ? 1 : 0))) + lab + platCite(sg.t));
   });
   return regels.join('\n');
@@ -1404,7 +1405,7 @@ function citeCtx(b) {
   const w = CW[UI], def = p.k === 'd', bwb = !!h.bwb, num = u.num || '', numNl = numT(u, 'nl', h);
   const P = f => bwb ? p : ((f === 'en' ? u.en : u.nl) || [])[i] || null;
   const nrs = f => { const q = P(f) || p, arr = (bwb ? u[taal] : f === 'en' ? u.en : u.nl) || []; return { n: q.n || '', lid: def ? lidVanDef(arr, i) : (q.n || '') }; };
-  const onderdelen = []; (p.b || []).flat().forEach(sg => { if (sg.l && !sg.w && sg.d === 1 && sg.l !== '—' && sg.l !== '–') onderdelen.push(sg.l); });
+  const onderdelen = []; (p.b || []).flat().forEach(sg => { if (sg.l && !sg.w && sg.d === 1 && !STREEP.test(sg.l)) onderdelen.push(sg.l); });
   const nlNaam = L(h.naam, 'nl'), enNaam = L(h.naam, 'en');
   const gangbaar = /^[A-Z][A-Za-z]*\d*$/.test(h.kort || '');
   const bijl = (woord, sep) => woord + (num ? sep + num : '');

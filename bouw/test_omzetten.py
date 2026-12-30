@@ -989,6 +989,13 @@ def woord_in_plaats_van_puntnummer():
     gelijk([s.get("w") for blok in woord_als_label([{"b": [[seg("x", 1, "‘Act’")], [seg("x", 1, "1")]]}])[0]["b"] for s in blok], [1, None])
     gelijk(w((1, "a"), (1, "b bis"), (2, "xviii"), (1, "2.1"), (1, "5.a"), (1, "3b"), (1, "1°"), (2, "—")), [])
 
+@geval
+def opsommingsteken_zonder_haakjes():
+    """De begrippenkaart en de lezer toonden een opsommingsstreepje als "(—)"; de bron heeft "—" (30 december 2026). De lezer zelf: test_browser.py."""
+    from begrippen import tekst
+    b = [[seg("vervoer van:"), seg("gas,", 1, "—"), seg("water,", 1, "•"), seg("warmte.", 1, "a")]]
+    gelijk(tekst({"nl": [{"k": "d", "n": "1", "b": b}]}, {"n": "1"}, "nl"), "vervoer van: — gas, • water, (a) warmte.")
+
 def main():
     fout = 0
     for f in GEVALLEN:

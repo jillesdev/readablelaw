@@ -52,7 +52,8 @@ def segs(u, b, taal):
 
 def tekst(u, b, taal):
     ss = segs(u, b, taal)
-    return " ".join((f"({s['l']}) " if s.get("l") and not (b.get("si") is not None and s is ss[0]) else "") + s.get("t", "") for s in ss)
+    lab = lambda l: l if re.fullmatch(r"[—–−•-]", l) else f"({l})"   # een opsommingsteken krijgt geen haakjes (zoals STREEP in lezer.js)
+    return " ".join((lab(s["l"]) + " " if s.get("l") and not (b.get("si") is not None and s is ss[0]) else "") + s.get("t", "") for s in ss)
 
 def anker(h, b):
     if b.get("si") is not None:
