@@ -33,7 +33,8 @@ Leesbare versies van wetgeving op https://readablelaw.eu: de actuele tekst, wijz
 .venv/bin/python bouw/test_leesversies.py        # controle van de gebouwde site; --eidas OUD.html voor regel 4
 .venv/bin/python bouw/test_tekst.py              # tekst van elke leesversie woord voor woord tegen de bron
 .venv/bin/python bouw/test_uitvoeringshandelingen.py [MAP]   # elke uitvoeringshandeling bij een artikel tegen haar aanhef, beide richtingen
-.venv/bin/python bouw/test_browser.py [MAP]      # elke pagina in de browser (Playwright, lokaal met Chrome), 2 minuten
+.venv/bin/python bouw/test_browser.py [MAP]      # elke pagina in de browser (Playwright, lokaal met Chrome), 8 minuten; --deel 1/4 tot en met 4/4 kan tegelijk
+.venv/bin/python bouw/test_verdeling.py          # zit elke pagina in precies een taak van de workflow
 .venv/bin/python bouw/test_links.py [MAP]        # elke link: juiste wet en juist artikel; --stand legt het aantal links opnieuw vast
 .venv/bin/python bouw/test_definities.py [MAP]   # elk begrip met een stippellijn: geldt die definitie daar
 .venv/bin/python bouw/test_etsi.py [MAP] [--links]   # elke ETSI-norm, versie en vindplaats tegen de bron; --links vraagt elk adres op bij etsi.org

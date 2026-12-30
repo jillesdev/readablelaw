@@ -10,7 +10,7 @@ celex_nazoeken.py (alleen met --ophalen: welke handelingen bestaan inmiddels), c
 Na site.py: test_leesversies.py (controle van de gebouwde site) en test_tekst.py (tekst woord voor woord tegen de bron);
 daarna test_browser.py (elke pagina in de browser), test_links.py (elke link tegen wat de zin zegt, en of er geen verdwijnen) en test_definities.py (elk woord met
 een definitiepopup), test_uitvoeringshandelingen.py (elke uitvoeringshandeling bij een artikel tegen haar aanhef) en test_etsi.py (elke ETSI-norm tegen de
-bron). De workflow draait ze alle zeven.
+bron). De workflow draait ze alle zeven, de browsertest, de linktest en de definitietest tegelijk in aparte taken; test_verdeling.py bewaakt dat daarbij elke pagina wordt getest.
 Daarna elke leesversie uit site.json met "lezer": "algemeen" via lezer/bouw_lezer.py
 (zie de README, "Twee soorten leesversies"). Leesversies die iets ophalen gaan eerst en na elkaar, want zij vullen celex_bekend.json en
 etsi_bekend.json aan; de andere daarna naast elkaar (BOUWERS=1: ook na elkaar). Mislukt er een, dan stopt de bouw en noemt hij welke.

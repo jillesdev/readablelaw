@@ -664,6 +664,11 @@ def lezer_controle(page, waar, d, scherm):
     if next(h for h in d["handelingen"] if h["id"] == hids[0])["eenheden"]:
         page.evaluate("h => { location.hash = '#' + h; }", hids[0])
         page.wait_for_function("h => { const a = document.querySelector('article.u'); return a && a.id.startsWith(h + '/'); }", arg=hids[0], timeout=15000)
+        # de lezer zet de knoppen "Verwezen vanuit" pas neer als de browser niets te doen heeft; zonder wachten sloeg de test die sprong soms stil over
+        try:
+            page.wait_for_function("() => document.querySelector('button.verw')", timeout=5000)
+        except Exception:
+            print(f"LET OP test_browser: {waar} {hids[0]} {scherm}: geen knop 'Verwezen vanuit', die sprong is niet gecontroleerd", flush=True)
         sprongen(page, f"{waar} {hids[0]} {scherm}", LEZER_SPRONG, begin=f"#{hids[0]}/")
 
 def gegevens_ids(map_):
