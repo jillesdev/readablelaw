@@ -348,6 +348,9 @@ def main():
             fout(f"{l['map']}: pagina niet gebouwd")
             continue
         d = json.loads(m.group(1))
+        d["etsi"] = {n: x for n, x in (d.get("normen") or {}).items() if x["g"] == "etsi"}      # voorlopig alleen de normen van ETSI
+        for h in d["handelingen"]:
+            h["etsi"] = [x for x in h.get("normen") or [] if x["g"] == "etsi"]
         tel += controleer(l["map"], d, os.path.join(HIER, f"alle-{l.get('bouw', l['map'])}"))
         urls |= controleer_adressen(l["map"], d, bekend)
         nummers |= set(d.get("etsi") or {})

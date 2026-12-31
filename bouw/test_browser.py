@@ -764,6 +764,9 @@ def main():
                 is_lezer = page.locator("script#wet").count() > 0 and page.locator("article.u").count() > 0
                 if is_lezer:
                     d = json.loads(page.locator("script#wet").text_content())
+                    d["etsi"] = d.get("normen")       # tijdelijk: de lezer toont nog alleen de normen van ETSI
+                    for h in d["handelingen"]:
+                        h["etsi"] = [x for x in h.get("normen") or [] if x["g"] == "etsi"]
                     lezer_controle(page, naam, d, scherm)
                 elif naam == "eidas" and scherm == "desktop":
                     hulpblok(page, waar, ("nl", "en"))

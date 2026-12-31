@@ -4,6 +4,8 @@
 const W = JSON.parse(document.getElementById('wet').textContent);
 const $ = (s, el) => (el || document).querySelector(s);
 const ACTS = {}; W.handelingen.forEach(h => { ACTS[h.id] = h; });
+// tijdelijk: de lezer toont nog alleen de normen van ETSI uit h.normen (lezer/etsi_normen.py)
+W.etsi = W.normen; W.handelingen.forEach(h => { if (h.normen) h.etsi = h.normen.filter(x => x.g === 'etsi'); });
 const PER_CELEX = {}; W.handelingen.forEach(h => { PER_CELEX[h.celex] = h; });
 
 // ---------- talen: knoppen en labels volgen de gekozen tekst (NL of EN, zoals op de eIDAS-pagina); bij EN+NL de taal van de site ----------

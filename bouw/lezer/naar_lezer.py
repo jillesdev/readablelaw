@@ -343,6 +343,7 @@ def begrippen_van(e, titel):
 
 def main():
     cfg_pad, alle, gegevens, uitpad = sys.argv[1:5]
+    met_normen = "--normen" in sys.argv     # een openbare wet (bouw_lezer.py)
     cfg = json.load(open(cfg_pad, encoding="utf-8"))
     register = json.load(open(os.path.join(alle, "register.json"), encoding="utf-8"))
     index = json.load(open(os.path.join(gegevens, "index.json"), encoding="utf-8"))
@@ -365,7 +366,7 @@ def main():
         naam, titel, datum = {}, {}, {}
         for t in ("en", "nl"):
             naam[t], datum[t], titel[t] = kop(so[t], t)
-        if cfg.get("etsi"):
+        if met_normen:
             noten_bron[h["celex"]] = {t: {"tekst": etsi_normen.voetnoten(s[t]), "ow": etsi_normen.voetnoten(so[t])} for t in ("en", "nl")}
         aanheffen[h["celex"]] = {t: grondslagen.aanhef(so[t]) for t in ("en", "nl")}
         jaar, nr = re.match(r"\d(\d{4})[A-Z](\d{4})", h["celex"]).groups()
@@ -470,7 +471,7 @@ def main():
         if mist:
             meldingen.append(f"{h['celex']}: geen Nederlandse tekst voor {', '.join(mist)}")
     grondslagen.koppel(handelingen, aanheffen, meldingen)
-    if cfg.get("etsi"):
+    if met_normen:
         etsi_normen.zet_normen(handelingen, meldingen, noten_bron)
     # ingangen: verwijzen naar een hoofdstuk, afdeling of hele handeling
     per_celex = {x["celex"]: x for x in handelingen}
