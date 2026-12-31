@@ -315,16 +315,17 @@ a.afb img{display:block;max-width:100%;height:auto;background:#fff;border:1px so
 .vwalle{margin:18px 0 4px;font-size:14px}
 .vwknop b{font-family:var(--mono);font-weight:500;font-size:11.5px;padding:0 5px;border-radius:4px;background:var(--acc-bg);color:var(--acc)}
 .vwknop.aan{background:var(--act-bg);border-color:color-mix(in srgb,var(--act) 45%,transparent);color:var(--act);font-weight:600}
-/* ETSI-normen in het zijpaneel (lezer.js, esNorm) en de vermelding waar een vindplaats heen springt */
-.es h4{margin:0;font:600 14px var(--mono)}
+/* normen in het zijpaneel (lezer.js, esNorm) en de vermelding waar een vindplaats heen springt */
+.es h4{margin:0;font:600 14px var(--mono)}.es h4 small{font-family:var(--sans);font-weight:400;margin-left:4px}
 .es a:not(.ext){color:var(--act);text-decoration:none}.es a.ext{color:var(--acc);text-decoration:none}.es a:hover{text-decoration:underline}
 .est{font-size:13px;line-height:1.45;color:var(--muted);margin:2px 0 4px}
 .esv{padding:3px 0;font-size:13.5px;line-height:1.55}
-.esn{font:500 13px var(--mono);margin-right:10px}.esn small{margin-left:6px}.es .los{font-family:var(--sans);font-weight:400;color:var(--muted)}
+.esn{font:500 13px var(--mono);margin-right:10px}.esn small{margin-left:6px}.esn small.kaal{margin-left:0}.es .los{font-family:var(--sans);font-weight:400;color:var(--muted)}
 .es small{font-size:12px;color:var(--muted)}
 .eso{margin-top:5px;padding:6px 9px;border-radius:6px;background:var(--panel);font-size:12.5px;line-height:1.6;color:var(--muted)}
 .eso b{font-weight:600}.esw{font:500 12px var(--mono);color:var(--ink);margin-right:6px}
 .esg>summary{cursor:pointer}
+.esbron{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}.esbron a{color:var(--acc)}
 .esa{font-size:11.5px;margin-right:4px;padding:0 5px;border-radius:4px;background:var(--rep-bg);color:var(--rep)}
 .txt td.flits,.txt th.flits,h3.at.flits,.rij.flits{animation:flits 1.6s ease}
 ::highlight(es){background-color:var(--hl);color:var(--ink)}

@@ -322,11 +322,13 @@ def genoemd(w):
     return uit
 
 def adressen(w, bekend):
-    """Het blok "normen" van de pagina: groep, titel en adres per nummer en per versie, voor zover ze in etsi_bekend.json staan."""
+    """Het blok "normen" van de pagina: groep, titel en adres per nummer en per versie, voor zover ze in etsi_bekend.json staan.
+    Het adres zonder versie is bij ISO dat van een uitgave: "jaar" zegt welke, als etsi_bekend.json dat adres ook bij een jaartal heeft."""
     def rij(x):
         return {k: x[k] for k in ("titel", "url") if x.get(k)}
     uit = {}
     for n, versies in sorted(genoemd(w).items(), key=lambda x: volgorde(x[0])):
         b = bekend.get(n) or {}
-        uit[n] = {"g": groep(n), **rij(b), "v": {v: rij((b.get("v") or {}).get(v) or {}) for v in sorted(versies - {""})}}
+        jaar = next((v for v, x in (b.get("v") or {}).items() if x and x["url"] and x["url"] == b.get("url")), None) if groep(n) in ("iso", "codes") else None
+        uit[n] = {"g": groep(n), **rij(b), **({"jaar": jaar} if jaar else {}), "v": {v: rij((b.get("v") or {}).get(v) or {}) for v in sorted(versies - {""})}}
     return uit

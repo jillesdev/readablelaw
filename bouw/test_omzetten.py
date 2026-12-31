@@ -1184,7 +1184,8 @@ def verdeling_van_de_browsertest():
     gelijk([n(), n([d[1:] for d in delen[:1]] + delen[1:]), n(delen[:3] + [delen[3] + ["gdpr"]]), n(w=wf.replace("3/4", "2/4")), n(w=wf.replace("test_links.py", "test_links.py aml")), n(c=nieuw)], [0, 2, 1, 2, 2, 1])
     gelijk(n(verdeling.delen(4, nieuw), c=nieuw), 0)
     gelijk(tv.vooraf(cfg, delen, wf, gebouwd + ["x/index.html"])[1], ["x/index.html"])
-    leeg = {"bijlagen": {"nis2": 1}, "uitvoering": {}, "zoeken": {}, "sprong": {}, "etsi": {"andere schrijfwijze": 1}, "fouten": 0}
+    leeg = {"bijlagen": {"nis2": 1}, "uitvoering": {}, "zoeken": {}, "sprong": {}, "fouten": 0,
+            "normen": {"andere schrijfwijze": 5, **{f"andere schrijfwijze bij {g}": 1 for g in ("iso", "cen", "ietf", "nist", "codes")}}}
     t = [{**leeg, "deel": f"{i}/4", "geladen": [[p, s] for p in d for s in ("desktop", "telefoon")]} for i, d in enumerate(delen, 1)]
     t[0].update(zoeken={"a": 101}, sprong=dict.fromkeys("abcd", 1))
     def na(x):

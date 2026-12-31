@@ -42,7 +42,7 @@ def achteraf(cfg, n, tellingen):
     fouten += [f"deel {t['deel']} heeft {t['fouten']} fout(en)" for t in tellingen if t["fouten"]]
     fouten += dubbel_of_weg([(p, s[0]) for p in namen for s in test_browser.SCHERMEN], [tuple(x) for t in tellingen for x in t["geladen"]], "geladen")
     samen = {"geladen": [x for t in tellingen for x in t["geladen"]]}
-    for k in ("bijlagen", "uitvoering", "zoeken", "sprong", "etsi"):
+    for k in ("bijlagen", "uitvoering", "zoeken", "sprong", "normen"):
         samen[k] = dict(sum((Counter(t[k]) for t in tellingen), Counter()))
     fouten += [f"{waar}: {wat}" for waar, wat in test_browser.zelfcontrole(namen, samen)]
     return fouten, len(samen["geladen"])

@@ -4,8 +4,6 @@
 const W = JSON.parse(document.getElementById('wet').textContent);
 const $ = (s, el) => (el || document).querySelector(s);
 const ACTS = {}; W.handelingen.forEach(h => { ACTS[h.id] = h; });
-// tijdelijk: de lezer toont nog alleen de normen van ETSI uit h.normen (lezer/etsi_normen.py)
-W.etsi = W.normen; W.handelingen.forEach(h => { if (h.normen) h.etsi = h.normen.filter(x => x.g === 'etsi'); });
 const PER_CELEX = {}; W.handelingen.forEach(h => { PER_CELEX[h.celex] = h; });
 
 // ---------- talen: knoppen en labels volgen de gekozen tekst (NL of EN, zoals op de eIDAS-pagina); bij EN+NL de taal van de site ----------
@@ -567,7 +565,7 @@ function balkHtml(h) {
   // verbonden wetten: opent het zijpaneel voor de hele leesversie (niet in de werkset)
   const hoofd = W.handelingen.find(x => x.hoofd) || h;
   const vw = openbaar() ? `<button type="button" class="vwknop" data-h="${hoofd.id}" title="${esc(VW[UI].uitleg)}"><span aria-hidden="true">⇄</span>${esc(VW[UI].knop)}</button>` : '';
-  const es = (h.etsi || []).length ? `<button type="button" class="vwknop esk" data-k="e:${h.id}" title="${esc(ES[UI].tip)}" aria-expanded="false">${esc(ES[UI].knop)} <b>${h.etsi.length}</b></button>` : '';
+  const es = (h.normen || []).length ? `<button type="button" class="vwknop esk" data-k="e:${h.id}" title="${esc(ES[UI].tip)}" aria-expanded="false">${esc(ES[UI].knop)} <b>${h.normen.length}</b></button>` : '';
   return `<div class="filterbar" id="filterbar" role="toolbar" aria-label="${esc(s('balk'))}">${links.join('')}${links.length && rechts.length > 1 ? '<span class="fsep" aria-hidden="true"></span>' : ''}${rechts.join('')}${es || vw ? '<span class="fsep" aria-hidden="true"></span>' : ''}${es}${vw}<span class="count" id="count" aria-live="polite"></span></div>`;
 }
 // opbouwbalk: een vak per hoofdstuk (of titel, als er genoeg zijn), een streepje per artikel; een klik gaat erheen
@@ -931,19 +929,27 @@ function toonUh(knop) {
   openPanel(HW[UI].uitv, `${owLab(u, lt, h)}${titel ? ' · ' + zin(titel) : ''}`, b, k);
   markeerPanelKnop();
 }
-// ETSI-normen (h.etsi en W.etsi, uit lezer/etsi_normen.py): per handeling in de balk en per artikel of bijlage; hetzelfde paneel
+// Normen (h.normen en W.normen, uit lezer/etsi_normen.py): per handeling in de balk en per artikel of bijlage; hetzelfde paneel, per organisatie
 const ES = {
-  en: { knop: 'ETSI standards', tip: 'ETSI standards named in the text of this act',
-        uitleg: 'Numbers and versions are read from the text automatically; titles and links come from etsi.org. How a standard applies, and with which adaptations, is in the text. If the law names several versions, they are side by side: this site does not choose.',
-        geen: 'no version number', alle: 'all versions on etsi.org', noot: 'in a footnote that this reading version does not show', alleen: { en: 'only in the English text', nl: 'only in the Dutch text' },
-        elders: 'Also in other acts', hier: 'Other version in this act', anders: 'other version', n: 'acts' },
-  nl: { knop: 'ETSI-normen', tip: 'ETSI-normen die in de tekst van deze handeling staan',
-        uitleg: 'Nummers en versies zijn automatisch uit de tekst gelezen; titels en links komen van etsi.org. Hoe een norm geldt en met welke aanpassingen, staat in de tekst. Noemt de wet meer versies, dan staan ze naast elkaar: de site kiest niet.',
-        geen: 'zonder versienummer', alle: 'alle versies op etsi.org', noot: 'in een voetnoot die deze leesversie niet toont', alleen: { en: 'alleen in de Engelse tekst', nl: 'alleen in de Nederlandse tekst' },
-        elders: 'Ook in andere handelingen', hier: 'Andere versie in deze handeling', anders: 'andere versie', n: 'handelingen' },
+  en: { knop: 'Standards', tip: 'Standards named in the text of this act',
+        uitleg: 'Numbers and versions are read from the text automatically. A title or link is shown only if it has been checked with the organisation itself. How a standard applies, and with which adaptations, is in the text. If the law names several versions, they are side by side: this site does not choose.',
+        geen: 'no version number', geenJaar: 'no year', alle: 'all versions on etsi.org', op: 'on', noot: 'in a footnote that this reading version does not show', alleen: { en: 'only in the English text', nl: 'only in the Dutch text' },
+        elders: 'Also in other acts', hier: 'Other version in this act', anders: 'other version', n: 'acts', ook: 'also',
+        g: { etsi: 'ETSI', iso: 'ISO and IEC', cen: 'CEN and CENELEC', ietf: 'IETF', itu: 'ITU', nist: 'NIST', openid: 'OpenID Foundation', w3c: 'W3C', acm: 'ECCG and ENISA', codes: 'Codes for countries, currencies, languages, dates and legal entities (ISO)' },
+        bron: ['Contains information from ', 'ISO Open Data', ', which is made available under the ', 'ODC Attribution License (ODC-By 1.0)', '.'] },
+  nl: { knop: 'Normen', tip: 'Normen die in de tekst van deze handeling staan',
+        uitleg: 'Nummers en versies zijn automatisch uit de tekst gelezen. Een titel of link staat er alleen als die bij de organisatie zelf is nagekeken. Hoe een norm geldt en met welke aanpassingen, staat in de tekst. Noemt de wet meer versies, dan staan ze naast elkaar: de site kiest niet.',
+        geen: 'zonder versienummer', geenJaar: 'zonder jaartal', alle: 'alle versies op etsi.org', op: 'op', noot: 'in een voetnoot die deze leesversie niet toont', alleen: { en: 'alleen in de Engelse tekst', nl: 'alleen in de Nederlandse tekst' },
+        elders: 'Ook in andere handelingen', hier: 'Andere versie in deze handeling', anders: 'andere versie', n: 'handelingen', ook: 'ook',
+        g: { etsi: 'ETSI', iso: 'ISO en IEC', cen: 'CEN en CENELEC', ietf: 'IETF', itu: 'ITU', nist: 'NIST', openid: 'OpenID Foundation', w3c: 'W3C', acm: 'ECCG en Enisa', codes: 'Codes voor landen, valuta, talen, datums en rechtspersonen (ISO)' },
+        bron: ['Bevat informatie uit ', 'ISO Open Data', ', beschikbaar onder de ', 'ODC Attribution License (ODC-By 1.0)', '.'] },
 };
+const ESWEB = { iso: 'iso.org', codes: 'iso.org', ietf: 'rfc-editor.org', itu: 'itu.int', nist: 'csrc.nist.gov', openid: 'openid.net', acm: 'enisa.europa.eu' };
+const extern = (url, tekst) => `<a class="ext" href="${esc(url)}" target="_blank" rel="noopener">${esc(tekst)}</a>`;
+// de bron van titels en links van ISO, zoals de licentie vraagt
+const isoBron = t => { const [a, b, c, d, e] = ES[t].bron; return `${esc(a)}${extern('https://www.iso.org/open-data.html', b)}${esc(c)}${extern('https://opendatacommons.org/licenses/by/1-0/', d)}${esc(e)}`; };
 // de normen van een eenheid (uid) of van de hele handeling: [{ n, v: [{ v, p }] }]
-const esVan = (h, uid) => !uid ? h.etsi || [] : (h.etsi || []).map(x => ({ n: x.n, v: x.v.map(v => ({ v: v.v, p: v.p.filter(p => p.u === uid) })).filter(v => v.p.length) })).filter(x => x.v.length);
+const esVan = (h, uid) => !uid ? h.normen || [] : (h.normen || []).map(x => ({ ...x, v: x.v.map(v => ({ v: v.v, p: v.p.filter(p => p.u === uid) })).filter(v => v.p.length) })).filter(x => x.v.length);
 const esKnop = (u, h) => { const n = esVan(h, u.id).length; return n ? `<button type="button" class="abtn esk" data-k="e:${h.id}/${u.id}" aria-expanded="false">${esc(ES[UI].knop)} <b>${n}</b></button>` : ''; };
 function esPlekNaam(h, uid) {   // "Bijlage I", "Artikel 3", "Overweging 15 (2024/1183)"
   const m = /^rct-(?:(\d{4})-(\d+)-)?(.+)$/.exec(uid);
@@ -954,32 +960,46 @@ function esPlekNaam(h, uid) {   // "Bijlage I", "Artikel 3", "Overweging 15 (202
 // een vindplaats: de klik springt naar de vermelding zelf (ESDOEL, zie ga)
 const esLink = (h, n, v, p, tekst) => `<a href="#${esc(h.id)}/${esc(p.u)}" data-es="${esc([h.id, n, v, p.u, p.noot || 0].join('|'))}">${esc(tekst)}</a>`;
 function esPlek(h, n, v, p) {
-  const k = Math.max(...Object.values(p.k)), t = Object.keys(p.k), bij = [p.noot ? ES[UI].noot : '', t.length === 1 && !ALLEEN_NL ? ES[UI].alleen[t[0]] : ''].filter(Boolean).join(', ');
+  const k = Math.max(...Object.values(p.k)), t = Object.keys(p.k), bij = [p.delen ? p.delen[UI] || Object.values(p.delen)[0] : '', p.noot ? ES[UI].noot : '', t.length === 1 && !ALLEEN_NL ? ES[UI].alleen[t[0]] : ''].filter(Boolean).join(', ');
   return `<span class="esp">${esLink(h, n, v, p, esPlekNaam(h, p.u))}${k > 1 ? ` <small>${k}×</small>` : ''}${bij ? ` <small>(${esc(bij)})</small>` : ''}</span>`;
 }
-const esVersie = v => v ? `V${v}` : ES[UI].geen;
+// "V1.2.1" alleen bij ETSI; een RFC, een aanbeveling van de ITU en een reeks normen hebben geen versie
+const esVersie = (x, v) => v ? (x.g === 'etsi' ? `V${v}` : v) : /^(ietf|itu)$/.test(x.g) || / reeks$/.test(x.n) ? '' : /^(iso|cen|nist|codes)$/.test(x.g) ? ES[UI].geenJaar : ES[UI].geen;
+// de naam zoals in de tekst, in de taal van de interface: bij een eenheid die van daar, bij een handeling de eerste, en dan de andere
+function esNamen(uid, x) {
+  const basis = (x.naam || {})[UI] || x.n, l = x.v.flatMap(v => v.p.map(p => (p.naam || {})[UI] || basis));
+  return [...new Set(uid ? l : [basis, ...l])];
+}
 function esNorm(h, uid, x) {
-  const w = (W.etsi || {})[x.n] || { v: {} }, mijn = new Set(x.v.map(v => v.v).filter(Boolean)), titel = t => t ? `<div class="est" lang="en">${esc(t)}</div>` : '';
+  const w = (W.normen || {})[x.n] || { v: {} }, mijn = new Set(x.v.map(v => v.v).filter(Boolean)), titel = t => t ? `<div class="est" lang="en">${esc(t)}</div>` : '';
   // een titel voor alle versies samen als die gelijk is, anders per versie; zonder versie de titel van de nieuwste
   const titels = new Set([...mijn].map(v => (w.v[v] || {}).titel || '')), een = titels.size < 2;
-  const extern = (url, tekst) => `<a class="ext" href="${esc(url)}" target="_blank" rel="noopener">${esc(tekst)}</a>`;
+  const [naam, ...ook] = esNamen(uid, x), los = esVersie(x, ''), alle = x.g === 'etsi' ? ES[UI].alle : `${ES[UI].op} ${ESWEB[x.g]}${w.jaar ? ` (${w.jaar})` : ''}`;
   const rijen = x.v.map(v => {
     const e = v.v ? w.v[v.v] || {} : w;
-    const kop = v.v ? (e.url ? extern(e.url, esVersie(v.v)) : esc(esVersie(v.v))) : `${esc(ES[UI].geen)}${e.url ? ` <small>${extern(e.url, ES[UI].alle)}</small>` : ''}`;
-    return `<div class="esv" data-v="${esc(v.v)}"><span class="esn${v.v ? '' : ' los'}">${kop}</span><span class="esps">${v.p.map(p => esPlek(h, x.n, v.v, p)).join(', ')}</span>${v.v && !een ? titel(e.titel) : ''}</div>`;
+    const kop = v.v ? (e.url ? extern(e.url, esVersie(x, v.v)) : esc(esVersie(x, v.v))) : [esc(los), e.url ? `<small${los ? '' : ' class="kaal"'}>${extern(e.url, alle)}</small>` : ''].filter(Boolean).join(' ');
+    return `<div class="esv" data-v="${esc(v.v)}">${kop ? `<span class="esn${v.v ? '' : ' los'}">${kop}</span>` : ''}<span class="esps">${v.p.map(p => esPlek(h, x.n, v.v, p)).join(', ')}</span>${v.v && !een ? titel(e.titel) : ''}</div>`;
   }).join('');
   // bij een artikel: een andere versie elders in deze handeling
-  const heel = uid ? (h.etsi || []).find(y => y.n === x.n).v.filter(v => v.v && !mijn.has(v.v)) : [];
-  const hier = heel.length ? `<div class="eso"><b>${esc(ES[UI].hier)}:</b> ${heel.map(v => `<span class="esg"><span class="esw">${esc(esVersie(v.v))}</span> ${v.p.map(p => esPlek(h, x.n, v.v, p)).join(', ')}</span>`).join(' ')}</div>` : '';
+  const heel = uid ? h.normen.find(y => y.n === x.n).v.filter(v => v.v && !mijn.has(v.v)) : [];
+  const hier = heel.length ? `<div class="eso"><b>${esc(ES[UI].hier)}:</b> ${heel.map(v => `<span class="esg"><span class="esw">${esc(esVersie(x, v.v))}</span> ${v.p.map(p => esPlek(h, x.n, v.v, p)).join(', ')}</span>`).join(' ')}</div>` : '';
   // andere handelingen, per versie; een andere versie eerst en altijd uitgeklapt. Zonder versienummer alleen als die handeling er nergens een noemt
   const per = new Map();
-  W.handelingen.forEach(a => { if (a === h) return; const y = (a.etsi || []).find(z => z.n === x.n); if (!y) return;
+  W.handelingen.forEach(a => { if (a === h) return; const y = (a.normen || []).find(z => z.n === x.n); if (!y) return;
     const vs = y.v.filter(v => v.v); (vs.length ? vs : y.v).forEach(v => { if (!per.has(v.v)) per.set(v.v, []); per.get(v.v).push(esLink(a, x.n, v.v, v.p[0], kortVan(a))); }); });
   const af = v => v && mijn.size && !mijn.has(v), orde = [...per].sort((a, b) => (af(b[0]) ? 1 : 0) - (af(a[0]) ? 1 : 0) || (a[0] ? 0 : 1) - (b[0] ? 0 : 1) || a[0].localeCompare(b[0], 'en', { numeric: true }));
   const elders = orde.length ? `<div class="eso"><b>${esc(ES[UI].elders)}</b>${orde.map(([v, l]) => {
-    const kop = `<span class="esw${v ? '' : ' los'}">${esc(esVersie(v))}</span>${af(v) ? ` <span class="esa">${esc(ES[UI].anders)}</span>` : ''}`;
-    return l.length > 6 && !af(v) ? `<details class="esg"><summary>${kop} · ${l.length} ${esc(ES[UI].n)}</summary>${l.join(', ')}</details>` : `<div class="esg">${kop} ${l.join(', ')}</div>`; }).join('')}</div>` : '';
-  return `<div class="rf es" data-n="${esc(x.n)}"><h4>${esc(x.n)}</h4>${een ? titel([...titels][0] || (mijn.size ? '' : w.titel)) : ''}${rijen}${hier}${elders}</div>`;
+    const kop = `${esVersie(x, v) ? `<span class="esw${v ? '' : ' los'}">${esc(esVersie(x, v))}</span>` : ''}${af(v) ? ` <span class="esa">${esc(ES[UI].anders)}</span>` : ''}`;
+    return l.length > 6 && !af(v) ? `<details class="esg"><summary>${kop ? kop + ' · ' : ''}${l.length} ${esc(ES[UI].n)}</summary>${l.join(', ')}</details>` : `<div class="esg">${kop} ${l.join(', ')}</div>`; }).join('')}</div>` : '';
+  return `<div class="rf es" data-n="${esc(x.n)}"><h4>${esc(naam)}${ook.length ? ` <small>${esc(ES[UI].ook)} ${ook.map(esc).join(', ')}</small>` : ''}</h4>${een ? titel([...titels][0] || (mijn.size ? '' : w.titel)) : ''}${rijen}${hier}${elders}</div>`;
+}
+// per organisatie een kop, in de volgorde van de gegevens; staat er een titel of link van ISO, dan de bron eronder
+function esGroepen(h, uid) {
+  const l = esVan(h, uid);
+  return [...new Set(l.map(x => x.g))].map(g => {
+    const hier = l.filter(x => x.g === g), blok = hier.map(x => esNorm(h, uid, x)).join('');
+    return `<div class="rgrp" data-g="${g}">${esc(ES[UI].g[g])} · ${hier.length}</div>${blok}${blok.includes('href="https://www.iso.org/') ? `<p class="esbron">${isoBron(UI)}</p>` : ''}`;
+  }).join('');
 }
 function toonEs(knop) {
   const k = knop.dataset.k;
@@ -987,7 +1007,7 @@ function toonEs(knop) {
   closePanel();
   const [hid, uid] = k.slice(2).split('/'), h = ACTS[hid], u = uid && h.eenheden.find(x => x.id === uid);
   const titel = u ? L(u.titel, UI) : '';
-  openPanel(ES[UI].knop, u ? `${esPlekNaam(h, uid)}${titel ? ' · ' + zin(titel) : ''}` : kortVan(h), `<p class="tln">${esc(ES[UI].uitleg)}</p>${esVan(h, uid).map(x => esNorm(h, uid, x)).join('')}`, k);
+  openPanel(ES[UI].knop, u ? `${esPlekNaam(h, uid)}${titel ? ' · ' + zin(titel) : ''}` : kortVan(h), `<p class="tln">${esc(ES[UI].uitleg)}</p>${esGroepen(h, uid)}`, k);
   markeerPanelKnop();
 }
 // de plek van een vermelding in de getoonde tekst: het voorkomen z+1 van de letterlijke tekst r, als Range; null als dat niet te vinden is
@@ -1021,12 +1041,14 @@ function naarVermelding(doel) {
   const gs = (TEKST === 'nl' ? ['nl', 'en'] : TEKST === 'en' ? ['en'] : ['en', 'nl']).map(t => esZoek(doel, p, t)).filter(Boolean), g = gs[0];
   if (!g) { doel.scrollIntoView({ block: 'start' }); return false; }
   const q = g.startContainer.parentElement.closest('p,td,th,h3,.rij');
+  // een brede tabel schuift opzij binnen haar eigen vak: ook daarin de vermelding in beeld
+  gs.forEach(x => { for (let e = x.startContainer.parentElement; e && e !== document.body; e = e.parentElement) if (e.scrollWidth > e.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(e).overflowX)) { const b = x.getBoundingClientRect(), v = e.getBoundingClientRect(); if (b.left < v.left || b.right > v.right) e.scrollLeft += b.left - v.left - (e.clientWidth - b.width) / 2; } });
   naarMidden(g); esMerk(gs);
   if (q) { q.classList.remove('flits'); void q.offsetWidth; q.classList.add('flits'); }
   return true;
 }
 function gaVermelding(a) {
-  const [hid, n, v, u, noot] = a.dataset.es.split('|'), x = ((ACTS[hid] || {}).etsi || []).find(y => y.n === n), w = x && x.v.find(y => y.v === v);
+  const [hid, n, v, u, noot] = a.dataset.es.split('|'), x = ((ACTS[hid] || {}).normen || []).find(y => y.n === n), w = x && x.v.find(y => y.v === v);
   ESDOEL = (w && w.p.find(p => p.u === u && String(p.noot || 0) === noot)) || null;
   RL.plekLos();   // het paneel houdt bij openen en sluiten de leesplek nog even vast; staat het adres er al, dan maakt geen hashchange dat los
   const hs = a.getAttribute('href'); if (decodeURIComponent(location.hash) === hs) ga(hs); else location.hash = hs;
@@ -1071,10 +1093,49 @@ function zoekRe(q) {
   const deel = (m[4].match(/\d+/g) || []).map(d => `\\s?[-\\u2010-\\u2015\\u2212]\\s?${d}`).join('');
   return new RegExp(`${rand(q.slice(0, voor))}(?:${a}[\\s.]?${b}|${a}${b[0]}\\s${b.slice(1)})${deel}${rand(q.slice(m.index + m[0].length))}`, 'gi');
 }
+// Is de hele zoekopdracht het nummer van een norm die in deze leesversie staat, dan telt elke schrijfwijze: "ISO 27001" vindt ook "EN ISO/IEC 27001:2022",
+// "17065/2012" ook "17065:2012", "RFC 7515" ook "IETF 7515". Met een jaartal alleen dat jaartal, met een deel alleen dat deel. ETSI: zie NORMNR.
+const STR = '[-\\u2010-\\u2015\\u2212]', NORMVRAAG = [
+  [/^(?:(?:cen\s+)?en[\s-]*)?(?:iso|iec)(?:[\s/:-]*(?:iec|ieee|ts|tr|pas|en))*[\s-]*(?:norm\s*)?(\d{3,5})/i, ['ISO']],
+  [/^(?:(?:cen|cenelec|clc)[\s/-]*)*(?:en|ts|tr)[\s-]*(4\d\d[\s.]?\d{3}|\d{5})/i, ['EN', 'CEN/TS', 'CEN/TR', 'ISO']],
+  [/^(?:ietf[\s-]*)?rfc[\s-]*(\d{3,5})$/i, ['RFC']], [/^ietf\s*(\d{3,5})$/i, ['RFC']],
+  [/^(?:nist\s+)?fips[\s-]*(?:pub[\s-]*)?(\d{3})/i, ['FIPS']],
+  [/^itu[\s-]*(?:t[\s-]*)?([a-z]\.?\s?\d{1,4}(?:\.\d+)?)$/i, ['ITU-T']],
+  [/^(\d{4,5}|4\d\d[\s.]?\d{3})(?=(?:-\d{1,2})?\s?[:;/]\s?(?:19|20)\d\d$)/, ['ISO', 'EN', 'CEN/TS', 'CEN/TR']],      // "17065:2012": alleen met een jaartal, anders letterlijk
+];
+// wat er in de tekst voor het nummer staat, per soort; [1] is leeg bij een los tweede nummer ("ISO/IEC 15408 and 18045")
+const NORMVOOR = {
+  ISO: '((?:\\bEN[\\s-]+)?\\b(?:ISO|IEC)(?:[/:](?:IEC|IEEE|TS|TR|PAS))*(?:\\s+(?:TS|TR|EN))?(?:[\\s-]norm(?:en)?|\\s+standards?)?[\\s-]+)?',
+  EN: '((?:\\b(?:CEN|CENELEC)\\s+)?\\bEN[\\s-]+)?', TS: '((?:\\b(?:CEN|CLC|CENELEC)/)*\\bT[SR]\\s+)?',
+  RFC: '((?:\\bIETF\\s+)?\\bRFC[\\s-]?|\\([‘\'“"„]?RFC[’\'”"]?\\)\\s+|\\bIETF\\s+)', FIPS: '(\\bFIPS[\\s-]+(?:PUB[\\s-]+)?)',
+  'ITU-T': '(\\bITU-T\\s+(?:(?:Recommendation|Rec\\.?|Aanbeveling)\\s+)?)',
+};
+const NORMERVOOR = { ISO: /\b(?:ISO|IEC)\b[^.,;()]{1,40}\d\s+(?:and|en|or|of)\s+$/, EN: /\bEN[\s-]+4\d\d\s?\d{3}[^.,;()]{0,12}\s(?:and|en|or|of)\s+$/ };
+function normRe(q) {
+  for (const [re, soorten] of NORMVRAAG) {
+    const m = re.exec(q); if (!m) continue;
+    const r = /^(?:\s?[-\u2010-\u2015\u2212]\s?(\d{1,2})(?!\d))?(?:\s?[:;/]\s?((?:19|20)\d\d)|\s?\(((?:19|20)\d\d)\))?(?:[\s-](?:series|reeks))?$/i.exec(q.slice(m[0].length)); if (!r) continue;
+    const jaar = r[2] || r[3], nr = m[1].toUpperCase().replace(soorten[0] === 'ITU-T' ? /[\s.]/ : /\D/g, ''), kaal = n => n.replace(/^\S+ /, '').replace(soorten[0] === 'ITU-T' ? '.' : / reeks$/, '');
+    const er = Object.keys(W.normen || {}).filter(n => W.normen[n].g !== 'etsi' && soorten.includes(n.split(' ')[0]) && (kaal(n) === nr + (r[1] ? '-' + r[1] : '') || !r[1] && kaal(n).startsWith(nr + '-')));
+    const per = [...new Set(er.map(n => n.split(' ')[0].replace(/^CEN\/T.$/, 'TS')))]; if (!per.length) continue;
+    const cijfers = per[0] === 'ITU-T' ? nr[0] + '\\.' + letterlijk(nr.slice(1)) : nr.length === 6 ? `${nr.slice(0, 3)}\\s?${nr.slice(3)}` : nr;
+    // na het nummer geen cijfer of letter; alleen bij FIPS staat er soms een letter tegenaan ("FIPS-140-2level 3")
+    const na = (r[1] ? `\\s?${STR}\\s?${r[1]}` : '') + (per[0] === 'FIPS' ? `(?!\\d)${jaar ? `\\s?\\(${jaar}\\)` : ''}` : `${jaar ? `(?:\\s?:\\s?|[;/])${jaar}` : ''}(?![A-Za-z\\d])`);
+    return per.map(p => [new RegExp(NORMVOOR[p] + cijfers + na, 'g'), NORMERVOOR[p]]);
+  }
+  return null;
+}
+// de plaatsen [begin, eind] van de treffers in een tekst
+function zoeker(q) {
+  const normen = normRe(q), re = normen || zoekRe(q);
+  if (!normen) return t => [...t.matchAll(re)].map(m => [m.index, m.index + m[0].length]);
+  return t => normen.flatMap(([r, ervoor]) => [...t.matchAll(r)].filter(m => m[1] || ervoor && !/[\w-]/.test(t[m.index - 1] || '') && ervoor.test(t.slice(Math.max(0, m.index - 80), m.index)))
+    .map(m => [m.index, m.index + m[0].length])).sort((a, b) => a[0] - b[0]);
+}
 // treffers in de taal die nu niet in beeld is, geteld in de gegevens (dus zonder die tekst op te bouwen)
 function anderTreffers(q, t) {
   if (TEKST === 'both' || ALLEEN_NL || HUIDIG.bwb) return 0;
-  const re = zoekRe(q), tel1 = x => (plat(x).match(re) || []).length;
+  const vind = zoeker(q), tel1 = x => vind(plat(x)).length;
   let n = 0;
   HUIDIG.eenheden.forEach(u => { if (u.weg) return; n += tel1((u.titel || {})[t]); (u[t] || []).forEach(p => (p.b || []).flat().forEach(sg => { n += sg.tabel ? sg.tabel.flat(2).reduce((k, c) => k + (typeof c === 'string' ? tel1(c) : 0), 0) : tel1(sg.t); })); });
   HUIDIG.overwegingen.concat(...(HUIDIG.owWijz || []).map(w => w.overwegingen)).forEach(o => { n += tel1(o[t]); });
@@ -1084,12 +1145,12 @@ function tel() { const el = $('#zkTel'); if (el) el.textContent = ZK.q ? (ZK.tre
 function zoek(q, spring) {
   wisZoek(); if (q.length < 3) return;
   document.querySelectorAll('details.ow:not(.begr)').forEach(ow => vulOwBlok(HUIDIG, ow));
-  const re = zoekRe(q);
+  const vind = zoeker(q);
   const w = document.createTreeWalker($('#main'), NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.pop,button,summary,.sbar') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
-  const knopen = []; while (w.nextNode()) { re.lastIndex = 0; if (re.test(w.currentNode.data)) knopen.push(w.currentNode); }   // het patroon onthoudt zijn plaats: zonder terugzetten valt een korte tekst na een treffer weg
-  knopen.forEach(n => {
-    const frag = document.createDocumentFragment(); let laatst = 0; re.lastIndex = 0; let m;
-    while ((m = re.exec(n.data))) { frag.append(n.data.slice(laatst, m.index)); const mk = document.createElement('mark'); mk.className = 'zk'; mk.textContent = m[0]; frag.append(mk); ZK.treffers.push(mk); laatst = m.index + m[0].length; }
+  const knopen = []; while (w.nextNode()) { const p = vind(w.currentNode.data); if (p.length) knopen.push([w.currentNode, p]); }
+  knopen.forEach(([n, plekken]) => {
+    const frag = document.createDocumentFragment(); let laatst = 0;
+    plekken.forEach(([a, b]) => { frag.append(n.data.slice(laatst, a)); const mk = document.createElement('mark'); mk.className = 'zk'; mk.textContent = n.data.slice(a, b); frag.append(mk); ZK.treffers.push(mk); laatst = b; });
     frag.append(n.data.slice(laatst)); n.replaceWith(frag);
   });
   ZK.q = q; ZK.i = -1; pasFilters(); if (spring !== false) volgende(1);
@@ -1262,8 +1323,9 @@ function hulpHtml() {
   // Nederlandse regelingen (Handelsregister) hebben geen overwegingen: de hulp noemt ze alleen als ze er zijn
   const ow = H.some(h => h.overwegingen.length), bwb = HUIDIG && HUIDIG.bwb;
   const uh = H.some(h => h.eenheden.some(e => (e.uh || []).length));   // artikelen met een knop "Uitvoeringshandelingen"
-  const es = H.some(h => (h.etsi || []).length);   // handelingen die ETSI-normen noemen
-  const erbij = [ow ? (nl ? 'overwegingen' : 'recitals') : W.toel ? (nl ? 'de toelichting' : 'the explanatory notes') : '', uh ? (nl ? 'uitvoeringshandelingen' : 'implementing acts') : '', es ? (nl ? 'ETSI-normen' : 'ETSI standards') : ''].filter(Boolean).join(', ');
+  const es = H.some(h => (h.normen || []).length);   // handelingen die een norm noemen
+  const iso = H.some(h => (h.normen || []).some(x => x.g === 'iso' || x.g === 'codes'));
+  const erbij = [ow ? (nl ? 'overwegingen' : 'recitals') : W.toel ? (nl ? 'de toelichting' : 'the explanatory notes') : '', uh ? (nl ? 'uitvoeringshandelingen' : 'implementing acts') : '', es ? (nl ? 'normen' : 'standards') : ''].filter(Boolean).join(', ');
   const r = [], snel = [
     nl ? li('Een bepaling vinden', `Druk op <kbd>/</kbd> of tik op het zoekveld en typ een artikel, zoals 6 of ${HUIDIG && HUIDIG.bwb ? '18 lid 1' : '6 lid 1 onder f'}, of een woord. Enter gaat erheen.`) : li('Find a provision', `Press <kbd>/</kbd> or tap the search box and type an article, such as 6 or ${bwb ? '18(1)' : '6(1)(f)'}${ow ? ', a recital (recital 47)' : ''}, or a word. Press Enter to go there.`),
     nl ? li('De context bekijken', `De knoppen rechts boven een artikel openen ernaast wat erbij hoort, zoals ${erbij ? erbij + ' of ' : ''}verwijzingen. Een begrip met een stippellijn toont zijn definitie.`) : li('See the context', `The buttons at the top right of an article open what belongs to it alongside, such as ${erbij ? erbij + ' or ' : ''}references. A term with a dotted underline shows its definition.`),
@@ -1277,8 +1339,8 @@ function hulpHtml() {
     ...(W.toel ? [li('Een inschatting', 'Welke toelichting bij een artikel hoort. Dat leidt een script af uit artikelnummers en koppen, en het is niet officieel.')] : []),
     li('Een controle kan iets missen', 'De officiële tekst geldt.'),
   ] : [
-    nl ? li('Automatisch gecontroleerd', `Bij elke bouw van de site: de tekst van de artikelen, woord voor woord tegen de officiële bron${nlDeels ? ' (de Nederlandse tekst voor een deel)' : ''}${eigen ? ', behalve onze eigen consolidatie' : ''}; elke link in de tekst, op de juiste wet en het juiste artikel (buiten deze site opent meestal de hele wet); elk begrip met een stippellijn, op de definitie die daar geldt${uh ? '; elke uitvoeringshandeling bij een artikel, op de grondslag in haar aanhef' : ''}${es ? '; elke ETSI-norm, op nummer, versie en vindplaats in de officiële bron, in beide talen' : ''}. Bij twijfel staat er geen link${uh ? ', uitvoeringshandeling' : ''} of stippellijn.`)
-      : li('Checked automatically', `Every time the site is built: the text of the articles, word for word against the official source${nlDeels ? ' (the Dutch text in part)' : ''}${eigen ? ', except our own consolidation' : ''}; every link in the text, for the right act and the right article (outside this site, usually the whole act opens); every term with a dotted underline, for the definition that applies there${uh ? '; every implementing act shown with an article, against the legal basis in its preamble' : ''}${es ? '; every ETSI standard, for its number, version and place in the official source, in both languages' : ''}. If in doubt, there is no link${uh ? ', implementing act' : ''} or underline.`),
+    nl ? li('Automatisch gecontroleerd', `Bij elke bouw van de site: de tekst van de artikelen, woord voor woord tegen de officiële bron${nlDeels ? ' (de Nederlandse tekst voor een deel)' : ''}${eigen ? ', behalve onze eigen consolidatie' : ''}; elke link in de tekst, op de juiste wet en het juiste artikel (buiten deze site opent meestal de hele wet); elk begrip met een stippellijn, op de definitie die daar geldt${uh ? '; elke uitvoeringshandeling bij een artikel, op de grondslag in haar aanhef' : ''}${es ? '; elke norm, op nummer, versie en vindplaats in de officiële bron, in beide talen' : ''}. Bij twijfel staat er geen link${uh ? ', uitvoeringshandeling' : ''} of stippellijn.`)
+      : li('Checked automatically', `Every time the site is built: the text of the articles, word for word against the official source${nlDeels ? ' (the Dutch text in part)' : ''}${eigen ? ', except our own consolidation' : ''}; every link in the text, for the right act and the right article (outside this site, usually the whole act opens); every term with a dotted underline, for the definition that applies there${uh ? '; every implementing act shown with an article, against the legal basis in its preamble' : ''}${es ? '; every standard, for its number, version and place in the official source, in both languages' : ''}. If in doubt, there is no link${uh ? ', implementing act' : ''} or underline.`),
     ...(H.some(h => h.eenheden.some(e => e.ow)) ? [nl ? li('Een inschatting', 'Welke overwegingen bij een artikel horen. Dat is met hulp van AI bepaald en niet officieel.') : li('An estimate', 'Which recitals belong to an article. This was worked out with the help of AI and is not official.')] : []),
     nl ? li('Een controle kan iets missen', 'De officiële tekst geldt.') : li('A check can miss something', 'The official text prevails.'),
   ];
@@ -1293,7 +1355,8 @@ function hulpHtml() {
   if (H.some(h => h.begrippen && h.begrippen.length)) r.push(nl ? li('Begrippen', 'Een gedefinieerd begrip heeft een stippellijn, de eerste keer in elk lid. Wijs het aan (op een telefoon: tik erop, met het toetsenbord: Enter) voor de definitie. De lijst van alle begrippen staat boven de tekst.') : li('Definitions', 'A defined term has a dotted underline the first time it appears in a paragraph. Point at it (on a phone: tap it; with the keyboard: press Enter) to see the definition. The list of all definitions is above the text.'));
   r.push(nl ? li('Verwezen vanuit', 'De knop bij een artikel toont rechts waar de tekst naar dat artikel verwijst, ook vanuit de andere handelingen.') : li('Referred to from', 'The button at an article shows on the right where the text refers to that article, also from the other acts.'));
   if (uh) r.push(nl ? li('Uitvoeringshandelingen', 'De knop bij een artikel toont rechts de handelingen in deze leesversie die dat artikel in hun aanhef als grondslag noemen, met de grondslag letterlijk uit de aanhef. Een klik op de naam opent de handeling.') : li('Implementing acts', 'The button at an article shows on the right the acts in this reading version that name that article as a legal basis in their preamble, with the legal basis quoted from the preamble. Click the name to open the act.'));
-  if (es) r.push(nl ? li('ETSI-normen', 'De knop in de balk toont rechts alle ETSI-normen die de open handeling noemt; de knop bij een artikel of bijlage alleen die van dat deel. Per versie zie je waar hij staat, en welke andere handelingen dezelfde norm noemen. Een klik op een vindplaats gaat naar de vermelding, een klik op een versie opent die versie op etsi.org. Zoeken op een normnummer let niet op spaties, punten en streepjes: 119 472-2 vindt ook 119 472 -2.') : li('ETSI standards', 'The button in the bar shows on the right every ETSI standard named in the open act; the button at an article or annex shows only those in that part. For each version you see where it is named, and which other acts name the same standard. Click a place to go to the mention, or a version to open it on etsi.org. Searching for a standard number ignores spaces, full stops and hyphens: 119 472-2 also finds 119 472 -2.'));
+  if (es) r.push(nl ? li('Normen', `De knop in de balk toont rechts alle normen die de open handeling noemt, per organisatie; de knop bij een artikel of bijlage alleen die van dat deel. Per versie zie je waar hij staat, en welke andere handelingen dezelfde norm noemen. Een klik op een vindplaats gaat naar de vermelding, een link opent de norm bij de organisatie zelf. Zoeken op een normnummer let niet op de schrijfwijze: ISO 27001 vindt ook ISO/IEC 27001:2022, en 119 472-2 ook 119 472 -2.${iso ? ' ' + isoBron('nl') : ''}`)
+    : li('Standards', `The button in the bar shows on the right every standard named in the open act, by organisation; the button at an article or annex shows only those in that part. For each version you see where it is named, and which other acts name the same standard. Click a place to go to the mention, or a link to open the standard at the organisation itself. Searching for a standard number ignores the way it is written: ISO 27001 also finds ISO/IEC 27001:2022, and 119 472-2 also finds 119 472 -2.${iso ? ' ' + isoBron('en') : ''}`));
   if (W.toel) r.push(li(nl ? 'Toelichting' : 'Explanatory notes', nl ? 'De knop bij een artikel toont rechts de passages uit de toelichting bij dat artikel, nieuwste eerst, met een link naar officielebekendmakingen.nl.' : 'The button at an article shows on the right the passages from the explanatory notes on that article, newest first, with a link to officielebekendmakingen.nl.'));
   if (H.some(h => h.gewijzigd)) r.push(nl ? li('Wijzigingen', 'De knop "Wijzigingen" opent drie vinkjes. "Gewijzigde tekst markeren" zet een streep bij ingevoegde (doorgetrokken, groenblauw), gewijzigde (gestreept, oranje) en gerectificeerde (gestippeld, paars) tekst; het label boven het artikel zegt welke wijziging het is. "Geschrapte tekst tonen" laat de oude tekst zien, doorgehaald. "Alleen gewijzigde artikelen" toont alleen ingevoegde en gewijzigde artikelen.') : li('Amendments', 'The "Amendments" button opens three tick boxes. "Mark amended text" puts a bar next to inserted (solid, teal), amended (dashed, orange) and corrected (dotted, purple) text; the label above the article names the amendment. "Show deleted text" shows the old text, struck through. "Amended articles only" shows only inserted and amended articles.'));
   if (H.some(h => h.eigen && h.eigen.length)) r.push(nl ? li('Eigen consolidatie', 'Een blauwe melding zegt welke wijzigingen deze leesversie zelf heeft verwerkt. Dat is geen officiële tekst. Met de knop "Alleen officiële tekst" zie je alleen de officiële consolidatie.') : li('Own consolidation', 'A blue notice says which amendments this reading version has incorporated itself. That is not an official text. The "Official text only" button shows the official consolidated version only.'));

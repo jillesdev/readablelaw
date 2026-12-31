@@ -27,9 +27,10 @@ Per pagina, op desktop (1280 px, licht) en telefoon (390 px, donker):
   - bij elk artikel dat een uitvoeringshandeling in haar aanhef als grondslag noemt, staat de knop "Uitvoeringshandelingen" met het
     juiste aantal, en bij geen ander artikel; bij het artikel met de meeste handelingen toont het paneel precies die handelingen met
     hun grondslag, in de taal van de tekst, en opent de link de handeling;
-  - ETSI-normen: de knop per handeling en per artikel of bijlage staat er met het juiste aantal, en nergens anders; het paneel toont in het
-    Engels, het Nederlands en EN+NL de nummers, versies, titels, adressen en vindplaatsen uit de gegevens; elke vindplaats springt naar
-    die vermelding in beeld, ook als het adres al op dat artikel of die bijlage stond; zoeken op een nummer vindt ook een andere schrijfwijze ("119 472 -2"), evenveel als in de gegevens geteld;
+  - normen: de knop per handeling en per artikel of bijlage staat er met het juiste aantal, en nergens anders; het paneel toont in het
+    Engels, het Nederlands en EN+NL per organisatie de namen, versies, titels, adressen en vindplaatsen uit de gegevens, en bij ISO de bron
+    van de titels; elke vindplaats springt naar die vermelding in beeld, ook als het adres al op dat artikel of die bijlage stond; zoeken op
+    een nummer vindt elke andere schrijfwijze ("119 472 -2", "ISO27001", "17065/2012", "IETF 7515"), evenveel als in de gegevens geteld;
   - gewoon zoeken vindt elke plaats: de drie woorden die het vaakst voorkomen (en "ETSI") geven in de hoofdtekst evenveel treffers als er op
     de pagina staan, in het Engels en het Nederlands;
   - een link in het zijpaneel ("Verwezen vanuit", "Overwegingen", "Ook bij") springt ook als het adres al op die plek staat, op desktop en
@@ -264,7 +265,7 @@ def eidas_codes(page, waar):
 HULP_JS = """() => { const b = document.getElementById('helpBtn'); if (!document.body.classList.contains('panel-open')) b.click();
   const uit = [...document.querySelectorAll('#pbody .helpl li')].filter(li => !li.closest('details') && li.getClientRects().length)
     .map(li => [(li.closest('[lang]') || {}).lang || '', li.querySelector('b').textContent, li.textContent]);
-  const na = [...document.querySelectorAll('#pbody > *')].map(e => e.className); document.querySelector('.panel .x').click(); return {uit, na}; }"""
+  const na = [...document.querySelectorAll('#pbody > *')].map(e => e.className); const alles = document.getElementById('pbody').textContent; document.querySelector('.panel .x').click(); return {uit, na, alles}; }"""
 HULP = {"nl": ("Automatisch gecontroleerd.", "Een inschatting.", "Een controle kan iets missen."),
         "en": ("Checked automatically.", "An estimate.", "A check can miss something.")}
 
@@ -284,11 +285,13 @@ def hulpblok(page, waar, talen, d=None):
     # de woord-voor-woordvergelijking van test_tekst.py: niet voor Nederlandse wetgeving, een eigen consolidatie en Nederlandse bronnen zonder artikelnummers
     for klopt, zin in ((not any(x.get("bwb") for x in hs), {"nl": "de tekst van de artikelen, woord voor woord", "en": "the text of the articles, word for word"}[t]),
                        (any(u.get("uh") for x in hs for u in x["eenheden"]), {"nl": "op de grondslag in haar aanhef", "en": "against the legal basis in its preamble"}[t]),
-                       (any(x.get("etsi") for x in hs), {"nl": "elke ETSI-norm, op nummer, versie en vindplaats", "en": "every ETSI standard, for its number, version and place"}[t]),
+                       (any(x.get("normen") for x in hs), {"nl": "elke norm, op nummer, versie en vindplaats", "en": "every standard, for its number, version and place"}[t]),
                        (any(x.get("eigen") for x in hs), {"nl": "behalve onze eigen consolidatie", "en": "except our own consolidation"}[t]),
                        (any(x.get("nl_ongelezen") for x in hs), {"nl": "(de Nederlandse tekst voor een deel)", "en": "(the Dutch text in part)"}[t])):
         if (zin in tekst) != klopt:
             fout(waar, f"hulp: '{zin}' {'ontbreekt' if klopt else 'hoort hier niet'}")
+    if (ISOBRON[t] in h["alles"]) != any(x["g"] in ("iso", "codes") for y in hs for x in y.get("normen") or []):
+        fout(waar, "hulp: de bron van titels van ISO ontbreekt of hoort hier niet")
 
 def eurlex_lezer(page, waar, h, taal):
     """De bronlink boven een handeling: naar de getoonde versie, in de taal van de interface."""
@@ -388,9 +391,11 @@ ES_JS = """() => ({balk: [...document.querySelectorAll('#filterbar .esk')].map(b
 ES_PANEEL_JS = """k => { const b = document.querySelector(`.esk[data-k="${CSS.escape(k)}"]`); b.click();
   const links = (el, q) => [...el.querySelectorAll(q)].map(a => a.getAttribute('href').slice(1));
   return {open: document.body.classList.contains('panel-open') && b.getAttribute('aria-expanded') === 'true',
-    normen: [...document.querySelectorAll('#pbody .es')].map(x => ({n: x.querySelector('h4').textContent, titels: [...x.querySelectorAll('.est')].map(t => t.lang + ':' + t.textContent),
-      v: [...x.querySelectorAll('.esv')].map(v => { const a = v.querySelector('a.ext'); return [v.dataset.v, v.querySelector('.esn').firstChild.textContent.trim(), a ? a.getAttribute('href') + ' ' + a.target + ' ' + a.rel : '', links(v, '.esps a'), v.querySelector('.esps').textContent]; }),
-      elders: [...x.querySelectorAll('.eso .esg')].flatMap(g => [...g.querySelectorAll('a')].map(a => [g.querySelector('.esw').textContent, a.getAttribute('href').slice(1), a.getClientRects().length > 0]))}))}; }"""
+    groepen: [...document.querySelectorAll('#pbody .rgrp')].map(g => { const in_ = []; let e = g.nextElementSibling; for (; e && e.matches('.es'); e = e.nextElementSibling) in_.push(e.dataset.n);
+      return [g.dataset.g, g.textContent, in_, e && e.matches('.esbron') ? [e.textContent, ...[...e.querySelectorAll('a')].map(a => a.getAttribute('href'))] : null]; }),
+    normen: [...document.querySelectorAll('#pbody .es')].map(x => ({n: x.dataset.n, naam: x.querySelector('h4').textContent, titels: [...x.querySelectorAll('.est')].map(t => t.lang + ':' + t.textContent),
+      v: [...x.querySelectorAll('.esv')].map(v => { const a = v.querySelector('a.ext'); return [v.dataset.v, (v.querySelector('.esn') || {textContent: ''}).textContent.trim(), a ? a.getAttribute('href') + ' ' + a.target + ' ' + a.rel : '', links(v, '.esps a'), v.querySelector('.esps').textContent]; }),
+      elders: [...x.querySelectorAll('.eso .esg')].flatMap(g => [...g.querySelectorAll('a')].map(a => [(g.querySelector('.esw') || {textContent: ''}).textContent, a.getAttribute('href').slice(1), a.getClientRects().length > 0]))}))}; }"""
 # een klik op de zoveelste vindplaats, en na het wachten (ms): de gemarkeerde tekst (CSS-highlight es), wat erna staat en of hij in beeld is
 ES_SPRONG_JS = """async ([i, wacht]) => { document.querySelectorAll('#pbody .esv .esps a')[i].click(); await new Promise(r => setTimeout(r, wacht));
   const hl = CSS.highlights.get('es'); if (!hl) return null;
@@ -398,80 +403,106 @@ ES_SPRONG_JS = """async ([i, wacht]) => { document.querySelectorAll('#pbody .esv
   return [...hl].map((g, j) => { const b = g.getBoundingClientRect(), na = document.createRange(), blok = g.endContainer.parentElement.closest('p,td,th,h3,span[lang]'); na.setStart(g.endContainer, g.endOffset); na.setEndAfter(blok.lastChild);
     return {t: g.toString(), na: na.toString().slice(0, 30), plek: (g.startContainer.parentElement.closest('article.u,.rij') || {}).id, taal: g.startContainer.parentElement.closest('[lang]').lang,
       zicht: j > 0 || b.height > 0 && b.top >= 50 && b.bottom <= innerHeight && document.elementFromPoint(Math.max(b.left, 0) + 2, b.top + 3) !== null}; }); }"""
-ETSI = Counter()   # gecontroleerde knoppen, panelen, vindplaatsen en zoekopdrachten
+NORMEN = Counter()   # gecontroleerde knoppen, panelen, vindplaatsen en zoekopdrachten
+# de organisaties in de vaste volgorde: de kop in het paneel, wat er zonder versie staat en de link zonder versie
+ORG = {"etsi": ("ETSI", "ETSI"), "iso": ("ISO and IEC", "ISO en IEC"), "cen": ("CEN and CENELEC", "CEN en CENELEC"), "ietf": ("IETF", "IETF"), "itu": ("ITU", "ITU"), "nist": ("NIST", "NIST"),
+       "openid": ("OpenID Foundation", "OpenID Foundation"), "w3c": ("W3C", "W3C"), "acm": ("ECCG and ENISA", "ECCG en Enisa"),
+       "codes": ("Codes for countries, currencies, languages, dates and legal entities (ISO)", "Codes voor landen, valuta, talen, datums en rechtspersonen (ISO)")}
+ZONDER = {**dict.fromkeys(("etsi", "openid", "acm", "w3c"), ("no version number", "zonder versienummer")), **dict.fromkeys(("iso", "cen", "nist", "codes"), ("no year", "zonder jaartal")), "ietf": ("", ""), "itu": ("", "")}
+WEB = {"etsi": ("all versions on etsi.org", "alle versies op etsi.org"), **{g: (f"on {w}", f"op {w}") for g, w in (("iso", "iso.org"), ("codes", "iso.org"), ("ietf", "rfc-editor.org"), ("itu", "itu.int"),
+       ("nist", "csrc.nist.gov"), ("openid", "openid.net"), ("acm", "enisa.europa.eu"))}}
+ISOBRON = {"en": "Contains information from ISO Open Data, which is made available under the ODC Attribution License (ODC-By 1.0).", "nl": "Bevat informatie uit ISO Open Data, beschikbaar onder de ODC Attribution License (ODC-By 1.0)."}
 
-def etsi(page, waar, d, h, taal, scherm):
-    """De knoppen "ETSI-normen" (per handeling en per eenheid, met het juiste aantal, en nergens anders), het paneel tegen de gegevens, elke
-    vindplaats springt naar de vermelding zelf, en zoeken op een normnummer let niet op spaties, punten en streepjes."""
+def normen(page, waar, d, h, taal, scherm):
+    """De knoppen "Normen" (per handeling en per eenheid, met het juiste aantal, en nergens anders), het paneel tegen de gegevens, elke
+    vindplaats springt naar de vermelding zelf, en zoeken op een normnummer let niet op de schrijfwijze."""
     ui = taal if taal != "ennl" else page.evaluate("() => document.documentElement.lang")
-    knop = {"en": "ETSI standards", "nl": "ETSI-normen"}[ui]
-    normen = h.get("etsi") or []
+    nl = ui == "nl"
+    knop = {"en": "Standards", "nl": "Normen"}[ui]
+    lijst = h.get("normen") or []
     per = {}                               # eenheid -> nummers, zonder overwegingen (die hebben geen knop)
-    for x in normen:
+    for x in lijst:
         for v in x["v"]:
             for q in v["p"]:
                 if not q["u"].startswith("rct-"):
                     per.setdefault(f"{h['id']}/{q['u']}", set()).add(x["n"])
     r = page.evaluate(ES_JS)
-    goed = {"balk": [f"{knop} {len(normen)}"] if normen else [], "alle": bool(normen) + len(per), "eenheden": {a: f"{knop} {len(n)}" for a, n in per.items()}}
+    goed = {"balk": [f"{knop} {len(lijst)}"] if lijst else [], "alle": bool(lijst) + len(per), "eenheden": {a: f"{knop} {len(n)}" for a, n in per.items()}}
     if r != goed:
         fout(waar, f"knoppen {knop}: {r}, verwacht {goed}"); return
-    if not normen:
+    if not lijst:
         return
-    geen = {"en": "no version number", "nl": "zonder versienummer"}[ui]
-    label = lambda v: f"V{v}" if v else geen
+    def label(x, v):
+        return (f"V{v}" if x["g"] == "etsi" else v) if v else "" if x["n"].endswith(" reeks") else ZONDER[x["g"]][nl]
+    def naam(x, q=None):
+        return (q or {}).get("naam", {}).get(ui) or x.get("naam", {}).get(ui) or x["n"]
     top = max(per, key=lambda a: len(per[a]), default=None)
     los = lambda t: " ".join(t.split())
-    def springt(i, n, v, q, wacht=0, geval=""):
+    def springt(i, x, v, q, wacht=0, geval=""):
         """Vindplaats i van het open paneel springt naar de juiste vermelding, en die is (ook na het wachten) in beeld."""
-        g = page.evaluate(ES_SPRONG_JS, [i, wacht])
-        ETSI["vindplaatsen"] += 1
+        g, n = page.evaluate(ES_SPRONG_JS, [i, wacht]), x["n"]
+        NORMEN["vindplaatsen"] += 1
         if q.get("noot"):
             if g is not None or page.evaluate("() => location.hash.slice(1)") != f"{h['id']}/{q['u']}":
-                fout(waar, f"{n} V{v} in een voetnoot: de link gaat niet gewoon naar {q['u']}")
+                fout(waar, f"{n} {v} in een voetnoot: de link gaat niet gewoon naar {q['u']}")
             return
         talen = [t for t in (("en", "nl") if taal == "ennl" else (taal,)) if t in q["r"]]
         if g is None or [x["taal"] for x in g] != talen or any(los(x["t"]) != los(q["r"][x["taal"]]) or x["plek"] != f"{h['id']}/{q['u']}" or not x["zicht"] for x in g):
-            fout(waar, f"vindplaats van {n} {label(v)} in {q['u']}{geval} springt naar {g}, verwacht {q['r']}")
-        elif not v and any(re.match(r"\s*,?\s*\(?(?:v|version |versie )\.?\s?\d+\.\d+\.\d+", x["na"], re.I) or re.match(r"-\d", x["na"].strip()) for x in g):
+            fout(waar, f"vindplaats van {n} {v or 'zonder versie'} in {q['u']}{geval} springt naar {g}, verwacht {q['r']}")
+        elif not v and any(re.match(r"\s*,?\s*\(?(?:v|version |versie )\.?\s?\d+\.\d+\.\d+", x["na"], re.I) or re.match(r"-\d", x["na"].strip()) or re.match(r"\s?[:;/(]\s?(?:19|20)\d\d(?!\d)", x["na"]) for x in g):
             fout(waar, f"vindplaats van {n} zonder versie in {q['u']}{geval} springt naar een vermelding met een versie: {g}")
     for eenheid in [None] + ([top.split("/", 1)[1]] if top else []):
-        mijn = [(x, [(v, [q for q in v["p"] if eenheid in (None, q["u"])]) for v in x["v"]]) for x in normen]
+        mijn = [(x, [(v, [q for q in v["p"] if eenheid in (None, q["u"])]) for v in x["v"]]) for x in lijst]
         mijn = [(x, [(v, p) for v, p in vs if p]) for x, vs in mijn]
         mijn = [(x, vs) for x, vs in mijn if vs]
         r = page.evaluate(ES_PANEEL_JS, f"e:{h['id']}" + (f"/{eenheid}" if eenheid else ""))
-        ETSI["panelen"] += 1
+        NORMEN["panelen"] += 1
         if not r["open"] or [x["n"] for x in r["normen"]] != [x["n"] for x, _ in mijn]:
             fout(waar, f"paneel {knop} {eenheid or 'handeling'}: open {r['open']}, normen {[x['n'] for x in r['normen']][:6]}, verwacht {[x['n'] for x, _ in mijn][:6]}"); return
+        groepen = []
+        for g in ORG:
+            hier = [x["n"] for x, _ in mijn if x["g"] == g]
+            iso = g in ("iso", "codes") and any(y["titels"] or any("//www.iso.org/" in v[2] for v in y["v"]) for y in r["normen"] if y["n"] in hier)
+            if hier:
+                groepen.append([g, f"{ORG[g][nl]} · {len(hier)}", hier, [ISOBRON[ui], "https://www.iso.org/open-data.html", "https://opendatacommons.org/licenses/by/1-0/"] if iso else None])
+        if r["groepen"] != groepen:
+            fout(waar, f"paneel {knop} {eenheid or 'handeling'}: groepen {r['groepen']}, verwacht {groepen}")
         for op, (x, vs) in zip(r["normen"], mijn):
-            b = d["etsi"][x["n"]]
+            b = d["normen"][x["n"]]
             url = lambda v: (b["v"][v] if v else b).get("url")
-            rijen = [[v["v"], label(v["v"]), f"{url(v['v'])} _blank noopener" if url(v["v"]) else "", [f"{h['id']}/{q['u']}" for q in p]] for v, p in vs]
+            def kop(v):
+                web = WEB.get(x["g"], ("", ""))[nl] + (f" ({b['jaar']})" if b.get("jaar") else "")
+                return label(x, v) if v or not url("") else f"{label(x, '')} {web}".strip()
+            rijen = [[v["v"], kop(v["v"]), f"{url(v['v'])} _blank noopener" if url(v["v"]) else "", [f"{h['id']}/{q['u']}" for q in p]] for v, p in vs]
             versies = {v["v"] for v, _ in vs if v["v"]}
             titels = [b["v"][v["v"]].get("titel") for v, _ in vs if v["v"]] or [b.get("titel")]
             titels = [f"en:{t}" for t in (titels if len(set(titels)) > 1 else titels[:1]) if t]
             if [v[:4] for v in op["v"]] != rijen or op["titels"] != titels:
                 fout(waar, f"paneel {eenheid or 'handeling'}, {x['n']}: {op['v']} {op['titels']}, verwacht {rijen} {titels}")
+            namen = list(dict.fromkeys(([] if eenheid else [naam(x)]) + [naam(x, q) for _, p in vs for q in p]))
+            if op["naam"] != namen[0] + (f" {'ook' if nl else 'also'} {', '.join(namen[1:])}" if namen[1:] else "") or op["naam"].endswith(" reeks"):
+                fout(waar, f"paneel {eenheid or 'handeling'}, {x['n']}: heet '{op['naam']}', verwacht {namen}")
             for v, (_, p) in zip(op["v"], vs):
                 noot = {"en": "in a footnote that this reading version does not show", "nl": "in een voetnoot die deze leesversie niet toont"}[ui]
-                if v[4].count(noot) != sum(bool(q.get("noot")) for q in p):
-                    fout(waar, f"paneel, {x['n']}: melding over de voetnoot klopt niet: {v[4]}")
+                if v[4].count(noot) != sum(bool(q.get("noot")) for q in p) or any(v[4].count(q["delen"][ui]) != sum(z.get("delen") == q["delen"] for z in p) for q in p if q.get("delen")):
+                    fout(waar, f"paneel, {x['n']}: melding over de voetnoot of de delen klopt niet: {v[4]}")
             # andere handelingen, en bij een eenheid een andere versie elders in deze handeling; een andere versie staat er zonder uitklappen
-            elders = {(label(v["v"]), f"{h['id']}/{q['u']}") for v in x["v"] if eenheid and v["v"] and v["v"] not in versies for q in v["p"]}
+            elders = [(label(x, v["v"]), f"{h['id']}/{q['u']}") for v in x["v"] if eenheid and v["v"] and v["v"] not in versies for q in v["p"]]
             for a in d["handelingen"]:
-                y = next((y for y in a.get("etsi") or [] if y["n"] == x["n"]), None) if a is not h else None
+                y = next((y for y in a.get("normen") or [] if y["n"] == x["n"]), None) if a is not h else None
                 for v in y["v"] if y else ():
                     if v["v"] or not any(w["v"] for w in y["v"]):
-                        elders.add((label(v["v"]), f"{a['id']}/{v['p'][0]['u']}"))
-            if {tuple(e[:2]) for e in op["elders"]} != elders or len(op["elders"]) != len(elders):
+                        elders.append((label(x, v["v"]), f"{a['id']}/{v['p'][0]['u']}"))
+            if sorted(tuple(e[:2]) for e in op["elders"]) != sorted(elders):
                 fout(waar, f"paneel {eenheid or 'handeling'}, {x['n']}: elders {op['elders'][:5]}, verwacht {sorted(elders)[:5]}")
-            if any(v[1:] not in versies and v != geen and not zicht for v, _, zicht in op["elders"]) and versies:
+            if versies and any(v not in {label(x, w) for w in versies | {""}} and not zicht for v, _, zicht in op["elders"]):
                 fout(waar, f"paneel, {x['n']}: een andere versie staat niet zonder uitklappen in beeld")
-        # elke vindplaats van dit paneel (telefoon: alleen de eerste met tekst, want daar sluit het paneel)
-        plekken = [(x["n"], v["v"], q) for x, vs in mijn for v, p in vs for q in p]
-        doen = [] if eenheid else list(enumerate(plekken)) if scherm == "desktop" else [next((i, q) for i, q in enumerate(plekken) if not q[2].get("noot"))]
-        for i, (n, v, q) in doen:
-            springt(i, n, v, q)
+        # elke vindplaats van dit paneel (telefoon: alleen de eerste met tekst, want daar sluit het paneel). Bij andere organisaties dan ETSI
+        # alle in EN+NL, waar beide talen tegelijk worden gemarkeerd; in het Engels en het Nederlands apart de eerste van elke norm
+        plekken = [(x, v["v"], q, nr) for x, vs in mijn for nr, (v, q) in enumerate((v, q) for v, p in vs for q in p)]
+        doen = [] if eenheid else [(i, y) for i, y in enumerate(plekken) if y[0]["g"] == "etsi" or taal == "ennl" or not y[3]] if scherm == "desktop" else [next((i, y) for i, y in enumerate(plekken) if not y[2].get("noot"))]
+        for i, (x, v, q, _) in doen:
+            springt(i, x, v, q)
         dicht = scherm == "telefoon" and doen
         if page.evaluate("() => document.body.classList.contains('panel-open')") == bool(dicht):
             fout(waar, f"paneel {knop}: na een vindplaats {'nog open op de telefoon' if dicht else 'niet meer open'}")
@@ -483,26 +514,99 @@ def etsi(page, waar, d, h, taal, scherm):
     # paneel houdt bij openen en sluiten 400 ms de leesplek vast; na 600 ms moet de vermelding er nog staan. Desktop: alleen in het Engels.
     if top and (scherm == "telefoon" or taal == "en"):
         uid = top.split("/", 1)[1]
-        hier = [(i, y) for i, y in enumerate((x["n"], v["v"], q) for x in normen for v in x["v"] for q in v["p"] if q["u"] == uid) if not y[2].get("noot")]
+        hier = [(i, y) for i, y in enumerate((x, v["v"], q) for x in lijst for v in x["v"] for q in v["p"] if q["u"] == uid) if not y[2].get("noot")]
         page.evaluate("async a => { location.hash = '#'; await new Promise(r => setTimeout(r, 50)); location.hash = '#' + a; await new Promise(r => setTimeout(r, 150)); }", top)
         for nr, (i, y) in enumerate([hier[-1], hier[0]] if len(hier) > 1 else hier):
             if nr == 0 or scherm == "telefoon":
                 page.evaluate(ES_PANEEL_JS, f"e:{top}")
             springt(i, *y, wacht=600, geval=" (adres stond er al op)")
-            ETSI["sprongen op hetzelfde adres"] += 1
+            NORMEN["sprongen op hetzelfde adres"] += 1
         page.keyboard.press("Escape")
     if scherm == "desktop" and taal != "ennl":
-        etsi_zoeken(page, waar, h, taal)
+        norm_zoeken(page, waar, h, taal)
 
-def etsi_zoeken(page, waar, h, taal):
-    """Zoek op een nummer dat in deze handeling in een andere schrijfwijze staat ("119 472 -2"): evenveel treffers als hier in de gegevens geteld."""
-    teksten = [o.get(taal) or "" for lijst in [h["overwegingen"]] + [w["overwegingen"] for w in h.get("owWijz") or []] for o in lijst]
+def teksten_van(h, taal):
+    """Alle teksten van een handeling op de pagina, in een taal."""
+    uit = [o.get(taal) or "" for l in [h["overwegingen"]] + [w["overwegingen"] for w in h.get("owWijz") or []] for o in l]
     for u in h["eenheden"]:
         if not u.get("weg"):
-            teksten.append((u.get("titel") or {}).get(taal) or "")
+            uit.append((u.get("titel") or {}).get(taal) or "")
             for p in u.get(taal) or []:
                 for sg in (s for b in p.get("b") or [] for s in b):
-                    teksten += [c or "" for rij in sg["tabel"] for c in rij] if sg.get("tabel") else [sg.get("t") or ""]
+                    uit += [c or "" for rij in sg["tabel"] for c in rij] if sg.get("tabel") else [sg.get("t") or ""]
+    return uit
+
+def zoek_op(page, vraag):
+    """Zoekt via het zoekveld. Geeft [de treffers buiten de begrippenlijst (die herhaalt tekst), de telling, het adres, het zoekveld, alle treffers] en het adres van daarvoor."""
+    page.evaluate("() => { location.hash = location.hash.split('/')[0]; }")
+    voor = page.evaluate("() => location.hash")
+    page.evaluate("v => { const i = document.getElementById('ga'); i.value = v; i.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true})); }", vraag)
+    r = page.evaluate("() => [[...document.querySelectorAll('mark.zk')].filter(m => !m.closest('details.begr')).map(m => m.textContent), document.getElementById('count').textContent, location.hash, document.getElementById('ga').value, document.querySelectorAll('mark.zk').length]")
+    NORMEN["zoekopdrachten"] += 1
+    return r, voor
+
+HOORT = {"iso": {"ISO", "IEC"}, "codes": {"ISO", "IEC"}, "cen": {"EN", "TS", "TR"}, "ietf": {"RFC", "IETF"}, "itu": {"ITU"}, "nist": {"FIPS"}}
+NAAST = {"EN", "TS", "TR", "PAS", "PUB", "T", "CEN", "CENELEC", "norm", "normen", "standard", "standards"}
+
+def tel_norm(teksten, g, nr):
+    """Hoe vaak staat dit nummer er als norm van deze groep? Van het nummer naar voren gelezen, woord voor woord: eerst de woorden die in een
+    naam kunnen staan, dan een woord van de organisatie. Na "and" of "en" mag er eerst nog een ander nummer staan ("ISO/IEC 15408 and 18045")."""
+    n = 0
+    for t in teksten:
+        t = re.sub(r"https?://\S+", " ", re.sub(r"[\u2010-\u2015\u2212]", "-", t))
+        t = re.sub(r"\b(4\d\d) (\d{3})\b", r"\1\2", t) if g == "cen" else t
+        i = -1
+        while (i := t.find(nr, i + 1)) >= 0:
+            na, voor = t[i + len(nr):i + len(nr) + 1], t[:i]
+            if na.isdigit() or na.isalpha() and g != "nist" or voor[-1:].isalnum() or voor[-1:] in "_." and voor:
+                continue
+            woorden = re.findall(r"[A-Za-z]+|\d[\d:-]*|[.;,]", voor[-70:])[::-1]
+            if woorden and woorden[0] in ("and", "en", "or", "of"):
+                woorden = woorden[3 if [w.lower() for w in woorden[2:3]] == ["part"] else 1:]      # "EN 419 211 Part 5 and 419 211 Part 6"
+                if not woorden or not woorden[0][0].isdigit():
+                    continue
+                woorden = woorden[1:]
+            while woorden and woorden[0] in NAAST - HOORT[g]:
+                woorden = woorden[1:]
+            n += bool(woorden) and woorden[0] in HOORT[g]
+    return n
+
+def norm_zoeken(page, waar, h, taal):
+    """Zoek per organisatie op twee normen in andere schrijfwijzen: evenveel treffers als hier geteld, en elke treffer is dat nummer. Bij ETSI: etsi_zoeken."""
+    teksten = teksten_van(h, taal)
+    etsi = [x for x in h["normen"] if x["g"] == "etsi" and any(taal in q.get("r", {}) for v in x["v"] for q in v["p"])]
+    if etsi:
+        etsi_zoeken(page, waar, etsi, teksten, taal)
+    for g in dict.fromkeys(x["g"] for x in h["normen"] if x["g"] != "etsi"):
+        kan = [(x, [q["r"][taal] for v in x["v"] for q in v["p"] if taal in q.get("r", {})]) for x in h["normen"] if x["g"] == g]
+        kan = sorted(([x, r] for x, r in kan if r), key=lambda y: all(y[0]["n"].replace(" reeks", "") in r for r in y[1]))      # eerst wat er anders staat dan "n"
+        for x, _ in kan[:2]:
+            soort, nr = (x["n"].replace(" reeks", "").split(" ", 1) + [""])[:2]
+            jaar = next((v["v"] for v in x["v"] if v["v"] and any(taal in q.get("r", {}) for q in v["p"])), "")
+            zes = f"{nr[:3]} {nr[3:]}" if re.match(r"\d{6}", nr) else nr
+            vragen = {"iso": [f"ISO {nr}", f"iso-iec {nr}", f"ISO{nr}", f"EN ISO/IEC {nr}", f"ISO/IEC EN {nr}"], "codes": [f"ISO {nr}", f"ISO {nr}".replace("-", "\u2013"), f"iso{nr}"],
+                      "cen": [f"{soort} {nr}", f"{soort} {zes}", f"{soort.split('/')[-1]}{nr}"], "ietf": [f"RFC {nr}", f"RFC{nr}", f"IETF RFC {nr}", f"IETF {nr}"],
+                      "itu": [f"ITU-T {nr}", f"itu {nr.replace('.', '')}"], "nist": [f"FIPS {nr}", f"FIPS PUB {nr}", f"fips-{nr}"]}.get(g)
+            if vragen:
+                n = tel_norm(teksten, g, nr)
+                gevraagd = [(q, n, re.sub(r"\W", "", nr)) for q in vragen]
+                if jaar and g in ("iso", "codes", "cen"):
+                    m = sum(q["k"].get(taal, 0) for v in x["v"] if v["v"] == jaar for q in v["p"] if not q.get("noot"))
+                    gevraagd += [(f"{nr}{teken}{jaar}", m, re.sub(r"\W", "", nr) + jaar) for teken in ":/"]
+            else:
+                gevraagd = [(q, sum(" ".join(t.split()).lower().count(x["n"].lower()) for t in teksten), x["n"].replace(" ", "")) for q in (x["n"], x["n"].lower())]
+            for vraag, n, moet in gevraagd:
+                r, voor = zoek_op(page, vraag)
+                zonder = [re.sub(r"\W", "", m) for m in r[0]]
+                if len(r[0]) != n or n < 1 or not r[1].startswith(f"{r[4]} ") or r[2] != voor or r[3] != vraag or not all(m.endswith(moet) for m in zonder):
+                    fout(waar, f"zoeken op '{vraag}' geeft {len(r[0])} treffers ({r[1]!r}, {r[2]}), verwacht {n} keer {x['n']}: {sorted(set(r[0]))[:4]}")
+                if any(m != vraag for m in r[0]):
+                    NORMEN["andere schrijfwijze"] += 1
+                    NORMEN[f"andere schrijfwijze bij {g}"] += 1
+    page.evaluate("() => { const i = document.getElementById('ga'); i.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true})); }")
+
+def etsi_zoeken(page, waar, etsi, teksten, taal):
+    """Zoek op een nummer dat in deze handeling in een andere schrijfwijze staat ("119 472 -2"): evenveel treffers als hier in de gegevens geteld."""
     def tel(nr):
         """Vermeldingen zonder regexp op de schrijfwijze: de cijfers en streepjes van het nummer op een rij, met hoogstens een ander teken ertussen."""
         doel, n, letterlijk = nr.replace(" ", ""), 0, sum(t.count(nr) for t in teksten)
@@ -524,25 +628,20 @@ def etsi_zoeken(page, waar, h, taal):
                     i += 1
         return n, letterlijk
     anders = {}
-    for x in h["etsi"]:
+    for x in etsi:
         nr = x["n"].split(" ", 1)[1]
         for v in x["v"]:
             for q in v["p"]:
                 if taal in q.get("r", {}) and nr not in q["r"][taal]:
                     anders[nr] = x["n"]
-    for nr, naam in sorted(anders.items())[:6] or [(h["etsi"][0]["n"].split(" ", 1)[1], h["etsi"][0]["n"])]:
+    for nr, naam in sorted(anders.items())[:6] or [(etsi[0]["n"].split(" ", 1)[1], etsi[0]["n"])]:
         n, letterlijk = tel(nr)
         for vraag in (nr, nr.replace(" ", "")):
-            page.evaluate("() => { location.hash = location.hash.split('/')[0]; }")
-            voor = page.evaluate("() => location.hash")
-            page.evaluate("v => { const i = document.getElementById('ga'); i.value = v; i.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true})); }", vraag)
-            r = page.evaluate("() => [[...document.querySelectorAll('mark.zk')].filter(m => !m.closest('details.begr')).map(m => m.textContent), document.getElementById('count').textContent, location.hash, document.getElementById('ga').value, document.querySelectorAll('mark.zk').length]")   # een open begrippenlijst herhaalt tekst
-            ETSI["zoekopdrachten"] += 1
+            r, voor = zoek_op(page, vraag)
             if len(r[0]) != n or n < 1 or not r[1].startswith(f"{r[4]} ") or r[2] != voor or r[3] != vraag or any(re.sub(r"\D", "", m) != re.sub(r"\D", "", nr) for m in r[0]):
                 fout(waar, f"zoeken op '{vraag}' geeft {len(r[0])} treffers ({r[1]!r}, {r[2]}), in de gegevens staan er {n} (letterlijk {letterlijk}): {r[0][:4]}")
             if nr in anders and n > letterlijk:
-                ETSI["andere schrijfwijze"] += 1
-    page.evaluate("() => { const i = document.getElementById('ga'); i.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true})); }")
+                NORMEN["andere schrijfwijze"] += 1
 
 ZOEKEN, SPRONG = Counter(), Counter()   # gecontroleerde zoekopdrachten per pagina, en sprongen per soort link
 
@@ -650,16 +749,19 @@ def lezer_controle(page, waar, d, scherm):
                 if b:
                     fout(f"{waar} {hid} {scherm} {taal}", f"pagina {b['breed']} px breed op een scherm van {b['scherm']} px: {'; '.join(b['te'])}")
             uitvoeringshandelingen(page, f"{waar} {hid} {scherm} {taal}", d, handeling, taal)
-            etsi(page, f"{waar} {hid} {scherm} {taal}", d, handeling, taal, scherm)
+            normen(page, f"{waar} {hid} {scherm} {taal}", d, handeling, taal, scherm)
             if i == 0 and scherm == "desktop" and taal != "ennl":
                 zoeken(page, f"{waar} {hid} {taal}")
         kies_taal(page, "en")
-    # inhoudsopgave: elke link naar een artikel van deze pagina bestaat in de gegevens
+    # inhoudsopgave, en wat er verder op de pagina staat, zoals het laatst geopende zijpaneel: elke link naar een artikel of overweging van
+    # deze pagina bestaat in de gegevens
     ids = {f"{h['id']}/{u['id']}" for h in d["handelingen"] for u in h["eenheden"]} | set(hids)
+    ids |= {f"{h['id']}/rct-{o['n']}" for h in d["handelingen"] for o in h["overwegingen"]}
+    ids |= {f"{h['id']}/rct-{w['kort'].replace('/', '-')}-{o['n']}" for h in d["handelingen"] for w in h.get("owWijz") or [] for o in w["overwegingen"]}
     dood = sorted({h for h in page.eval_on_selector_all("a[href^='#']", "as => as.map(a => a.getAttribute('href').slice(1).replace(/\\/$/, ''))")   # '#h/' is de hele handeling
                    if h and "/" in h and h not in ids and not any(h.startswith(i + "-") for i in ids)})
     if dood:
-        fout(f"{waar} {scherm}", f"{len(dood)} links in de inhoudsopgave zonder artikel: {' '.join(dood[:6])}")
+        fout(f"{waar} {scherm}", f"{len(dood)} links zonder artikel of overweging: {' '.join(dood[:6])}")
     # als laatste, want het laat een ander adres en een ander paneel achter
     if next(h for h in d["handelingen"] if h["id"] == hids[0])["eenheden"]:
         page.evaluate("h => { location.hash = '#' + h; }", hids[0])
@@ -706,7 +808,7 @@ def links_naar_leesversies(page, waar):
 
 def telling(geladen):
     """Wat er is gecontroleerd, als gewone gegevens: tellingen van een paar delen kunnen worden opgeteld (test_verdeling.py)."""
-    return {"geladen": geladen, "bijlagen": dict(BIJLAGEN), "uitvoering": dict(UITVOERING), "zoeken": dict(ZOEKEN), "sprong": dict(SPRONG), "etsi": dict(ETSI), "fouten": len(FOUTEN)}
+    return {"geladen": geladen, "bijlagen": dict(BIJLAGEN), "uitvoering": dict(UITVOERING), "zoeken": dict(ZOEKEN), "sprong": dict(SPRONG), "normen": dict(NORMEN), "fouten": len(FOUTEN)}
 
 def zelfcontrole(paginas, t):
     """Is er genoeg gecontroleerd? paginas: de namen waarover de telling t gaat. Geeft de fouten, en print de aantallen."""
@@ -715,12 +817,13 @@ def zelfcontrole(paginas, t):
         uit.append(("nis2", "geen enkel artikel uit de bijlage bij Aanbeveling 2003/361 gevonden: de controle zelf werkt niet meer"))
     print(f"  artikelen uit de bijlage van een ander document: {sum(t['bijlagen'].values())} plekken gecontroleerd")
     print(f"  uitvoeringshandelingen bij het artikel: {sum(t['uitvoering'].values())} keer het paneel gecontroleerd op {len(t['uitvoering'])} pagina's")
-    if "eidas-regulation" in paginas and not t["etsi"].get("andere schrijfwijze"):
-        uit.append(("eidas-regulation", "geen enkel normnummer in een andere schrijfwijze gezocht: de controle zelf werkt niet meer"))
+    mist = [g for g in ("iso", "cen", "ietf", "nist", "codes") if not t["normen"].get(f"andere schrijfwijze bij {g}")]
+    if "eidas-regulation" in paginas and (mist or not t["normen"].get("andere schrijfwijze")):
+        uit.append(("eidas-regulation", f"geen enkel normnummer in een andere schrijfwijze gezocht ({', '.join(mist) or 'nergens'}): de controle zelf werkt niet meer"))
     if len(paginas) > 30 and not (sum(t["zoeken"].values()) > 100 and len(t["sprong"]) == 4):
         uit.append(("zoeken en springen", f"te weinig gecontroleerd ({sum(t['zoeken'].values())} zoekopdrachten, {t['sprong']}): de controle zelf werkt niet meer"))
     print(f"  gewoon zoeken: {sum(t['zoeken'].values())} zoekopdrachten; sprong op hetzelfde adres: " + (", ".join(f"{n} uit '{k}'" for k, n in t["sprong"].items()) or "geen"))
-    print("  ETSI-normen: " + (", ".join(f"{n} {k}" for k, n in t["etsi"].items()) or "geen") + " gecontroleerd", flush=True)
+    print("  normen: " + (", ".join(f"{n} {k}" for k, n in t["normen"].items()) or "geen") + " gecontroleerd", flush=True)
     return uit
 
 def main():
@@ -764,9 +867,6 @@ def main():
                 is_lezer = page.locator("script#wet").count() > 0 and page.locator("article.u").count() > 0
                 if is_lezer:
                     d = json.loads(page.locator("script#wet").text_content())
-                    d["etsi"] = d.get("normen")       # tijdelijk: de lezer toont nog alleen de normen van ETSI
-                    for h in d["handelingen"]:
-                        h["etsi"] = [x for x in h.get("normen") or [] if x["g"] == "etsi"]
                     lezer_controle(page, naam, d, scherm)
                 elif naam == "eidas" and scherm == "desktop":
                     hulpblok(page, waar, ("nl", "en"))
