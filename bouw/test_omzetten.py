@@ -915,7 +915,7 @@ def etsi_norm_in_een_taal_en_eerdere_tekst():
          "nl": [{"b": [[seg("ETSI EN 319 421 (“ETSI EN 319 421”)")]]}]}
     h, m = {"celex": "x", "overwegingen": [], "eenheden": [e]}, []
     etsi_normen.zet_normen([h], m, {})
-    gelijk(h["etsi"], [{"n": "EN 319 421", "v": [
+    gelijk(h["normen"], [{"n": "EN 319 421", "g": "etsi", "v": [
         {"v": "1.3.1", "p": [{"u": "annex", "k": {"en": 1}, "r": {"en": "ETSI EN 319 421 V1.3.1"}}]},
         {"v": "", "p": [{"u": "annex", "k": {"en": 1, "nl": 2}, "r": {"en": "ETSI EN 319 421", "nl": "ETSI EN 319 421"}, "z": {"en": 1}}]}]}])
     gelijk(["LET OP" in x for x in m], [True])
@@ -931,7 +931,7 @@ def etsi_norm_in_een_voetnoot_die_de_lezer_niet_toont():
         e = {"id": "annex-Ib", "titel": {}, **{t: [{"b": [[seg("see ETSI TS 119 472-3 {fn:5}")]]}] for t in ("en", "nl")}}
         h, m = {"celex": "x", "overwegingen": [], "eenheden": [e]}, []
         etsi_normen.zet_normen([h], m, {"x": {t: {"tekst": noten, "ow": []} for t in ("en", "nl")}})
-        return [(v["v"], [(p["u"], p.get("noot"), p["k"]) for p in v["p"]]) for v in h["etsi"][0]["v"]], m
+        return [(v["v"], [(p["u"], p.get("noot"), p["k"]) for p in v["p"]]) for v in h["normen"][0]["v"]], m
     een = {"en": 1, "nl": 1}
     gelijk(proef(noten), ([("1.1.1", [("annex-Ib", 1, een)]), ("", [("annex-Ib", None, een)])], []))
     zonder, m = proef(noten + [("5", "Another note.", "")])      # twee voetnoten 5: niet zeker welke
@@ -947,14 +947,142 @@ def etsi_nazoeken_bij_een_storing():
         etsi_nazoeken.schrijf({"EN 319 401": rij}, pad)
         def storing(n, v):
             raise OSError
-        gelijk(etsi_nazoeken.vul_aan({"EN 319 401": {"", "1.1.1"}}, pad, storing), False)
+        gelijk(etsi_nazoeken.vul_aan({"EN 319 401": {"", "1.1.1"}}, pad, {"etsi": storing}), False)
         gelijk(uit.getvalue(), "")
-        gelijk(etsi_nazoeken.vul_aan({"EN 319 401": {"1.2.1"}}, pad, storing), False)
+        gelijk(etsi_nazoeken.vul_aan({"EN 319 401": {"1.2.1"}}, pad, {"etsi": storing}), False)
         assert "LET OP" in uit.getvalue()
         gelijk(etsi_nazoeken.lees(pad), {"EN 319 401": rij})
         gelijk(etsi_nazoeken.vul_aan({"EN 319 401": {"1.2.1"}, "EN 319 999": {""}}, pad,
-                                     lambda n, v: None if n == "EN 319 999" else {"titel": "Nieuw", "url": "https://y", "v": {x: None for x in v}}), True)
+                                     {"etsi": lambda n, v: None if n == "EN 319 999" else {"titel": "Nieuw", "url": "https://y", "v": {x: None for x in v}}}), True)
         gelijk(etsi_nazoeken.lees(pad), {"EN 319 401": {**rij, "v": {**rij["v"], "1.2.1": None}}, "EN 319 999": None})
+
+@geval
+def schrijfwijzen_van_andere_normen():
+    """Elke schrijfwijze van een norm van een andere organisatie dan ETSI in de openbare wetten (31 december 2026): (nummer, versie, naam)."""
+    def g(t):
+        gevonden, _, twijfel = etsi_normen.lees_alle(t)
+        gelijk(twijfel, [])
+        return [(n, v, naam) if naam != n else (n, v) for n, v, _, _, _, naam, _ in gevonden]
+    for t, verwacht in (
+            # ISO en IEC: een sleutel, met de naam uit de tekst
+            ("accordance with EN-ISO/IEC 17065/2012 and with", [("ISO 17065", "2012", "EN ISO/IEC 17065")]),                       # AVG art. 43
+            ("standards ISO/IEC 15408 and 18045. Implementing", [("ISO 15408", "", "ISO/IEC 15408"), ("ISO 18045", "", "ISO/IEC 18045")]),   # 2024/3144
+            ("de normen ISO/IEC 15408 en 18045. In de", [("ISO 15408", "", "ISO/IEC 15408"), ("ISO 18045", "", "ISO/IEC 18045")]),
+            ("ISO/IEC 15408:2022 (parts 1 to 5): ‘Information", [("ISO 15408", "2022", "ISO/IEC 15408")]),
+            ("ISO/IEC 15408:2022 (delen 1 tot en met 5) “Infor", [("ISO 15408", "2022", "ISO/IEC 15408")]),
+            ("the ISO 3166–1 alpha–2 code", [("ISO 3166-1", "")]),                                # DORA
+            ("ISO 3166 – Alfa 2 (EL voor", [("ISO 3166", "")]),                                   # 2020/1121: geen deel 2
+            ("ISO 3166 –Alpha 2 code, ISO 3166 ALPHA-2 van, ISO 639-1 Alpha 2 Code", [("ISO 3166", ""), ("ISO 3166", ""), ("ISO 639-1", "")]),
+            ("punt 7.4.1 van EN ISO/IEC 17065;2012; ISO 23257: 2022 Block", [("ISO 17065", "2012", "EN ISO/IEC 17065"), ("ISO 23257", "2022")]),   # 2024/2981, 2025/2531
+            ("c) ISO:IEC 18045:2008; d)", [("ISO 18045", "2008", "ISO/IEC 18045")]),               # 2024/482 NL
+            ("ISO/IEC EN 17021-1:2015. ISO/TS\xa023635:2022.", [("ISO 17021-1", "2015", "ISO/IEC EN 17021-1"), ("ISO 23635", "2022", "ISO/TS 23635")]),
+            ("overeenkomstig ISO-norm 17442 toegewezen, de ISO 17442-norm, ISO-8859-1 Byte, ISO 8601-code (jjjj-mm-dd)",
+             [("ISO 17442", ""), ("ISO 17442", ""), ("ISO 8859-1", ""), ("ISO 8601", "")]),
+            ("ISO/IEC 18013-7-related requirements, ISO/IEC 19794-5, clauses 8.2 and 8.3", [("ISO 18013-7", "", "ISO/IEC 18013-7"), ("ISO 19794-5", "", "ISO/IEC 19794-5")]),
+            # reeksen
+            ("such as the ISO/IEC 27000 and the ISO/IEC 20000 series.", [("ISO 27000 reeks", "", "ISO/IEC 27000 reeks"), ("ISO 20000 reeks", "", "ISO/IEC 20000 reeks")]),   # 2015/1502
+            ("normen zoals ISO/IEC 27000 en de normenreeks ISO/IEC 20000 zijn", [("ISO 27000", "", "ISO/IEC 27000"), ("ISO 20000 reeks", "", "ISO/IEC 20000 reeks")]),
+            ("zoals die in de ISO/IEC 27000-reeks. In", [("ISO 27000 reeks", "", "ISO/IEC 27000 reeks")]),                        # NIS2
+            # CEN en CENELEC, en ernaast ETSI
+            ("EN 419211-2:2013 – Protection", [("EN 419211-2", "2013")]),
+            ("EN 419 211 Part 5 and 419 211 Part 6", [("EN 419211", ""), ("EN 419211", "")]),      # 2016/650
+            ("standard CEN EN 17640 for, de EN 17640:2018-methode voor", [("EN 17640", ""), ("EN 17640", "2018")]),
+            ("[6] CEN/TS 419261:2015 ‘Sec’, as defined in TS 419261 [6]", [("CEN/TS 419261", "2015"), ("CEN/TS 419261", "")]),
+            ("CEN/TS 18170 — ISO 23257 — ETSI EN 301 549, EN 62232:2017 and EN 319 401 V2.3.1", [("CEN/TS 18170", ""), ("ISO 23257", ""), ("EN 301 549", ""), ("EN 62232", "2017"), ("EN 319 401", "2.3.1")]),
+            # IETF, ITU, NIST
+            ("signed in accordance with IETF 7515 and IETF RFC 7519, RFC 8392.", [("RFC 7515", ""), ("RFC 7519", ""), ("RFC 8392", "")]),    # 2025/848
+            ("(‘IETF’) request for comments (‘RFC’) 9162 Cert, opmerkingen (“RFC”) 9162", [("RFC 9162", ""), ("RFC 9162", "")]),
+            ("ITU-T Y.2617 and Recommendation X.509", [("ITU-T Y.2617", "")]),
+            ("FIPS-140-2level 3 to be used until 31.08.2027 or FIPS PUB 140-3 [3] level 3", [("FIPS 140-2", ""), ("FIPS 140-3", "")]),       # 2025/1569
+            ("FIPS-140-2-niveau 3; FIPS PUB 140-3 (2019) ‘Sec", [("FIPS 140-2", ""), ("FIPS 140-3", "2019")]),
+            # vaste namen
+            ("Appendix E of OpenID for Verifiable Credential Issuance v1.0 {fn:4} ('OID4VCI')", [("OpenID for Verifiable Credential Issuance", "1.0")]),
+            ("the ‘Agreed Cryptographic Mechanisms’ published by ENISA; Agreed Cryptographic Mechanisms, version 2, April",
+             [("Agreed Cryptographic Mechanisms", ""), ("Agreed Cryptographic Mechanisms", "2")]),
+            # geen norm: eis-nummers, organisaties, drafts, afkortingen, krommen, voegwoorden, verordeningen en adressen
+            ("ISO/IEC 18013-5-REQ-04: Device, ISO/IEC 18013-7-API-01, OIDFVP-HAIP-ISO/IEC_18013_5_REQ-02, ISO/IEC 18013-ADD-API-01, ISO/IEC 18013-5-RESP-02", []),
+            ("ISO/IEC mdoc, ISO/IEC-mdoc-01: void, ISO mdocs, Part 1. ISO, 2009. ISO/IEC-normen", []),
+            ("IETF draft-ietf-oauth-status-list-20, IETF Token Status List, IETF SD-JWT VCs, OpenID4VP section 5.9.3, OpenID4VC-HAIP [11], OID4VCI, ACM-ECCG", []),
+            ("ECDSA with curve NIST P-256, W3C VCDM, X.509, E.164 numbers, CSC, HDF5, TECHNICAL SPECIFICATIONS 12345", []),
+            ("ARTIKEL 44, LEDEN 1 EN 2, ARTIKELEN 89 EN 90, Regulation (EU) No 910/2014, BSI-CC-PP-0084-2014", []),
+            ("https://www.rfc-editor.org/rfc/rfc7519 https://www.iso.org/standard/ISO 1", []),
+            ("ISO 3166 and 1500 euros", [("ISO 3166", "")])):
+        gelijk(g(t), verwacht)
+    gelijk(etsi_normen.lees_alle("ISO/IEC 15408:2022 (parts 1 to 5)")[0][0][6], "parts 1 to 5")
+    # wat op een norm lijkt en niet zeker is, staat niet op de pagina maar wel in het bouwverslag
+    for t, twijfel in (("under prEN 18031 and IEEE 802.11", ["prEN 18031", "IEEE 802"]), ("PUNTEN 1 EN 20000", ["EN 20000"])):
+        gelijk(etsi_normen.lees_alle(t)[::2], ([], twijfel))
+
+@geval
+def norm_die_per_taal_of_plek_anders_heet():
+    """2024/2981: "EN ISO/IEC 17065:2012" en op dezelfde plek "EN 17065:2012" is een norm; 2025/2162: de naam verschilt per artikel; 2015/1502:
+    "ISO/IEC 27000 ... series" en "ISO/IEC 27000" is dezelfde reeks (31 december 2026)."""
+    def proef(*plekken):
+        h, m = {"celex": "x", "overwegingen": [], "eenheden": [{"id": f"art-{i}", "titel": {}, "en": [{"b": [[seg(en)]]}], "nl": [{"b": [[seg(nl)]]}]}
+                                                               for i, (en, nl) in enumerate(plekken, 1)]}, []
+        etsi_normen.zet_normen([h], m, {})
+        return h["normen"], m
+    een = {"en": 1, "nl": 1}
+    def plek(u, en, nl, **meer):
+        return {"u": u, "k": een, "r": {"en": en, "nl": nl}, **meer}
+    gelijk(proef(("EN ISO/IEC 17065:2012", "EN 17065:2012")), ([{"n": "ISO 17065", "g": "iso", "naam": {"en": "EN ISO/IEC 17065", "nl": "EN 17065"},
+        "v": [{"v": "2012", "p": [plek("art-1", "EN ISO/IEC 17065:2012", "EN 17065:2012")]}]}], []))
+    normen, m = proef(("EN 17640:2018", "EN 17640:2018"), ("ISO/IEC 17065", "EN 17065:2012"))      # een andere versie: niet zeker dezelfde
+    gelijk(([x["n"] for x in normen], len(m)), (["ISO 17065", "EN 17065", "EN 17640"], 2))
+    gelijk(proef(("EN ISO/IEC 17065:2012", "EN ISO/IEC 17065:2012"), ("ISO/IEC 17065:2012", "ISO/IEC 17065:2012")), ([{"n": "ISO 17065", "g": "iso",
+        "naam": {"en": "EN ISO/IEC 17065", "nl": "EN ISO/IEC 17065"}, "v": [{"v": "2012", "p": [plek("art-1", "EN ISO/IEC 17065:2012", "EN ISO/IEC 17065:2012"),
+        plek("art-2", "ISO/IEC 17065:2012", "ISO/IEC 17065:2012", naam={"en": "ISO/IEC 17065", "nl": "ISO/IEC 17065"})]}]}], []))
+    normen, m = proef(("the ISO/IEC 27000 and the ISO/IEC 20000 series", "ISO/IEC 27000 en de normenreeks ISO/IEC 20000"))
+    gelijk(([(x["n"], x["naam"]) for x in normen], m), ([("ISO 20000 reeks", {"en": "ISO/IEC 20000 series", "nl": "ISO/IEC 20000-reeks"}),
+                                                        ("ISO 27000 reeks", {"en": "ISO/IEC 27000 series", "nl": "ISO/IEC 27000"})], []))
+    # groepen in de vaste volgorde, daarbinnen op nummer
+    t = "ISO 4217, RFC 9110, RFC 822, EN 62232, ISO/IEC 27001, ISO 5218, EN 301 549, FIPS 140-3"
+    gelijk([x["n"] for x in proef((t, t))[0]], ["EN 301 549", "ISO 5218", "ISO 27001", "EN 62232", "RFC 822", "RFC 9110", "FIPS 140-3", "ISO 4217"])
+
+@geval
+def andere_normen_nazoeken():
+    """Een storing bij de ene organisatie houdt de andere niet tegen; ISO alleen voor wat nog nooit is gevraagd, nooit een ander deel of een
+    andere uitgave, en CEN en reeksen worden niet nagezocht (31 december 2026)."""
+    import contextlib, io, tempfile
+    regels = [("ISO/IEC 17065:2012", 1, 9092, None), ("ISO/IEC 17065:2012/Cor 1:2013", 2, 6060, "Cor"), ("ISO/IEC 27001:2013", 3, 9599, None), ("ISO/IEC 27001:2022", 4, 6060, None),
+              ("ISO 17442:2012", 5, 9599, None), ("ISO 17442-1:2020", 6, 9093, None), ("ISO/IEC TS 18013-7:2024", 7, 9599, None), ("ISO/IEC 18013-7:2025", 8, 6060, None),
+              ("ISO/IEC 9999:2020", 9, 6060, None), ("ISO 9999:2020", 10, 6060, None)]
+    data = "".join(json.dumps({"reference": r, "id": i, "title": {"en": f"T{i}"}, "publicationDate": "2020-01-01", "currentStage": s, "supplementType": x}) + "\n"
+                   for r, i, s, x in regels).encode()
+    keer, echt = [], etsi_nazoeken.open_
+    def open_(url, **k):
+        assert url == etsi_nazoeken.ISO, url
+        keer.append(url)
+        a = io.BytesIO(data)
+        a.headers = {"Content-Length": str(len(data) + (len(keer) == 1))}      # de eerste keer onvolledig
+        return a
+    def rij(i):
+        return {"titel": f"T{i}", "url": f"https://www.iso.org/standard/{i}.html"}
+    def storing(n, v):
+        raise OSError
+    rfc = {"titel": "R", "url": "https://r", "v": {}}
+    genoemd = {"ISO 17065": {"2012"}, "ISO 27001": {""}, "ISO 17442": {""}, "ISO 18013-7": {"2025", "2021"}, "ISO 9999": {"2020"}, "ISO 27000 reeks": {""}, "EN 62232": {"2017"},
+               "CEN/TS 18170": {""}, "RFC 7515": {""}, "FIPS 140-3": {"2019"}}
+    zoekers = {"ietf": lambda n, v: rfc, "nist": storing}
+    with tempfile.TemporaryDirectory() as m, contextlib.redirect_stdout(io.StringIO()) as uit:
+        pad = os.path.join(m, "b.json")
+        etsi_nazoeken.open_ = open_
+        try:
+            etsi_nazoeken.iso_uitgaven.cache_clear()
+            gelijk(etsi_nazoeken.vul_aan(genoemd, pad, zoekers), True)
+            gelijk(etsi_nazoeken.lees(pad), {"RFC 7515": rfc})
+            gelijk([x.split(" niet ber")[0] for x in uit.getvalue().splitlines() if "LET OP" in x], ["LET OP: ISO", "LET OP: csrc.nist.gov"])
+            gelijk(etsi_nazoeken.vul_aan(genoemd, pad, zoekers), True)
+            bekend, leeg = etsi_nazoeken.lees(pad), {"titel": None, "url": None}
+            gelijk(bekend, {"RFC 7515": rfc, "ISO 17065": {**rij(1), "v": {"2012": rij(1)}}, "ISO 27001": {**rij(4), "v": {}}, "ISO 17442": {**leeg, "v": {}},
+                            "ISO 18013-7": {**rij(8), "v": {"2021": None, "2025": rij(8)}}, "ISO 9999": {**leeg, "v": {"2020": None}}})
+            etsi_nazoeken.iso_uitgaven.cache_clear()
+            gelijk((etsi_nazoeken.vul_aan(genoemd, pad, zoekers), len(keer)), (False, 2))      # ook wat ISO niet kent, niet opnieuw
+            gelijk([etsi_nazoeken.ontbreekt(n, v, bekend) for n, v in (("ISO 17065", {"2012", "2030"}), ("ISO 1", {""}), ("EN 62232", {"2017"}), ("ISO 27000 reeks", {""}))],
+                   [["2030"], [""], [], []])
+        finally:
+            etsi_nazoeken.open_ = echt
+            etsi_nazoeken.iso_uitgaven.cache_clear()
 
 @geval
 def bijlage_met_een_cijfer_als_nummer():
@@ -1056,7 +1184,8 @@ def verdeling_van_de_browsertest():
     gelijk([n(), n([d[1:] for d in delen[:1]] + delen[1:]), n(delen[:3] + [delen[3] + ["gdpr"]]), n(w=wf.replace("3/4", "2/4")), n(w=wf.replace("test_links.py", "test_links.py aml")), n(c=nieuw)], [0, 2, 1, 2, 2, 1])
     gelijk(n(verdeling.delen(4, nieuw), c=nieuw), 0)
     gelijk(tv.vooraf(cfg, delen, wf, gebouwd + ["x/index.html"])[1], ["x/index.html"])
-    leeg = {"bijlagen": {"nis2": 1}, "uitvoering": {}, "zoeken": {}, "sprong": {}, "etsi": {"andere schrijfwijze": 1}, "fouten": 0}
+    leeg = {"bijlagen": {"nis2": 1}, "uitvoering": {}, "zoeken": {}, "sprong": {}, "fouten": 0,
+            "normen": {"andere schrijfwijze": 5, **{f"andere schrijfwijze bij {g}": 1 for g in ("iso", "cen", "ietf", "nist", "codes")}}}
     t = [{**leeg, "deel": f"{i}/4", "geladen": [[p, s] for p in d for s in ("desktop", "telefoon")]} for i, d in enumerate(delen, 1)]
     t[0].update(zoeken={"a": 101}, sprong=dict.fromkeys("abcd", 1))
     def na(x):

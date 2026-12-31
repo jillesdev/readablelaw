@@ -72,7 +72,7 @@ jobs:
           python3 bouw/verslag.py --draai bouwen bouw/test_tekst.py
           # uitvoeringshandelingen bij het artikel: elke koppeling tegen de aanhef in de bron, in beide richtingen
           python3 bouw/verslag.py --draai bouwen bouw/test_uitvoeringshandelingen.py
-          # ETSI-normen: elk nummer, elke versie en elke vindplaats tegen de bron, in beide richtingen
+          # normen (ETSI, ISO, CEN, RFC en andere): elk nummer, elke versie, naam en vindplaats tegen de bron, in beide richtingen
           python3 bouw/verslag.py --draai bouwen bouw/test_etsi.py
 
       # eIDAS in stand/register.json, de andere leesversies in stand/<naam>.json

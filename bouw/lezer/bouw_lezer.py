@@ -7,10 +7,11 @@ Gebruik: python3 bouw/lezer/bouw_lezer.py NAAM [--ophalen | --niet-ophalen]
   --niet-ophalen  stoppen als er iets opgehaald zou moeten worden (bouw_alles.py, voor leesversies die naast elkaar worden gebouwd)
 
 Stappen: ophalen.py (optioneel) naar bouw/alle-NAAM/, bouwen.py naar bouw/gegevens-NAAM/,
-naar_lezer.py, de links (lezer_links.py; na het ophalen vult celex_nazoeken.py onbekende CELEX-nummers aan), de gedefinieerde begrippen (lezer_definities.py), titel en adres van ETSI-normen (etsi_nazoeken.py, bij "etsi" in de configuratie), de pagina samenstellen uit template.html, lezer.css en lezer.js, en controle.py.
+naar_lezer.py, de links (lezer_links.py; na het ophalen vult celex_nazoeken.py onbekende CELEX-nummers aan), de gedefinieerde begrippen (lezer_definities.py), titel en adres van normen (etsi_nazoeken.py, bij elke openbare wet: "thema" in site.json), de pagina samenstellen uit template.html, lezer.css en lezer.js, en controle.py.
 Schrijft site/<map>/index.html. Zie de README, "Twee soorten leesversies".
 """
 import html, json, os, re, subprocess, sys
+from collections import Counter
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HIER), "gedeeld"))
@@ -106,7 +107,7 @@ def main():
             stap(os.path.join(HIER, "toelichtingen.py"), cfg, alle, toel, *(["--online"] if opgehaald else []))
     else:
         stap(os.path.join(BOUW, "bouwen.py"), alle, gegevens, "--eigen", "--afbeeldingen")
-        stap(os.path.join(HIER, "naar_lezer.py"), cfg, alle, gegevens, blok)
+        stap(os.path.join(HIER, "naar_lezer.py"), cfg, alle, gegevens, blok, *(["--normen"] if lv.get("thema") else []))
 
     # links in de tekst, ook naar wetten die in een andere leesversie op deze site staan (links.py)
     w = json.loads(lees(blok))
@@ -122,17 +123,18 @@ def main():
             print(m)
     n = lezer_definities.zet_definities(w)
     print("Begrippen gemarkeerd: " + ", ".join(f"{x} {t.upper()}" for t, x in n.items() if x))
-    # ETSI-normen: titel en adres van etsi.org (etsi_bekend.json); nieuwe nummers alleen na het ophalen nazoeken
+    # normen: titel en adres van de organisatie zelf (etsi_bekend.json); nieuwe nummers alleen na het ophalen nazoeken
     genoemd = etsi_normen.genoemd(w)
     if genoemd:
         if opgehaald:
             etsi_nazoeken.vul_aan(genoemd)
         bekend = etsi_nazoeken.lees()
-        w["etsi"] = etsi_normen.adressen(w, bekend)
-        print(f"ETSI-normen: {len(genoemd)} nummers in {sum('etsi' in h for h in w['handelingen'])} handelingen")
-        mist = [n for n in w["etsi"] if n not in bekend] + [f"{n} V{v}" for n, x in w["etsi"].items() for v in x["v"] if n in bekend and v not in (bekend[n] or {}).get("v", {})]
+        w["normen"] = etsi_normen.adressen(w, bekend)
+        per = Counter(x["g"] for x in w["normen"].values())
+        print(f"Normen: {len(genoemd)} nummers in {sum('normen' in h for h in w['handelingen'])} handelingen (" + ", ".join(f"{g} {per[g]}" for g in etsi_normen.GROEPEN if per[g]) + ")")
+        mist = [f"{n} {v}".strip() for n, x in w["normen"].items() for v in etsi_nazoeken.ontbreekt(n, x["v"], bekend)]
         if mist:
-            print(f"LET OP: geen titel en link bij {len(mist)} ETSI-norm(en) die nog niet zijn nagekeken (bouw met --ophalen): {', '.join(mist[:8])}")
+            print(f"LET OP: geen titel en link bij {len(mist)} norm(en) die nog niet zijn nagekeken (bouw met --ophalen): {', '.join(mist[:8])}")
     # toelichtingen: per artikel het aantal in de pagina, de tekst in een los bestand dat pas bij een klik laadt
     if os.path.exists(toel) and json.load(open(cfg, encoding="utf-8")).get("toelichtingen"):
         per = json.load(open(toel, encoding="utf-8"))["per"]
