@@ -1074,8 +1074,8 @@ def andere_normen_nazoeken():
             gelijk([x.split(" niet ber")[0] for x in uit.getvalue().splitlines() if "LET OP" in x], ["LET OP: ISO", "LET OP: csrc.nist.gov"])
             gelijk(etsi_nazoeken.vul_aan(genoemd, pad, zoekers), True)
             bekend, leeg = etsi_nazoeken.lees(pad), {"titel": None, "url": None}
-            gelijk(bekend, {"RFC 7515": rfc, "ISO 17065": {**rij(1), "v": {"2012": rij(1)}}, "ISO 27001": {**rij(4), "v": {}}, "ISO 17442": {**leeg, "v": {}},
-                            "ISO 18013-7": {**rij(8), "v": {"2021": None, "2025": rij(8)}}, "ISO 9999": {**leeg, "v": {"2020": None}}})
+            gelijk(bekend, {"RFC 7515": rfc, "ISO 17065": {**rij(1), "jaar": "2012", "v": {"2012": rij(1)}}, "ISO 27001": {**rij(4), "jaar": "2022", "v": {}}, "ISO 17442": {**leeg, "v": {}},
+                            "ISO 18013-7": {**rij(8), "jaar": "2025", "v": {"2021": None, "2025": rij(8)}}, "ISO 9999": {**leeg, "v": {"2020": None}}})
             etsi_nazoeken.iso_uitgaven.cache_clear()
             gelijk((etsi_nazoeken.vul_aan(genoemd, pad, zoekers), len(keer)), (False, 2))      # ook wat ISO niet kent, niet opnieuw
             gelijk([etsi_nazoeken.ontbreekt(n, v, bekend) for n, v in (("ISO 17065", {"2012", "2030"}), ("ISO 1", {""}), ("EN 62232", {"2017"}), ("ISO 27000 reeks", {""}))],

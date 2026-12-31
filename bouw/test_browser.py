@@ -471,7 +471,9 @@ def normen(page, waar, d, h, taal, scherm):
             b = d["normen"][x["n"]]
             url = lambda v: (b["v"][v] if v else b).get("url")
             def kop(v):
-                web = WEB.get(x["g"], ("", ""))[nl] + (f" ({b['jaar']})" if b.get("jaar") else "")
+                web = WEB.get(x["g"], ("", ""))[nl]
+                if x["g"] in ("iso", "codes"):     # altijd met de uitgave waar de link heen gaat
+                    web = f"· {web}: " + (f"uitgave {b.get('jaar')}" if nl else f"{b.get('jaar')} edition")
                 return label(x, v) if v or not url("") else f"{label(x, '')} {web}".strip()
             rijen = [[v["v"], kop(v["v"]), f"{url(v['v'])} _blank noopener" if url(v["v"]) else "", [f"{h['id']}/{q['u']}" for q in p]] for v, p in vs]
             versies = {v["v"] for v, _ in vs if v["v"]}

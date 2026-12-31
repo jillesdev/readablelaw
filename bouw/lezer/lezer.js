@@ -932,14 +932,14 @@ function toonUh(knop) {
 // Normen (h.normen en W.normen, uit lezer/etsi_normen.py): per handeling in de balk en per artikel of bijlage; hetzelfde paneel, per organisatie
 const ES = {
   en: { knop: 'Standards', tip: 'Standards named in the text of this act',
-        uitleg: 'Numbers and versions are read from the text automatically. A title or link is shown only if it has been checked with the organisation itself. How a standard applies, and with which adaptations, is in the text. If the law names several versions, they are side by side: this site does not choose.',
-        geen: 'no version number', geenJaar: 'no year', alle: 'all versions on etsi.org', op: 'on', noot: 'in a footnote that this reading version does not show', alleen: { en: 'only in the English text', nl: 'only in the Dutch text' },
+        uitleg: 'Numbers and versions are read from the text automatically. A title or link is shown only if it has been checked with the organisation itself. How a standard applies, and with which adaptations, is in the text. If the law names several versions, they are side by side: this site does not choose. For an ISO standard without a year, the link goes to a recent edition, which is not necessarily the edition the law means.',
+        geen: 'no version number', geenJaar: 'no year', alle: 'all versions on etsi.org', op: 'on', uitgave: j => `${j} edition`, noot: 'in a footnote that this reading version does not show', alleen: { en: 'only in the English text', nl: 'only in the Dutch text' },
         elders: 'Also in other acts', hier: 'Other version in this act', anders: 'other version', n: 'acts', ook: 'also',
         g: { etsi: 'ETSI', iso: 'ISO and IEC', cen: 'CEN and CENELEC', ietf: 'IETF', itu: 'ITU', nist: 'NIST', openid: 'OpenID Foundation', w3c: 'W3C', acm: 'ECCG and ENISA', codes: 'Codes for countries, currencies, languages, dates and legal entities (ISO)' },
         bron: ['Contains information from ', 'ISO Open Data', ', which is made available under the ', 'ODC Attribution License (ODC-By 1.0)', '.'] },
   nl: { knop: 'Normen', tip: 'Normen die in de tekst van deze handeling staan',
-        uitleg: 'Nummers en versies zijn automatisch uit de tekst gelezen. Een titel of link staat er alleen als die bij de organisatie zelf is nagekeken. Hoe een norm geldt en met welke aanpassingen, staat in de tekst. Noemt de wet meer versies, dan staan ze naast elkaar: de site kiest niet.',
-        geen: 'zonder versienummer', geenJaar: 'zonder jaartal', alle: 'alle versies op etsi.org', op: 'op', noot: 'in een voetnoot die deze leesversie niet toont', alleen: { en: 'alleen in de Engelse tekst', nl: 'alleen in de Nederlandse tekst' },
+        uitleg: 'Nummers en versies zijn automatisch uit de tekst gelezen. Een titel of link staat er alleen als die bij de organisatie zelf is nagekeken. Hoe een norm geldt en met welke aanpassingen, staat in de tekst. Noemt de wet meer versies, dan staan ze naast elkaar: de site kiest niet. Bij een ISO-norm zonder jaartal gaat de link naar een recente uitgave, en dat hoeft niet de uitgave te zijn die de wet bedoelt.',
+        geen: 'zonder versienummer', geenJaar: 'zonder jaartal', alle: 'alle versies op etsi.org', op: 'op', uitgave: j => `uitgave ${j}`, noot: 'in een voetnoot die deze leesversie niet toont', alleen: { en: 'alleen in de Engelse tekst', nl: 'alleen in de Nederlandse tekst' },
         elders: 'Ook in andere handelingen', hier: 'Andere versie in deze handeling', anders: 'andere versie', n: 'handelingen', ook: 'ook',
         g: { etsi: 'ETSI', iso: 'ISO en IEC', cen: 'CEN en CENELEC', ietf: 'IETF', itu: 'ITU', nist: 'NIST', openid: 'OpenID Foundation', w3c: 'W3C', acm: 'ECCG en Enisa', codes: 'Codes voor landen, valuta, talen, datums en rechtspersonen (ISO)' },
         bron: ['Bevat informatie uit ', 'ISO Open Data', ', beschikbaar onder de ', 'ODC Attribution License (ODC-By 1.0)', '.'] },
@@ -974,10 +974,10 @@ function esNorm(h, uid, x) {
   const w = (W.normen || {})[x.n] || { v: {} }, mijn = new Set(x.v.map(v => v.v).filter(Boolean)), titel = t => t ? `<div class="est" lang="en">${esc(t)}</div>` : '';
   // een titel voor alle versies samen als die gelijk is, anders per versie; zonder versie de titel van de nieuwste
   const titels = new Set([...mijn].map(v => (w.v[v] || {}).titel || '')), een = titels.size < 2;
-  const [naam, ...ook] = esNamen(uid, x), los = esVersie(x, ''), alle = x.g === 'etsi' ? ES[UI].alle : `${ES[UI].op} ${ESWEB[x.g]}${w.jaar ? ` (${w.jaar})` : ''}`;
+  const [naam, ...ook] = esNamen(uid, x), los = esVersie(x, ''), alle = x.g === 'etsi' ? ES[UI].alle : `${ES[UI].op} ${ESWEB[x.g]}${w.jaar ? `: ${ES[UI].uitgave(w.jaar)}` : ''}`;
   const rijen = x.v.map(v => {
     const e = v.v ? w.v[v.v] || {} : w;
-    const kop = v.v ? (e.url ? extern(e.url, esVersie(x, v.v)) : esc(esVersie(x, v.v))) : [esc(los), e.url ? `<small${los ? '' : ' class="kaal"'}>${extern(e.url, alle)}</small>` : ''].filter(Boolean).join(' ');
+    const kop = v.v ? (e.url ? extern(e.url, esVersie(x, v.v)) : esc(esVersie(x, v.v))) : [esc(los) + (w.jaar ? ' ·' : ''), e.url ? `<small${los && !w.jaar ? '' : ' class="kaal"'}>${extern(e.url, alle)}</small>` : ''].filter(Boolean).join(' ');
     return `<div class="esv" data-v="${esc(v.v)}">${kop ? `<span class="esn${v.v ? '' : ' los'}">${kop}</span>` : ''}<span class="esps">${v.p.map(p => esPlek(h, x.n, v.v, p)).join(', ')}</span>${v.v && !een ? titel(e.titel) : ''}</div>`;
   }).join('');
   // bij een artikel: een andere versie elders in deze handeling

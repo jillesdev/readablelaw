@@ -2,8 +2,8 @@
 """Normen: klopt elk nummer, elke versie, elke naam en elke vindplaats met de bron, en ontbreekt er geen?
 
 Gebruik: python3 bouw/test_etsi.py [MAP ...] [--site MAP] [--links] [--iso BESTAND]   (zonder MAP: elke openbare leesversie, dus met
-         "thema" in site.json; --site: een andere gebouwde site; --links: vraag elk adres echt op, behalve bij iso.org; --iso: vergelijk titel
-         en adres van ISO met het open bestand van ISO, iso_deliverables_metadata in jsonl)
+         "thema" in site.json; --site: een andere gebouwde site; --links: vraag elk adres echt op, behalve bij iso.org; --iso: vergelijk titel,
+         jaartal en adres van ISO met het open bestand van ISO, iso_deliverables_metadata in jsonl)
 De pagina (het gegevensblok in site/<map>/index.html) tegen het Publicatieblad (bouw/alle-<naam>/), in het Engels en het
 Nederlands. Los van lezer/etsi_normen.py: de bron wordt hier met lxml gelezen (artikelen en bijlagen met de lezing van
 test_tekst.py) en elk getal wordt van binnen naar buiten bekeken: eerst het getal, dan wat ervoor en erachter staat. ETSI: normen();
@@ -16,6 +16,7 @@ vaste schrijfwijzen voorgelegd (GEVALLEN).
   - een norm in een voetnoot die de lezer niet toont, staat als zodanig ("noot") bij de eenheid waar naar die noot wordt verwezen, en
     andersom; die eenheid wordt gevonden met de woorden voor de verwijzing;
   - titel en adres komen uit etsi_bekend.json, en een adres is van de organisatie van de groep en wijst naar het nummer dat ernaast staat;
+  - bij een adres van ISO zonder jaartal in de wet staat het jaartal van de gelinkte uitgave;
   - een adres naar een norm in de tekst zelf noemt een norm die daar ook staat (ETSI);
   - de werkset heeft geen normen.
 Een verschil is een FOUT (de site gaat niet online). LET OP: iets wat op een norm lijkt maar niet te plaatsen is, een norm in de bron
@@ -557,7 +558,7 @@ def goed_adres(n, v):
             "nist": rf"https://csrc\.nist\.gov/pubs/fips/{nr}/final", "acm": r"https://[a-z.]*\benisa\.europa\.eu/\S+"}.get(g)
 
 def controleer_adressen(map_, d, bekend):
-    """Titel, adres en jaar van elke norm in het blok; geeft {adres: {(nummer, versie, titel)}}."""
+    """Titel, adres en jaar van elke norm in het blok; geeft {adres: {(nummer, versie, titel, jaar van de uitgave)}}."""
     nodig = {}
     for h in d["handelingen"]:
         for x in h.get("normen") or []:
@@ -578,19 +579,26 @@ def controleer_adressen(map_, d, bekend):
             if g == "acm" and rij.get("titel") or g != "acm" and bool(rij.get("titel")) != bool(rij.get("url")):
                 fout(f"{map_}: {n} {v}: een titel zonder adres, of andersom")
             if rij.get("url"):
-                urls.setdefault(rij["url"], set()).add((n, v, rij.get("titel")))
+                urls.setdefault(rij["url"], set()).add((n, v, rij.get("titel"), v or x.get("jaar") or ""))
                 goed = goed_adres(n, v)
                 if not goed or not re.fullmatch(goed, rij["url"]):
                     fout(f"{map_}: het adres van {n} {v or 'zonder versie'} wijst naar iets anders: {rij['url']}")
-        # "op iso.org (2012)": alleen als het adres zonder jaartal de uitgave is die ook met jaartal in etsi_bekend.json staat
-        jaar = next((v for v, y in (b.get("v") or {}).items() if y and x.get("url") and y.get("url") == x["url"]), None) if g in ("iso", "codes") else None
-        if x.get("jaar") != jaar:
-            fout(f"{map_}: bij {n} staat het jaar {x.get('jaar')}, het adres hoort bij {jaar}")
+        # "op iso.org: uitgave 2012": elk adres van ISO zonder jaartal heeft het jaar van die uitgave, en een ander adres nooit. Staat er in
+        # etsi_bekend.json een uitgave met hetzelfde adres of hetzelfde jaar, dan horen die twee bij elkaar
+        jaar = x.get("jaar")
+        if jaar != b.get("jaar"):
+            fout(f"{map_}: bij {n} staat het jaar {jaar}, in etsi_bekend.json staat {b.get('jaar')}")
+        if bool(jaar) != bool(g in ("iso", "codes") and x.get("url")) or jaar and not re.fullmatch(r"(?:19|20)\d\d", jaar):
+            fout(f"{map_}: bij {n} staat het jaar {jaar}, met het adres {x.get('url')}")
+        for v, y in (b.get("v") or {}).items() if jaar else ():
+            if y and y.get("url") and (y["url"] == x["url"]) != (v == jaar):
+                fout(f"{map_}: bij {n} staat het jaar {jaar} met het adres {x['url']}, maar uitgave {v} heeft het adres {y['url']}")
     return urls
 
 def controleer_iso(urls, pad):
     """Zonder bestand: een pagina van ISO hoort bij een norm, en het deel in de titel is dat van het nummer. Met het open bestand van ISO:
-    het nummer van de pagina is die norm in die uitgave, met die titel; zonder jaartal een uitgave die nu geldt."""
+    het nummer van de pagina is die norm in die uitgave, met die titel; zonder jaartal in de wet een uitgave die nu geldt, en het
+    jaartal dat erbij staat is dat van die uitgave."""
     iso = {}
     if pad:
         with open(pad, encoding="utf-8") as f:
@@ -602,19 +610,19 @@ def controleer_iso(urls, pad):
     for u, normen_ in sorted(urls.items()):
         if "iso.org" not in u:
             continue
-        nummers = {n for n, _, _ in normen_}
+        nummers = {n for n, *_ in normen_}
         if len(nummers) > 1:
             fout(f"{u} staat bij meer normen: {', '.join(sorted(nummers))}")
         r = iso.get(re.search(r"\d+", u.rsplit("/", 1)[1]).group())
-        for n, v, titel in sorted(normen_, key=str):
+        for n, v, titel, jaar in sorted(normen_, key=str):
             deel = re.search(r"\bPart (\d+)\b", titel or "")
             if deel and n.split("-")[1:] != [deel.group(1)]:
                 fout(f"{n} {v}: de titel is van deel {deel.group(1)}: {titel}")
             if not pad:
                 continue
             ref = [(x.n, x.v) for x in andere(r["reference"], "en")[0]] if r else []
-            if not ref or ref[0][0] != n or v and ref[0][1] != v:
-                fout(f"{n} {v}: {u} is volgens ISO {r['reference'] if r else 'onbekend'}")
+            if not ref or ref[0] != (n, jaar):
+                fout(f"{n} {v or f'zonder jaartal, met uitgave {jaar}'}: {u} is volgens ISO {r['reference'] if r else 'onbekend'}")
             elif " ".join((r["title"]["en"] or "").split()) != " ".join((titel or "").split()):
                 fout(f"{n} {v}: de titel is '{titel}', bij ISO '{r['title']['en']}'")
             elif not v and not 6000 <= (r["currentStage"] or 0) < 9599:

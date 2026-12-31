@@ -9,6 +9,7 @@ nummers verandert het niet.
 
 {"EN 319 142-1": {"titel": titel van de nieuwste gepubliceerde versie, "url": map met alle versies,
                   "v": {"1.2.1": {"titel": titel van die versie, "url": PDF van die versie}}}}
+Bij ISO is "url" een uitgave en zegt "jaar" welke.
 Alleen nummer, titel en adres, nooit tekst uit een norm. Een adres komt er alleen in als de organisatie het echt geeft.
   ISO     de open gegevens van ISO (iso.org/open-data.html, licentie ODC-By 1.0): een bestand van 80 MB, dus alleen opgehaald voor een
           nummer of jaartal dat nog niet in etsi_bekend.json staat, ook niet als null. iso.org zelf laat geen scripts toe.
@@ -137,7 +138,9 @@ def zoek_iso(nummer, versies):
     def rij(kan):
         return {"titel": kan[0][1], "url": kan[0][2]} if len(kan) == 1 else None
     geldig = [x for x in er if not x[3]]
-    return {**(rij([x for x in geldig if x[0] == max(y[0] for y in geldig)]) or {"titel": None, "url": None}),
+    jaar = max((x[0] for x in geldig), default=None)
+    nieuwste = rij([x for x in geldig if x[0] == jaar])
+    return {**({**nieuwste, "jaar": jaar} if nieuwste else {"titel": None, "url": None}),
             "v": {v: rij([x for x in er if x[0] == v]) for v in versies}}
 
 def zoek_rfc(nummer, versies):
