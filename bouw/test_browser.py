@@ -16,6 +16,7 @@ Per pagina, op desktop (1280 px, licht) en telefoon (390 px, donker):
   - de inhoudsopgave linkt alleen naar artikelen die bestaan, en elke tussenkop van een bijlage daarin naar een kop in de tekst;
   - de link naar EUR-Lex opent de versie die de pagina toont (geconsolideerd of oorspronkelijk), in het Engels en het
     Nederlands, en op de uitgebreide eIDAS-pagina ook met het vinkje Geconsolideerd uit;
+  - gaat de getoonde versie pas later in, dan staat dat met de datum boven de tekst, en anders niet;
   - "artikel 2 van de bijlage bij Aanbeveling 2003/361/EG" linkt naar die aanbeveling op EUR-Lex, in de taal van de tekst, en
     nooit naar artikel 2 van de wet op de pagina; bij "die aanbeveling" of "die bijlage" staat er geen link;
   - een opengeklapt blok "Overwegingen bij de wijziging door ..." toont in het Engels, het Nederlands en EN+NL de overwegingen van
@@ -305,6 +306,21 @@ def eurlex_lezer(page, waar, h, taal):
                 else {"en": "Open on EUR-Lex", "nl": "Openen op EUR-Lex"})[taal]
     if a != [[goed, naam]]:
         fout(waar, f"bronlink is {a}, verwacht {goed} ({naam})")
+
+def later(page, waar, h, taal):
+    """Een versie die pas later ingaat, heeft boven de tekst een melding met die datum; een versie die al geldt niet."""
+    m = page.evaluate("() => [...document.querySelectorAll('.hkop .let.later')].map(a => a.textContent)")
+    v = h.get("geldt_vanaf") or ""
+    goed = []
+    if v > time.strftime("%Y-%m-%d"):
+        j, mnd, dag = v.split("-")
+        namen = {"en": "January February March April May June July August September October November December",
+                 "nl": "januari februari maart april mei juni juli augustus september oktober november december"}[taal].split()
+        d = f"{int(dag)} {namen[int(mnd) - 1]} {j}"
+        goed = [{"en": f"This version applies from {d}. The text that applies now may differ.",
+                 "nl": f"Deze versie is van toepassing vanaf {d}. De tekst die nu geldt, kan anders zijn."}[taal]]
+    if m != goed:
+        fout(waar, f"melding over een latere versie is {m}, verwacht {goed}")
 
 def eurlex_eidas(page, waar):
     """Uitgebreide eIDAS-pagina: de bronregel van elke handeling noemt de getoonde versie. De links boven de tekst, in de
@@ -713,6 +729,7 @@ def lezer_controle(page, waar, d, scherm):
             kies_taal(page, taal)
             if scherm == "desktop" and taal != "ennl":
                 eurlex_lezer(page, f"{waar} {hid} {taal}", next(h for h in d["handelingen"] if h["id"] == hid), taal)
+                later(page, f"{waar} {hid} {taal}", handeling, taal)
             if scherm == "desktop" and taal != "ennl":
                 begrippenlijst(page, f"{waar} {hid} {taal}", handeling, taal)
                 codes(page, f"{waar} {hid} {taal}", True)

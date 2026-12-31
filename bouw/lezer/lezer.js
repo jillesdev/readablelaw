@@ -23,6 +23,7 @@ const S = {
         notnl2: 'Not in the Dutch version of the Official Journal.', defin: 'Definition in', all: 'whole act', checked: 'Texts checked on',
         foot: 'Texts: Publications Office of the European Union (Cellar), © European Union, reused under Decision 2011/833/EU.',
         part: 'Part of', link: 'Link to this article', notfound: 'Not found:',
+        later: 'This version applies from {d}. The text that applies now may differ.',
         ontbreekt: 'The Publications Office has not yet included these amendments in a consolidated text. Read them separately:',
         ins: 'Inserted by', gew: 'Amended by', weg: 'Deleted by', cor: 'Corrected by corrigendum', corKort: 'corrected',
         eigen: 'Own consolidation. This text also incorporates {w}, which the Publications Office has not yet included in the consolidated version. This is not an official text; check the amending act on EUR-Lex.',
@@ -44,6 +45,7 @@ const S = {
         notnl2: 'Staat niet in de Nederlandse versie van het Publicatieblad.', defin: 'Definitie in', all: 'hele handeling', checked: 'Teksten gecontroleerd op',
         foot: 'Teksten: Publicatiebureau van de Europese Unie (Cellar), © Europese Unie, hergebruikt volgens Besluit 2011/833/EU.',
         part: 'Onderdeel van', link: 'Link naar dit artikel', notfound: 'Niet gevonden:',
+        later: 'Deze versie is van toepassing vanaf {d}. De tekst die nu geldt, kan anders zijn.',
         ontbreekt: 'Het Publicatiebureau heeft deze wijzigingen nog niet in een geconsolideerde tekst verwerkt. Lees ze apart:',
         ins: 'Ingevoegd bij', gew: 'Gewijzigd bij', weg: 'Geschrapt bij', cor: 'Gerectificeerd', corKort: 'gerectificeerd',
         eigen: 'Eigen consolidatie. Deze tekst verwerkt ook {w}, die het Publicatiebureau nog niet in de geconsolideerde versie heeft opgenomen. Dit is geen officiële tekst; controleer bij twijfel het wijzigingsbesluit op EUR-Lex.',
@@ -492,7 +494,7 @@ function kopHtml(h) {
   return `<header class="hkop" id="${h.id}/top"><div class="soort"><span class="tag">${esc(h.label || 'EU')}</span><span>${esc(kortVan(h))}</span></div>
 <h1 lang="${t}">${esc(L(h.naam, t))} <span style="font-weight:400;color:var(--muted)">${esc(L(h.datum, t))}</span></h1>
 <p class="ond" lang="${t}">${esc(L(h.titel, t))}</p>
-<div class="bron">${bronTekst}</div>${eigenHtml(h)}${ontbreektHtml(h)}${sbarHtml(h)}</header>${balkHtml(h)}`;
+<div class="bron">${bronTekst}</div>${laterHtml(h)}${eigenHtml(h)}${ontbreektHtml(h)}${sbarHtml(h)}</header>${balkHtml(h)}`;
 }
 // ---------- verbonden wetten: verwijzingen van en naar deze wet (site/verbanden.json, bouw/verwijzingen.py) ----------
 const VW = {
@@ -674,6 +676,11 @@ function zichtbaar(u) {
   if (!u.off) return u;
   const gew = [...(u.off.en || []), ...(u.off.nl || [])].some(p => (p.b || []).some(b => b.some(x => x.s === 'R' || x.s === 'I')));
   return Object.assign({}, u, { titel: u.off.titel, en: u.off.en, nl: u.off.nl, st: gew ? 'R' : 'B', opdr: null });
+}
+// de getoonde versie gaat pas later in (ophalen.py kiest de nieuwste); de melding verdwijnt vanzelf op de dag zelf
+function laterHtml(h) {
+  const n = new Date(), nu = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+  return h.geldt_vanaf > nu ? `<div class="let later">${esc(s('later').replace('{d}', datum(h.geldt_vanaf, UI)))}</div>` : '';
 }
 function ontbreektHtml(h) {
   if (!h.ontbreekt || !h.ontbreekt.length) return '';
